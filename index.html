@@ -433,14 +433,11 @@
 
         /* Linux Terminal: phosphor green on near-black, monospace */
         [data-theme="linux-term"] .logo{font-weight:700}
-        [data-theme="linux-term"] .logo::before{content:"~$ ";color:#ffb000}
         [data-theme="linux-term"] .logo::after{content:"_";color:#39ff14;animation:termBlink 1.1s steps(1) infinite}
         @keyframes termBlink{50%{opacity:0}}
-        [data-theme="linux-term"] section h2::before{content:"$ ";color:#ffb000}
         [data-theme="linux-term"] section h2{color:#39ff14;font-size:1.5rem;border-bottom:1px dashed #1f4029}
         [data-theme="linux-term"] .card,[data-theme="linux-term"] .streamer-card,[data-theme="linux-term"] .modal{border:1px solid #1f4029}
         [data-theme="linux-term"] .btn-primary{text-shadow:0 0 6px rgba(57,255,20,.5)}
-        [data-theme="linux-term"] .btn-primary::before{content:"$ ";color:#ffb000}
         [data-theme="linux-term"] .nav-pill::before{content:"> ";color:#ffb000}
         [data-theme="linux-term"] .nav-pill:hover::before{color:#06120a}
         [data-theme="linux-term"] .hero h1{font-size:clamp(1.6rem,3.6vw,2.5rem)}
