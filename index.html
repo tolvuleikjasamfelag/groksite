@@ -87,21 +87,27 @@
             --card-shadow:inset 0 1px 0 rgba(255,255,255,.08), 0 4px 0 #0d0f14; --scheme:dark;
             --quad64:linear-gradient(90deg,#1a73e8 0 25%,#00a859 25% 50%,#f5c400 50% 75%,#e52521 75% 100%);
         }
+        /* 1994 Disc: cool grey-blue tiled BIOS backdrop, 3D raised slate-blue menu panels, teal/periwinkle/gold accents (IP-free) */
         [data-theme="retro-ps1"] {
-            --bg:#1f2229; --bg-card:#2c303a; --bg-elevated:#393e4a; --input-bg:#1f2229;
-            --accent:#00b8a9; --accent-soft:#5fd6cb; --text:#eef0f4; --text-muted:#bcc2ce;
-            --border:#8f95a3;
-            --header-bg:linear-gradient(180deg,#393e4a 0%,#2c303a 100%); --header-text:#f2f4f8; --header-border:0 solid transparent;
-            --nav-bg:#1f2229; --nav-text:#eef0f4;
-            --pill-bg:#393e4a; --pill-text:#eef0f4; --pill-border:#8f95a3; --pill-hover-bg:#00b8a9; --pill-hover-text:#0d1f1d;
-            --btn-bg:linear-gradient(180deg,#454b59 0%,#393e4a 100%); --btn-text:#eef0f4; --btn-border:1px solid #8f95a3;
-            --primary-bg:linear-gradient(180deg,#00c9b8 0%,#00a396 100%); --primary-text:#0b1a18; --primary-border:1px solid #8f95a3;
-            --badge-bg:#c42f45; --badge-text:#ffffff;
-            --link:#5fd6cb; --heading-line:#00b8a9;
-            --radius:4px; --radius-sm:3px; --radius-pill:4px;
+            --bg:#2a385b; --bg-card:#33436a; --bg-elevated:#3c4d73; --input-bg:#1e2946;
+            --accent:#6ef2e6; --accent-soft:#ffd65a; --text:#f7faff; --text-muted:#d5e2ff;
+            --border:#9eb2d9;
+            --header-bg:linear-gradient(180deg,#46587f 0%,#2c3a5e 100%); --header-text:#f7faff; --header-border:0 solid transparent;
+            --nav-bg:linear-gradient(180deg,#3e5078 0%,#28365a 100%); --nav-text:#f7faff;
+            --pill-bg:linear-gradient(180deg,#4c5f8a 0%,#2f3e64 100%); --pill-text:#f7faff; --pill-border:#9eb2d9; --pill-hover-bg:linear-gradient(180deg,#3f5180 0%,#2c3b62 100%); --pill-hover-text:#ffd65a;
+            --btn-bg:linear-gradient(180deg,#56688f 0%,#34456c 100%); --btn-text:#f7faff; --btn-border:2px solid #9eb2d9;
+            --primary-bg:linear-gradient(180deg,#1fc4b8 0%,#1cb5aa 55%,#19a89e 100%); --primary-text:#0b1f2a; --primary-border:2px solid #b7c8ea;
+            --badge-bg:#ffd65a; --badge-text:#10203a;
+            --link:#6ef2e6; --heading-line:#6ef2e6;
+            --radius:3px; --radius-sm:3px; --radius-pill:3px;
             --font:'Saira',system-ui,sans-serif; --heading-font:'Saira',system-ui,sans-serif;
-            --card-shadow:inset 1px 1px 0 rgba(255,255,255,.14), inset -1px -1px 0 rgba(0,0,0,.45), 0 3px 10px rgba(0,0,0,.35); --scheme:dark;
-            --quad:linear-gradient(90deg,#00b8a9 0 25%,#e84a5f 25% 50%,#6c8ae4 50% 75%,#4fd18b 75% 100%);
+            --card-shadow:inset 2px 2px 0 rgba(235,244,255,.38), inset -2px -2px 0 rgba(10,16,32,.55), 5px 5px 0 rgba(11,16,30,.65); --scheme:dark;
+            --disc-bevel:inset 2px 2px 0 rgba(235,244,255,.38), inset -2px -2px 0 rgba(10,16,32,.55), 5px 5px 0 rgba(11,16,30,.65);
+            --disc-btn:inset 1px 1px 0 rgba(240,247,255,.55), inset -2px -2px 0 rgba(10,16,32,.5), 3px 3px 0 rgba(11,16,30,.6);
+            --disc-panel:linear-gradient(180deg,#3c4d73 0%,#2a3756 100%);
+            --disc-shadow:2px 2px 0 rgba(10,16,32,.85);
+            --disc-stripe:linear-gradient(90deg,#6ef2e6 0 33.33%,#9eb2ff 33.33% 66.66%,#ffd65a 66.66% 100%);
+            --quad:var(--disc-stripe);
         }
         [data-theme="retro-dc"] {
             --bg:#f2f4f8; --bg-card:#ffffff; --bg-elevated:#e6ebf2; --input-bg:#ffffff;
@@ -364,19 +370,54 @@
         [data-theme="retro-64"] footer{border-top:none;position:relative}
         [data-theme="retro-64"] footer::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:var(--quad64)}
 
-        /* 90s Grey Disc: slate jewel-case panels with a four-color accent bar */
-        [data-theme="retro-ps1"] header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--quad)}
-        [data-theme="retro-ps1"] header{box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
-        [data-theme="retro-ps1"] .logo{letter-spacing:.03em}
-        [data-theme="retro-ps1"] .section-nav{border-bottom:1px solid #8f95a3}
-        [data-theme="retro-ps1"] .card,[data-theme="retro-ps1"] .streamer-card,[data-theme="retro-ps1"] .modal{border:1px solid #8f95a3}
+        /* 1994 Disc: cool grey-blue dithered tile backdrop with chunky 3D raised BIOS menu panels */
+        [data-theme="retro-ps1"] body{background-color:#2a385b;background-image:repeating-linear-gradient(0deg,rgba(215,228,255,.055) 0 1px,rgba(8,12,26,.07) 1px 2px,transparent 2px 30px),repeating-linear-gradient(90deg,rgba(215,228,255,.05) 0 1px,rgba(8,12,26,.07) 1px 2px,transparent 2px 30px),repeating-conic-gradient(rgba(255,255,255,.022) 0% 25%,rgba(0,0,0,.025) 0% 50%),linear-gradient(150deg,#2d3c62 0%,#3d4f7a 45%,#232f4f 100%);background-size:auto,auto,6px 6px,auto;background-attachment:fixed}
+        [data-theme="retro-ps1"] header{border-bottom:2px solid #b7c8ea;box-shadow:inset 0 2px 0 rgba(235,244,255,.35),inset 0 -2px 0 rgba(10,16,32,.5),0 3px 0 rgba(11,16,30,.6)}
+        [data-theme="retro-ps1"] header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--disc-stripe);opacity:.95;pointer-events:none}
+        [data-theme="retro-ps1"] .logo{font-weight:700;letter-spacing:.03em;text-shadow:var(--disc-shadow)}
+        [data-theme="retro-ps1"] .section-nav{border-top:1px solid rgba(10,16,32,.45);border-bottom:2px solid #b7c8ea;box-shadow:inset 0 2px 0 rgba(235,244,255,.22),inset 0 -2px 0 rgba(10,16,32,.5),0 3px 0 rgba(11,16,30,.6)}
+        [data-theme="retro-ps1"] .nav-pill{font-weight:600;border:2px solid var(--pill-border);box-shadow:var(--disc-btn);text-shadow:var(--disc-shadow)}
+        [data-theme="retro-ps1"] .nav-pill:hover,[data-theme="retro-ps1"] .nav-pill:focus-visible{border-color:#6ef2e6;color:#ffd65a;box-shadow:inset 1px 1px 0 rgba(240,247,255,.55),inset -2px -2px 0 rgba(10,16,32,.5),0 0 0 1px #6ef2e6,3px 3px 0 rgba(11,16,30,.6)}
+        [data-theme="retro-ps1"] .nav-pill:active{box-shadow:inset 2px 2px 0 rgba(10,16,32,.55),inset -1px -1px 0 rgba(235,244,255,.25)}
+        [data-theme="retro-ps1"] .card,[data-theme="retro-ps1"] .streamer-card,[data-theme="retro-ps1"] .modal,[data-theme="retro-ps1"] .split-layout{background:var(--disc-panel);border:2px solid #9eb2d9;border-radius:3px;box-shadow:var(--disc-bevel)}
+        [data-theme="retro-ps1"] .split-layout:hover{background:var(--disc-panel);filter:none}
         [data-theme="retro-ps1"] .card{position:relative;overflow:hidden}
-        [data-theme="retro-ps1"] .card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--quad);opacity:.9}
-        [data-theme="retro-ps1"] section h2{border-bottom:none;position:relative;padding-bottom:.35rem}
-        [data-theme="retro-ps1"] section h2::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--quad)}
-        [data-theme="retro-ps1"] .btn{box-shadow:inset 1px 1px 0 rgba(255,255,255,.18), inset -1px -1px 0 rgba(0,0,0,.4)}
-        [data-theme="retro-ps1"] footer{border-top:none;position:relative}
-        [data-theme="retro-ps1"] footer::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--quad)}
+        [data-theme="retro-ps1"] .card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--disc-stripe);opacity:.95}
+        [data-theme="retro-ps1"] .streamer-card{border-top:3px solid #9eb2ff}
+        [data-theme="retro-ps1"] .streamer-card span:last-child{color:#d5e2ff}
+        [data-theme="retro-ps1"] .modal{border-top:4px solid #6ef2e6}
+        [data-theme="retro-ps1"] h2,[data-theme="retro-ps1"] h3,[data-theme="retro-ps1"] .modal h3{font-family:var(--heading-font);text-shadow:var(--disc-shadow)}
+        [data-theme="retro-ps1"] .hero h1{font-family:'Saira',system-ui,sans-serif;color:#f7faff;text-shadow:2px 2px 0 rgba(10,16,32,.85)}
+        [data-theme="retro-ps1"] .hero .lead{color:#e6eeff;text-shadow:1px 1px 0 rgba(10,16,32,.8)}
+        [data-theme="retro-ps1"] .hero-content>div{max-width:100%;background:linear-gradient(180deg,rgba(60,77,115,.95) 0%,rgba(42,55,86,.96) 100%) !important;border:2px solid #9eb2d9;border-top:4px solid #6ef2e6;border-radius:3px !important;box-shadow:var(--disc-bevel) !important}
+        [data-theme="retro-ps1"] h3{color:#f7faff}
+        [data-theme="retro-ps1"] section h2{font-weight:700;color:#f7faff;border-bottom:none;position:relative;padding-bottom:.4rem}
+        [data-theme="retro-ps1"] section h2::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--disc-stripe)}
+        [data-theme="retro-ps1"] .section-sub,[data-theme="retro-ps1"] footer{color:#d5e2ff}
+        [data-theme="retro-ps1"] section{border-bottom-color:#46587f}
+        [data-theme="retro-ps1"] a{color:#6ef2e6}
+        [data-theme="retro-ps1"] .nav-pill{color:var(--pill-text)}
+        [data-theme="retro-ps1"] .btn{font-weight:700;border:2px solid #9eb2d9;box-shadow:var(--disc-btn);text-shadow:var(--disc-shadow)}
+        [data-theme="retro-ps1"] .btn-primary{color:#0b1f2a;border:2px solid #c6f7f2;box-shadow:inset 1px 1px 0 rgba(255,255,255,.55),inset -2px -2px 0 rgba(6,40,38,.45),3px 3px 0 rgba(11,16,30,.6);text-shadow:none}
+        [data-theme="retro-ps1"] .btn-primary:hover{background:linear-gradient(180deg,#3ad6cb 0%,#2ccabe 55%,#22bcb1 100%);filter:none;transform:none;border-color:#ffd65a}
+        [data-theme="retro-ps1"] .btn:active{transform:translate(2px,2px);box-shadow:inset 2px 2px 0 rgba(10,16,32,.55)}
+        [data-theme="retro-ps1"] .facebook-btn,[data-theme="retro-ps1"] .discord-btn,[data-theme="retro-ps1"] .btn-secondary{background:linear-gradient(180deg,#56688f 0%,#34456c 100%);color:#f7faff;border:2px solid #b7c8ea}
+        [data-theme="retro-ps1"] .facebook-btn:hover,[data-theme="retro-ps1"] .discord-btn:hover,[data-theme="retro-ps1"] .btn-secondary:hover{color:#ffd65a;border-color:#6ef2e6;filter:none}
+        [data-theme="retro-ps1"] .badge{border-radius:2px;border:1px solid #10203a;font-weight:700;box-shadow:inset 1px 1px 0 rgba(255,255,255,.45)}
+        [data-theme="retro-ps1"] a:focus-visible,[data-theme="retro-ps1"] .btn:focus-visible,[data-theme="retro-ps1"] .theme-select:focus-visible{outline:2px solid #ffd65a;outline-offset:2px}
+        [data-theme="retro-ps1"] .theme-select-wrap{color:#6ef2e6}
+        [data-theme="retro-ps1"] .theme-select{padding:.55rem 2.3rem .55rem .95rem;background:linear-gradient(180deg,#4a5c86 0%,#32426a 100%);color:#f7faff;border:2px solid #b7c8ea;border-radius:3px;box-shadow:var(--disc-btn);font-weight:600}
+        [data-theme="retro-ps1"] .theme-select option{background:#2a3756;color:#f7faff}
+        [data-theme="retro-ps1"] input[type=text],[data-theme="retro-ps1"] input[type=date],[data-theme="retro-ps1"] textarea,[data-theme="retro-ps1"] .modal input[type=text]{background:#1e2946 !important;color:#f7faff !important;border:2px solid #9eb2d9 !important;border-radius:3px !important;box-shadow:inset 2px 2px 0 rgba(8,12,26,.6),inset -1px -1px 0 rgba(235,244,255,.2)}
+        [data-theme="retro-ps1"] input:focus,[data-theme="retro-ps1"] textarea:focus{border-color:#6ef2e6 !important;outline:none}
+        [data-theme="retro-ps1"] input::placeholder{color:#d5e2ff}
+        [data-theme="retro-ps1"] input[type=date]{color-scheme:dark}
+        [data-theme="retro-ps1"] footer{border-top:none;position:relative;background:linear-gradient(180deg,#33436a 0%,#26324f 100%);box-shadow:inset 0 2px 0 rgba(235,244,255,.25)}
+        [data-theme="retro-ps1"] footer::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--disc-stripe)}
+        [data-theme="retro-ps1"] #contact{border-bottom:3px solid #b7c8ea}
+        [data-theme="retro-ps1"] #contact p,[data-theme="retro-ps1"] #contact a{color:#d5e2ff !important}
+        [data-theme="retro-ps1"] #contact a:hover{color:#6ef2e6 !important}
+        [data-theme="retro-ps1"] #contact .contact-pako{filter:drop-shadow(2px 0 0 rgba(11,16,30,.6))}
 
         /* 1999 Swirl: pearl white, orange accents, cobalt links, rounded cards */
         [data-theme="retro-dc"] .logo{font-weight:700}
@@ -624,7 +665,7 @@
                 <option value="retro-16bit">16-Bit Menu</option>
                 <option value="linux-term">Linux Terminal</option>
                 <option value="retro-32bit">32-Bit BIOS</option>
-                <option value="retro-ps1">90s Grey Disc</option>
+                <option value="retro-ps1">1994 Disc</option>
                 <option value="retro-64">64-Bit Cartridge</option>
                 <option value="retro-98">Windo 1998</option>
                 <option value="retro-dc">Swirl 1999</option>
@@ -633,7 +674,7 @@
                 <option value="xbox-og">Green Core 2001</option>
                 <option value="cs-16">Tactical 1.6</option>
                 <option value="cs-source">Source HUD</option>
-                <option value="wow-forever">Classic MMO Gold</option>
+                <option value="wow-forever">MMO Classic Gold</option>
             </select></span>
             <button class="btn btn-primary" onclick="openModal()">Innskráning</button>
         </div>
