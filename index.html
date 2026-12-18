@@ -471,40 +471,62 @@
         [data-theme="cs-source"] .facebook-btn,[data-theme="cs-source"] .discord-btn{text-transform:none;letter-spacing:0}
 
         /* ===== 16-Bit Super: cool grey shell, deep purple header, 4-colour button stripe ===== */
+        /* ===== 16-Bit Menu: deep navy backdrop, framed royal-blue menu windows, gold cursor highlight (IP-free) ===== */
         [data-theme="retro-16bit"] {
-            --bg:#d8dbe4; --bg-card:#eceef4; --bg-elevated:#cfd2e3; --input-bg:#ffffff;
-            --accent:#5344a8; --accent-soft:#4a3c99; --text:#1a1b26; --text-muted:#3f4658;
-            --border:#a9adc2;
-            --header-bg:linear-gradient(180deg,#6a5acd 0%,#5344a8 60%,#463a90 100%); --header-text:#ffffff; --header-border:0 solid transparent;
-            --nav-bg:#d8dbe4; --nav-text:#1a1b26;
-            --pill-bg:#eceef4; --pill-text:#1a1b26; --pill-border:#a9adc2; --pill-hover-bg:#5344a8; --pill-hover-text:#ffffff;
-            --btn-bg:linear-gradient(180deg,#f6f7fb 0%,#dfe2ec 100%); --btn-text:#1a1b26; --btn-border:1px solid #9a9fb6;
-            --primary-bg:linear-gradient(180deg,#6a5acd 0%,#5344a8 100%); --primary-text:#ffffff; --primary-border:1px solid #3f3288;
-            --badge-bg:#5344a8; --badge-text:#ffffff;
-            --link:#4a3c99; --heading-line:#5344a8;
-            --radius:12px; --radius-sm:12px; --radius-pill:999px;
-            --font:'Saira',system-ui,sans-serif; --heading-font:'Saira',system-ui,sans-serif;
-            --card-shadow:inset 0 1px 0 #ffffff, 0 3px 0 #b4b8cb, 0 6px 14px rgba(40,40,80,.10); --scheme:light;
-            --pal16:linear-gradient(90deg,#d93829 0 25%,#f0be00 25% 50%,#009944 50% 75%,#1e6bd6 75% 100%);
+            --bg:#050a22; --bg-card:#122a7c; --bg-elevated:#0a174d; --input-bg:#08123b;
+            --accent:#ffd84d; --accent-soft:#ffd84d; --text:#f8faff; --text-muted:#c6d6ff;
+            --border:#f0f4ff;
+            --header-bg:linear-gradient(180deg,#1d3ea6 0%,#0d1d5c 100%); --header-text:#f8faff; --header-border:3px solid #f0f4ff;
+            --nav-bg:linear-gradient(180deg,#1d3ea6 0%,#0d1d5c 100%); --nav-text:#f8faff;
+            --pill-bg:linear-gradient(180deg,#15296f 0%,#0a174d 100%); --pill-text:#f8faff; --pill-border:#8fa6ee; --pill-hover-bg:linear-gradient(180deg,#1d3ea6 0%,#0d1d5c 100%); --pill-hover-text:#ffd84d;
+            --btn-bg:linear-gradient(180deg,#15296f 0%,#0a174d 100%); --btn-text:#f8faff; --btn-border:2px solid #f0f4ff;
+            --primary-bg:linear-gradient(180deg,#ffe27a 0%,#ffd84d 55%,#f2c22a 100%); --primary-text:#0a1030; --primary-border:2px solid #f0f4ff;
+            --badge-bg:#ffd84d; --badge-text:#0a1030;
+            --link:#ffd84d; --heading-line:#ffd84d;
+            --radius:6px; --radius-sm:4px; --radius-pill:4px;
+            --font:'Saira',system-ui,sans-serif; --heading-font:'JetBrains Mono','Saira',ui-monospace,monospace;
+            --card-shadow:inset 0 0 0 2px #08123b, 0 0 0 2px #04081c, 4px 4px 0 rgba(0,0,0,.6); --scheme:dark;
+            --menu16-frame:inset 0 0 0 2px #08123b, 0 0 0 2px #04081c, 4px 4px 0 rgba(0,0,0,.6);
+            --menu16-grad:linear-gradient(180deg,#1d3ea6 0%,#0d1d5c 100%);
+            --menu16-shadow:2px 2px 0 #04081c;
         }
-        [data-theme="retro-16bit"] header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:var(--pal16)}
-        [data-theme="retro-16bit"] header{box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 2px 6px rgba(30,25,70,.25)}
-        [data-theme="retro-16bit"] .logo{font-weight:800;letter-spacing:.02em;text-shadow:0 2px 0 rgba(30,20,70,.45)}
-        [data-theme="retro-16bit"] header .theme-select{border-radius:999px}
-        [data-theme="retro-16bit"] .section-nav{border-bottom:1px solid #b4b8cb}
-        [data-theme="retro-16bit"] .nav-pill{font-weight:700;border:2px solid #a9adc2;box-shadow:inset 0 1px 0 #ffffff,0 2px 0 #b4b8cb}
-        [data-theme="retro-16bit"] .card,[data-theme="retro-16bit"] .streamer-card,[data-theme="retro-16bit"] .modal{border:1px solid #b4b8cb}
-        [data-theme="retro-16bit"] .card{position:relative;overflow:hidden}
-        [data-theme="retro-16bit"] .card::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--pal16)}
-        [data-theme="retro-16bit"] .btn{font-weight:700;box-shadow:inset 0 1px 0 #ffffff,0 2px 0 #b4b8cb}
-        [data-theme="retro-16bit"] .btn-primary{border-radius:999px;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 3px 0 #352a75}
-        [data-theme="retro-16bit"] .facebook-btn,[data-theme="retro-16bit"] .discord-btn{border-radius:999px}
-        [data-theme="retro-16bit"] .btn:active{transform:translateY(2px)}
-        [data-theme="retro-16bit"] section h2{font-weight:800;color:#3f3288;border-bottom:none;position:relative;padding-bottom:.4rem}
-        [data-theme="retro-16bit"] section h2::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;border-radius:3px;background:var(--pal16)}
-        [data-theme="retro-16bit"] .badge{border-radius:999px}
-        [data-theme="retro-16bit"] footer{border-top:none;position:relative}
-        [data-theme="retro-16bit"] footer::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:var(--pal16)}
+        [data-theme="retro-16bit"] body{background-color:#050a22;background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.028) 0 1px,transparent 1px 3px),radial-gradient(rgba(120,150,255,.10) 1px,transparent 1.2px);background-size:auto,6px 6px}
+        [data-theme="retro-16bit"] header{border-bottom:3px solid #f0f4ff;box-shadow:inset 0 -2px 0 #08123b,0 2px 0 #04081c,0 4px 0 rgba(0,0,0,.45)}
+        [data-theme="retro-16bit"] .logo{font-family:var(--heading-font);font-weight:700;letter-spacing:.02em;text-shadow:var(--menu16-shadow)}
+        [data-theme="retro-16bit"] .section-nav{border-top:2px solid #08123b;border-bottom:3px solid #f0f4ff;box-shadow:inset 0 -2px 0 #08123b,0 2px 0 #04081c,0 4px 0 rgba(0,0,0,.45)}
+        [data-theme="retro-16bit"] .nav-pill{font-family:var(--heading-font);font-weight:700;font-size:.88rem;border:2px solid var(--pill-border);box-shadow:inset 0 0 0 1px #08123b,2px 2px 0 rgba(0,0,0,.5);text-shadow:var(--menu16-shadow)}
+        [data-theme="retro-16bit"] .nav-pill::before{content:"▸ ";color:#ffd84d;opacity:0}
+        [data-theme="retro-16bit"] .nav-pill:hover,[data-theme="retro-16bit"] .nav-pill:focus-visible{border-color:#ffd84d;color:#ffd84d;box-shadow:inset 0 0 0 1px #08123b,0 0 0 1px #ffd84d,2px 2px 0 rgba(0,0,0,.5)}
+        [data-theme="retro-16bit"] .nav-pill:hover::before,[data-theme="retro-16bit"] .nav-pill:focus-visible::before{opacity:1}
+        [data-theme="retro-16bit"] .card,[data-theme="retro-16bit"] .streamer-card,[data-theme="retro-16bit"] .modal{background:var(--menu16-grad);border:3px solid #f0f4ff;border-radius:6px;box-shadow:var(--menu16-frame)}
+        [data-theme="retro-16bit"] .card{position:relative}
+        [data-theme="retro-16bit"] .streamer-card span:last-child{color:#c6d6ff}
+        [data-theme="retro-16bit"] h2,[data-theme="retro-16bit"] h3,[data-theme="retro-16bit"] .modal h3{font-family:var(--heading-font);text-shadow:var(--menu16-shadow)}
+        [data-theme="retro-16bit"] .hero h1{font-family:'Saira',system-ui,sans-serif;text-shadow:3px 3px 0 #04081c}
+        [data-theme="retro-16bit"] .hero-content>div{max-width:100%}
+        [data-theme="retro-16bit"] h3{color:#f8faff}
+        [data-theme="retro-16bit"] section h2{font-weight:700;color:#f8faff;border-bottom:3px solid #ffd84d;padding-bottom:.25rem}
+        [data-theme="retro-16bit"] .section-sub,[data-theme="retro-16bit"] footer{color:#c6d6ff}
+        [data-theme="retro-16bit"] .btn{font-family:var(--heading-font);font-weight:700;border:2px solid #f0f4ff;box-shadow:inset 0 0 0 1px #08123b,2px 2px 0 rgba(0,0,0,.55);text-shadow:var(--menu16-shadow)}
+        [data-theme="retro-16bit"] .btn-primary{color:#0a1030;border:2px solid #f0f4ff;box-shadow:inset 0 0 0 1px #a37f0c,2px 2px 0 rgba(0,0,0,.55);text-shadow:none}
+        [data-theme="retro-16bit"] .btn-primary:hover{background:linear-gradient(180deg,#fff6bd 0%,#fff08a 55%,#ffd84d 100%);filter:none}
+        [data-theme="retro-16bit"] .btn:active{transform:translate(2px,2px);box-shadow:inset 0 0 0 1px #08123b}
+        [data-theme="retro-16bit"] .facebook-btn,[data-theme="retro-16bit"] .discord-btn,[data-theme="retro-16bit"] .btn-secondary{background:linear-gradient(180deg,#15296f 0%,#0a174d 100%);color:#f8faff;border:2px solid #f0f4ff}
+        [data-theme="retro-16bit"] .facebook-btn:hover,[data-theme="retro-16bit"] .discord-btn:hover,[data-theme="retro-16bit"] .btn-secondary:hover{color:#ffd84d;border-color:#ffd84d}
+        [data-theme="retro-16bit"] .hero-content>div{background:linear-gradient(180deg,rgba(29,62,166,.94) 0%,rgba(13,29,92,.96) 100%) !important;border:3px solid #f0f4ff;border-radius:6px !important;box-shadow:var(--menu16-frame) !important}
+        [data-theme="retro-16bit"] .badge{border-radius:3px;border:1px solid #0a1030;font-family:var(--heading-font)}
+        [data-theme="retro-16bit"] a:focus-visible,[data-theme="retro-16bit"] .btn:focus-visible,[data-theme="retro-16bit"] .theme-select:focus-visible{outline:2px solid #ffd84d;outline-offset:2px}
+        [data-theme="retro-16bit"] .theme-select-wrap{color:#ffd84d}
+        [data-theme="retro-16bit"] .theme-select{padding:.55rem 2.3rem .55rem .95rem;background:#08123b;color:#f8faff;border:2px solid #f0f4ff;border-radius:4px;box-shadow:inset 0 0 0 1px #04081c,2px 2px 0 rgba(0,0,0,.5);font-weight:600}
+        [data-theme="retro-16bit"] .theme-select option{background:#0d1d5c;color:#f8faff}
+        [data-theme="retro-16bit"] input[type=text],[data-theme="retro-16bit"] input[type=date],[data-theme="retro-16bit"] textarea,[data-theme="retro-16bit"] .modal input[type=text]{background:#08123b !important;color:#f8faff !important;border:2px solid #8fa6ee !important;border-radius:4px !important;box-shadow:inset 2px 2px 0 rgba(0,0,0,.45)}
+        [data-theme="retro-16bit"] input:focus,[data-theme="retro-16bit"] textarea:focus{border-color:#ffd84d !important;outline:none}
+        [data-theme="retro-16bit"] input::placeholder{color:#c6d6ff}
+        [data-theme="retro-16bit"] input[type=date]{color-scheme:dark}
+        [data-theme="retro-16bit"] footer{border-top:3px solid #f0f4ff;box-shadow:inset 0 2px 0 #08123b;background:linear-gradient(180deg,#0d1d5c 0%,#08123b 100%)}
+        [data-theme="retro-16bit"] #contact{border-bottom:3px solid #f0f4ff}
+        [data-theme="retro-16bit"] #contact p,[data-theme="retro-16bit"] #contact a{color:#c6d6ff !important}
+        [data-theme="retro-16bit"] #contact .contact-pako{filter:drop-shadow(2px 0 0 rgba(4,8,28,.6))}
 
         /* ===== 32-Bit Orbital: stealth-black shell, silver trim, cobalt + gold glow ===== */
         [data-theme="retro-32bit"] {
@@ -571,7 +593,7 @@
                 <option value="retro-98">Retro 98</option>
                 <option value="bliss-xp">Bliss 2001</option>
                 <option value="retro-8bit">8-Bit Console</option>
-                <option value="retro-16bit">16-Bit Super</option>
+                <option value="retro-16bit">16-Bit Menu</option>
                 <option value="retro-64">64-Bit Cartridge</option>
                 <option value="retro-ps1">90s Grey Disc</option>
                 <option value="retro-32bit">32-Bit Orbital</option>
