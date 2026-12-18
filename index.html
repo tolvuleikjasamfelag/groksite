@@ -71,6 +71,22 @@
             --font:'Saira',system-ui,sans-serif; --heading-font:'Saira',system-ui,sans-serif;
             --card-shadow:3px 3px 0 #1a1a1a; --scheme:light;
         }
+        [data-theme="retro-64"] {
+            --bg:#191b22; --bg-card:#252833; --bg-elevated:#313545; --input-bg:#191b22;
+            --accent:#1a73e8; --accent-soft:#6aa8ff; --text:#f3f5fa; --text-muted:#b2b9cc;
+            --border:#454b5e;
+            --header-bg:linear-gradient(180deg,#313545 0%,#22252e 100%); --header-text:#f3f5fa; --header-border:0 solid transparent;
+            --nav-bg:#191b22; --nav-text:#f3f5fa;
+            --pill-bg:#313545; --pill-text:#f3f5fa; --pill-border:#4d5468; --pill-hover-bg:#f5c400; --pill-hover-text:#14161c;
+            --btn-bg:linear-gradient(180deg,#3a3f50 0%,#313545 100%); --btn-text:#f3f5fa; --btn-border:1px solid #4d5468;
+            --primary-bg:linear-gradient(180deg,#ffd633 0%,#f5c400 55%,#e0b200 100%); --primary-text:#14161c; --primary-border:1px solid #b38f00;
+            --badge-bg:#1a73e8; --badge-text:#ffffff;
+            --link:#6aa8ff; --heading-line:#f5c400;
+            --radius:12px; --radius-sm:8px; --radius-pill:999px;
+            --font:'Saira',system-ui,sans-serif; --heading-font:'Saira',system-ui,sans-serif;
+            --card-shadow:inset 0 1px 0 rgba(255,255,255,.08), 0 4px 0 #0d0f14; --scheme:dark;
+            --quad64:linear-gradient(90deg,#1a73e8 0 25%,#00a859 25% 50%,#f5c400 50% 75%,#e52521 75% 100%);
+        }
         [data-theme="retro-ps1"] {
             --bg:#1f2229; --bg-card:#2c303a; --bg-elevated:#393e4a; --input-bg:#1f2229;
             --accent:#00b8a9; --accent-soft:#5fd6cb; --text:#eef0f4; --text-muted:#bcc2ce;
@@ -235,6 +251,35 @@
         [data-theme="retro-8bit"] .badge{border:2px solid #1a1a1a}
         [data-theme="retro-8bit"] .card h3{font-weight:700}
 
+        /* 64-Bit Cartridge: charcoal console shell, cartridge-plastic cards, four-primary stripe */
+        [data-theme="retro-64"] header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:var(--quad64)}
+        [data-theme="retro-64"] header{box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 3px 0 #0d0f14}
+        [data-theme="retro-64"] .logo{font-weight:800;letter-spacing:.02em;text-shadow:0 2px 0 #0d0f14}
+        [data-theme="retro-64"] .section-nav{border-bottom:1px solid #313545;box-shadow:0 3px 0 rgba(13,15,20,.6)}
+        [data-theme="retro-64"] .nav-pill{font-weight:700;border:2px solid #4d5468;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 3px 0 #0d0f14}
+        [data-theme="retro-64"] .nav-pill:nth-child(4n+1){border-color:#2b85ff}
+        [data-theme="retro-64"] .nav-pill:nth-child(4n+2){border-color:#00a859}
+        [data-theme="retro-64"] .nav-pill:nth-child(4n+3){border-color:#f5c400}
+        [data-theme="retro-64"] .nav-pill:nth-child(4n+4){border-color:#e52521}
+        [data-theme="retro-64"] .nav-pill:hover{border-color:#f5c400;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 3px 0 #8a6e00}
+        [data-theme="retro-64"] .card,[data-theme="retro-64"] .streamer-card,[data-theme="retro-64"] .modal{border:1px solid #3b4050;border-top:1px solid #4d5468}
+        [data-theme="retro-64"] .card{position:relative;overflow:hidden}
+        [data-theme="retro-64"] .card::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--quad64)}
+        [data-theme="retro-64"] .streamer-card{border-bottom:3px solid #1a73e8}
+        [data-theme="retro-64"] .modal{border-top:4px solid transparent;border-image:none;box-shadow:inset 0 4px 0 0 #1a73e8,0 6px 0 #0d0f14,0 20px 40px rgba(0,0,0,.5)}
+        [data-theme="retro-64"] .btn{font-weight:700;border-radius:10px;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 3px 0 #0d0f14}
+        [data-theme="retro-64"] .btn-primary{box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 4px 0 #8a6e00}
+        [data-theme="retro-64"] .btn:active{transform:translateY(2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 1px 0 #0d0f14}
+        [data-theme="retro-64"] .facebook-btn,[data-theme="retro-64"] .discord-btn{box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 3px 0 #0d0f14}
+        [data-theme="retro-64"] .theme-select{border-radius:10px;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 3px 0 #0d0f14;font-weight:600}
+        [data-theme="retro-64"] section h2{font-weight:800;letter-spacing:.01em;border-bottom:none;position:relative;padding-bottom:.4rem;text-shadow:0 2px 0 #0d0f14}
+        [data-theme="retro-64"] section h2::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;border-radius:3px;background:var(--quad64)}
+        [data-theme="retro-64"] .badge{border-radius:999px;padding:.2rem .65rem;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 2px 0 #0d3f85}
+        [data-theme="retro-64"] #news-grid .badge,[data-theme="retro-64"] #events-grid .badge{padding:.15rem .55rem}
+        [data-theme="retro-64"] h3{font-weight:700}
+        [data-theme="retro-64"] footer{border-top:none;position:relative}
+        [data-theme="retro-64"] footer::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:var(--quad64)}
+
         /* 90s Grey Disc: slate jewel-case panels with a four-color accent bar */
         [data-theme="retro-ps1"] header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--quad)}
         [data-theme="retro-ps1"] header{box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
@@ -291,7 +336,7 @@
         @media (max-width:600px){#events-grid{grid-template-columns:1fr}}
         @media (max-width:800px){.split-layout{grid-template-columns:1fr}.hero h1{font-size:clamp(1.6rem,7vw,2.2rem)}.section-nav .container{padding-bottom:.3rem}header{flex-wrap:wrap}}
     </style>
-    <script>(function(){var t='puffin-viking';try{var s=localStorage.getItem('hub_theme');if(['puffin-viking','retro-98','bliss-xp','retro-8bit','retro-ps1','retro-dc','linux-term'].indexOf(s)>=0)t=s}catch(e){}document.documentElement.setAttribute('data-theme',t)})();</script>
+    <script>(function(){var t='puffin-viking';try{var s=localStorage.getItem('hub_theme');if(['puffin-viking','retro-98','bliss-xp','retro-8bit','retro-64','retro-ps1','retro-dc','linux-term'].indexOf(s)>=0)t=s}catch(e){}document.documentElement.setAttribute('data-theme',t)})();</script>
 </head>
 <body>
     <header><div class="container" style="display:flex;align-items:center;justify-content:space-between;width:100%;">
@@ -302,6 +347,7 @@
                 <option value="retro-98">Retro 98</option>
                 <option value="bliss-xp">Bliss 2001</option>
                 <option value="retro-8bit">8-Bit Console</option>
+                <option value="retro-64">64-Bit Cartridge</option>
                 <option value="retro-ps1">90s Grey Disc</option>
                 <option value="retro-dc">1999 Swirl</option>
                 <option value="linux-term">Linux Terminal</option>
@@ -361,7 +407,7 @@
         function addGame(name){const input=document.getElementById('newGameInput');if(!input)return;const game=input.value.trim();if(!game)return;const games=getUserGames(name);if(!games.includes(game)){games.push(game);saveUserGames(name,games)}renderMembers();openProfile(name)}
         function removeGame(name,game){saveUserGames(name,getUserGames(name).filter(g=>g!==game));renderMembers();openProfile(name)}
         function createDuel(){const game=document.getElementById('duelGame').value;const opp=document.getElementById('duelOpponent').value;if(!game||!opp)return alert('Fylltu út leik og andstæðing');alert('Hólm skráður! (demo)')}
-        const HUB_THEMES=['puffin-viking','retro-98','bliss-xp','retro-8bit','retro-ps1','retro-dc','linux-term'];
+        const HUB_THEMES=['puffin-viking','retro-98','bliss-xp','retro-8bit','retro-64','retro-ps1','retro-dc','linux-term'];
         function applyTheme(t){if(HUB_THEMES.indexOf(t)<0)t='puffin-viking';document.documentElement.setAttribute('data-theme',t);const sel=document.getElementById('themeSelect');if(sel)sel.value=t;try{localStorage.setItem('hub_theme',t)}catch(e){}}
         (function(){let t='puffin-viking';try{t=localStorage.getItem('hub_theme')||t}catch(e){}applyTheme(t)})();
         document.getElementById('themeSelect').addEventListener('change',e=>{applyTheme(e.target.value)});
