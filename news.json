@@ -4,20 +4,34 @@
     "badge": "Hópurinn",
     "title": "Discord serverinn er uppfærður",
     "description": "Hreinsað upp og gert faglegra með færri en nákvæmari texta- og raddrásum, reglum og velkomnasíðum. Banner Facebook hópsins uppfærður.",
-    "link": null
+    "link": "https://discord.gg/dtYH6SPPTP"
   },
   {
-    "date": "Nýlegt",
+    "date": "13. desember 2026",
     "badge": "Vísir Leikjavísir",
-    "title": "Ísland í Euro Truck Simulator 2",
-    "description": "SCS Software opnar Ísland fyrir vörubílstjóra með Hringveginum og fleiri stöðum.",
-    "link": "https://www.visir.is/p/leikjavisir"
+    "title": "Þrjótur komst í gögn EVE-spilara",
+    "description": "Tölvuþrjótur komst í persónuupplýsingar um spilara íslenska tölvuleiksins EVE Online, þar á meðal nöfn karaktera og netföng.",
+    "link": "https://www.visir.is/g/20262976669d/thrjotur-komst-i-gogn-eve-spilara"
   },
   {
-    "date": "Iðnaðurinn",
-    "badge": "IGI",
-    "title": "Yfir 30 virk leikjafyrirtæki á Íslandi",
-    "description": "Yfir 500 manns starfa við leikjaþróun. Mörg stúdíó með spennandi verkefni.",
-    "link": "https://igi.is/"
+    "date": "11. desember 2026",
+    "badge": "Vísir Leikjavísir",
+    "title": "Stiklusúpa: Allt það helsta sem kynnt var á Game Awards",
+    "description": "Samantekt á helstu stiklum, kitlum og nýjum tölvuleikjum sem kynntir voru á verðlaunahátíðinni The Game Awards.",
+    "link": "https://www.visir.is/g/20262976158d/stiklusupa-allt-thad-helsta-sem-kynnt-var-a-game-awards"
+  },
+  {
+    "date": "5. desember 2026",
+    "badge": "Vísir Leikjavísir",
+    "title": "Stofnuðu íslenskan leikjavef og til mikils að vinna",
+    "description": "Arnar Þór og Aron Már Ólafssynir (Ólafssynir í Undralandi) opnuðu nýja íslenska leikjasíðu, Undra.land, með veglegum vinningum í desember.",
+    "link": "https://www.visir.is/g/20262972727d/stofnudu-islenskan-leikjavef-og-til-mikils-ad-vinna"
+  },
+  {
+    "date": "30. nóvember 2026",
+    "badge": "Vísir Leikjavísir",
+    "title": "Störfum fækkar um á þriðja tug hjá Fenris",
+    "description": "Störfum hjá Fenris Creations, áður CCP, fækkar um 25 þvert á ólík svið og leiki fyrirtækisins.",
+    "link": "https://www.visir.is/g/20262970522d/storfum-faekkar-um-a-thridja-tug-hja-fenris"
   }
 ]

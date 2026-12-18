@@ -129,6 +129,8 @@
         function removeGame(name,game){saveUserGames(name,getUserGames(name).filter(g=>g!==game));renderMembers();openProfile(name)}
         function createDuel(){const game=document.getElementById('duelGame').value;const opp=document.getElementById('duelOpponent').value;if(!game||!opp)return alert('Fylltu út leik og andstæðing');alert('Hólm skráður! (demo)')}
         document.getElementById('themeSelect').addEventListener('change',e=>{document.documentElement.setAttribute('data-theme',e.target.value)});
+        async function loadNews(){const grid=document.getElementById('news-grid');if(!grid)return;try{const res=await fetch('news.json',{cache:'no-store'});if(!res.ok)throw new Error(res.status);const items=await res.json();grid.innerHTML=items.map(n=>`<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin-bottom:.4rem"><span class="badge" style="margin:0">${n.badge||'Fréttir'}</span><span style="font-size:.78rem;color:var(--text-muted)">${n.date||''}</span></div><h3>${n.title}</h3><p style="font-size:.9rem;color:var(--text-muted);margin:.35rem 0 .6rem">${n.description||''}</p>${n.link?`<a href="${n.link}" target="_blank" rel="noopener noreferrer" style="color:var(--accent-soft);font-size:.85rem;font-weight:600;text-decoration:none">Lesa meira →</a>`:''}</div>`).join('')}catch(e){grid.innerHTML='<div class="card"><p>Ekki tókst að hlaða fréttum.</p></div>'}}
+        loadNews();
         updateUI();
     </script>
 </body>
