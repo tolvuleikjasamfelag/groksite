@@ -60,6 +60,12 @@
         a:hover { filter: brightness(1.2); }
         .btn:hover { filter: brightness(1.15); }
 
+                #news-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem}
+        #news-grid .card{padding:.85rem .95rem;display:flex;flex-direction:column;justify-content:space-between}
+        #news-grid .card h3{font-size:.98rem;line-height:1.3;margin:.15rem 0 .35rem}
+        #news-grid .card p{font-size:.82rem;line-height:1.4;color:var(--text-muted);margin:0 0 .55rem;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+        #news-grid .badge{font-size:.68rem;padding:.15rem .42rem;margin:0}
+        @media (max-width:600px){#news-grid{grid-template-columns:1fr}}
         @media (max-width:800px){.split-layout{grid-template-columns:1fr}.hero h1{font-size:clamp(1.6rem,7vw,2.2rem)}.section-nav .container{padding-bottom:.3rem}header{flex-wrap:wrap}}
     </style>
 </head>
@@ -129,7 +135,7 @@
         function removeGame(name,game){saveUserGames(name,getUserGames(name).filter(g=>g!==game));renderMembers();openProfile(name)}
         function createDuel(){const game=document.getElementById('duelGame').value;const opp=document.getElementById('duelOpponent').value;if(!game||!opp)return alert('Fylltu út leik og andstæðing');alert('Hólm skráður! (demo)')}
         document.getElementById('themeSelect').addEventListener('change',e=>{document.documentElement.setAttribute('data-theme',e.target.value)});
-        async function loadNews(){const grid=document.getElementById('news-grid');if(!grid)return;try{const res=await fetch('news.json',{cache:'no-store'});if(!res.ok)throw new Error(res.status);const items=await res.json();grid.innerHTML=items.map(n=>`<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin-bottom:.4rem"><span class="badge" style="margin:0">${n.badge||'Fréttir'}</span><span style="font-size:.78rem;color:var(--text-muted)">${n.date||''}</span></div><h3>${n.title}</h3><p style="font-size:.9rem;color:var(--text-muted);margin:.35rem 0 .6rem">${n.description||''}</p>${n.link?`<a href="${n.link}" target="_blank" rel="noopener noreferrer" style="color:var(--accent-soft);font-size:.85rem;font-weight:600;text-decoration:none">Lesa meira →</a>`:''}</div>`).join('')}catch(e){grid.innerHTML='<div class="card"><p>Ekki tókst að hlaða fréttum.</p></div>'}}
+        async function loadNews(){const grid=document.getElementById('news-grid');if(!grid)return;try{const res=await fetch('news.json',{cache:'no-store'});if(!res.ok)throw new Error(res.status);const items=await res.json();grid.innerHTML=items.map(n=>`<div class="card"><div><div style="display:flex;justify-content:space-between;align-items:center;gap:.4rem;margin-bottom:.35rem"><span class="badge">${n.badge||'Fréttir'}</span><span style="font-size:.72rem;color:var(--text-muted);white-space:nowrap">${n.date||''}</span></div><h3>${n.title}</h3><p>${n.description||''}</p></div>${n.link?`<a href="${n.link}" target="_blank" rel="noopener noreferrer" style="color:var(--accent-soft);font-size:.8rem;font-weight:600;text-decoration:none">Lesa meira →</a>`:''}</div>`).join('')}catch(e){grid.innerHTML='<div class="card"><p>Ekki tókst að hlaða fréttum.</p></div>'}}
         loadNews();
         updateUI();
     </script>
