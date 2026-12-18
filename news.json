@@ -7,11 +7,32 @@
     "link": "https://discord.gg/dtYH6SPPTP"
   },
   {
+    "date": "17. desember 2026",
+    "badge": "esports.is",
+    "title": "Ný íslensk streymisveita fyrir rafíþróttir og tölvuleiki",
+    "description": "Livey Esports, ný íslensk streymisveita fyrir rafíþróttir og tölvuleikjaefni, opnar 19. desember og sýnir meðal annars frá ESL-mótunum í Counter-Strike með íslenskri lýsingu.",
+    "link": "https://esports.is/ny-islensk-streymisveita-fyrir-rafithrottir-og-tolvuleiki/"
+  },
+  {
+    "date": "15. desember 2026",
+    "badge": "esports.is",
+    "title": "Dusty og Þór á meðal tíu liða á alþjóðlegu móti í Counter-Strike",
+    "description": "Íslensku rafíþróttaliðin Dusty og Þór keppa meðal tíu liða á alþjóðlega Counter-Strike 2 mótinu AR3NA Epicbet Open Season 2.",
+    "link": "https://esports.is/dusty-og-thor-a-medal-tiu-lida-a-althjodlegu-moti-i-counter-strike/"
+  },
+  {
     "date": "13. desember 2026",
     "badge": "Vísir Leikjavísir",
     "title": "Þrjótur komst í gögn EVE-spilara",
     "description": "Tölvuþrjótur komst í persónuupplýsingar um spilara íslenska tölvuleiksins EVE Online, þar á meðal nöfn karaktera og netföng.",
     "link": "https://www.visir.is/g/20262976669d/thrjotur-komst-i-gogn-eve-spilara"
+  },
+  {
+    "date": "11. desember 2026",
+    "badge": "esports.is",
+    "title": "Tindur keppir á HM í rafíþróttum",
+    "description": "Tindur Örvar Örvarsson, keppandi í efótbolta, verður eini íslenski keppandinn á heimsmeistaramótinu í rafíþróttum í Indónesíu.",
+    "link": "https://esports.is/tindur-keppir-a-hm-i-rafithrottum/"
   },
   {
     "date": "11. desember 2026",
@@ -28,10 +49,10 @@
     "link": "https://www.visir.is/g/20262972727d/stofnudu-islenskan-leikjavef-og-til-mikils-ad-vinna"
   },
   {
-    "date": "30. nóvember 2026",
-    "badge": "Vísir Leikjavísir",
-    "title": "Störfum fækkar um á þriðja tug hjá Fenris",
-    "description": "Störfum hjá Fenris Creations, áður CCP, fækkar um 25 þvert á ólík svið og leiki fyrirtækisins.",
-    "link": "https://www.visir.is/g/20262970522d/storfum-faekkar-um-a-thridja-tug-hja-fenris"
+    "date": "4. desember 2026",
+    "badge": "esports.is",
+    "title": "DABELYOO varð heimsmeistari í World of Tanks",
+    "description": "Liðið DABELYOO vann WEEKEND 7–4 í úrslitaleiknum og tryggði sér heimsmeistaratitilinn í World of Tanks 2026 í Chongqing í Kína.",
+    "link": "https://esports.is/dabelyoo-vard-heimsmeistari-i-world-of-tanks/"
   }
 ]
