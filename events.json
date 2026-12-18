@@ -1,0 +1,47 @@
+[
+  {
+    "isoDate": "2026-12-19",
+    "date": "19. desember 2026",
+    "badge": "Streymi",
+    "title": "Livey Esports opnar",
+    "location": "Á netinu",
+    "description": "Livey Esports, ný íslensk streymisveita fyrir rafíþróttir og tölvuleikjaefni, verður opnuð laugardaginn 19. desember. Þar verður meðal annars sýnt frá ESL-mótunum í Counter-Strike með íslenskri lýsingu.",
+    "link": "https://esports.is/ny-islensk-streymisveita-fyrir-rafithrottir-og-tolvuleiki/"
+  },
+  {
+    "isoDate": "2026-12-21",
+    "date": "21. desember 2026",
+    "badge": "Netkaffi",
+    "title": "Jólafjör 1 – tölvuleikjafrí fyrir krakka",
+    "location": "Next Level Gaming, Fossaleyni 1, Reykjavík",
+    "description": "Jólafjör hjá Next Level Gaming með tölvuleikjum, áskorunum og keppnum, mánudaginn 21. desember kl. 10:00–14:00. Skráning nauðsynleg og plássin takmörkuð.",
+    "link": "https://grafarvogur.city/vidburdur/jolafjor-1-tolvuleikjafri-fyrir-krakka-2026-12-21-13fd/"
+  },
+  {
+    "isoDate": "2026-12-28",
+    "date": "28. desember 2026",
+    "badge": "Netkaffi",
+    "title": "Jólafjör 2 – tölvuleikjafrí fyrir krakka",
+    "location": "Next Level Gaming, Fossaleyni 1, Reykjavík",
+    "description": "Seinni hluti jólafjörs hjá Next Level Gaming með tölvuleikjum, áskorunum og keppnum, mánudaginn 28. desember kl. 10:00–14:00. Skráning nauðsynleg og plássin takmörkuð.",
+    "link": "https://grafarvogur.city/vidburdur/jolafjor-2-tolvuleikjafri-fyrir-krakka-2026-12-28-b237/"
+  },
+  {
+    "isoDate": "2027-02-05",
+    "date": "5. febrúar 2027",
+    "badge": "Kynning",
+    "title": "UTmessan 2027: Getur tölvuleikur læknað krabbamein?",
+    "location": "Harpa, Reykjavík",
+    "description": "Fyrirlestur Elínar Carstensdóttur, lektors við Háskólann í Reykjavík, á ráðstefnudegi UTmessunnar 5. febrúar 2027. Fjallað verður um alvarlega tölvuleiki (serious games) og hvernig leikgleði er tengd raunverulegum markmiðum.",
+    "link": "https://utmessan.is/radstefnudagskra?catid=23&id=694%3A2027-future-2&view=article"
+  },
+  {
+    "isoDate": "2027-05-13",
+    "date": "13.–15. maí 2027",
+    "badge": "Hátíð",
+    "title": "EVE Fanfest 2027",
+    "location": "Harpa, Reykjavík",
+    "description": "EVE Fanfest 2027 fer fram í Hörpu í Reykjavík dagana 13.–15. maí 2027, með fyrirlestrum frá Fenris, kynningum spilara og viðburðum í kringum Reykjavík alla vikuna.",
+    "link": "https://www.eventbrite.co.uk/e/eve-fanfest-2027-tickets-1989175656937"
+  }
+]
