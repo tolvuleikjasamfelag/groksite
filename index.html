@@ -9,6 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Saira:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js" defer></script>
     <style>
         /* ===== Theme system: 7 custom skins ===== */
         :root, [data-theme="puffin-viking"] {
@@ -671,6 +672,43 @@
             *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
             .streamer-track{animation:none !important;transform:none !important}
         }
+
+        /* ===== Accounts, Profiles, ELO & Duels ===== */
+        select.hub-input,input.hub-input,textarea.hub-input{width:100%;padding:.58rem .7rem;margin:.35rem 0;background:var(--input-bg);color:var(--text);border:1px solid var(--border);border-radius:var(--radius-sm);font-family:inherit;font-size:.92rem}
+        textarea.hub-input{resize:vertical;min-height:70px}
+        select.hub-input option{background:var(--bg-card);color:var(--text)}
+        .auth-header-btn{display:inline-flex;align-items:center;gap:.45rem;max-width:190px;min-width:0;white-space:nowrap}
+        .auth-header-btn .auth-avatar{width:22px;height:22px;border-radius:50%;object-fit:cover;flex-shrink:0;border:1px solid var(--border)}
+        .auth-header-btn .auth-avatar-fallback{width:22px;height:22px;border-radius:50%;background:var(--bg-elevated);color:var(--text);display:inline-flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;flex-shrink:0;border:1px solid var(--border)}
+        .auth-header-btn .auth-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:120px}
+        @media (max-width:420px){.auth-header-btn{max-width:148px;padding:.5rem .7rem}.auth-header-btn .auth-name{max-width:86px}}
+        .member-card{cursor:pointer;display:flex;flex-direction:column;gap:.55rem}
+        .member-head{display:flex;align-items:center;gap:.75rem;min-width:0}
+        .member-avatar{width:52px;height:52px;border-radius:50%;object-fit:cover;flex-shrink:0;border:2px solid var(--border);background:var(--bg-elevated)}
+        .member-avatar-fallback{width:52px;height:52px;border-radius:50%;flex-shrink:0;border:2px solid var(--border);background:var(--bg-elevated);color:var(--text);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.15rem}
+        .member-meta{min-width:0;flex:1}
+        .member-meta h3{margin:0;font-size:1.05rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+        .member-handle{font-size:.78rem;color:var(--text-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+        .member-stats{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem}
+        .elo-pill{display:inline-flex;align-items:center;gap:.25rem;background:var(--badge-bg);color:var(--badge-text);font-size:.78rem;font-weight:700;padding:.18rem .55rem;border-radius:var(--radius-sm)}
+        .record-pill{display:inline-flex;align-items:center;background:var(--bg-elevated);color:var(--text);border:1px solid var(--border);font-size:.75rem;font-weight:600;padding:.16rem .5rem;border-radius:var(--radius-sm)}
+        .role-pill{display:inline-flex;align-items:center;background:var(--bg-elevated);color:var(--accent-soft);border:1px solid var(--border);font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:.14rem .45rem;border-radius:var(--radius-sm)}
+        .game-tags{display:flex;flex-wrap:wrap;gap:.3rem}
+        .game-tag{display:inline-flex;align-items:center;gap:.3rem;background:var(--bg-elevated);color:var(--text);border:1px solid var(--border);padding:.16rem .5rem;border-radius:var(--radius-pill);font-size:.78rem}
+        .game-tag button{background:none;border:none;color:var(--accent-soft);cursor:pointer;font-weight:700;padding:0 .1rem;line-height:1}
+        .duel-list{display:flex;flex-direction:column;gap:.75rem}
+        .duel-card{display:flex;flex-direction:column;gap:.45rem}
+        .duel-top{display:flex;justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:wrap}
+        .duel-players{font-weight:700;font-size:.98rem;word-break:break-word}
+        .duel-note{font-size:.84rem;color:var(--text-muted);word-break:break-word}
+        .duel-actions{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.25rem}
+        .duel-actions .btn{padding:.38rem .7rem;font-size:.82rem}
+        .status-msg{font-size:.84rem;margin-top:.5rem;min-height:1.1em;color:var(--accent-soft)}
+        .modal{max-height:90vh;overflow-y:auto}
+        .modal-actions{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.85rem}
+        .modal-actions .btn{flex:1 1 auto}
+        .discord-login-btn{width:100%;justify-content:center;gap:.55rem;padding:.7rem 1rem;font-size:.96rem}
+        .empty-state-card{text-align:center;max-width:520px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:.65rem}
 </style>
     <script>(function(){var t='puffin-viking';try{var s=localStorage.getItem('hub_theme');if(['puffin-viking','retro-98','bliss-xp','retro-8bit','retro-16bit','retro-64','retro-ps1','retro-32bit','retro-dc','linux-term','ps2-menu','xbox-og','wow-forever','cs-16','cs-source'].indexOf(s)>=0)t=s}catch(e){}document.documentElement.setAttribute('data-theme',t)})();</script>
 </head>
@@ -695,7 +733,7 @@
                 <option value="cs-source">Canner Source</option>
                 <option value="wow-forever">MMO Classic Gold</option>
             </select></span>
-            <button class="btn btn-primary" onclick="openModal()">Innskráning</button>
+            <button id="authHeaderBtn" class="btn btn-primary auth-header-btn" onclick="handleAuthHeaderClick()">Innskráning</button>
         </div>
     </div></header>
     <nav class="section-nav">
@@ -705,7 +743,7 @@
             <a href="#streymi" class="nav-pill">Streymi</a>
             <a href="#studios" class="nav-pill">Stúdíó</a>
             <a href="#deals" class="nav-pill">Tilboð</a>
-            <a href="#members" class="nav-pill" onclick="handleProfilesClick(event)">Prófílar</a>
+            <a href="#members" class="nav-pill">Prófílar & ELO</a>
         </div>
     </nav>
     <section class="hero">
@@ -722,34 +760,593 @@
             </div>
         </div>
     </section>
-    <section id="highlights-samfelag"><div class="container"><div class="split-layout"><div><h2>Highlights / Media</h2><p class="section-sub">Upptökur og streymi frá hólmum.</p><div id="highlightsList"></div></div><div><h2>Samfélag</h2><p class="section-sub">Hjartað í Tölvuleikjasamfélaginu.</p><div class="card" style="margin-bottom:1rem"><h3>Skora á hólm</h3><input type="text" id="duelGame" placeholder="Leikur" style="width:100%;padding:.6rem;margin:.4rem 0;background:var(--bg);border:1px solid var(--border);border-radius:8px;color:var(--text)"><input type="text" id="duelOpponent" placeholder="Andstæðingur" style="width:100%;padding:.6rem;margin:.4rem 0;background:var(--bg);border:1px solid var(--border);border-radius:8px;color:var(--text)"><input type="date" id="duelDate" style="width:100%;padding:.6rem;margin:.4rem 0;background:var(--bg);border:1px solid var(--border);border-radius:8px;color:var(--text)"><label style="display:flex;align-items:center;gap:.5rem;margin:.5rem 0;font-size:.9rem"><input type="checkbox" id="duelStreamed"> Streymt</label><button class="btn btn-primary" style="width:100%" onclick="createDuel()">Skora á hólm</button></div><div class="card"><span class="badge">Nýtt</span><h3>Discord serverinn er uppfærður</h3><p>Hreinsað upp og gert faglegra.</p></div></div></div></div></section>
+    <section id="highlights-samfelag"><div class="container"><div class="split-layout"><div><h2>Hólmar & Highlights</h2><p class="section-sub">Virkar áskoranir, úrslit og ELO-stigagjöf í beinni.</p><div id="duelsList" class="duel-list"><div class="card"><p style="color:var(--text-muted)">Hleður hólmum...</p></div></div></div><div><h2>Samfélag</h2><p class="section-sub">Hjartað í Tölvuleikjasamfélaginu.</p><div class="card" style="margin-bottom:1rem" id="duelFormCard"><h3>Skora á hólm</h3><div id="duelFormBody"><p style="font-size:.9rem;color:var(--text-muted)">Hleður...</p></div></div><div class="card"><span class="badge">Nýtt</span><h3>Discord serverinn er uppfærður</h3><p>Hreinsað upp og gert faglegra.</p></div></div></div></div></section>
     <section id="frettir-vidburdir"><div class="container"><div class="split-layout" style="grid-template-columns:1fr"><div class="fv-block"><h2>Fréttir</h2><p class="section-sub">Nýjustu fréttir úr íslenska leikjaheiminum.</p><div id="news-grid" class="grid"></div></div><div class="fv-block"><h2>Viðburðir</h2><p class="section-sub">Mót, hátíðir, kynningar og fleira framundan.</p><div id="events-grid" class="grid"></div></div></div></div></section>
     <section id="streymi"><div class="container"><h2>Streymi</h2><div class="streamer-banner"><div class="streamer-track"><a href="https://www.twitch.tv/gametiviis" target="_blank" class="streamer-card"><span class="live-dot"></span><strong>GameTíví</strong><span>Twitch</span></a><a href="https://www.twitch.tv/icelandicgamergirl" target="_blank" class="streamer-card"><span class="live-dot offline"></span><strong>icelandicgamergirl</strong><span>Twitch</span></a><a href="https://www.youtube.com/@JOISPOI" target="_blank" class="streamer-card"><span class="live-dot offline"></span><strong>JOISPOI</strong><span>YouTube</span></a><a href="https://www.twitch.tv/siggotv" target="_blank" class="streamer-card"><span class="live-dot"></span><strong>SiggoTV</strong><span>Twitch</span></a><a href="https://www.twitch.tv/lellzario" target="_blank" class="streamer-card"><span class="live-dot offline"></span><strong>Lellzario</strong><span>Twitch</span></a><a href="https://www.twitch.tv/gametiviis" target="_blank" class="streamer-card"><span class="live-dot"></span><strong>GameTíví</strong><span>Twitch</span></a><a href="https://www.twitch.tv/icelandicgamergirl" target="_blank" class="streamer-card"><span class="live-dot offline"></span><strong>icelandicgamergirl</strong><span>Twitch</span></a><a href="https://www.youtube.com/@JOISPOI" target="_blank" class="streamer-card"><span class="live-dot offline"></span><strong>JOISPOI</strong><span>YouTube</span></a><a href="https://www.twitch.tv/siggotv" target="_blank" class="streamer-card"><span class="live-dot"></span><strong>SiggoTV</strong><span>Twitch</span></a><a href="https://www.twitch.tv/lellzario" target="_blank" class="streamer-card"><span class="live-dot offline"></span><strong>Lellzario</strong><span>Twitch</span></a></div></div></div></section>
     <section id="studios"><div class="container"><h2>Stúdíó</h2><div class="grid grid-4"><div class="card"><h3>CCP / Fenris</h3><p>EVE Online</p><a href="https://fenris.com" target="_blank">Síða →</a></div><div class="card"><h3>Myrkur Games</h3><p>Echoes of the End</p><a href="https://myrkur.is" target="_blank">Síða →</a></div><div class="card"><h3>1939 Games</h3><p>KARDS</p><a href="https://1939games.com" target="_blank">Síða →</a></div><div class="card"><h3>Solid Clouds</h3><p>Starborne</p><a href="https://www.solidclouds.com" target="_blank">Síða →</a></div><div class="card"><h3>Porcelain Fortress</h3><p>No Time To Relax</p><a href="https://www.porcelainfortress.com" target="_blank">Síða →</a></div><div class="card"><h3>Parity</h3><p>Island of Winds</p><a href="https://parity.is" target="_blank">Síða →</a></div><div class="card"><h3>Aldin Dynamics</h3><p>Waltz of the Wizard</p><a href="https://www.aldin.io" target="_blank">Síða →</a></div><div class="card"><h3>Mainframe</h3><p>Pax Dei</p><a href="https://themainframe.com" target="_blank">Síða →</a></div><div class="card"><h3>Kadabuda</h3><p>Indie stúdíó</p><a href="https://kadabuda.com" target="_blank">Síða →</a></div></div></div></section>
     <section id="deals"><div class="container"><h2>Bestu tilboðin</h2><p class="section-sub">Demo verðsamanburður.</p><div class="grid grid-3"><div class="card"><span class="badge">Lægsta verð</span><h3>RTX 5060 8GB</h3><p style="font-size:1.2rem;color:var(--accent-soft);font-weight:700">57.900 kr</p><p>Computer.is</p></div><div class="card"><h3>Ryzen 7 7800X3D</h3><p style="font-size:1.2rem;color:var(--accent-soft);font-weight:700">79.900 kr</p><p>Tölvulistinn</p></div></div></div></section>
-    <section id="members"><div class="container"><h2>Meðlimir</h2><p class="section-sub">Sjáðu hvaða leiki meðlimir spila og finndu fólk til að spila með.</p><div id="membersLocked" class="card" style="text-align:center;max-width:480px;margin:0 auto"><h3>Skráðu þig inn</h3><p>Til að sjá prófíla og bæta við leikjum sem þú spilar.</p><button class="btn btn-primary" style="margin-top:1rem" onclick="openModal()">Innskráning</button></div><div class="grid grid-3" id="membersList" style="display:none"></div></div></section>
+    <section id="members"><div class="container"><h2>Meðlimir & ELO</h2><p class="section-sub">Raunverulegir leikmannaprófílar, ELO-stigatafla og leikir sem samfélagið spilar.</p><div id="membersEmpty" class="card empty-state-card" style="display:none"></div><div class="grid grid-3" id="membersList"><div class="card"><p style="color:var(--text-muted)">Hleður meðlimum...</p></div></div></div></section>
     <section id="contact" style="padding:2.5rem 1.5rem;text-align:center"><p style="font-size:.85rem;color:var(--text-muted);max-width:500px;margin:0 auto .6rem">Samstarf, kynning eða þátttaka? Ekki hika við að senda línu.</p><a href="mailto:tolvuleikjasamfelagid@gmail.com" style="font-size:.75rem;color:var(--text-muted);text-decoration:underline">Hafa samband</a><picture><source srcset="pako.webp?v=3" type="image/webp"><img class="contact-pako" src="pako.png?v=3" alt="" aria-hidden="true" draggable="false" width="214" height="234" loading="lazy" decoding="async"></picture></section>
     <footer>Tölvuleikjasamfélagið · Ísland</footer>
-    <div class="modal-overlay" id="profileModal"></div>
-    <div class="modal-overlay" id="loginModal"><div class="modal"><h3>Innskráning</h3><input type="text" id="loginName" placeholder="Nafn" style="width:100%;padding:.6rem;margin:.5rem 0;background:var(--bg);border:1px solid var(--border);border-radius:8px;color:var(--text)"><button class="btn btn-primary" style="width:100%" onclick="login()">Innskrá</button><button class="btn" style="width:100%;margin-top:.5rem" onclick="closeModal()">Loka</button></div></div>
+    <div class="modal-overlay" id="profileModal" onclick="if(event.target===this)closeProfileModal()"></div>
+    <div class="modal-overlay" id="winnerModal" onclick="if(event.target===this)closeWinnerModal()"></div>
+    <div class="modal-overlay" id="loginModal" onclick="if(event.target===this)closeModal()"><div class="modal"><h3>Innskráning</h3><p style="font-size:.9rem;color:var(--text-muted);margin:.45rem 0 1rem">Skráðu þig inn með Discord til að búa til leikmannaprófíl, velja leiki, safna ELO stigum og skora á hólm.</p><button class="btn discord-btn discord-login-btn" id="discordLoginBtn" onclick="signInWithDiscord()"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg> Skrá inn með Discord</button><div id="loginStatus" class="status-msg"></div><button class="btn" style="width:100%;margin-top:.5rem" onclick="closeModal()">Loka</button></div></div>
     <script>
-        function getUser(){try{return JSON.parse(localStorage.getItem('user')||'null')}catch(e){return null}}
-        function setUser(u){try{localStorage.setItem('user',JSON.stringify(u))}catch(e){}}
-        function openModal(){document.getElementById('loginModal').classList.add('active')}
-        function closeModal(){document.getElementById('loginModal').classList.remove('active')}
-        function login(){const name=document.getElementById('loginName').value.trim();if(!name)return;setUser({name,points:1000});closeModal();updateUI()}
-        function updateUI(){const user=getUser();const btn=document.querySelector('header .btn-primary');if(btn)btn.textContent=user?user.name:'Innskráning';renderMembers()}
-        function handleProfilesClick(e){if(!getUser()){e.preventDefault();alert('Skráðu þig inn til að sjá prófíla.');openModal()}}
-        const sampleMembers=[{name:"Pakó",points:1420,competitive:["Rocket League","Tekken"],chill:["Minecraft","Chill"]},{name:"GameTíví",points:1180,competitive:["PUBG","Apex"],chill:["Just Chatting"]},{name:"Lellzario",points:1050,competitive:["Rocket League"],chill:["Minecraft"]}];
-        function getStoredPics(){try{return JSON.parse(localStorage.getItem('profilePics')||'{}')}catch(e){return {}}}
-        function getUserGames(name){try{return JSON.parse(localStorage.getItem('userGames')||'{}')[name]||[]}catch(e){return []}}
-        function saveUserGames(name,games){try{const all=JSON.parse(localStorage.getItem('userGames')||'{}');all[name]=games;localStorage.setItem('userGames',JSON.stringify(all))}catch(e){}}
-        function getAllMembers(){const user=getUser();const pics=getStoredPics();let members=sampleMembers.map(m=>({...m,pic:pics[m.name]||null}));if(user&&user.name&&!members.find(m=>m.name===user.name))members.unshift({name:user.name,points:user.points||1000,competitive:[],chill:[],pic:pics[user.name]||null});return members.sort((a,b)=>(b.points||0)-(a.points||0))}
-        function renderMembers(){const container=document.getElementById('membersList');const locked=document.getElementById('membersLocked');if(!container)return;const user=getUser();if(!user){container.style.display='none';if(locked)locked.style.display='block';return}if(locked)locked.style.display='none';container.style.display='grid';container.innerHTML=getAllMembers().map(m=>`<div class="card" style="cursor:pointer" onclick="openProfile('${m.name}')">${m.pic?`<img src="${m.pic}" style="width:56px;height:56px;border-radius:50%;object-fit:cover">`:'<div style="width:56px;height:56px;border-radius:50%;background:var(--bg-elevated)"></div>'}<h3>${m.name}</h3><p style="color:var(--accent-soft)">${m.points||1000} stig</p><p style="font-size:.85rem"><strong>Leikir:</strong> ${getUserGames(m.name).slice(0,3).join(', ')||'Ekki sett'}</p></div>`).join('')}
-        function openProfile(name){const m=getAllMembers().find(x=>x.name===name);if(!m)return;const user=getUser();const isMe=user&&user.name===name;const games=getUserGames(name);document.getElementById('profileModal').innerHTML=`<div class="modal"><h3>${m.name}</h3><p style="color:var(--accent-soft);font-size:1.1rem">${m.points||1000} stig</p><p style="margin-top:.75rem"><strong>Leikir sem ég spila:</strong></p><div>${games.length?games.map(g=>`<span style="display:inline-block;background:var(--bg-elevated);padding:.25rem .6rem;border-radius:12px;margin:.2rem;font-size:.85rem">${g}${isMe?` <span style="cursor:pointer;color:#f87171" onclick="removeGame('${name}','${g}')">×</span>`:''}</span>`).join(''):'<span style="color:var(--text-muted)">Engir leikir skráðir</span>'}</div>${isMe?`<div style="display:flex;gap:.5rem;margin-top:.75rem"><input type="text" id="newGameInput" placeholder="Bæta við leik..." style="flex:1;padding:.5rem;background:var(--bg);border:1px solid var(--border);border-radius:8px;color:var(--text)"><button class="btn btn-primary" onclick="addGame('${name}')">+</button></div>`:''}<button class="btn" style="width:100%;margin-top:1rem" onclick="document.getElementById('profileModal').classList.remove('active')">Loka</button></div>`;document.getElementById('profileModal').classList.add('active')}
-        function addGame(name){const input=document.getElementById('newGameInput');if(!input)return;const game=input.value.trim();if(!game)return;const games=getUserGames(name);if(!games.includes(game)){games.push(game);saveUserGames(name,games)}renderMembers();openProfile(name)}
-        function removeGame(name,game){saveUserGames(name,getUserGames(name).filter(g=>g!==game));renderMembers();openProfile(name)}
-        function createDuel(){const game=document.getElementById('duelGame').value;const opp=document.getElementById('duelOpponent').value;if(!game||!opp)return alert('Fylltu út leik og andstæðing');alert('Hólm skráður! (demo)')}
+        const SUPABASE_URL = 'https://komltxfbsthnumxknkbe.supabase.co';
+        const SUPABASE_KEY = 'sb_publishable_qfxcxJT3nzZcxWveIxucDw_eJddVDAL';
+        let sb = null;
+        let currentUser = null;
+        let currentProfile = null;
+        let profilesCache = [];
+        let duelsCache = [];
+        let editGamesDraft = [];
+
+        function esc(v){
+            return String(v == null ? '' : v)
+                .replace(/&/g,'&amp;')
+                .replace(/</g,'&lt;')
+                .replace(/>/g,'&gt;')
+                .replace(/"/g,'&quot;')
+                .replace(/'/g,'&#39;');
+        }
+        function safeUrl(u){
+            if (!u || typeof u !== 'string') return '';
+            try {
+                const p = new URL(u, window.location.href);
+                return (p.protocol === 'https:' || p.protocol === 'http:') ? p.href : '';
+            } catch (e) { return ''; }
+        }
+        function displayNameOf(p){
+            if (!p) return 'Meðlimur';
+            return p.display_name || p.username || 'Meðlimur';
+        }
+        function initialOf(p){
+            const n = displayNameOf(p).trim();
+            return n ? n.charAt(0).toUpperCase() : '?';
+        }
+        function roleLabel(r){
+            if (r === 'admin') return 'Admin';
+            if (r === 'mod') return 'Mod';
+            if (r === 'vip') return 'VIP';
+            return '';
+        }
+        function statusInfo(s){
+            switch (s) {
+                case 'pending': return { label: 'Í bið', icon: '⏳' };
+                case 'accepted': return { label: 'Samþykkt', icon: '⚔️' };
+                case 'completed': return { label: 'Lokið', icon: '🏆' };
+                case 'declined': return { label: 'Hafnað', icon: '✖️' };
+                case 'canceled': return { label: 'Hætt við', icon: '🚫' };
+                default: return { label: s || 'Óþekkt', icon: '' };
+            }
+        }
+        function formatDateIS(iso){
+            if (!iso) return '';
+            try {
+                const d = new Date(iso);
+                return d.toLocaleDateString('is-IS', { day: 'numeric', month: 'short', year: 'numeric' });
+            } catch (e) { return ''; }
+        }
+
+        function openModal(){
+            const st = document.getElementById('loginStatus');
+            if (st) st.textContent = '';
+            document.getElementById('loginModal').classList.add('active');
+        }
+        function closeModal(){ document.getElementById('loginModal').classList.remove('active'); }
+        function closeProfileModal(){ document.getElementById('profileModal').classList.remove('active'); }
+        function closeWinnerModal(){ document.getElementById('winnerModal').classList.remove('active'); }
+
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') { closeModal(); closeProfileModal(); closeWinnerModal(); }
+        });
+
+        function handleAuthHeaderClick(){
+            if (currentUser) {
+                openProfileById(currentUser.id);
+            } else {
+                openModal();
+            }
+        }
+
+        async function signInWithDiscord(){
+            const st = document.getElementById('loginStatus');
+            if (!sb) {
+                if (st) st.textContent = 'Tenging við innskráningu er enn að hlaðast — reyndu aftur eftir andartak.';
+                return;
+            }
+            const btn = document.getElementById('discordLoginBtn');
+            if (btn) btn.disabled = true;
+            if (st) st.textContent = 'Opna Discord innskráningu...';
+            try {
+                const redirectTo = window.location.origin + window.location.pathname;
+                const { error } = await sb.auth.signInWithOAuth({
+                    provider: 'discord',
+                    options: { redirectTo }
+                });
+                if (error) throw error;
+            } catch (err) {
+                if (st) st.textContent = 'Ekki tókst að skrá inn: ' + (err.message || err);
+                if (btn) btn.disabled = false;
+            }
+        }
+
+        async function signOutUser(){
+            if (!sb) return;
+            await sb.auth.signOut();
+            currentUser = null;
+            currentProfile = null;
+            closeProfileModal();
+            updateAuthUI();
+            renderDuelForm();
+            renderDuels();
+            renderMembers();
+        }
+
+        function updateAuthUI(){
+            const btn = document.getElementById('authHeaderBtn');
+            if (!btn) return;
+            if (!currentUser) {
+                btn.innerHTML = 'Innskráning';
+                btn.title = 'Skrá inn með Discord';
+                return;
+            }
+            const p = currentProfile || profilesCache.find(x => x.id === currentUser.id) || {
+                display_name: currentUser.user_metadata?.full_name || currentUser.user_metadata?.custom_claims?.global_name || currentUser.user_metadata?.name || 'Meðlimur',
+                avatar_url: currentUser.user_metadata?.avatar_url || ''
+            };
+            const name = displayNameOf(p);
+            const av = safeUrl(p.avatar_url);
+            btn.innerHTML = (av
+                ? '<img class="auth-avatar" src="' + esc(av) + '" alt="" loading="lazy" decoding="async">'
+                : '<span class="auth-avatar-fallback">' + esc(initialOf(p)) + '</span>')
+                + '<span class="auth-name">' + esc(name) + '</span>';
+            btn.title = 'Prófíllinn minn (' + name + ')';
+        }
+
+        async function loadProfiles(){
+            if (!sb) return;
+            const { data, error } = await sb
+                .from('profiles')
+                .select('id,discord_id,username,display_name,avatar_url,bio,games,elo,wins,losses,site_role,discord_roles,created_at')
+                .order('elo', { ascending: false })
+                .order('wins', { ascending: false })
+                .order('created_at', { ascending: true });
+            if (error) {
+                console.error('loadProfiles error:', error);
+                const list = document.getElementById('membersList');
+                if (list) list.innerHTML = '<div class="card"><p>Ekki tókst að hlaða meðlimum.</p></div>';
+                return;
+            }
+            profilesCache = data || [];
+            if (currentUser) {
+                currentProfile = profilesCache.find(p => p.id === currentUser.id) || null;
+            }
+            updateAuthUI();
+            renderMembers();
+            renderDuelForm();
+            renderDuels();
+        }
+
+        async function loadDuels(){
+            if (!sb) return;
+            const { data, error } = await sb
+                .from('duels')
+                .select('id,challenger_id,opponent_id,game,note,status,winner_id,elo_delta,created_at,completed_at')
+                .order('created_at', { ascending: false })
+                .limit(30);
+            if (error) {
+                console.error('loadDuels error:', error);
+                const list = document.getElementById('duelsList');
+                if (list) list.innerHTML = '<div class="card"><p>Ekki tókst að hlaða hólmum.</p></div>';
+                return;
+            }
+            duelsCache = data || [];
+            renderDuels();
+        }
+
+        function renderMembers(){
+            const list = document.getElementById('membersList');
+            const empty = document.getElementById('membersEmpty');
+            if (!list) return;
+            if (!profilesCache.length) {
+                list.style.display = 'none';
+                if (empty) {
+                    empty.style.display = 'flex';
+                    empty.innerHTML = '<h3>Enginn skráður enn</h3>'
+                        + '<p style="color:var(--text-muted)">Vertu fyrst(ur) til að skrá þig inn með Discord, búa til prófíl og komast á ELO-stigatöfluna!</p>'
+                        + (currentUser
+                            ? '<button class="btn btn-primary" onclick="loadProfiles()">Endurhlaða</button>'
+                            : '<button class="btn discord-btn" onclick="signInWithDiscord()">Skrá inn með Discord</button>');
+                }
+                return;
+            }
+            if (empty) empty.style.display = 'none';
+            list.style.display = 'grid';
+            list.innerHTML = profilesCache.map((m, idx) => {
+                const av = safeUrl(m.avatar_url);
+                const name = displayNameOf(m);
+                const role = roleLabel(m.site_role);
+                const games = Array.isArray(m.games) ? m.games : [];
+                const isMe = currentUser && currentUser.id === m.id;
+                return '<div class="card member-card" data-profile-id="' + esc(m.id) + '" role="button" tabindex="0">'
+                    + '<div class="member-head">'
+                    + (av
+                        ? '<img class="member-avatar" src="' + esc(av) + '" alt="' + esc(name) + '" loading="lazy" decoding="async">'
+                        : '<div class="member-avatar-fallback">' + esc(initialOf(m)) + '</div>')
+                    + '<div class="member-meta">'
+                    + '<h3>#' + (idx + 1) + ' ' + esc(name) + (isMe ? ' (Þú)' : '') + '</h3>'
+                    + (m.username && m.username !== name ? '<div class="member-handle">@' + esc(m.username) + '</div>' : '')
+                    + '</div></div>'
+                    + '<div class="member-stats">'
+                    + '<span class="elo-pill">' + esc(m.elo ?? 1000) + ' ELO</span>'
+                    + '<span class="record-pill">' + esc(m.wins ?? 0) + 'S – ' + esc(m.losses ?? 0) + 'T</span>'
+                    + (role ? '<span class="role-pill">' + esc(role) + '</span>' : '')
+                    + '</div>'
+                    + (m.bio ? '<p style="font-size:.84rem;color:var(--text-muted);margin:0">' + esc(m.bio.length > 90 ? m.bio.slice(0, 87) + '...' : m.bio) + '</p>' : '')
+                    + '<div class="game-tags">'
+                    + (games.length
+                        ? games.slice(0, 4).map(g => '<span class="game-tag">' + esc(g) + '</span>').join('') + (games.length > 4 ? '<span class="game-tag">+' + (games.length - 4) + '</span>' : '')
+                        : '<span style="font-size:.8rem;color:var(--text-muted)">Engir leikir skráðir enn</span>')
+                    + '</div></div>';
+            }).join('');
+        }
+
+        document.addEventListener('click', e => {
+            const prefillBtn = e.target.closest('[data-prefill-opp]');
+            if (prefillBtn) { prefillDuelOpponent(prefillBtn.getAttribute('data-prefill-opp')); return; }
+            const statusBtn = e.target.closest('[data-duel-id][data-duel-status]');
+            if (statusBtn) { updateDuelStatus(statusBtn.getAttribute('data-duel-id'), statusBtn.getAttribute('data-duel-status')); return; }
+            const winOpenBtn = e.target.closest('[data-duel-winner-open]');
+            if (winOpenBtn) { openWinnerModal(winOpenBtn.getAttribute('data-duel-winner-open')); return; }
+            const completeBtn = e.target.closest('[data-complete-duel][data-winner-id]');
+            if (completeBtn) { completeDuel(completeBtn.getAttribute('data-complete-duel'), completeBtn.getAttribute('data-winner-id')); return; }
+            const card = e.target.closest('.member-card[data-profile-id]');
+            if (card) openProfileById(card.getAttribute('data-profile-id'));
+        });
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                const card = e.target.closest('.member-card[data-profile-id]');
+                if (card) { e.preventDefault(); openProfileById(card.getAttribute('data-profile-id')); }
+            }
+        });
+
+        function openProfileById(id){
+            const modal = document.getElementById('profileModal');
+            if (!modal) return;
+            const m = profilesCache.find(x => x.id === id) || (currentUser && currentUser.id === id ? currentProfile : null);
+            const isMe = !!(currentUser && currentUser.id === id);
+            if (!m && !isMe) return;
+            const prof = m || {
+                id,
+                display_name: currentUser?.user_metadata?.full_name || currentUser?.user_metadata?.name || 'Meðlimur',
+                username: currentUser?.user_metadata?.preferred_username || '',
+                avatar_url: currentUser?.user_metadata?.avatar_url || '',
+                bio: '',
+                games: [],
+                elo: 1000,
+                wins: 0,
+                losses: 0,
+                site_role: 'member'
+            };
+            const name = displayNameOf(prof);
+            const av = safeUrl(prof.avatar_url);
+            const role = roleLabel(prof.site_role);
+            editGamesDraft = Array.isArray(prof.games) ? [...prof.games] : [];
+
+            let htmlInner = '<div class="modal">'
+                + '<div class="member-head" style="margin-bottom:.75rem">'
+                + (av
+                    ? '<img class="member-avatar" src="' + esc(av) + '" alt="' + esc(name) + '">'
+                    : '<div class="member-avatar-fallback">' + esc(initialOf(prof)) + '</div>')
+                + '<div class="member-meta">'
+                + '<h3>' + esc(name) + '</h3>'
+                + (prof.username ? '<div class="member-handle">@' + esc(prof.username) + '</div>' : '')
+                + '</div></div>'
+                + '<div class="member-stats" style="margin-bottom:.85rem">'
+                + '<span class="elo-pill">' + esc(prof.elo ?? 1000) + ' ELO</span>'
+                + '<span class="record-pill">' + esc(prof.wins ?? 0) + 'S – ' + esc(prof.losses ?? 0) + 'T</span>'
+                + (role ? '<span class="role-pill">' + esc(role) + '</span>' : '')
+                + '</div>';
+
+            if (isMe) {
+                htmlInner += '<label style="display:block;font-size:.82rem;color:var(--text-muted);margin-top:.3rem">Birtingarnafn</label>'
+                    + '<input type="text" id="editDisplayName" class="hub-input" maxlength="40" value="' + esc(prof.display_name || '') + '" placeholder="Birtingarnafn">'
+                    + '<label style="display:block;font-size:.82rem;color:var(--text-muted);margin-top:.45rem">Um mig (bio)</label>'
+                    + '<textarea id="editBio" class="hub-input" maxlength="240" placeholder="Stutt kynning...">' + esc(prof.bio || '') + '</textarea>'
+                    + '<label style="display:block;font-size:.82rem;color:var(--text-muted);margin-top:.45rem">Leikir sem ég spila</label>'
+                    + '<div id="editGamesList" class="game-tags" style="margin:.35rem 0"></div>'
+                    + '<div style="display:flex;gap:.45rem;margin-top:.35rem">'
+                    + '<input type="text" id="newGameInput" class="hub-input" style="margin:0;flex:1" maxlength="40" placeholder="Bæta við leik (t.d. CS2, Rocket League)">'
+                    + '<button type="button" class="btn" onclick="addDraftGame()">+ Bæta við</button>'
+                    + '</div>'
+                    + '<div id="profileSaveStatus" class="status-msg"></div>'
+                    + '<div class="modal-actions">'
+                    + '<button type="button" class="btn btn-primary" id="saveProfileBtn" onclick="saveMyProfile()">Vista breytingar</button>'
+                    + '<button type="button" class="btn" onclick="signOutUser()">Útskrá</button>'
+                    + '<button type="button" class="btn" onclick="closeProfileModal()">Loka</button>'
+                    + '</div>';
+            } else {
+                htmlInner += (prof.bio ? '<p style="font-size:.9rem;margin-bottom:.75rem">' + esc(prof.bio) + '</p>' : '')
+                    + '<p style="font-size:.85rem;font-weight:700;margin-bottom:.35rem">Leikir sem ' + esc(name) + ' spilar:</p>'
+                    + '<div class="game-tags" style="margin-bottom:.85rem">'
+                    + (editGamesDraft.length
+                        ? editGamesDraft.map(g => '<span class="game-tag">' + esc(g) + '</span>').join('')
+                        : '<span style="font-size:.84rem;color:var(--text-muted)">Engir leikir skráðir</span>')
+                    + '</div>'
+                    + '<div class="modal-actions">'
+                    + (currentUser ? '<button type="button" class="btn btn-primary" data-prefill-opp="' + esc(prof.id) + '">Skora á hólm</button>' : '')
+                    + '<button type="button" class="btn" onclick="closeProfileModal()">Loka</button>'
+                    + '</div>';
+            }
+
+            htmlInner += '</div>';
+            modal.innerHTML = htmlInner;
+            modal.classList.add('active');
+            if (isMe) {
+                renderDraftGames();
+                const ng = document.getElementById('newGameInput');
+                if (ng) ng.addEventListener('keydown', ev => { if (ev.key === 'Enter') { ev.preventDefault(); addDraftGame(); } });
+            }
+        }
+
+        function renderDraftGames(){
+            const el = document.getElementById('editGamesList');
+            if (!el) return;
+            if (!editGamesDraft.length) {
+                el.innerHTML = '<span style="font-size:.82rem;color:var(--text-muted)">Engir leikir skráðir enn</span>';
+                return;
+            }
+            el.innerHTML = editGamesDraft.map((g, i) =>
+                '<span class="game-tag">' + esc(g) + ' <button type="button" aria-label="Fjarlægja" onclick="removeDraftGame(' + i + ')">×</button></span>'
+            ).join('');
+        }
+        function addDraftGame(){
+            const inp = document.getElementById('newGameInput');
+            if (!inp) return;
+            const val = inp.value.trim();
+            if (!val) return;
+            if (editGamesDraft.length >= 12) return;
+            if (!editGamesDraft.some(g => g.toLowerCase() === val.toLowerCase())) {
+                editGamesDraft.push(val);
+            }
+            inp.value = '';
+            renderDraftGames();
+        }
+        function removeDraftGame(idx){
+            editGamesDraft.splice(idx, 1);
+            renderDraftGames();
+        }
+        async function saveMyProfile(){
+            if (!sb || !currentUser) return;
+            const btn = document.getElementById('saveProfileBtn');
+            const st = document.getElementById('profileSaveStatus');
+            const display_name = (document.getElementById('editDisplayName')?.value || '').trim();
+            const bio = (document.getElementById('editBio')?.value || '').trim();
+            const pendingGame = (document.getElementById('newGameInput')?.value || '').trim();
+            if (pendingGame && !editGamesDraft.some(g => g.toLowerCase() === pendingGame.toLowerCase())) {
+                editGamesDraft.push(pendingGame);
+            }
+            if (btn) btn.disabled = true;
+            if (st) st.textContent = 'Vistar...';
+            try {
+                const { error } = await sb
+                    .from('profiles')
+                    .update({ display_name: display_name || null, bio: bio || null, games: editGamesDraft })
+                    .eq('id', currentUser.id);
+                if (error) throw error;
+                await loadProfiles();
+                if (st) st.textContent = 'Prófíll vistaður!';
+                setTimeout(() => { if (st && st.textContent === 'Prófíll vistaður!') closeProfileModal(); }, 650);
+            } catch (err) {
+                if (st) st.textContent = 'Villa við vistun: ' + (err.message || err);
+            } finally {
+                if (btn) btn.disabled = false;
+            }
+        }
+
+        function prefillDuelOpponent(opponentId){
+            closeProfileModal();
+            const sel = document.getElementById('duelOpponent');
+            if (sel) sel.value = opponentId;
+            const sec = document.getElementById('highlights-samfelag');
+            if (sec) sec.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function renderDuelForm(){
+            const body = document.getElementById('duelFormBody');
+            if (!body) return;
+            if (!currentUser) {
+                body.innerHTML = '<p style="font-size:.9rem;color:var(--text-muted);margin-bottom:.85rem">Skráðu þig inn með Discord til að skora á aðra meðlimi í ELO-hólm.</p>'
+                    + '<button class="btn discord-btn discord-login-btn" onclick="signInWithDiscord()">Skrá inn með Discord</button>';
+                return;
+            }
+            const others = profilesCache.filter(p => p.id !== currentUser.id);
+            if (!others.length) {
+                body.innerHTML = '<p style="font-size:.9rem;color:var(--text-muted)">Engir aðrir skráðir meðlimir enn til að skora á. Deildu síðunni á Discord svo fleiri skrái sig inn!</p>';
+                return;
+            }
+            const prevOpp = document.getElementById('duelOpponent')?.value || '';
+            const prevGame = document.getElementById('duelGame')?.value || '';
+            const prevNote = document.getElementById('duelNote')?.value || '';
+            body.innerHTML = '<label style="display:block;font-size:.82rem;color:var(--text-muted)">Andstæðingur</label>'
+                + '<select id="duelOpponent" class="hub-input">'
+                + '<option value="">Veldu meðlim...</option>'
+                + others.map(p => '<option value="' + esc(p.id) + '"' + (p.id === prevOpp ? ' selected' : '') + '>' + esc(displayNameOf(p)) + ' (' + esc(p.elo ?? 1000) + ' ELO)</option>').join('')
+                + '</select>'
+                + '<label style="display:block;font-size:.82rem;color:var(--text-muted);margin-top:.3rem">Leikur</label>'
+                + '<input type="text" id="duelGame" class="hub-input" maxlength="60" placeholder="t.d. Rocket League, CS2, Tekken" value="' + esc(prevGame) + '">'
+                + '<label style="display:block;font-size:.82rem;color:var(--text-muted);margin-top:.3rem">Athugasemd (valfrjálst)</label>'
+                + '<input type="text" id="duelNote" class="hub-input" maxlength="160" placeholder="t.d. Bo3 í kvöld kl. 21, streymt á Twitch" value="' + esc(prevNote) + '">'
+                + '<button class="btn btn-primary" id="createDuelBtn" style="width:100%;margin-top:.45rem" onclick="createDuel()">Skora á hólm</button>'
+                + '<div id="duelFormStatus" class="status-msg"></div>';
+        }
+
+        async function createDuel(){
+            if (!sb || !currentUser) return openModal();
+            const opp = document.getElementById('duelOpponent')?.value || '';
+            const game = (document.getElementById('duelGame')?.value || '').trim();
+            const note = (document.getElementById('duelNote')?.value || '').trim();
+            const st = document.getElementById('duelFormStatus');
+            const btn = document.getElementById('createDuelBtn');
+            if (!opp || !game) {
+                if (st) st.textContent = 'Veldu andstæðing og skrifaðu nafn á leik.';
+                return;
+            }
+            if (btn) btn.disabled = true;
+            if (st) st.textContent = 'Sendir áskorun...';
+            try {
+                const { error } = await sb.from('duels').insert({
+                    challenger_id: currentUser.id,
+                    opponent_id: opp,
+                    game,
+                    note: note || null
+                });
+                if (error) throw error;
+                const gEl = document.getElementById('duelGame'); if (gEl) gEl.value = '';
+                const nEl = document.getElementById('duelNote'); if (nEl) nEl.value = '';
+                if (st) st.textContent = 'Áskorun send!';
+                await loadDuels();
+            } catch (err) {
+                if (st) st.textContent = 'Villa: ' + (err.message || err);
+            } finally {
+                if (btn) btn.disabled = false;
+            }
+        }
+
+        function renderDuels(){
+            const list = document.getElementById('duelsList');
+            if (!list) return;
+            if (!duelsCache.length) {
+                list.innerHTML = '<div class="card"><p style="color:var(--text-muted);margin:0">Engir hólmar skráðir enn — skoraðu á einhvern hér til hliðar til að hefja ELO-keppnina!</p></div>';
+                return;
+            }
+            const byId = new Map(profilesCache.map(p => [p.id, p]));
+            const isAdmin = currentProfile && currentProfile.site_role === 'admin';
+            list.innerHTML = duelsCache.map(d => {
+                const ch = byId.get(d.challenger_id);
+                const op = byId.get(d.opponent_id);
+                const chName = displayNameOf(ch);
+                const opName = displayNameOf(op);
+                const st = statusInfo(d.status);
+                const uid = currentUser ? currentUser.id : null;
+                const isChallenger = uid && uid === d.challenger_id;
+                const isOpponent = uid && uid === d.opponent_id;
+                const isParticipant = isChallenger || isOpponent;
+
+                let resultHtml = '';
+                if (d.status === 'completed' && d.winner_id) {
+                    const winName = displayNameOf(byId.get(d.winner_id));
+                    resultHtml = '<div class="member-stats">'
+                        + '<span class="elo-pill">🏆 Sigurvegari: ' + esc(winName) + '</span>'
+                        + (d.elo_delta ? '<span class="record-pill">+' + esc(d.elo_delta) + ' ELO</span>' : '')
+                        + '</div>';
+                }
+
+                let actions = '';
+                if (d.status === 'pending' && isOpponent) {
+                    actions += '<button class="btn btn-primary" data-duel-id="' + esc(d.id) + '" data-duel-status="accepted">Samþykkja</button>';
+                    actions += '<button class="btn" data-duel-id="' + esc(d.id) + '" data-duel-status="declined">Hafna</button>';
+                }
+                if ((d.status === 'accepted' || d.status === 'pending') && (isParticipant || isAdmin)) {
+                    actions += '<button class="btn btn-primary" data-duel-winner-open="' + esc(d.id) + '">Skrá sigurvegara</button>';
+                }
+                if ((d.status === 'pending' || d.status === 'accepted') && isParticipant) {
+                    actions += '<button class="btn" data-duel-id="' + esc(d.id) + '" data-duel-status="canceled">Hætta við</button>';
+                }
+
+                return '<div class="card duel-card">'
+                    + '<div class="duel-top">'
+                    + '<span class="badge" style="margin:0">' + esc(d.game) + '</span>'
+                    + '<span class="record-pill">' + esc(st.icon + ' ' + st.label) + '</span>'
+                    + '</div>'
+                    + '<div class="duel-players">' + esc(chName) + ' <span style="color:var(--text-muted);font-weight:400">vs</span> ' + esc(opName) + '</div>'
+                    + (d.note ? '<div class="duel-note">' + esc(d.note) + '</div>' : '')
+                    + resultHtml
+                    + '<div style="font-size:.75rem;color:var(--text-muted)">' + esc(formatDateIS(d.completed_at || d.created_at)) + '</div>'
+                    + (actions ? '<div class="duel-actions">' + actions + '</div>' : '')
+                    + '</div>';
+            }).join('');
+        }
+
+        async function updateDuelStatus(duelId, newStatus){
+            if (!sb || !currentUser) return;
+            const { error } = await sb.from('duels').update({ status: newStatus }).eq('id', duelId);
+            if (error) {
+                console.error('updateDuelStatus error:', error);
+                alert('Ekki tókst að uppfæra hólm: ' + (error.message || error));
+                return;
+            }
+            await loadDuels();
+        }
+
+        function openWinnerModal(duelId){
+            const d = duelsCache.find(x => x.id === duelId);
+            const modal = document.getElementById('winnerModal');
+            if (!d || !modal) return;
+            const byId = new Map(profilesCache.map(p => [p.id, p]));
+            const chName = displayNameOf(byId.get(d.challenger_id));
+            const opName = displayNameOf(byId.get(d.opponent_id));
+            modal.innerHTML = '<div class="modal">'
+                + '<h3>Skrá sigurvegara</h3>'
+                + '<p style="font-size:.9rem;color:var(--text-muted);margin:.4rem 0 .9rem">' + esc(d.game) + ': ' + esc(chName) + ' vs ' + esc(opName) + '</p>'
+                + '<div style="display:flex;flex-direction:column;gap:.55rem">'
+                + '<button class="btn btn-primary" data-complete-duel="' + esc(d.id) + '" data-winner-id="' + esc(d.challenger_id) + '">🏆 ' + esc(chName) + ' vann</button>'
+                + '<button class="btn btn-primary" data-complete-duel="' + esc(d.id) + '" data-winner-id="' + esc(d.opponent_id) + '">🏆 ' + esc(opName) + ' vann</button>'
+                + '</div>'
+                + '<div id="winnerStatus" class="status-msg"></div>'
+                + '<button class="btn" style="width:100%;margin-top:.55rem" onclick="closeWinnerModal()">Hætta við</button>'
+                + '</div>';
+            modal.classList.add('active');
+        }
+
+        async function completeDuel(duelId, winnerId){
+            if (!sb || !currentUser) return;
+            const st = document.getElementById('winnerStatus');
+            if (st) st.textContent = 'Reiknar ELO og vistar úrslit...';
+            try {
+                const { error } = await sb.rpc('complete_duel', {
+                    p_duel_id: duelId,
+                    p_winner_id: winnerId
+                });
+                if (error) throw error;
+                closeWinnerModal();
+                await Promise.all([loadProfiles(), loadDuels()]);
+            } catch (err) {
+                if (st) st.textContent = 'Villa: ' + (err.message || err);
+            }
+        }
+
+        async function initSupabase(){
+            if (!window.supabase || !window.supabase.createClient) {
+                console.error('Supabase SDK failed to load');
+                return;
+            }
+            sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
+                auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+            });
+
+            // Show OAuth error if redirected back with one
+            const params = new URLSearchParams(window.location.search);
+            const authErr = params.get('error_description') || params.get('error');
+            if (authErr) {
+                openModal();
+                const st = document.getElementById('loginStatus');
+                if (st) st.textContent = 'Innskráningarvilla: ' + authErr;
+            }
+
+            sb.auth.onAuthStateChange(async (_event, session) => {
+                currentUser = session?.user || null;
+                if (!currentUser) currentProfile = null;
+                updateAuthUI();
+                await Promise.all([loadProfiles(), loadDuels()]);
+            });
+
+            const { data: { session } } = await sb.auth.getSession();
+            currentUser = session?.user || null;
+            updateAuthUI();
+            await Promise.all([loadProfiles(), loadDuels()]);
+        }
         const HUB_THEMES=['puffin-viking','retro-98','bliss-xp','retro-8bit','retro-16bit','retro-64','retro-ps1','retro-32bit','retro-dc','linux-term','ps2-menu','xbox-og','wow-forever','cs-16','cs-source'];
         function applyTheme(t){if(HUB_THEMES.indexOf(t)<0)t='puffin-viking';document.documentElement.setAttribute('data-theme',t);const sel=document.getElementById('themeSelect');if(sel)sel.value=t;try{localStorage.setItem('hub_theme',t)}catch(e){}}
         (function(){let t='puffin-viking';try{t=localStorage.getItem('hub_theme')||t}catch(e){}applyTheme(t)})();
@@ -758,7 +1355,7 @@
         loadNews();
         async function loadEvents(){const grid=document.getElementById('events-grid');if(!grid)return;try{const res=await fetch('events.json',{cache:'default'});if(!res.ok)throw new Error(res.status);const now=new Date();const today=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;const items=(await res.json()).filter(e=>!e.isoDate||e.isoDate>=today).sort((a,b)=>(a.isoDate||'9999').localeCompare(b.isoDate||'9999'));grid.innerHTML=items.length?items.map(e=>`<div class="card"><div><div style="display:flex;justify-content:space-between;align-items:center;gap:.4rem;margin-bottom:.35rem"><span class="badge">${e.badge||'Viðburður'}</span><span style="font-size:.72rem;color:var(--text-muted);white-space:nowrap">${e.date||''}</span></div><h3>${e.title}</h3>${e.location?`<p class="event-loc">📍 ${e.location}</p>`:''}<p>${e.description||''}</p></div>${e.link?`<a href="${e.link}" target="_blank" rel="noopener noreferrer" style="color:var(--accent-soft);font-size:.8rem;font-weight:600;text-decoration:none">Nánar →</a>`:''}</div>`).join(''):'<div class="card"><p>Engir viðburðir framundan skráðir í augnablikinu.</p></div>'}catch(e){grid.innerHTML='<div class="card"><p>Ekki tókst að hlaða viðburðum.</p></div>'}}
         loadEvents();
-        updateUI();
+        if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', initSupabase); } else { initSupabase(); }
     </script>
 <script>(function(){var hd=document.querySelector('header'),nv=document.querySelector('.section-nav');if(!hd)return;function u(){var hh=Math.round(hd.getBoundingClientRect().height),nh=nv?Math.round(nv.getBoundingClientRect().height):0;document.documentElement.style.setProperty('--header-h',hh+'px');document.documentElement.style.setProperty('--sticky-h',(hh+nh)+'px')}u();window.addEventListener('resize',u);window.addEventListener('load',u);if(window.ResizeObserver){var ro=new ResizeObserver(u);ro.observe(hd);if(nv)ro.observe(nv)}var ts=document.getElementById('themeSelect');if(ts)ts.addEventListener('change',function(){setTimeout(u,0)})})();</script>
 </body>
