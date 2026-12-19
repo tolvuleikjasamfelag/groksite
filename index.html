@@ -785,6 +785,22 @@
         .forum-reply-form{display:flex;flex-direction:column;gap:.4rem}
         .forum-reply-form textarea{min-height:60px;margin:0}
         @media (max-width:520px){.forum-thread{grid-template-columns:38px 1fr;gap:.55rem;padding:.72rem}.forum-votes{padding:.2rem .12rem}}
+        .admin-theme{position:relative;flex:none}
+        .admin-theme[hidden]{display:none!important}
+        .admin-theme-btn{position:relative;width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;background:var(--bg-card);color:var(--accent);border:1px solid var(--border);border-radius:var(--radius-sm,var(--radius));box-shadow:inset 0 -2px 0 rgba(0,0,0,.25),var(--card-shadow,none);cursor:pointer;transition:transform .15s,border-color .15s}
+        .admin-theme-btn:hover,.admin-theme-btn[aria-expanded="true"]{border-color:var(--accent);transform:translateY(-1px)}
+        .admin-theme-btn[aria-expanded="true"] svg{transform:scaleX(-1)}
+        .admin-theme-btn svg{transition:transform .2s}
+        .admin-theme-dot{position:absolute;top:5px;right:5px;width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 6px var(--accent)}
+        .admin-theme-menu{position:absolute;top:calc(100% + 6px);right:0;z-index:5000;width:250px;max-height:min(70vh,460px);overflow-y:auto;margin:0;padding:.3rem;list-style:none;background:var(--bg-card);color:var(--text);border:1px solid var(--border);border-radius:var(--radius);box-shadow:0 12px 32px rgba(0,0,0,.45)}
+        .admin-theme-menu[hidden]{display:none}
+        .admin-theme-menu li{display:flex;align-items:center;gap:.5rem;padding:.42rem .55rem;border-radius:var(--radius-sm,6px);cursor:pointer;font-size:.86rem}
+        .admin-theme-menu li:hover,.admin-theme-menu li:focus{background:var(--bg-elevated);outline:none}
+        .admin-theme-menu li .at-check{width:1rem;color:var(--accent);font-weight:800}
+        .admin-theme-menu li .at-name{flex:1}
+        .admin-theme-menu li .at-year{font-size:.72rem;color:var(--text-muted);font-variant-numeric:tabular-nums}
+        .admin-theme-menu li[aria-selected="true"]{color:var(--accent);font-weight:700}
+        @media (max-width:640px){.admin-theme-btn{width:34px;height:36px}.admin-theme-menu{position:fixed;top:60px;right:8px;width:min(260px,calc(100vw - 16px))}}
         .member-card{cursor:pointer;display:flex;flex-direction:column;gap:.55rem}
         .member-head{display:flex;align-items:center;gap:.75rem;min-width:0}
         .member-avatar{width:52px;height:52px;border-radius:50%;object-fit:cover;flex-shrink:0;border:2px solid var(--border);background:var(--bg-elevated)}
@@ -1062,6 +1078,7 @@ body:not(.is-member) #viewHub{display:none!important}
                 <option value="cs-source">Canner Source</option>
                 <option value="wow-forever">MMO Classic Gold</option>
             </select></span>
+            <div class="admin-theme" id="adminThemeWrap" hidden><button type="button" class="admin-theme-btn" id="adminThemeBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Þemu (stjórnandi)" title="Þemu (aðeins stjórnandi)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="14" width="18" height="6" rx="3"/><path d="M12 14 16.5 5"/><circle cx="16.8" cy="4.6" r="2.2" fill="currentColor"/></svg><span class="admin-theme-dot"></span></button><ul class="admin-theme-menu" id="adminThemeMenu" role="listbox" aria-label="Þemu í tímaröð" hidden></ul></div>
             <a href="https://www.facebook.com/groups/tolvuleikjasamfelagid" target="_blank" rel="noopener noreferrer" class="btn facebook-btn fb-header-btn" aria-label="Facebook grúbban"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="flex:none"><path d="M22.675 0H1.325C.593 0 0 .593 0 1.325v21.351C0 23.407.593 24 1.325 24H12.82v-9.294H9.692v-3.622h3.128V8.413c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12V24h6.116c.73 0 1.323-.593 1.323-1.325V1.325C24 .593 23.407 0 22.675 0z"/></svg><span class="fb-label-long">Facebook grúbban</span><span class="fb-label-short">Facebook</span></a>
             <button id="authHeaderBtn" class="btn btn-discord-glow auth-header-btn" onclick="handleAuthHeaderClick()"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="flex:none"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg><span>Loggaðu inn</span></button>
         </div>
@@ -1357,6 +1374,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                 currentProfile = profilesCache.find(p => p.id === currentUser.id) || null;
             }
             updateAuthUI();
+            syncAdminTheme();
             renderMembers();
             renderDuelForm();
             renderDuels();
@@ -2117,6 +2135,71 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             }
             forumGraceWasActive = active;
         }, 30000);
+        const ADMIN_THEMES = [
+            ['puffin-viking', 'Pakó', 'Sjálfgefið'],
+            ['retro-8bit', '8-Bit Console', '1983'],
+            ['retro-16bit', '16-Bit Menu', '1990'],
+            ['linux-term', 'Linux Terminal', '1991'],
+            ['retro-32bit', '32-Bit BIOS', '1994'],
+            ['retro-ps1', '1994 Disc', '1994'],
+            ['retro-64', '64-Bit Cartridge', '1996'],
+            ['retro-98', 'Retro 98', '1998'],
+            ['retro-dc', '1999 Swirl', '1999'],
+            ['ps2-menu', 'Blue Towers 2000', '2000'],
+            ['bliss-xp', 'Bliss 2001', '2001'],
+            ['xbox-og', 'Green Core 2001', '2001'],
+            ['cs-16', 'Canner 1.6', '2003'],
+            ['cs-source', 'Canner Source', '2004'],
+            ['wow-forever', 'MMO Classic Gold', '2004']
+        ];
+        function isAdminNow(){ return Boolean(currentUser && currentProfile && currentProfile.is_admin === true); }
+        function currentThemeKey(){ return document.documentElement.getAttribute('data' + '-theme') || 'puffin-viking'; }
+        function renderAdminThemeMenu(){
+            const menu = document.getElementById('adminThemeMenu');
+            if (!menu) return;
+            const cur = currentThemeKey();
+            menu.innerHTML = ADMIN_THEMES.map(([k, n, y]) =>
+                '<li role="option" tabindex="0" data-tk="' + k + '" aria-selected="' + (k === cur) + '"><span class="at-check">' + (k === cur ? '✓' : '') + '</span><span class="at-name">' + esc(n) + '</span><span class="at-year">' + esc(y) + '</span></li>'
+            ).join('');
+        }
+        function closeAdminThemeMenu(){
+            const menu = document.getElementById('adminThemeMenu'), btn = document.getElementById('adminThemeBtn');
+            if (menu) menu.hidden = true;
+            if (btn) btn.setAttribute('aria-expanded', 'false');
+        }
+        function syncAdminTheme(){
+            const wrap = document.getElementById('adminThemeWrap');
+            const admin = isAdminNow();
+            if (wrap) wrap.hidden = !admin;
+            if (!admin) { closeAdminThemeMenu(); if (currentThemeKey() !== 'puffin-viking') applyTheme('puffin-viking'); return; }
+            let saved = null;
+            try { saved = localStorage.getItem('tls_admin_theme'); } catch (e) {}
+            if (saved && ADMIN_THEMES.some(t => t[0] === saved) && saved !== currentThemeKey()) applyTheme(saved);
+        }
+        (function(){
+            const btn = document.getElementById('adminThemeBtn'), menu = document.getElementById('adminThemeMenu'), wrap = document.getElementById('adminThemeWrap');
+            if (!btn || !menu) return;
+            btn.addEventListener('click', e => {
+                e.stopPropagation();
+                if (!isAdminNow()) return;
+                const open = menu.hidden;
+                if (open) renderAdminThemeMenu();
+                menu.hidden = !open;
+                btn.setAttribute('aria-expanded', String(open));
+            });
+            const pick = li => {
+                if (!li || !isAdminNow()) return;
+                const k = li.getAttribute('data-tk');
+                applyTheme(k);
+                try { localStorage.setItem('tls_admin_theme', k); } catch (e) {}
+                closeAdminThemeMenu();
+            };
+            menu.addEventListener('click', e => { e.stopPropagation(); pick(e.target.closest('li[data-tk]')); });
+            menu.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(e.target.closest('li[data-tk]')); } });
+            document.addEventListener('click', e => { if (!menu.hidden && !wrap.contains(e.target)) closeAdminThemeMenu(); });
+            document.addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { closeAdminThemeMenu(); btn.focus(); } });
+        })();
+
         async function initSupabase(){
             if (!window.supabase || !window.supabase.createClient) {
                 console.error('Supabase SDK failed to load');
