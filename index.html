@@ -221,6 +221,21 @@
             --font:'Saira',system-ui,sans-serif; --heading-font:'Saira',system-ui,sans-serif;
             --card-shadow:inset 0 1px 0 rgba(255,255,255,.05), 0 2px 6px rgba(0,0,0,.35); --scheme:dark;
         }
+        [data-theme="holiday-1989"] {
+            --bg:radial-gradient(1.5px 1.5px at 12% 18%,rgba(255,255,255,.55),transparent 60%),radial-gradient(1px 1px at 68% 9%,rgba(255,255,255,.5),transparent 60%),radial-gradient(1.5px 1.5px at 38% 62%,rgba(255,255,255,.35),transparent 60%),radial-gradient(1px 1px at 86% 44%,rgba(255,255,255,.45),transparent 60%),radial-gradient(1.5px 1.5px at 22% 84%,rgba(255,255,255,.3),transparent 60%),linear-gradient(180deg,#0b1628 0%,#12233d 100%) fixed;
+            --bg-deep:#0b1628; --bg-card:#11241c; --bg-elevated:#162e24; --input-bg:#0e1d17;
+            --accent:#ffd15c; --accent-soft:#ffe08f; --text:#f7f9fc; --text-muted:#c7d5e5;
+            --border:rgba(255,214,102,.32);
+            --header-bg:linear-gradient(180deg,#132a20 0%,#0d1c16 100%); --header-text:#f7f9fc; --header-border:3px solid #d9383a;
+            --nav-bg:#0d1c16; --nav-text:#f7f9fc;
+            --pill-bg:#11241c; --pill-text:#f7f9fc; --pill-border:rgba(255,214,102,.32); --pill-hover-bg:#ffd15c; --pill-hover-text:#0b1628;
+            --btn-bg:linear-gradient(180deg,#1c3a2d 0%,#162e24 100%); --btn-text:#f7f9fc; --btn-border:1px solid rgba(255,214,102,.32);
+            --primary-bg:linear-gradient(180deg,#e5484a 0%,#d9383a 100%); --primary-text:#ffffff; --primary-border:1px solid #9e2224;
+            --badge-bg:#ffd15c; --badge-text:#0b1628;
+            --link:#ffd15c; --heading-line:#d9383a;
+            --radius:10px; --radius-sm:6px; --radius-pill:999px;
+            --card-shadow:0 0 0 1px rgba(255,209,92,.06), 0 4px 14px rgba(0,0,0,.4), 0 0 18px rgba(255,209,92,.05); --scheme:dark;
+        }
 
         *{box-sizing:border-box;margin:0;padding:0}
         html{color-scheme:var(--scheme)}
@@ -552,6 +567,19 @@
         [data-theme="cs-source"] .btn{text-transform:uppercase;letter-spacing:.04em;font-size:.9rem;font-weight:600}
         [data-theme="cs-source"] .badge{text-transform:uppercase;letter-spacing:.04em}
         [data-theme="cs-source"] .facebook-btn,[data-theme="cs-source"] .discord-btn{text-transform:none;letter-spacing:0}
+        /* ===== Jólafrí 1989: snowy suburban night, evergreen panels, incandescent gold + holly red (IP-free) ===== */
+        [data-theme="holiday-1989"] body{background:var(--bg)}
+        [data-theme="holiday-1989"] header{border-bottom:none;box-shadow:0 3px 0 0 transparent}
+        [data-theme="holiday-1989"] header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;pointer-events:none;background:repeating-linear-gradient(90deg,#ffd15c 0 18px,#d9383a 18px 36px,#2f9e5b 36px 54px,#8fd3ff 54px 72px);box-shadow:0 0 8px rgba(255,209,92,.55)}
+        [data-theme="holiday-1989"] .logo{font-weight:800;text-shadow:0 0 10px rgba(255,209,92,.35),0 1px 0 #000}
+        [data-theme="holiday-1989"] .card,[data-theme="holiday-1989"] .live-stage,[data-theme="holiday-1989"] .modal{border:1px solid rgba(255,214,102,.32);border-top:2px solid #d9383a}
+        [data-theme="holiday-1989"] section h2{font-weight:800;color:#f7f9fc;text-shadow:0 0 12px rgba(255,209,92,.3)}
+        [data-theme="holiday-1989"] .nav-pill{border-bottom:2px solid #ffd15c}
+        [data-theme="holiday-1989"] .badge{border:1px solid #ffd15c}
+        [data-theme="holiday-1989"] .btn-primary{box-shadow:0 0 10px rgba(217,56,58,.35)}
+        @keyframes holidayTwinkle{0%,100%{opacity:1}50%{opacity:.72}}
+        [data-theme="holiday-1989"] header::after{animation:holidayTwinkle 2.4s ease-in-out infinite}
+        @media (prefers-reduced-motion: reduce){[data-theme="holiday-1989"] header::after{animation:none}}
 
         /* ===== 16-Bit Super: cool grey shell, deep purple header, 4-colour button stripe ===== */
         /* ===== 16-Bit Menu: deep navy backdrop, framed royal-blue menu windows, gold cursor highlight (IP-free) ===== */
@@ -862,6 +890,13 @@
         #adminThemeBtn[data-ctrl="cs-16"]{--hw-body:#4b5233;--hw-edge:#262a18;--hw-track:#2a2e1c;--hw-knob:#9aa07e;--hw-grip:#3a3f27;--hw-led:#ffb000;border-radius:3px}
         #adminThemeBtn[data-ctrl="cs-source"]{--hw-body:#4a4e54;--hw-edge:#222528;--hw-track:#141618;--hw-knob:#7d838b;--hw-led:#ff8c1a;background:repeating-linear-gradient(90deg,#4a4e54 0 1px,#53585e 1px 2px)}
         #adminThemeBtn[data-ctrl="wow-forever"]{--hw-body:#4a2f17;--hw-edge:#c9a14a;--hw-track:#6b4a1f;--hw-knob:#e2b851;--hw-grip:#b0122a;--hw-led:#ff3a4a;border-width:2px;border-radius:6px 6px 12px 12px}
+        /* BREAKER 1989: steel garage breaker plate, red/gold lever (up=ON at rest, down=OFF when open) */
+        #adminThemeBtn[data-ctrl="breaker-1989"]{--hw-body:#8a9099;--hw-edge:#4a4f57;--hw-track:#1b1d21;--hw-knob:#d9383a;--hw-led:#ffd15c;border-radius:4px;background:linear-gradient(180deg,#b3b9c1 0,#8a9099 50%,#6c727b 100%)}
+        #adminThemeBtn[data-ctrl="breaker-1989"] .at-plate{left:6px;top:4px;width:28px;height:30px;border-radius:3px;background:linear-gradient(180deg,#c9ced5,#9aa0a8);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -1px 0 rgba(0,0,0,.35),0 1px 1px rgba(0,0,0,.4)}
+        #adminThemeBtn[data-ctrl="breaker-1989"] .at-track{left:15px;top:8px;width:10px;height:22px;border-radius:2px;background:var(--hw-track);box-shadow:inset 0 2px 3px rgba(0,0,0,.85)}
+        #adminThemeBtn[data-ctrl="breaker-1989"] .at-knob{left:-2px;top:11px;width:14px;height:10px;border-radius:2px;background:linear-gradient(180deg,#f06264 0,#d9383a 55%,#9e2224 100%);border-bottom:2px solid #ffd15c;box-shadow:0 2px 2px rgba(0,0,0,.55);transition:top .16s cubic-bezier(.5,1.6,.5,1)}
+        #adminThemeBtn[data-ctrl="breaker-1989"][aria-expanded="false"] .at-knob{top:1px;border-bottom:none;border-top:2px solid #ffd15c}
+        #adminThemeBtn[data-ctrl="breaker-1989"] .at-led{top:15px;right:5px;width:8px;height:10px;border-radius:50% 50% 45% 45%}
         @media (max-width:640px){#adminThemeBtn{width:44px;height:36px;transform:scale(.92)}}
         #adminThemeBtn{zoom:.84}
         .nav-right>#adminThemeWrap{display:flex;align-items:center;align-self:stretch}
@@ -1211,7 +1246,7 @@ body:not(.is-member) #viewHub{display:none!important}
         .deal-link{color:var(--accent-soft);font-weight:700;text-decoration:none;white-space:nowrap}
         .deal-link:hover{text-decoration:underline}
 </style>
-    <script>(function(){var t='puffin-viking';try{var s=localStorage.getItem('hub_theme');if(['puffin-viking','retro-98','bliss-xp','retro-8bit','retro-16bit','retro-64','retro-ps1','retro-32bit','retro-dc','linux-term','ps2-menu','xbox-og','wow-forever','cs-16','cs-source'].indexOf(s)>=0)t=s}catch(e){}document.documentElement.setAttribute('data-theme',t)})();</script>
+    <script>(function(){var t='puffin-viking';try{var s=localStorage.getItem('hub_theme');if(['puffin-viking','retro-98','bliss-xp','retro-8bit','holiday-1989','retro-16bit','retro-64','retro-ps1','retro-32bit','retro-dc','linux-term','ps2-menu','xbox-og','wow-forever','cs-16','cs-source'].indexOf(s)>=0)t=s}catch(e){}document.documentElement.setAttribute('data-theme',t)})();</script>
 </head>
 <body>
     <header><div class="container" style="display:flex;align-items:center;justify-content:space-between;width:100%;">
@@ -1220,6 +1255,7 @@ body:not(.is-member) #viewHub{display:none!important}
             <span class="theme-select-wrap" hidden style="display:none"><select id="themeSelect" class="theme-select">
                 <option value="puffin-viking">Pakó</option>
                 <option value="retro-8bit">8-Bit Console</option>
+                <option value="holiday-1989">Jólafrí 1989</option>
                 <option value="retro-16bit">16-Bit Menu</option>
                 <option value="linux-term">Linux Terminal</option>
                 <option value="retro-32bit">32-Bit BIOS</option>
@@ -2834,6 +2870,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
         const ADMIN_THEMES = [
             ['puffin-viking', 'Pakó', 'Sjálfgefið'],
             ['retro-8bit', '8-Bit Console', '1983'],
+            ['holiday-1989', 'Jólafrí 1989', '1989', 'breaker-1989'],
             ['retro-16bit', '16-Bit Menu', '1990'],
             ['linux-term', 'Linux Terminal', '1991'],
             ['retro-32bit', '32-Bit BIOS', '1994'],
@@ -2849,7 +2886,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             ['wow-forever', 'MMO Classic Gold', '2004']
         ];
         (function(){
-            const sync = () => { const b = document.getElementById('adminThemeBtn'); if (b) b.setAttribute('data-ctrl', document.documentElement.getAttribute('data' + '-theme') || 'puffin-viking'); };
+            const sync = () => { const b = document.getElementById('adminThemeBtn'); if (b) { const t = document.documentElement.getAttribute('data' + '-theme') || 'puffin-viking'; const e = ADMIN_THEMES.find(x => x[0] === t); b.setAttribute('data-ctrl', (e && e[3]) || t); } };
             sync();
             new MutationObserver(sync).observe(document.documentElement, { attributes: true, attributeFilter: ['data' + '-theme'] });
         })();
@@ -2933,7 +2970,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             updateAuthUI();
             await Promise.all([loadProfiles(), loadDuels(), loadForums()]);
         }
-        const HUB_THEMES=['puffin-viking','retro-98','bliss-xp','retro-8bit','retro-16bit','retro-64','retro-ps1','retro-32bit','retro-dc','linux-term','ps2-menu','xbox-og','wow-forever','cs-16','cs-source'];
+        const HUB_THEMES=['puffin-viking','retro-98','bliss-xp','retro-8bit','holiday-1989','retro-16bit','retro-64','retro-ps1','retro-32bit','retro-dc','linux-term','ps2-menu','xbox-og','wow-forever','cs-16','cs-source'];
         function applyTheme(t){if(HUB_THEMES.indexOf(t)<0)t='puffin-viking';document.documentElement.setAttribute('data-theme',t);const sel=document.getElementById('themeSelect');if(sel)sel.value=t;try{localStorage.setItem('hub_theme',t)}catch(e){}}
         applyTheme('puffin-viking');
         (function(){const ts=document.getElementById('themeSelect');if(ts)ts.addEventListener('change',e=>{applyTheme(e.target.value)})})();
