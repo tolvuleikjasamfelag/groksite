@@ -2182,7 +2182,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             const prof = m || {
                 id,
                 display_name: currentUser?.user_metadata?.full_name || currentUser?.user_metadata?.name || 'Meðlimur',
-                username: currentUser?.user_metadata?.preferred_username || '',
+                username: (currentUser?.user_metadata?.custom_claims?.global_name || currentUser?.user_metadata?.full_name || String(currentUser?.user_metadata?.name || '').replace(/#0$/, '') || ''),
                 avatar_url: currentUser?.user_metadata?.avatar_url || '',
                 bio: '',
                 games: [],
