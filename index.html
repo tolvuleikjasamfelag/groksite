@@ -755,6 +755,15 @@
         .forum-main{min-width:0}
         .forum-meta{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;font-size:.78rem;color:var(--text-muted);margin-bottom:.28rem}
         .forum-pin-badge{display:inline-flex;align-items:center;gap:.2rem;background:var(--badge-bg);color:var(--badge-text);font-size:.72rem;font-weight:700;padding:.12rem .48rem;border-radius:var(--radius-pill)}
+        .forum-search-sort{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+        .forum-search{margin:0!important;width:220px!important;max-width:100%;padding:.34rem .65rem!important;font-size:.84rem!important}
+        @media (max-width:520px){.forum-search-sort{width:100%}.forum-search{flex:1 1 100%;width:100%!important}}
+        .forum-cat-badge[data-cat="Leiðbeiningar"]{color:#4fa3e0!important;border-color:rgba(79,163,224,.55)!important;background:rgba(79,163,224,.12)!important}
+        .forum-cat-badge[data-cat="Gagnrýni"]{color:#b07de8!important;border-color:rgba(176,125,232,.55)!important;background:rgba(176,125,232,.12)!important}
+        .forum-cat-badge[data-cat="Mót & Úrslit"]{color:#e0a030!important;border-color:rgba(224,160,48,.55)!important;background:rgba(224,160,48,.12)!important}
+        .forum-cat-badge[data-cat="Leita að spilara"]{color:#3ba55d!important;border-color:rgba(59,165,93,.55)!important;background:rgba(59,165,93,.12)!important}
+        .forum-cat-badge[data-cat="Vélbúnaður"]{color:#e06b6b!important;border-color:rgba(224,107,107,.55)!important;background:rgba(224,107,107,.12)!important}
+        .forum-cat-badge[data-cat="Almennt"]{color:#9aa4b2!important;border-color:rgba(154,164,178,.5)!important;background:rgba(154,164,178,.1)!important}
         .forum-cat-badge{display:inline-flex;align-items:center;background:var(--bg-elevated);color:var(--accent-soft);border:1px solid var(--border);font-size:.72rem;font-weight:700;padding:.12rem .48rem;border-radius:var(--radius-pill)}
         .forum-author{display:inline-flex;align-items:center;gap:.32rem;color:var(--text);font-weight:700}
         .forum-avatar{width:20px;height:20px;border-radius:50%;object-fit:cover;border:1px solid var(--border);flex-shrink:0}
@@ -1089,11 +1098,12 @@ body:not(.is-member) #viewHub{display:none!important}
             <h3 style="margin:0 0 .5rem">Nýr þráður</h3>
             <div class="forum-composer-grid">
                 <select id="forumCatInput" class="hub-input" style="margin:0" aria-label="Flokkur">
-                    <option value="Almennt">Almennt</option>
-                    <option value="Leikir">Leikir</option>
-                    <option value="Hólmar & Mót">Hólmar &amp; Mót</option>
+                    <option value="Leiðbeiningar">Leiðbeiningar</option>
+                    <option value="Gagnrýni">Gagnrýni</option>
+                    <option value="Mót & Úrslit">Mót &amp; Úrslit</option>
                     <option value="Leita að spilara">Leita að spilara</option>
                     <option value="Vélbúnaður">Vélbúnaður</option>
+                    <option value="Almennt" selected>Almennt</option>
                 </select>
                 <input type="text" id="forumTitleInput" class="hub-input" style="margin:0" maxlength="140" placeholder="Titill þráðar (3–140 stafir)">
             </div>
@@ -1106,7 +1116,7 @@ body:not(.is-member) #viewHub{display:none!important}
         </div>
         <div class="forum-toolbar">
             <div class="forum-cats" id="forumCatFilters" role="tablist" aria-label="Flokkar spjallborðs"></div>
-            <div class="forum-sort" id="forumSortControls" role="group" aria-label="Röðun"></div>
+            <div class="forum-search-sort"><input type="search" id="forumSearchInput" class="hub-input forum-search" placeholder="Leita í þráðum..." aria-label="Leita í þráðum" maxlength="80"><div class="forum-sort" id="forumSortControls" role="group" aria-label="Röðun"></div></div>
         </div>
         <div id="forumList" class="forum-list"><div class="card"><p style="color:var(--text-muted);margin:0">Hleður spjallborði...</p></div></div>
     </div></section>
@@ -1759,7 +1769,8 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             }
         }
 
-        const FORUM_CATEGORIES = ['Allt', 'Almennt', 'Leikir', 'Hólmar & Mót', 'Leita að spilara', 'Vélbúnaður'];
+        const FORUM_CATEGORIES = ['Allt', 'Leiðbeiningar', 'Gagnrýni', 'Mót & Úrslit', 'Leita að spilara', 'Vélbúnaður', 'Almennt'];
+        let forumSearch = '';
         let forumThreadsCache = [];
         let forumRepliesCache = [];
         let forumVotesCache = [];
@@ -1866,9 +1877,11 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                 sortEl.innerHTML = '<button type="button" class="forum-pill' + (forumSortMode === 'newest' ? ' active' : '') + '" data-forum-sort="newest">Nýjast</button>'
                     + '<button type="button" class="forum-pill' + (forumSortMode === 'popular' ? ' active' : '') + '" data-forum-sort="popular">Vinsælast</button>';
             }
-            const filtered = forumActiveCategory === 'Allt'
+            const needle = forumSearch.trim().toLowerCase();
+            const filtered = (forumActiveCategory === 'Allt'
                 ? [...forumThreadsCache]
-                : forumThreadsCache.filter(t => t.category === forumActiveCategory);
+                : forumThreadsCache.filter(t => t.category === forumActiveCategory))
+                .filter(t => !needle || [t.title, t.body, t.category, forumAuthorName(t.author_id)].some(v => String(v || '').toLowerCase().includes(needle)));
             filtered.sort((a, b) => {
                 if (Boolean(b.pinned) !== Boolean(a.pinned)) return b.pinned ? 1 : -1;
                 if (forumSortMode === 'popular') {
@@ -1926,7 +1939,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                     + '<div class="forum-main">'
                     + '<div class="forum-meta">'
                     + (t.pinned ? '<span class="forum-pin-badge">📌 Fest</span>' : '')
-                    + '<span class="forum-cat-badge">' + esc(t.category) + '</span>'
+                    + '<span class="forum-cat-badge" data-cat="' + esc(t.category) + '">' + esc(t.category) + '</span>'
                     + '<span class="forum-author">' + forumAuthorAvatarHtml(t.author_id) + esc(authorName) + '</span>'
                     + '<span>· ' + esc(forumFmtTime(t.created_at)) + '</span>'
                     + '<span>· 💬 ' + replies.length + (replies.length === 1 ? ' svar' : ' svör') + '</span>'
@@ -2069,6 +2082,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                 console.error('deleteForumReply error:', err);
             }
         }
+        document.getElementById('forumSearchInput')?.addEventListener('input', e => { forumSearch = e.target.value || ''; renderForums(); });
         document.getElementById('forums')?.addEventListener('click', e => {
             const catBtn = e.target.closest('[data-forum-cat]');
             if (catBtn) { setForumCategory(catBtn.getAttribute('data-forum-cat')); return; }
