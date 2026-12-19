@@ -865,6 +865,8 @@
         .hscroll-fabric img{width:100%;height:auto;display:block;object-fit:contain;max-width:1200px;margin:0 auto}
         .hscroll-bottom{display:block;width:100%;height:22px;margin-top:-4px;border:0;cursor:pointer;border-radius:11px;background:linear-gradient(180deg,rgba(255,255,255,.25),rgba(0,0,0,.4)),var(--bg-elevated);box-shadow:0 6px 14px rgba(0,0,0,.45),0 0 0 1px var(--border);opacity:0;transform:translateY(-8px);pointer-events:none;transition:opacity .2s var(--ease),transform .26s var(--ease)}
         .hscroll.open .hscroll-bottom{opacity:1;transform:none;pointer-events:auto}
+        .hscroll.snap .hscroll-body{transition:grid-template-rows .19s cubic-bezier(0.55,0,0.85,0.35)}
+        .hscroll.snap .hscroll-bottom{transition:opacity .15s ease-in,transform .19s cubic-bezier(0.55,0,0.85,0.35)}
         @media (prefers-reduced-motion:reduce){.hscroll *{animation:none !important;transition:none !important}}
     </style>
     <script>(function(){var t='puffin-viking';try{var s=localStorage.getItem('hub_theme');if(['puffin-viking','retro-98','bliss-xp','retro-8bit','retro-16bit','retro-64','retro-ps1','retro-32bit','retro-dc','linux-term','ps2-menu','xbox-og','wow-forever','cs-16','cs-source'].indexOf(s)>=0)t=s}catch(e){}document.documentElement.setAttribute('data-theme',t)})();</script>
@@ -909,7 +911,7 @@
         <div class="hscroll-body" id="hscrollBody"><div class="hscroll-clip"><div class="hscroll-fabric"><img src="hero.webp" alt="Tölvuleikjasamfélagið" width="1200" height="675" decoding="async"></div>
         <button type="button" class="hscroll-bottom" id="hscrollBottom" aria-label="Rúlla borða upp" tabindex="-1"></button></div></div>
     </div>
-    <script>(function(){var w=document.getElementById('heroScroll'),t=document.getElementById('hscrollToggle'),b=document.getElementById('hscrollBottom'),l=w.querySelector('.hscroll-label');function set(o){w.classList.toggle('open',o);t.setAttribute('aria-expanded',o?'true':'false');b.tabIndex=o?0:-1;l.textContent=o?'Loka borða':'Opna borða';}t.addEventListener('click',function(){set(!w.classList.contains('open'))});b.addEventListener('click',function(){set(false)});})();</script>
+    <script>(function(){var w=document.getElementById('heroScroll'),t=document.getElementById('hscrollToggle'),b=document.getElementById('hscrollBottom'),l=w.querySelector('.hscroll-label');function set(o){w.classList.toggle('open',o);t.setAttribute('aria-expanded',o?'true':'false');b.tabIndex=o?0:-1;l.textContent=o?'Loka borða':'Opna borða';}t.addEventListener('click',function(){set(!w.classList.contains('open'))});b.addEventListener('click',function(){set(false)});var fine=window.matchMedia('(hover: hover) and (pointer: fine)');w.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse'&&fine.matches&&w.classList.contains('open')){w.classList.add('snap');set(false);setTimeout(function(){w.classList.remove('snap')},220);}});})();</script>
     <section class="hero">
                 <div class="container hero-content">
             <div style="background:linear-gradient(160deg,rgba(0,0,0,.78) 0%,rgba(0,0,0,.58) 100%);padding:1.8rem 2rem 2rem;border-radius:18px;max-width:580px;width:fit-content;margin:0;box-shadow:0 10px 40px rgba(0,0,0,.4)">
