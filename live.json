@@ -1,16 +1,4 @@
 {
-  "updated_at": "2026-12-19T02:27:31Z",
-  "live": [
-    {
-      "name": "Lellzario",
-      "platform": "youtube",
-      "handle": "lellzario",
-      "url": "https://www.youtube.com/@lellzario",
-      "title": "Test",
-      "game": "",
-      "viewers": 2,
-      "video_id": "xDnETCdHD4Y",
-      "thumbnail": "https://i.ytimg.com/vi/xDnETCdHD4Y/hqdefault.jpg"
-    }
-  ]
+  "updated_at": "2026-12-19T02:33:10Z",
+  "live": []
 }
