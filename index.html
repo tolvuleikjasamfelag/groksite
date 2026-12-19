@@ -1206,6 +1206,11 @@ body:not(.is-member) #viewHub{display:none!important}
         .gamingcrib-btn:active{transform:translateY(0)}
         .gamingcrib-stencil{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
         .gamingcrib-label{position:relative;z-index:1;white-space:nowrap}
+        #profileModal .modal{position:relative}
+        #profileModal .member-head.has-crib{padding-right:56px}
+        .gamingcrib-btn.crib-icon{position:absolute;top:14px;right:14px;width:48px;height:44px;padding:0;border-radius:10px;z-index:2}
+        .gamingcrib-btn.crib-icon:hover,.gamingcrib-btn.crib-icon:focus-visible{background:color-mix(in srgb,var(--accent) 14%,transparent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 45%,transparent)}
+        .gamingcrib-btn.crib-icon .gamingcrib-stencil{inset:6px 7px;width:34px;height:32px;filter:none}
         #gamingcribModal{background:rgba(16,10,6,.82);backdrop-filter:blur(4px);padding:1rem;z-index:260}
         .crib-shell{width:min(940px,96vw);max-height:94vh;display:flex;flex-direction:column;background:#2a1a10;color:#f7e8d0;border:2px solid #c69148;border-radius:16px;box-shadow:0 28px 70px rgba(0,0,0,.72),inset 0 1px 0 rgba(255,228,176,.22);overflow:hidden;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
         .crib-bar{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:.65rem 1rem;background:linear-gradient(180deg,#3b2416,#2c1b10);border-bottom:1px solid rgba(200,150,75,.38);flex-wrap:wrap}
@@ -1317,7 +1322,7 @@ body:not(.is-member) #viewHub{display:none!important}
         <div class="forum-head">
             <div class="forum-head-left"><h2>Spjallborð</h2><span class="hf-tag">Meðlimir</span></div>
             <div class="forum-head-actions">
-                <button type="button" class="gamingcrib-btn" id="gamingcribBtn" onclick="openGamingcrib()" title="Opna Gamingcrib herbergið þitt" aria-label="Opna Gamingcrib herbergið þitt"><svg class="gamingcrib-stencil" viewBox="0 0 124 44" fill="none" aria-hidden="true"><path d="M13 19 L62 4.5 L111 19 V39 Q111 41 109 41 H15 Q13 41 13 39 Z" fill="var(--bg-elevated)" fill-opacity=".72"/><path d="M5 18.5 L62 3 L119 18.5 M92 10.8 V6 H100 V13.2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 21 V39 Q13 41 15 41 H109 Q111 41 111 39 V21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="gamingcrib-label">Gamingcrib</span></button>
+                
                 <button type="button" class="btn btn-primary" id="forumNewBtn" onclick="toggleForumComposer()">+ Nýr þráður</button>
             </div>
         </div>
@@ -2181,7 +2186,8 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             editGamesDraft = Array.isArray(prof.games) ? [...prof.games] : [];
 
             let htmlInner = '<div class="modal">'
-                + '<div class="member-head" style="margin-bottom:.75rem">'
+                + (isMe ? '<button type="button" class="gamingcrib-btn crib-icon" id="gamingcribBtn" onclick="closeProfileModal();openGamingcrib()" title="Gamingcrib" aria-label="Gamingcrib"><svg class="gamingcrib-stencil" viewBox="0 0 48 44" fill="none" aria-hidden="true"><path d="M4 21 L24 4 L44 21" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M33 11.5 V6 H38 V15.5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 17 V39 Q10 40 11 40 H37 Q38 40 38 39 V17" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' : '')
+                + '<div class="member-head' + (isMe ? ' has-crib' : '') + '" style="margin-bottom:.75rem">'
                 + (av
                     ? '<img class="member-avatar" src="' + esc(av) + '" alt="' + esc(name) + '">'
                     : '<div class="member-avatar-fallback">' + esc(initialOf(prof)) + '</div>')
