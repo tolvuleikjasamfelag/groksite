@@ -192,6 +192,61 @@ def _yt_oembed_title(video_id):
         return ""
 
 
+def _yt_streams_fallback(handle, clean):
+    """Channel /streams tab (a browse page, usually served to datacenter IPs):
+    a video with a LIVE time-status overlay means the channel is live now."""
+    base = "channel/" + clean if (clean.startswith("UC") and len(clean) == 24) else "@" + clean
+    try:
+        html = http_request(f"https://www.youtube.com/{urllib.parse.quote(base, safe='/@')}/streams", headers={
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-US,en;q=0.9",
+            "Cookie": "CONSENT=YES+cb.20210328-17-p0.en+FX+667; SOCS=CAI",
+        })
+    except Exception as exc:
+        _yt_log(handle, f"/streams fetch error ({exc}) -> unknown")
+        return YT_UNKNOWN
+    data = extract_json_object(html, "ytInitialData =") or extract_json_object(html, 'window["ytInitialData"] =')
+    if not isinstance(data, dict):
+        _yt_log(handle, f"/streams unparseable ({len(html)} bytes) -> unknown")
+        return YT_UNKNOWN
+    found = []
+
+    def walk(o):
+        if isinstance(o, dict):
+            vr = o.get("videoRenderer")
+            if isinstance(vr, dict) and vr.get("videoId"):
+                blob = json.dumps(vr)
+                if '"style": "LIVE"' in blob or "BADGE_STYLE_TYPE_LIVE_NOW" in blob:
+                    found.append(vr)
+            lv = o.get("lockupViewModel")
+            if isinstance(lv, dict) and lv.get("contentId"):
+                blob = json.dumps(lv)
+                if "THUMBNAIL_OVERLAY_BADGE_STYLE_LIVE" in blob:
+                    t = (((lv.get("metadata") or {}).get("lockupMetadataViewModel") or {}).get("title") or {}).get("content") or ""
+                    m = re.search(r'"content": "([\d,\.]+) watching"', blob)
+                    found.append({"videoId": lv["contentId"], "title": {"runs": [{"text": t}]},
+                                  "viewCountText": {"runs": [{"text": m.group(1) if m else ""}]}})
+            for v in o.values():
+                walk(v)
+        elif isinstance(o, list):
+            for v in o:
+                walk(v)
+    walk(data)
+    if not found:
+        _yt_log(handle, "/streams: no LIVE video -> offline")
+        return None
+    vr = found[0]
+    vid = vr["videoId"]
+    title = "".join(r.get("text", "") for r in ((vr.get("title") or {}).get("runs") or []))
+    viewers = None
+    vc = "".join(r.get("text", "") for r in ((vr.get("viewCountText") or {}).get("runs") or []))
+    d = re.sub(r"[^\d]", "", vc)
+    if d:
+        viewers = int(d)
+    _yt_log(handle, f"/streams: LIVE {vid} -> live")
+    return {"title": title or _yt_oembed_title(vid), "game": "", "viewers": viewers, "video_id": vid}
+
+
 def check_youtube_live(handle):
     """Check if a YouTube channel (@handle or UC... id) is live.
 
@@ -242,6 +297,10 @@ def check_youtube_live(handle):
         if not vid:
             _yt_log(handle, "player live but no videoId -> unknown")
             return YT_UNKNOWN
+    elif isinstance(player, dict) and not canon:
+        ps = player.get("playabilityStatus") or {}
+        _yt_log(handle, f"player JSON without videoDetails (status {ps.get('status')}: {str(ps.get('reason') or '')[:80]}) -> trying /streams")
+        return _yt_streams_fallback(handle, clean)
     elif canon:
         live_sig = ('"isLive":true' in html or '"isLiveNow":true' in html or "hqdefault_live.jpg" in html)
         if not live_sig or '"endTimestamp"' in html or '"isUpcoming":true' in html:
@@ -254,6 +313,10 @@ def check_youtube_live(handle):
         if ('"channelId"' in html or "og:url" in html or '"externalId"' in html):
             _yt_log(handle, f"channel page without live video ({len(html)} bytes, player={'yes' if isinstance(player, dict) else 'no'}) -> offline")
             return None
+        _yt_log(handle, "no metadata on /live -> trying /streams")
+        r = _yt_streams_fallback(handle, clean)
+        if r is not YT_UNKNOWN:
+            return r
         _yt_log(handle, f"unparseable page ({len(html)} bytes, no channel/video metadata) -> unknown")
         return YT_UNKNOWN
 
