@@ -1075,8 +1075,9 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             const h = String((p && p.username) || '').trim().replace(/^@+/, '');
             return '@' + (h || 'meðlimur');
         }
-        const BN_WEEK = 7 * 24 * 60 * 60 * 1000;
+        function bnCooldownDays(){ return (Array.isArray(profilesCache) ? profilesCache.length : 0) >= 200 ? 21 : 7; }
         function bnCharge(p){
+            const BN_WEEK = bnCooldownDays() * 24 * 60 * 60 * 1000;
             const t = p && p.display_name_changed_at ? Date.parse(p.display_name_changed_at) : NaN;
             if (!isFinite(t) || Date.now() - t >= BN_WEEK) return { ready: true };
             return { ready: false, next: new Date(t + BN_WEEK) };
@@ -1089,7 +1090,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             const c = bnCharge(p);
             return c.ready
                 ? '<span class="bn-pill bn-ready">1/1 breyting í boði</span>'
-                : '<span class="bn-pill bn-wait" title="Endurhleðst einu sinni í viku">0/1 · endurhleðst vikulega · næst í boði ' + esc(bnFmt(c.next)) + '</span>';
+                : '<span class="bn-pill bn-wait" title="' + (bnCooldownDays() === 21 ? 'Endurhleðst á 3 vikna fresti' : 'Endurhleðst einu sinni í viku') + '">0/1 · ' + (bnCooldownDays() === 21 ? 'endurhleðst á 3 vikna fresti' : 'endurhleðst vikulega') + ' · næst í boði ' + esc(bnFmt(c.next)) + '</span>';
         }
         function displayNameOf(p){
             if (!p) return 'Meðlimur';
@@ -1478,7 +1479,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             } catch (err) {
                 const msg = String(err && err.message || err);
                 const cm = msg.match(/BIRTINGANAFN_COOLDOWN:(\S+)/);
-                if (st) st.textContent = cm ? 'Þú hefur þegar breytt Birtingarnafni þessa vikuna. Næsta breyting í boði ' + bnFmt(new Date(cm[1])) + '.'
+                if (st) st.textContent = cm ? 'Þú hefur nýlega breytt Birtingarnafni. Næsta breyting í boði ' + bnFmt(new Date(cm[1])) + '.'
                     : /BIRTINGANAFN_EMPTY/.test(msg) ? 'Birtingarnafn má ekki vera tómt.' : 'Villa við vistun: ' + msg;
             } finally {
                 if (btn) btn.disabled = false;
