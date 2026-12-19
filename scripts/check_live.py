@@ -297,6 +297,11 @@ def scan_streamers(streamers):
                     "game": info.get("game") or "",
                     "viewers": info.get("viewers"),
                     "video_id": info.get("video_id"),
+                    "thumbnail": (
+                        f"https://static-cdn.jtvnw.net/previews-ttv/live_user_{handle.lower()}-1280x720.jpg"
+                        if platform == "twitch"
+                        else (f"https://i.ytimg.com/vi/{info.get('video_id')}/hqdefault.jpg" if info.get("video_id") else None)
+                    ),
                 }
             )
     return live_list

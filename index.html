@@ -276,7 +276,17 @@
         .live-hub{display:grid;grid-template-columns:minmax(0,2fr) minmax(260px,1fr);gap:1.25rem;align-items:start}
         .live-stage{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--card-shadow);min-width:0}
         .live-video-wrap{position:relative;width:100%;aspect-ratio:16/9;background:#000}
-        .live-video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+        .live-video-wrap{display:block;overflow:hidden;background:linear-gradient(135deg,#1a1024,#0b0b12 60%,#2a0d14);text-decoration:none;color:#fff}
+        .live-thumb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
+        .live-video-wrap:hover .live-thumb{transform:scale(1.03)}
+        .live-thumb-fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.3rem;color:rgba(255,255,255,.75);padding:1rem;text-align:center}
+        .live-vignette{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.78),rgba(0,0,0,0) 55%);pointer-events:none}
+        .live-badge-big{position:absolute;top:.8rem;left:.8rem;display:inline-flex;align-items:center;gap:.45rem;background:#e5243b;color:#fff;font-weight:900;font-size:.82rem;letter-spacing:.08em;padding:.32rem .7rem;border-radius:999px;box-shadow:0 0 0 0 rgba(255,43,68,.7),0 0 18px rgba(255,43,68,.55);animation:liveGlow 1.8s ease-in-out infinite}
+        .live-badge-big .live-pulse-dot{background:#fff;box-shadow:0 0 8px #fff}
+        @keyframes liveGlow{0%,100%{box-shadow:0 0 0 0 rgba(255,43,68,.6),0 0 14px rgba(255,43,68,.5)}50%{box-shadow:0 0 0 7px rgba(255,43,68,0),0 0 26px rgba(255,43,68,.85)}}
+        .live-cta{position:absolute;right:.8rem;bottom:.8rem;background:rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.35);color:#fff;font-weight:800;font-size:.85rem;padding:.4rem .8rem;border-radius:999px;transition:background .2s ease,border-color .2s ease}
+        .live-video-wrap:hover .live-cta,.live-video-wrap:focus-visible .live-cta{background:#ff2b44;border-color:#ff2b44}
+        @media (prefers-reduced-motion:reduce){.live-badge-big,.live-pulse-dot{animation:none}.live-thumb{transition:none}}
         .live-info{padding:1rem 1.15rem;display:flex;flex-direction:column;gap:.55rem}
         .live-info-top{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap}
         .live-info-left{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap;min-width:0}
@@ -1431,18 +1441,18 @@
             return formatted + (n === 1 ? ' áhorfandi' : ' áhorfendur');
         }
 
-        function buildLiveEmbedUrl(ch){
+        let liveUpdatedAt = '';
+        function buildLiveThumb(ch){
+            if (ch.thumbnail) return safeUrl(ch.thumbnail);
             const plat = String(ch.platform || '').toLowerCase();
             if (plat === 'twitch') {
-                const handle = String(ch.handle || '').trim();
-                if (!handle) return '';
-                const parent = window.location.hostname || 'tolvuleikjasamfelag.github.io';
-                return 'https://player.twitch.tv/?channel=' + encodeURIComponent(handle) + '&parent=' + encodeURIComponent(parent) + '&muted=true';
+                const h = String(ch.handle || '').trim().toLowerCase();
+                if (!h) return '';
+                return 'https://static-cdn.jtvnw.net/previews-ttv/live_user_' + encodeURIComponent(h) + '-1280x720.jpg?t=' + encodeURIComponent(String(liveUpdatedAt || Date.now()));
             }
             if (plat === 'youtube') {
                 const vid = String(ch.video_id || '').trim();
-                if (!vid) return '';
-                return 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(vid) + '?rel=0';
+                return vid ? 'https://i.ytimg.com/vi/' + encodeURIComponent(vid) + '/hqdefault.jpg' : '';
             }
             return '';
         }
@@ -1454,15 +1464,21 @@
             activeLiveIdx = liveStreamsCache[idx] ? idx : 0;
             const plat = String(ch.platform || '').toLowerCase();
             const platLabel = plat === 'youtube' ? 'YouTube' : 'Twitch';
-            const embedUrl = buildLiveEmbedUrl(ch);
+            const thumbUrl = buildLiveThumb(ch);
             const extUrl = safeUrl(ch.url);
             const viewersTxt = formatViewers(ch.viewers);
-            const iframeHtml = embedUrl
-                ? '<iframe src="' + esc(embedUrl) + '" title="Í beinni: ' + esc(ch.name || ch.handle) + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>'
-                : '<div style="display:flex;align-items:center;justify-content:center;height:100%;color:var(--text-muted);padding:1rem;text-align:center">Tókst ekki að hlaða spilara.</div>';
+            const label = esc(ch.name || ch.handle);
+            const thumbInner = '<span class="live-thumb-fallback" aria-hidden="true">' + label + '</span>'
+                + (thumbUrl ? '<img class="live-thumb" src="' + esc(thumbUrl) + '" alt="Skjáskot úr beinni útsendingu ' + label + '" loading="lazy" decoding="async" onerror="this.remove()">' : '')
+                + '<span class="live-vignette" aria-hidden="true"></span>'
+                + '<span class="live-badge-big"><span class="live-pulse-dot" aria-hidden="true"></span>Í BEINNI</span>'
+                + '<span class="live-cta">Horfa á ' + esc(platLabel) + ' ↗</span>';
+            const previewHtml = extUrl
+                ? '<a class="live-video-wrap" href="' + esc(extUrl) + '" target="_blank" rel="noopener noreferrer" aria-label="Horfa á ' + label + ' á ' + esc(platLabel) + ' (opnast í nýjum flipa)">' + thumbInner + '</a>'
+                : '<div class="live-video-wrap">' + thumbInner + '</div>';
 
             stage.innerHTML = ''
-                + '<div class="live-video-wrap">' + iframeHtml + '</div>'
+                + previewHtml
                 + '<div class="live-info">'
                 + '  <div class="live-info-top">'
                 + '    <div class="live-info-left">'
@@ -1534,7 +1550,7 @@
                 const res = await fetch('live.json', { cache: 'default' });
                 if (!res.ok) throw new Error(res.status);
                 const data = await res.json();
-                renderLiveHub(Array.isArray(data?.live) ? data.live : []);
+                liveUpdatedAt = data?.updated_at || ''; renderLiveHub(Array.isArray(data?.live) ? data.live : []);
             } catch (e) {
                 renderLiveHub([]);
             }
