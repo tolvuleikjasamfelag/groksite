@@ -1449,6 +1449,14 @@
             return formatted + (n === 1 ? ' áhorfandi' : ' áhorfendur');
         }
 
+        function livePlatLabel(p){
+            const k = String(p || '').toLowerCase();
+            if (k === 'twitch') return 'Twitch';
+            if (k === 'youtube') return 'YouTube';
+            if (k === 'kick') return 'Kick';
+            return k ? k.charAt(0).toUpperCase() + k.slice(1) : 'streymi';
+        }
+
         let liveUpdatedAt = '';
         function buildLiveThumb(ch){
             if (ch.thumbnail) return safeUrl(ch.thumbnail);
@@ -1471,7 +1479,7 @@
             const ch = liveStreamsCache[idx] || liveStreamsCache[0];
             activeLiveIdx = liveStreamsCache[idx] ? idx : 0;
             const plat = String(ch.platform || '').toLowerCase();
-            const platLabel = plat === 'youtube' ? 'YouTube' : 'Twitch';
+            const platLabel = livePlatLabel(plat);
             const thumbUrl = buildLiveThumb(ch);
             const extUrl = safeUrl(ch.url);
             const viewersTxt = formatViewers(ch.viewers);
@@ -1523,7 +1531,7 @@
                 return;
             }
             const listHtml = liveStreamsCache.map((ch, idx) => {
-                const plat = String(ch.platform || '').toLowerCase() === 'youtube' ? 'YouTube' : 'Twitch';
+                const plat = livePlatLabel(ch.platform);
                 const viewersTxt = formatViewers(ch.viewers);
                 const sub = ch.game || ch.title || '';
                 return '<button type="button" class="live-ch-btn' + (idx === 0 ? ' is-active' : '') + '" aria-pressed="' + (idx === 0 ? 'true' : 'false') + '" onclick="selectLiveChannel(' + idx + ')">'

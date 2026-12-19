@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Zero-dependency live stream scanner for Tölvuleikjasamfélagið Hub.
 
-Reads streamers.json, checks which enabled Twitch and YouTube channels are
-currently live, and writes live.json only when the live list changes (or
+Reads streamers.json, checks which enabled Twitch, YouTube and other (e.g. Kick) channels are
+currently live (priority twitch > youtube > other, one entry per streamer), and writes live.json only when the live list changes (or
 when --force is passed).
 """
 
@@ -236,75 +236,160 @@ def check_youtube_live(handle):
     }
 
 
-def scan_streamers(streamers):
-    enabled = [s for s in streamers if s.get("enabled", True) is not False]
-    twitch_entries = [s for s in enabled if (s.get("platform") or "").lower() == "twitch"]
-    youtube_entries = [s for s in enabled if (s.get("platform") or "").lower() == "youtube"]
+PLATFORM_PRIORITY = {"twitch": 0, "youtube": 1}
+OTHER_PRIORITY = 2
+PLATFORM_LABELS = {"twitch": "Twitch", "youtube": "YouTube", "kick": "Kick"}
 
-    twitch_live = {}
-    if twitch_entries:
-        handles = [s["handle"] for s in twitch_entries if s.get("handle")]
-        client_id = os.environ.get("TWITCH_CLIENT_ID", "").strip()
-        client_secret = os.environ.get("TWITCH_CLIENT_SECRET", "").strip()
-        if client_id and client_secret:
-            try:
-                twitch_live = check_twitch_helix(handles, client_id, client_secret)
-            except Exception as exc:
-                print(f"[warn] Twitch Helix failed, falling back to GQL: {exc}", file=sys.stderr)
-                twitch_live = check_twitch_gql(handles)
-        else:
-            try:
-                twitch_live = check_twitch_gql(handles)
-            except Exception as exc:
-                print(f"[warn] Twitch GQL failed, falling back to HTML: {exc}", file=sys.stderr)
-                for h in handles:
-                    res = check_twitch_html_fallback(h)
-                    if res:
-                        twitch_live[h.lower()] = res
 
-    youtube_live = {}
-    for s in youtube_entries:
-        h = s.get("handle")
-        if not h:
+def platform_rank(platform):
+    return PLATFORM_PRIORITY.get((platform or "").lower(), OTHER_PRIORITY)
+
+
+def default_url(platform, handle):
+    h = handle.lstrip("@")
+    if platform == "twitch":
+        return f"https://www.twitch.tv/{h}"
+    if platform == "youtube":
+        return f"https://www.youtube.com/@{h}"
+    if platform == "kick":
+        return f"https://kick.com/{h}"
+    return ""
+
+
+def streamer_channels(s):
+    """Normalize single platform/handle and/or channels[] into a deduped, priority-sorted list."""
+    raw = []
+    if s.get("platform") and s.get("handle"):
+        raw.append({"platform": s.get("platform"), "handle": s.get("handle"), "url": s.get("url")})
+    for c in s.get("channels") or []:
+        if isinstance(c, dict):
+            raw.append(c)
+    out, seen = [], set()
+    for c in raw:
+        platform = str(c.get("platform") or "").strip().lower()
+        handle = str(c.get("handle") or "").strip()
+        if not platform or not handle:
             continue
-        res = check_youtube_live(h)
-        if res:
-            youtube_live[h.lower()] = res
+        key = (platform, handle.lstrip("@").lower())
+        if key in seen:
+            continue
+        seen.add(key)
+        out.append({"platform": platform, "handle": handle, "url": c.get("url") or default_url(platform, handle)})
+    out.sort(key=lambda c: platform_rank(c["platform"]))
+    return out
 
+
+def check_kick_live(handle):
+    """Check a Kick channel via its public API (best effort)."""
+    slug = handle.strip().lstrip("@").lower()
+    try:
+        data = json.loads(http_request(
+            f"https://kick.com/api/v2/channels/{urllib.parse.quote(slug)}",
+            headers={"Accept": "application/json"},
+        ))
+    except Exception as exc:
+        print(f"[warn] Kick check failed for {handle}: {exc}", file=sys.stderr)
+        return None
+    ls = (data or {}).get("livestream") if isinstance(data, dict) else None
+    if not ls or not ls.get("is_live", True):
+        return None
+    cats = ls.get("categories") or []
+    thumb = (ls.get("thumbnail") or {}).get("url") if isinstance(ls.get("thumbnail"), dict) else None
+    return {
+        "title": ls.get("session_title") or "",
+        "game": (cats[0] or {}).get("name", "") if cats else "",
+        "viewers": ls.get("viewer_count"),
+        "video_id": None,
+        "thumbnail": thumb,
+    }
+
+
+def check_twitch_many(handles):
+    if not handles:
+        return {}
+    client_id = os.environ.get("TWITCH_CLIENT_ID", "").strip()
+    client_secret = os.environ.get("TWITCH_CLIENT_SECRET", "").strip()
+    if client_id and client_secret:
+        try:
+            return check_twitch_helix(handles, client_id, client_secret)
+        except Exception as exc:
+            print(f"[warn] Twitch Helix failed, falling back to GQL: {exc}", file=sys.stderr)
+    try:
+        return check_twitch_gql(handles)
+    except Exception as exc:
+        print(f"[warn] Twitch GQL failed, falling back to HTML: {exc}", file=sys.stderr)
+    res = {}
+    for h in handles:
+        r = check_twitch_html_fallback(h)
+        if r:
+            res[h.lower()] = r
+    return res
+
+
+def check_single(platform, handle):
+    if platform == "youtube":
+        return check_youtube_live(handle)
+    if platform == "kick":
+        return check_kick_live(handle)
+    if platform == "twitch":
+        return check_twitch_many([handle]).get(handle.lower())
+    print(f"[info] No live checker for platform '{platform}' ({handle}); skipping.", file=sys.stderr)
+    return None
+
+
+def build_entry(s, ch, info):
+    platform, handle = ch["platform"], ch["handle"]
+    if platform == "twitch":
+        thumb = f"https://static-cdn.jtvnw.net/previews-ttv/live_user_{handle.lower()}-1280x720.jpg"
+    elif platform == "youtube":
+        thumb = f"https://i.ytimg.com/vi/{info.get('video_id')}/hqdefault.jpg" if info.get("video_id") else None
+    else:
+        thumb = info.get("thumbnail")
+    return {
+        "name": s.get("name") or handle,
+        "platform": platform,
+        "handle": handle,
+        "url": ch["url"],
+        "title": info.get("title") or "",
+        "game": info.get("game") or "",
+        "viewers": info.get("viewers"),
+        "video_id": info.get("video_id"),
+        "thumbnail": thumb,
+    }
+
+
+def scan_streamers(streamers, twitch_checker=None, single_checker=None):
+    """Each streamer appears at most once, on their highest-priority live platform
+    (twitch > youtube > other). Lower-priority platforms are not checked once live."""
+    twitch_checker = twitch_checker or check_twitch_many
+    single_checker = single_checker or check_single
+    enabled = [(s, streamer_channels(s)) for s in streamers
+               if isinstance(s, dict) and s.get("enabled", True) is not False]
+    # Tier 0: batch all Twitch handles in one request.
+    tw_handles = [c["handle"] for _, chs in enabled for c in chs if c["platform"] == "twitch"]
+    twitch_live = twitch_checker(tw_handles) if tw_handles else {}
     live_list = []
-    for s in enabled:
-        platform = (s.get("platform") or "").lower()
-        handle = (s.get("handle") or "").strip()
-        if not handle:
-            continue
-        info = None
-        if platform == "twitch":
-            info = twitch_live.get(handle.lower())
-        elif platform == "youtube":
-            info = youtube_live.get(handle.lower())
-        if info:
-            live_list.append(
-                {
-                    "name": s.get("name") or handle,
-                    "platform": platform,
-                    "handle": handle,
-                    "url": s.get("url") or (
-                        f"https://www.twitch.tv/{handle}"
-                        if platform == "twitch"
-                        else f"https://www.youtube.com/@{handle.lstrip('@')}"
-                    ),
-                    "title": info.get("title") or "",
-                    "game": info.get("game") or "",
-                    "viewers": info.get("viewers"),
-                    "video_id": info.get("video_id"),
-                    "thumbnail": (
-                        f"https://static-cdn.jtvnw.net/previews-ttv/live_user_{handle.lower()}-1280x720.jpg"
-                        if platform == "twitch"
-                        else (f"https://i.ytimg.com/vi/{info.get('video_id')}/hqdefault.jpg" if info.get("video_id") else None)
-                    ),
-                }
-            )
+    for s, chs in enabled:
+        for ch in chs:
+            if ch["platform"] == "twitch":
+                info = twitch_live.get(ch["handle"].lower())
+            else:
+                info = single_checker(ch["platform"], ch["handle"])
+            if info:
+                live_list.append(build_entry(s, ch, info))
+                break  # highest-priority live platform wins; stop checking this streamer
+    live_list.sort(key=lambda e: (
+        platform_rank(e["platform"]),
+        -(e["viewers"] if isinstance(e.get("viewers"), int) else 0),
+        (e["name"] or "").lower(),
+    ))
     return live_list
+
+
+def load_streamers(data):
+    if isinstance(data, dict):
+        data = data.get("streamers") or []
+    return data if isinstance(data, list) else []
 
 
 def main():
@@ -316,7 +401,7 @@ def main():
         print(f"Missing {STREAMERS_PATH}", file=sys.stderr)
         return 1
 
-    streamers = json.loads(STREAMERS_PATH.read_text(encoding="utf-8"))
+    streamers = load_streamers(json.loads(STREAMERS_PATH.read_text(encoding="utf-8")))
     live_list = scan_streamers(streamers)
 
     existing_live = None
