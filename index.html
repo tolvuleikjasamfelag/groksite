@@ -828,6 +828,17 @@
         .admin-theme-menu li .at-name{flex:1}
         .admin-theme-menu li .at-year{font-size:.72rem;color:var(--text-muted);font-variant-numeric:tabular-nums}
         .admin-theme-menu li[aria-selected="true"]{color:var(--accent);font-weight:700}
+        .admin-theme-menu li.at-occ{display:flex;flex-direction:column;align-items:stretch;gap:.3rem;margin-top:.3rem;padding:.45rem .5rem .35rem;border-top:1px solid var(--border);border-radius:0;cursor:default;font-size:.78rem}
+        .admin-theme-menu li.at-occ:hover{background:none}
+        .at-occ-status{font-weight:700;color:var(--accent);line-height:1.25}
+        .at-occ-toggle,.at-occ-mini{display:flex;align-items:center;gap:.5rem;width:100%;padding:.35rem .5rem;font:inherit;font-weight:700;color:var(--text);background:var(--bg-elevated,var(--bg-card));border:1px solid var(--border);border-radius:var(--radius-sm,6px);cursor:pointer;text-align:left}
+        .at-occ-toggle:hover,.at-occ-mini:hover{border-color:var(--accent)}
+        .at-occ-sw{position:relative;flex:none;width:28px;height:16px;border-radius:8px;background:var(--border);transition:background .15s}
+        .at-occ-sw::after{content:'';position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:var(--text);transition:transform .15s}
+        .at-occ-toggle[aria-checked="true"] .at-occ-sw{background:var(--accent)}
+        .at-occ-toggle[aria-checked="true"] .at-occ-sw::after{transform:translateX(12px)}
+        .at-occ-mini{font-weight:600;font-size:.74rem}
+        .at-occ-note{font-size:.7rem;color:var(--text-muted);line-height:1.25}
         @media (max-width:640px){.admin-theme-btn{width:44px;height:36px}.admin-theme-menu{position:fixed;top:60px;right:8px;width:min(260px,calc(100vw - 16px))}}
         /* ===== Admin hardware controls (keyed by data-ctrl, not theme CSS) ===== */
         #adminThemeBtn{--hw-body:#3a3f47;--hw-edge:#1d2026;--hw-knob:#c9ccd1;--hw-track:#15171b;--hw-led:#ffb347;width:52px;height:40px;padding:0;color:inherit;background:linear-gradient(180deg,color-mix(in srgb,var(--hw-body) 100%,#fff 14%),var(--hw-body) 55%,color-mix(in srgb,var(--hw-body) 100%,#000 25%));border:1px solid var(--hw-edge);border-radius:9px;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -3px 0 rgba(0,0,0,.35),0 2px 5px rgba(0,0,0,.45);overflow:visible;transform:none}
@@ -1246,7 +1257,7 @@ body:not(.is-member) #viewHub{display:none!important}
         .deal-link{color:var(--accent-soft);font-weight:700;text-decoration:none;white-space:nowrap}
         .deal-link:hover{text-decoration:underline}
 </style>
-    <script>(function(){var t='puffin-viking';try{var s=localStorage.getItem('hub_theme');if(['puffin-viking','retro-98','bliss-xp','retro-8bit','holiday-1989','retro-16bit','retro-64','retro-ps1','retro-32bit','retro-dc','linux-term','ps2-menu','xbox-og','wow-forever','cs-16','cs-source'].indexOf(s)>=0)t=s}catch(e){}document.documentElement.setAttribute('data-theme',t)})();</script>
+    <script>(function(){var V=['puffin-viking','retro-98','bliss-xp','retro-8bit','holiday-1989','retro-16bit','retro-64','retro-ps1','retro-32bit','retro-dc','linux-term','ps2-menu','xbox-og','wow-forever','cs-16','cs-source'],t='puffin-viking';try{var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Atlantic/Reykjavik',month:'numeric',day:'numeric'}).formatToParts(new Date()),m=0,d=0;p.forEach(function(x){if(x.type==='month')m=+x.value;if(x.type==='day')d=+x.value});var md=m*100+d;if(md>=1201||md<=106)t='holiday-1989'}catch(e){}try{var o=localStorage.getItem('tls_occasion_theme');if(o&&V.indexOf(o)>=0)t=o;var a=localStorage.getItem('tls_admin_theme');if(localStorage.getItem('tls_is_admin')==='1'&&a&&V.indexOf(a)>=0)t=a}catch(e){}document.documentElement.setAttribute('data-theme',t)})();</script>
 </head>
 <body>
     <header><div class="container" style="display:flex;align-items:center;justify-content:space-between;width:100%;">
@@ -2898,7 +2909,18 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             const cur = currentThemeKey();
             menu.innerHTML = ADMIN_THEMES.map(([k, n, y]) =>
                 '<li role="option" tabindex="0" data-tk="' + k + '" aria-selected="' + (k === cur) + '"><span class="at-check">' + (k === cur ? '✓' : '') + '</span><span class="at-name">' + esc(n) + '</span><span class="at-year">' + esc(y) + '</span></li>'
-            ).join('');
+            ).join('') + occasionFooterHtml(cur);
+        }
+        function occasionFooterHtml(cur){
+            const occ = siteOccasionTheme && HUB_THEMES.indexOf(siteOccasionTheme) >= 0 ? siteOccasionTheme : null;
+            const seas = getSeasonalTheme();
+            const status = occ ? 'Sérstakt tilefni: ' + themeLabel(occ) : (seas ? 'Sjálfgefið núna: ' + themeLabel(seas.id) + ' (árstíð)' : 'Sjálfgefið núna: Pakó');
+            let extra = '';
+            if (occ && occ !== cur) extra = '<button type="button" class="at-occ-mini" data-occ="set">Setja ' + esc(themeLabel(cur)) + ' fyrir alla</button>';
+            const note = occ ? (occ === cur ? 'Þetta þema er í loftinu fyrir alla.' : 'Þú forskoðar ' + esc(themeLabel(cur)) + ' — aðeins þú sérð það.') : 'Forskoðun er aðeins fyrir þig.';
+            return '<li class="at-occ" role="presentation"><span class="at-occ-status" id="atOccStatus">' + esc(status) + '</span>'
+                + '<button type="button" class="at-occ-toggle" role="switch" aria-checked="' + Boolean(occ) + '" data-occ="' + (occ ? 'clear' : 'set') + '"><span class="at-occ-sw"></span>Sérstakt tilefni (allir)</button>'
+                + extra + '<span class="at-occ-note">' + note + '</span></li>';
         }
         function closeAdminThemeMenu(){
             const menu = document.getElementById('adminThemeMenu'), btn = document.getElementById('adminThemeBtn');
@@ -2909,10 +2931,9 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             const wrap = document.getElementById('adminThemeWrap');
             const admin = isAdminNow();
             if (wrap) wrap.hidden = !admin;
-            if (!admin) { closeAdminThemeMenu(); if (currentThemeKey() !== 'puffin-viking') applyTheme('puffin-viking'); return; }
-            let saved = null;
-            try { saved = localStorage.getItem('tls_admin_theme'); } catch (e) {}
-            if (saved && ADMIN_THEMES.some(t => t[0] === saved) && saved !== currentThemeKey()) applyTheme(saved);
+            try { localStorage.setItem('tls_is_admin', admin ? '1' : '0'); } catch (e) {}
+            if (!admin) closeAdminThemeMenu();
+            applyDefaultThemeForViewer();
         }
         (function(){
             const btn = document.getElementById('adminThemeBtn'), menu = document.getElementById('adminThemeMenu'), wrap = document.getElementById('adminThemeWrap');
@@ -2932,7 +2953,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                 try { localStorage.setItem('tls_admin_theme', k); } catch (e) {}
                 closeAdminThemeMenu();
             };
-            menu.addEventListener('click', e => { e.stopPropagation(); pick(e.target.closest('li[data-tk]')); });
+            menu.addEventListener('click', e => { e.stopPropagation(); const ob = e.target.closest('[data-occ]'); if (ob) { if (isAdminNow()) setSiteOccasion(ob.getAttribute('data-occ') === 'set' ? currentThemeKey() : null); return; } pick(e.target.closest('li[data-tk]')); });
             menu.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(e.target.closest('li[data-tk]')); } });
             document.addEventListener('click', e => { if (!menu.hidden && !wrap.contains(e.target)) closeAdminThemeMenu(); });
             document.addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { closeAdminThemeMenu(); btn.focus(); } });
@@ -2971,8 +2992,58 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             await Promise.all([loadProfiles(), loadDuels(), loadForums()]);
         }
         const HUB_THEMES=['puffin-viking','retro-98','bliss-xp','retro-8bit','holiday-1989','retro-16bit','retro-64','retro-ps1','retro-32bit','retro-dc','linux-term','ps2-menu','xbox-og','wow-forever','cs-16','cs-source'];
+        const SEASONAL_THEMES = [
+            // Add seasons here: dates in Iceland time, ranges may wrap the new year.
+            { id: 'holiday-1989', name: 'Jólatímabil', startMonth: 12, startDay: 1, endMonth: 1, endDay: 6 }
+        ];
+        let siteOccasionTheme = null;
+        try { const c = localStorage.getItem('tls_occasion_theme'); if (c) siteOccasionTheme = c; } catch (e) {}
+        function reykjavikMonthDay(date){
+            const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Atlantic/Reykjavik', month: 'numeric', day: 'numeric' }).formatToParts(date);
+            let m = 0, d = 0; parts.forEach(x => { if (x.type === 'month') m = +x.value; if (x.type === 'day') d = +x.value; });
+            return m * 100 + d;
+        }
+        function getSeasonalTheme(date = new Date()){
+            const md = reykjavikMonthDay(date);
+            for (const s of SEASONAL_THEMES) {
+                const a = s.startMonth * 100 + s.startDay, b = s.endMonth * 100 + s.endDay;
+                if (a <= b ? (md >= a && md <= b) : (md >= a || md <= b)) return s;
+            }
+            return null;
+        }
+        function getSiteDefaultTheme(){
+            if (siteOccasionTheme && HUB_THEMES.indexOf(siteOccasionTheme) >= 0) return siteOccasionTheme;
+            const s = getSeasonalTheme(); if (s && HUB_THEMES.indexOf(s.id) >= 0) return s.id;
+            return 'puffin-viking';
+        }
+        function setOccasionCache(v){ siteOccasionTheme = v || null; try { if (v) localStorage.setItem('tls_occasion_theme', v); else localStorage.removeItem('tls_occasion_theme'); } catch (e) {} }
+        function applyDefaultThemeForViewer(){
+            let t = getSiteDefaultTheme();
+            if (typeof isAdminNow === 'function' && isAdminNow()) { try { const a = localStorage.getItem('tls_admin_theme'); if (a && HUB_THEMES.indexOf(a) >= 0) t = a; } catch (e) {} }
+            if (t !== document.documentElement.getAttribute('data-theme')) applyTheme(t);
+        }
+        async function fetchSiteSettings(){
+            try {
+                const r = await fetch(SUPABASE_URL + '/rest/v1/site_settings?id=eq.1&select=occasion_theme', { headers: { apikey: SUPABASE_KEY } });
+                if (!r.ok) return;
+                const rows = await r.json();
+                setOccasionCache(rows && rows[0] ? rows[0].occasion_theme : null);
+                applyDefaultThemeForViewer();
+                const menu = document.getElementById('adminThemeMenu'); if (menu && !menu.hidden) renderAdminThemeMenu();
+            } catch (e) {}
+        }
+        function themeLabel(k){ const e = ADMIN_THEMES.find(x => x[0] === k); return e ? e[1] : k; }
+        async function setSiteOccasion(v){
+            if (!sb || !isAdminNow()) return;
+            const st = document.getElementById('atOccStatus'); if (st) st.textContent = 'Vista…';
+            const { data, error } = await sb.from('site_settings').update({ occasion_theme: v, updated_at: new Date().toISOString(), updated_by: currentUser.id }).eq('id', 1).select('occasion_theme');
+            if (error || !data || !data.length) { if (st) st.textContent = 'Villa við vistun'; return; }
+            setOccasionCache(data[0].occasion_theme);
+            renderAdminThemeMenu();
+        }
         function applyTheme(t){if(HUB_THEMES.indexOf(t)<0)t='puffin-viking';document.documentElement.setAttribute('data-theme',t);const sel=document.getElementById('themeSelect');if(sel)sel.value=t;try{localStorage.setItem('hub_theme',t)}catch(e){}}
-        applyTheme('puffin-viking');
+        applyDefaultThemeForViewer();
+        fetchSiteSettings();
         (function(){const ts=document.getElementById('themeSelect');if(ts)ts.addEventListener('change',e=>{applyTheme(e.target.value)})})();
         async function loadNews(){const grid=document.getElementById('news-grid');if(!grid)return;try{const res=await fetch('news.json',{cache:'default'});if(!res.ok)throw new Error(res.status);const months={janúar:1,febrúar:2,mars:3,apríl:4,maí:5,júní:6,júlí:7,ágúst:8,september:9,október:10,nóvember:11,desember:12};const parseDate=d=>{const m=(d||'').toLowerCase().match(/(\d{1,2})\.\s*([a-zþðáéíóúýö]+)\s+(\d{4})/);return m?(+m[3]*10000+(months[m[2]]||0)*100+ +m[1]):0};const items=(await res.json()).sort((a,b)=>parseDate(b.date)-parseDate(a.date));grid.innerHTML=items.slice(0,6).map(n=>`<div class="card"><div><div style="display:flex;justify-content:space-between;align-items:center;gap:.4rem;margin-bottom:.35rem"><span class="badge">${n.badge||'Fréttir'}</span><span style="font-size:.72rem;color:var(--text-muted);white-space:nowrap">${n.date||''}</span></div><h3>${n.title}</h3><p>${n.description||''}</p></div>${n.link?`<a href="${n.link}" target="_blank" rel="noopener noreferrer" style="color:var(--accent-soft);font-size:.8rem;font-weight:600;text-decoration:none">Lesa meira →</a>`:''}</div>`).join('')}catch(e){grid.innerHTML='<div class="card"><p>Ekki tókst að hlaða fréttum.</p></div>'}}
         loadNews();
