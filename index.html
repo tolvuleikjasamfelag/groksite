@@ -1479,7 +1479,8 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             } catch (err) {
                 const msg = String(err && err.message || err);
                 const cm = msg.match(/BIRTINGANAFN_COOLDOWN:(\S+)/);
-                if (st) st.textContent = cm ? 'Þú hefur nýlega breytt Birtingarnafni. Næsta breyting í boði ' + bnFmt(new Date(cm[1])) + '.'
+                const dup = (err && err.code === '23505') || /profiles_display_name_unique_ci|duplicate key/i.test(msg);
+                if (st) st.textContent = dup ? 'Þetta Birtinganafn er þegar frátekið — veldu annað.' : cm ? 'Þú hefur nýlega breytt Birtingarnafni. Næsta breyting í boði ' + bnFmt(new Date(cm[1])) + '.'
                     : /BIRTINGANAFN_EMPTY/.test(msg) ? 'Birtingarnafn má ekki vera tómt.' : 'Villa við vistun: ' + msg;
             } finally {
                 if (btn) btn.disabled = false;
