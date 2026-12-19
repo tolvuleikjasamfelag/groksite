@@ -1208,9 +1208,10 @@ body:not(.is-member) #viewHub{display:none!important}
         .gamingcrib-label{position:relative;z-index:1;white-space:nowrap}
         #profileModal .modal{position:relative}
         #profileModal .member-head.has-crib{padding-right:56px}
-        .gamingcrib-btn.crib-icon{position:absolute;top:14px;right:14px;width:48px;height:44px;padding:0;border-radius:10px;z-index:2}
-        .gamingcrib-btn.crib-icon:hover,.gamingcrib-btn.crib-icon:focus-visible{background:color-mix(in srgb,var(--accent) 14%,transparent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 45%,transparent)}
-        .gamingcrib-btn.crib-icon .gamingcrib-stencil{inset:6px 7px;width:34px;height:32px;filter:none}
+        .gamingcrib-btn.crib-icon{position:absolute;top:12px;right:12px;width:48px;height:48px;padding:0;background:transparent;border:none;box-shadow:none;color:var(--accent);z-index:2}
+        .gamingcrib-btn.crib-icon .gamingcrib-stencil{inset:7px;width:34px;height:34px;filter:drop-shadow(0 0 2px var(--accent)) drop-shadow(0 0 5px color-mix(in srgb,var(--accent) 45%,transparent));transition:filter .16s ease}
+        .gamingcrib-btn.crib-icon:hover,.gamingcrib-btn.crib-icon:focus-visible{background:transparent;box-shadow:none;color:var(--accent-soft,var(--accent))}
+        .gamingcrib-btn.crib-icon:hover .gamingcrib-stencil,.gamingcrib-btn.crib-icon:focus-visible .gamingcrib-stencil{filter:drop-shadow(0 0 3px var(--accent)) drop-shadow(0 0 10px var(--accent))}
         #gamingcribModal{background:rgba(16,10,6,.82);backdrop-filter:blur(4px);padding:1rem;z-index:260}
         .crib-shell{width:min(940px,96vw);max-height:94vh;display:flex;flex-direction:column;background:#2a1a10;color:#f7e8d0;border:2px solid #c69148;border-radius:16px;box-shadow:0 28px 70px rgba(0,0,0,.72),inset 0 1px 0 rgba(255,228,176,.22);overflow:hidden;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
         .crib-bar{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:.65rem 1rem;background:linear-gradient(180deg,#3b2416,#2c1b10);border-bottom:1px solid rgba(200,150,75,.38);flex-wrap:wrap}
@@ -1516,7 +1517,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
               <!-- Potted trailing plant (left of top shelf) -->
               <path d="M82,120 L86,98 L108,98 L112,120 Z" fill="#b95a36" stroke="#703119" stroke-width="1.5"/>
               <rect x="84" y="94" width="26" height="5" rx="2" fill="#cf6a42"/>
-              <path d="M97,94 C86,82 78,84 74,98 C70,110 74,126 70,136" fill="none" stroke="#3b7d3c" stroke-width="3" stroke-linecap="round"/>
+              <path d="M97,94 C86,82 78,84 74,98 C70,110 74,126 70,136" fill="none" stroke="#3b7d3c" stroke-width="2.6" stroke-linecap="round"/>
               <ellipse cx="90" cy="84" rx="7" ry="4.5" transform="rotate(-25 90 84)" fill="#4ca34d"/>
               <ellipse cx="104" cy="85" rx="7" ry="4.5" transform="rotate(20 104 85)" fill="#3b8c3f"/>
               <ellipse cx="97" cy="79" rx="6" ry="4" fill="#59b859"/>
@@ -2186,7 +2187,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             editGamesDraft = Array.isArray(prof.games) ? [...prof.games] : [];
 
             let htmlInner = '<div class="modal">'
-                + (isMe ? '<button type="button" class="gamingcrib-btn crib-icon" id="gamingcribBtn" onclick="closeProfileModal();openGamingcrib()" title="Gamingcrib" aria-label="Gamingcrib"><svg class="gamingcrib-stencil" viewBox="0 0 48 44" fill="none" aria-hidden="true"><path d="M4 21 L24 4 L44 21" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M33 11.5 V6 H38 V15.5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 17 V39 Q10 40 11 40 H37 Q38 40 38 39 V17" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' : '')
+                + (isMe ? '<button type="button" class="gamingcrib-btn crib-icon" id="gamingcribBtn" onclick="closeProfileModal();openGamingcrib()" title="Gamingcrib" aria-label="Gamingcrib"><svg class="gamingcrib-stencil" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M4 21 L24 4 L44 21" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M33 11.5 V6 H38 V15.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 17 V39 Q10 40 11 40 H37 Q38 40 38 39 V17" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' : '')
                 + '<div class="member-head' + (isMe ? ' has-crib' : '') + '" style="margin-bottom:.75rem">'
                 + (av
                     ? '<img class="member-avatar" src="' + esc(av) + '" alt="' + esc(name) + '">'
