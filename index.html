@@ -222,19 +222,19 @@
             --card-shadow:inset 0 1px 0 rgba(255,255,255,.05), 0 2px 6px rgba(0,0,0,.35); --scheme:dark;
         }
         [data-theme="holiday-1989"] {
-            --bg:radial-gradient(1.5px 1.5px at 12% 18%,rgba(255,255,255,.55),transparent 60%),radial-gradient(1px 1px at 68% 9%,rgba(255,255,255,.5),transparent 60%),radial-gradient(1.5px 1.5px at 38% 62%,rgba(255,255,255,.35),transparent 60%),radial-gradient(1px 1px at 86% 44%,rgba(255,255,255,.45),transparent 60%),radial-gradient(1.5px 1.5px at 22% 84%,rgba(255,255,255,.3),transparent 60%),linear-gradient(180deg,#0b1628 0%,#12233d 100%) fixed;
-            --bg-deep:#0b1628; --bg-card:#11241c; --bg-elevated:#162e24; --input-bg:#0e1d17;
-            --accent:#ffd15c; --accent-soft:#ffe08f; --text:#f7f9fc; --text-muted:#c7d5e5;
-            --border:rgba(255,214,102,.32);
-            --header-bg:linear-gradient(180deg,#132a20 0%,#0d1c16 100%); --header-text:#f7f9fc; --header-border:3px solid #d9383a;
-            --nav-bg:#0d1c16; --nav-text:#f7f9fc;
-            --pill-bg:#11241c; --pill-text:#f7f9fc; --pill-border:rgba(255,214,102,.32); --pill-hover-bg:#ffd15c; --pill-hover-text:#0b1628;
-            --btn-bg:linear-gradient(180deg,#1c3a2d 0%,#162e24 100%); --btn-text:#f7f9fc; --btn-border:1px solid rgba(255,214,102,.32);
-            --primary-bg:linear-gradient(180deg,#e5484a 0%,#d9383a 100%); --primary-text:#ffffff; --primary-border:1px solid #9e2224;
-            --badge-bg:#ffd15c; --badge-text:#0b1628;
-            --link:#ffd15c; --heading-line:#d9383a;
+            --bg:radial-gradient(2.5px 2.5px at 8% 12%,rgba(255,255,255,0.9),transparent 70%),radial-gradient(1.5px 1.5px at 18% 40%,rgba(255,255,255,0.8),transparent 70%),radial-gradient(3px 3px at 27% 7%,rgba(255,255,255,0.85),transparent 70%),radial-gradient(2px 2px at 35% 70%,rgba(255,255,255,0.75),transparent 70%),radial-gradient(1.5px 1.5px at 44% 22%,rgba(255,255,255,0.8),transparent 70%),radial-gradient(2.5px 2.5px at 52% 88%,rgba(255,255,255,0.7),transparent 70%),radial-gradient(2px 2px at 61% 48%,rgba(255,255,255,0.8),transparent 70%),radial-gradient(3px 3px at 70% 15%,rgba(255,255,255,0.85),transparent 70%),radial-gradient(1.5px 1.5px at 78% 64%,rgba(255,255,255,0.75),transparent 70%),radial-gradient(2.5px 2.5px at 86% 33%,rgba(255,255,255,0.85),transparent 70%),radial-gradient(2px 2px at 93% 80%,rgba(255,255,255,0.75),transparent 70%),radial-gradient(1.5px 1.5px at 4% 58%,rgba(255,255,255,0.7),transparent 70%),radial-gradient(2px 2px at 15% 93%,rgba(255,255,255,0.7),transparent 70%),radial-gradient(2.5px 2.5px at 66% 96%,rgba(255,255,255,0.65),transparent 70%),radial-gradient(1.5px 1.5px at 97% 6%,rgba(255,255,255,0.8),transparent 70%),radial-gradient(ellipse at 50% 0%,#1a4a32 0%,transparent 60%),linear-gradient(180deg,#0b2318 0%,#123625 100%) fixed;
+            --bg-deep:#0b2318; --bg-card:#4b121b; --bg-elevated:#5a1620; --input-bg:#3b0d14;
+            --accent:#ffd25a; --accent-soft:#ffe08f; --text:#ffffff; --text-muted:#f3dcd2;
+            --border:rgba(255,210,90,.38);
+            --header-bg:linear-gradient(180deg,#5a1620 0%,#3b0d14 100%); --header-text:#ffffff; --header-border:3px solid #ffd25a;
+            --nav-bg:#3b0d14; --nav-text:#ffffff;
+            --pill-bg:#4b121b; --pill-text:#ffffff; --pill-border:rgba(255,210,90,.38); --pill-hover-bg:#ffd25a; --pill-hover-text:#3b0d14;
+            --btn-bg:linear-gradient(180deg,#6a1a26 0%,#5a1620 100%); --btn-text:#ffffff; --btn-border:1px solid rgba(255,210,90,.38);
+            --primary-bg:linear-gradient(180deg,#ffdc78 0%,#ffd25a 100%); --primary-text:#3b0d14; --primary-border:1px solid #c99a1f;
+            --badge-bg:#ffd25a; --badge-text:#3b0d14;
+            --link:#ffd25a; --heading-line:#ffd25a;
             --radius:10px; --radius-sm:6px; --radius-pill:999px;
-            --card-shadow:0 0 0 1px rgba(255,209,92,.06), 0 4px 14px rgba(0,0,0,.4), 0 0 18px rgba(255,209,92,.05); --scheme:dark;
+            --card-shadow:inset 0 3px 0 rgba(255,255,255,.85), inset 0 6px 8px -4px rgba(255,255,255,.35), 0 4px 14px rgba(0,0,0,.45); --scheme:dark;
         }
 
         *{box-sizing:border-box;margin:0;padding:0}
@@ -569,14 +569,16 @@
         [data-theme="cs-source"] .facebook-btn,[data-theme="cs-source"] .discord-btn{text-transform:none;letter-spacing:0}
         /* ===== Jólafrí 1989: snowy suburban night, evergreen panels, incandescent gold + holly red (IP-free) ===== */
         [data-theme="holiday-1989"] body{background:var(--bg)}
-        [data-theme="holiday-1989"] header{border-bottom:none;box-shadow:0 3px 0 0 transparent}
-        [data-theme="holiday-1989"] header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;pointer-events:none;background:repeating-linear-gradient(90deg,#ffd15c 0 18px,#d9383a 18px 36px,#2f9e5b 36px 54px,#8fd3ff 54px 72px);box-shadow:0 0 8px rgba(255,209,92,.55)}
-        [data-theme="holiday-1989"] .logo{font-weight:800;text-shadow:0 0 10px rgba(255,209,92,.35),0 1px 0 #000}
-        [data-theme="holiday-1989"] .card,[data-theme="holiday-1989"] .live-stage,[data-theme="holiday-1989"] .modal{border:1px solid rgba(255,214,102,.32);border-top:2px solid #d9383a}
-        [data-theme="holiday-1989"] section h2{font-weight:800;color:#f7f9fc;text-shadow:0 0 12px rgba(255,209,92,.3)}
-        [data-theme="holiday-1989"] .nav-pill{border-bottom:2px solid #ffd15c}
-        [data-theme="holiday-1989"] .badge{border:1px solid #ffd15c}
-        [data-theme="holiday-1989"] .btn-primary{box-shadow:0 0 10px rgba(217,56,58,.35)}
+        [data-theme="holiday-1989"] header{border-bottom:none;box-shadow:inset 0 3px 0 rgba(255,255,255,.9),0 3px 10px rgba(0,0,0,.35)}
+        [data-theme="holiday-1989"] header>.container{position:relative;z-index:2}
+        [data-theme="holiday-1989"] header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;z-index:0;pointer-events:none;background:repeating-linear-gradient(90deg,#ffd25a 0 18px,#ffffff 18px 36px,#2f9e5b 36px 54px,#8fd3ff 54px 72px);box-shadow:0 0 8px rgba(255,210,90,.55)}
+        [data-theme="holiday-1989"] .logo{font-weight:800;text-shadow:0 0 10px rgba(255,210,90,.35),0 1px 0 #000}
+        [data-theme="holiday-1989"] .card,[data-theme="holiday-1989"] .live-stage,[data-theme="holiday-1989"] .modal{border:1px solid rgba(255,210,90,.38);border-top:3px solid #ffffff}
+        [data-theme="holiday-1989"] .contact-bar,[data-theme="holiday-1989"] footer{background:linear-gradient(180deg,#5a1620,#3b0d14);color:#fdf7f2;border-top:3px solid #ffffff;box-shadow:0 -2px 8px rgba(255,255,255,.25)}
+        [data-theme="holiday-1989"] section h2{font-weight:800;color:#ffffff;text-shadow:0 0 10px rgba(255,255,255,.35),0 1px 0 #000}
+        [data-theme="holiday-1989"] .nav-pill{border-bottom:2px solid #ffd25a}
+        [data-theme="holiday-1989"] .badge{border:1px solid #fff4cc}
+        [data-theme="holiday-1989"] .btn-primary{box-shadow:0 0 10px rgba(255,210,90,.35)}
         @keyframes holidayTwinkle{0%,100%{opacity:1}50%{opacity:.72}}
         [data-theme="holiday-1989"] header::after{animation:holidayTwinkle 2.4s ease-in-out infinite}
         @media (prefers-reduced-motion: reduce){[data-theme="holiday-1989"] header::after{animation:none}}
