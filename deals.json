@@ -1,0 +1,129 @@
+{
+  "updated_at": "2026-12-19",
+  "stores_checked": [
+    "Kísildalur",
+    "ELKO",
+    "Computer.is",
+    "Tölvulistinn",
+    "Tölvutek"
+  ],
+  "deals": [
+    {
+      "name": "Samsung 990 PRO 4TB M.2 NVMe SSD",
+      "category": "Geymsla",
+      "price_isk": 99995,
+      "price_formatted": "99.995 kr",
+      "store": "ELKO",
+      "url": "https://elko.is/vorur/samsung-990-pro-m2-ssd-4-tb-381113/MZV9P4T0BW",
+      "is_lowest": true,
+      "compare_store": "Computer.is",
+      "compare_price_formatted": "129.900 kr",
+      "savings_formatted": "29.905 kr",
+      "note": "PCIe 4.0 · 7.450 MB/s · Á lager"
+    },
+    {
+      "name": "AMD Ryzen 7 7800X3D (Box)",
+      "category": "Örgjörvi",
+      "price_isk": 46900,
+      "price_formatted": "46.900 kr",
+      "store": "Computer.is",
+      "url": "https://www.computer.is/en/product/amd-ryzen-7-7800x3d-processor-42-ghz-96-mb-l3-box-cpu",
+      "is_lowest": true,
+      "compare_store": "Tölvutek",
+      "compare_price_formatted": "59.990 kr",
+      "savings_formatted": "13.090 kr",
+      "note": "AM5 · 8 kjarnar · 96MB 3D V-Cache · Á lager"
+    },
+    {
+      "name": "AMD Ryzen 7 9800X3D",
+      "category": "Örgjörvi",
+      "price_isk": 65500,
+      "price_formatted": "65.500 kr",
+      "store": "Kísildalur",
+      "url": "https://kd.is/category/9/products/3735",
+      "is_lowest": true,
+      "compare_store": "Tölvulistinn",
+      "compare_price_formatted": "67.995 kr",
+      "savings_formatted": "2.495 kr",
+      "note": "AM5 · 8 kjarnar · 48 stk á lager"
+    },
+    {
+      "name": "AMD Ryzen 5 9600X",
+      "category": "Örgjörvi",
+      "price_isk": 31500,
+      "price_formatted": "31.500 kr",
+      "store": "Kísildalur",
+      "url": "https://kd.is/category/9/products/3614",
+      "is_lowest": true,
+      "compare_store": "Tölvulistinn",
+      "compare_price_formatted": "32.995 kr",
+      "savings_formatted": "1.495 kr",
+      "note": "AM5 · 6 kjarnar · Zen 5 · 16 stk á lager"
+    },
+    {
+      "name": "Logitech G502 Hero",
+      "category": "Jaðartæki",
+      "price_isk": 8500,
+      "price_formatted": "8.500 kr",
+      "store": "Kísildalur",
+      "url": "https://kd.is/category/19/products/4607",
+      "is_lowest": true,
+      "compare_store": "Tölvulistinn",
+      "compare_price_formatted": "9.995 kr",
+      "savings_formatted": "1.495 kr",
+      "note": "HERO 25K skynjari · 20 stk á lager"
+    },
+    {
+      "name": "Kingston NV3 1TB M.2 NVMe SSD",
+      "category": "Geymsla",
+      "price_isk": 27500,
+      "price_formatted": "27.500 kr",
+      "store": "Kísildalur",
+      "url": "https://kd.is/category/11/products/4636",
+      "is_lowest": true,
+      "compare_store": "Computer.is",
+      "compare_price_formatted": "27.900 kr",
+      "savings_formatted": "400 kr",
+      "note": "PCIe 4.0 · 6.000 MB/s · 55 stk á lager"
+    },
+    {
+      "name": "Samsung 27\" Odyssey G5 QD-OLED",
+      "category": "Skjár",
+      "price_isk": 79900,
+      "price_formatted": "79.900 kr",
+      "store": "Computer.is",
+      "url": "https://www.computer.is/en/product/samsung-g50f-computer-monitor-686-cm-27-2560-x-1440-pixels-quad-hd-oled-black-ls27fg502suxen",
+      "is_lowest": true,
+      "compare_store": "ELKO",
+      "compare_price_formatted": "79.995 kr",
+      "savings_formatted": "95 kr",
+      "note": "27\" QHD · 180Hz QD-OLED · Á lager"
+    },
+    {
+      "name": "Palit GeForce RTX 5070 Infinity 3 12GB",
+      "category": "Skjákort",
+      "price_isk": 149500,
+      "price_formatted": "149.500 kr",
+      "store": "Kísildalur",
+      "url": "https://kd.is/category/12/products/3931",
+      "is_lowest": true,
+      "compare_store": null,
+      "compare_price_formatted": null,
+      "savings_formatted": null,
+      "note": "12GB GDDR7 · Lægsta RTX 5070 á lager (vs. 169.900 kr Gigabyte)"
+    },
+    {
+      "name": "PlayStation 5 Slim Digital",
+      "category": "Leikjatölva",
+      "price_isk": 94995,
+      "price_formatted": "94.995 kr",
+      "store": "ELKO",
+      "url": "https://elko.is/vorur/playstation-5-slim-leikjatolva-stafraen-utgafa-413386/PS5DIGITALESL",
+      "is_lowest": true,
+      "compare_store": "Tölvulistinn",
+      "compare_price_formatted": "94.995 kr",
+      "savings_formatted": null,
+      "note": "Á lager hjá ELKO · Sama verð hjá Tölvulistanum (uppselt)"
+    }
+  ]
+}
