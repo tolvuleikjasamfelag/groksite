@@ -782,7 +782,7 @@
         .member-avatar-fallback{width:52px;height:52px;border-radius:50%;flex-shrink:0;border:2px solid var(--border);background:var(--bg-elevated);color:var(--text);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.15rem}
         .member-meta{min-width:0;flex:1}
         .member-meta h3{margin:0;font-size:1.05rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.bn-pill{display:inline-block;margin-left:.4rem;padding:.08rem .5rem;border-radius:999px;font-size:.7rem;font-weight:600;vertical-align:middle;border:1px solid var(--border,rgba(127,127,127,.35));color:var(--text-muted)}.bn-ready{color:#3ba55d;border-color:rgba(59,165,93,.5)}.hub-input:disabled{opacity:.6;cursor:not-allowed}
+.bn-pill{display:inline-block;margin-left:.4rem;padding:.08rem .5rem;border-radius:999px;font-size:.7rem;font-weight:600;vertical-align:middle;border:1px solid var(--border,rgba(127,127,127,.35));color:var(--text-muted)}.bn-ready{color:#3ba55d;border-color:rgba(59,165,93,.5)}.bn-grace{color:#e0a030;border-color:rgba(224,160,48,.55)}.forum-grace-bar{margin:.2rem 0 .8rem;padding:.55rem .8rem;border:1px solid rgba(224,160,48,.55);border-left:4px solid #e0a030;border-radius:var(--radius-sm);background:var(--bg-elevated);color:var(--text);font-size:.86rem}.forum-grace-bar[hidden]{display:none}.forum-vote-btn:disabled,.forum-reply-form :disabled{opacity:.5;cursor:not-allowed}.hub-input:disabled{opacity:.6;cursor:not-allowed}
         .member-handle{font-size:.78rem;color:var(--text-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
         .member-stats{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem}
         .elo-pill{display:inline-flex;align-items:center;gap:.25rem;background:var(--badge-bg);color:var(--badge-text);font-size:.78rem;font-weight:700;padding:.18rem .55rem;border-radius:var(--radius-sm)}
@@ -1084,6 +1084,7 @@ body:not(.is-member) #viewHub{display:none!important}
             </div>
         </div>
         <p class="section-sub">Umræður, hópaleit og ráð fyrir meðlimi — aðeins Birtinganafn birtist á spjallborðinu.</p>
+        <div id="forumGraceBar" class="forum-grace-bar" role="status" hidden></div>
         <div id="forumComposer" class="card forum-composer" hidden>
             <h3 style="margin:0 0 .5rem">Nýr þráður</h3>
             <div class="forum-composer-grid">
@@ -1166,7 +1167,22 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             try { return d.toLocaleString('is-IS', { timeZone: 'Atlantic/Reykjavik', weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }); }
             catch (e) { return d.toISOString().slice(0, 16).replace('T', ' '); }
         }
+        const NAME_GRACE_MS = 10 * 60 * 1000;
+        function getNameGraceRemainingMs(p){
+            const t = p && p.display_name_changed_at ? Date.parse(p.display_name_changed_at) : NaN;
+            if (!isFinite(t)) return 0;
+            const left = t + NAME_GRACE_MS - Date.now();
+            return left > 0 && left <= NAME_GRACE_MS ? left : 0;
+        }
+        function graceMinutesLeft(p){ return Math.max(1, Math.ceil(getNameGraceRemainingMs(p) / 60000)); }
+        function forumErrMsg(err){
+            const msg = String(err && err.message || err);
+            const m = msg.match(/FORUM_NAME_GRACE_LOCK:(\S+)/);
+            if (m) return 'Spjallborðið er læst í 10 mín eftir breytingu á Birtinganafni — opnast aftur ' + bnFmt(new Date(m[1])) + '.';
+            return 'Villa: ' + msg;
+        }
         function bnPill(p){
+            if (getNameGraceRemainingMs(p) > 0) return '<span class="bn-pill bn-grace">Lagfæringargluggi · ' + graceMinutesLeft(p) + ' mín eftir (spjallborð læst)</span>';
             const c = bnCharge(p);
             return c.ready
                 ? '<span class="bn-pill bn-ready">1/1 breyting í boði</span>'
@@ -1459,7 +1475,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
 
             if (isMe) {
                 htmlInner += '<label style="display:block;font-size:.82rem;color:var(--text-muted);margin-top:.3rem">Birtingarnafn ' + bnPill(prof) + '</label>'
-                    + '<input type="text" id="editDisplayName" class="hub-input" maxlength="40" value="' + esc(prof.display_name || '') + '" placeholder="Birtingarnafn"' + (bnCharge(prof).ready ? '' : ' disabled') + '>'
+                    + '<input type="text" id="editDisplayName" class="hub-input" maxlength="40" value="' + esc(prof.display_name || '') + '" placeholder="Birtingarnafn"' + ((bnCharge(prof).ready || getNameGraceRemainingMs(prof) > 0) ? '' : ' disabled') + '>'
                     + '<label style="display:block;font-size:.82rem;color:var(--text-muted);margin-top:.45rem">Um mig (bio)</label>'
                     + '<textarea id="editBio" class="hub-input" maxlength="240" placeholder="Stutt kynning...">' + esc(prof.bio || '') + '</textarea>'
                     + '<label style="display:block;font-size:.82rem;color:var(--text-muted);margin-top:.45rem">Leikir sem ég spila</label>'
@@ -1549,10 +1565,12 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                 if (error) throw error;
                 if (dnChanged) {
                     const now = new Date().toISOString();
-                    [meP, currentProfile].forEach(o => { if (o) { o.display_name = display_name; o.display_name_changed_at = now; } });
+                    [meP, currentProfile].forEach(o => { if (o) { o.display_name = display_name; if (!(getNameGraceRemainingMs(o) > 0)) o.display_name_changed_at = now; } });
                     if (dnEl) dnEl.disabled = true;
                     const pl = document.querySelector('#profileModal .bn-pill');
                     if (pl) pl.outerHTML = bnPill(meP);
+                    if (dnEl) dnEl.disabled = !(getNameGraceRemainingMs(meP) > 0);
+                    renderForums();
                 }
                 await loadProfiles();
                 if (st) st.textContent = 'Prófíll vistaður!';
@@ -1829,6 +1847,16 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             const sortEl = document.getElementById('forumSortControls');
             const listEl = document.getElementById('forumList');
             if (!listEl) return;
+            const graceMs = getNameGraceRemainingMs(currentProfile);
+            const lockAttr = graceMs > 0 ? ' disabled' : '';
+            const gBar = document.getElementById('forumGraceBar');
+            if (gBar) {
+                gBar.hidden = !(graceMs > 0);
+                if (graceMs > 0) gBar.textContent = 'Þú breyttir nýlega um Birtinganafn — spjallborðið opnast aftur eftir ' + graceMinutesLeft(currentProfile) + ' mín (þú getur lagað stafsetningu á nafninu á meðan).';
+            }
+            const newBtn = document.getElementById('forumNewBtn');
+            if (newBtn) newBtn.disabled = graceMs > 0;
+            if (graceMs > 0) { const cb = document.getElementById('forumComposer'); if (cb) cb.hidden = true; }
             if (catsEl) {
                 catsEl.innerHTML = FORUM_CATEGORIES.map(c =>
                     '<button type="button" role="tab" aria-selected="' + (forumActiveCategory === c ? 'true' : 'false') + '" class="forum-pill' + (forumActiveCategory === c ? ' active' : '') + '" data-forum-cat="' + esc(c) + '">' + esc(c) + '</button>'
@@ -1883,17 +1911,17 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                         + '<p class="forum-body-full">' + esc(t.body) + '</p>'
                         + '<div class="forum-replies">' + repliesHtml + '</div>'
                         + '<div class="forum-reply-form">'
-                        + '<textarea class="hub-input" id="forumReplyInput-' + esc(t.id) + '" maxlength="2000" placeholder="Skrifaðu svar..."></textarea>'
+                        + '<textarea class="hub-input" id="forumReplyInput-' + esc(t.id) + '" maxlength="2000" placeholder="Skrifaðu svar..."' + lockAttr + '></textarea>'
                         + '<div style="display:flex;align-items:center;gap:.5rem;flex-wrap:wrap">'
-                        + '<button type="button" class="btn btn-primary" data-forum-send-reply="' + esc(t.id) + '">Senda svar</button>'
+                        + '<button type="button" class="btn btn-primary" data-forum-send-reply="' + esc(t.id) + '"' + lockAttr + '>Senda svar</button>'
                         + '<span class="status-msg" id="forumReplyStatus-' + esc(t.id) + '" style="margin:0"></span>'
                         + '</div></div></div>';
                 }
                 return '<article class="card forum-thread" data-thread-id="' + esc(t.id) + '">'
                     + '<div class="forum-votes" aria-label="Atkvæði">'
-                    + '<button type="button" class="forum-vote-btn up' + (myVote === 1 ? ' active' : '') + '" aria-label="Kjósa upp" data-forum-vote="' + esc(t.id) + '" data-vote-val="1">▲</button>'
+                    + '<button type="button" class="forum-vote-btn up' + (myVote === 1 ? ' active' : '') + '" aria-label="Kjósa upp" data-forum-vote="' + esc(t.id) + '" data-vote-val="1"' + lockAttr + '>▲</button>'
                     + '<span class="forum-score">' + esc(score) + '</span>'
-                    + '<button type="button" class="forum-vote-btn down' + (myVote === -1 ? ' active' : '') + '" aria-label="Kjósa niður" data-forum-vote="' + esc(t.id) + '" data-vote-val="-1">▼</button>'
+                    + '<button type="button" class="forum-vote-btn down' + (myVote === -1 ? ' active' : '') + '" aria-label="Kjósa niður" data-forum-vote="' + esc(t.id) + '" data-vote-val="-1"' + lockAttr + '>▼</button>'
                     + '</div>'
                     + '<div class="forum-main">'
                     + '<div class="forum-meta">'
@@ -1946,7 +1974,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                     await loadForums();
                 }
             } catch (err) {
-                if (st) st.textContent = 'Villa: ' + (err.message || err);
+                if (st) st.textContent = forumErrMsg(err);
             } finally {
                 if (btn) btn.disabled = false;
             }
@@ -1970,6 +1998,8 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                 }
             } catch (err) {
                 console.error('voteForumThread error:', err);
+                const gb = document.getElementById('forumGraceBar');
+                if (gb && /FORUM_NAME_GRACE_LOCK/.test(String(err && err.message || err))) { gb.hidden = false; gb.textContent = forumErrMsg(err); }
                 await loadForums();
             }
         }
@@ -1996,7 +2026,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                     await loadForums();
                 }
             } catch (err) {
-                if (st) st.textContent = 'Villa: ' + (err.message || err);
+                if (st) st.textContent = forumErrMsg(err);
             }
         }
         async function togglePinForumThread(threadId){
@@ -2058,6 +2088,21 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             if (delReplyBtn) { deleteForumReply(delReplyBtn.getAttribute('data-forum-del-reply')); return; }
         });
 
+        let forumGraceWasActive = false;
+        setInterval(() => {
+            const active = getNameGraceRemainingMs(currentProfile) > 0;
+            if (active || forumGraceWasActive) {
+                renderForums();
+                const pl = document.querySelector('#profileModal .bn-pill');
+                const me = currentProfile;
+                if (pl && me) {
+                    pl.outerHTML = bnPill(me);
+                    const dn = document.getElementById('editDisplayName');
+                    if (dn) dn.disabled = !(bnCharge(me).ready || active);
+                }
+            }
+            forumGraceWasActive = active;
+        }, 30000);
         async function initSupabase(){
             if (!window.supabase || !window.supabase.createClient) {
                 console.error('Supabase SDK failed to load');
