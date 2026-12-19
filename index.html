@@ -736,6 +736,7 @@
         .member-avatar-fallback{width:52px;height:52px;border-radius:50%;flex-shrink:0;border:2px solid var(--border);background:var(--bg-elevated);color:var(--text);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.15rem}
         .member-meta{min-width:0;flex:1}
         .member-meta h3{margin:0;font-size:1.05rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bn-pill{display:inline-block;margin-left:.4rem;padding:.08rem .5rem;border-radius:999px;font-size:.7rem;font-weight:600;vertical-align:middle;border:1px solid var(--border,rgba(127,127,127,.35));color:var(--text-muted)}.bn-ready{color:#3ba55d;border-color:rgba(59,165,93,.5)}.hub-input:disabled{opacity:.6;cursor:not-allowed}
         .member-handle{font-size:.78rem;color:var(--text-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
         .member-stats{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem}
         .elo-pill{display:inline-flex;align-items:center;gap:.25rem;background:var(--badge-bg);color:var(--badge-text);font-size:.78rem;font-weight:700;padding:.18rem .55rem;border-radius:var(--radius-sm)}
@@ -1070,6 +1071,26 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                 return (p.protocol === 'https:' || p.protocol === 'http:') ? p.href : '';
             } catch (e) { return ''; }
         }
+        function handleOf(p){
+            const h = String((p && p.username) || '').trim().replace(/^@+/, '');
+            return '@' + (h || 'meðlimur');
+        }
+        const BN_WEEK = 7 * 24 * 60 * 60 * 1000;
+        function bnCharge(p){
+            const t = p && p.display_name_changed_at ? Date.parse(p.display_name_changed_at) : NaN;
+            if (!isFinite(t) || Date.now() - t >= BN_WEEK) return { ready: true };
+            return { ready: false, next: new Date(t + BN_WEEK) };
+        }
+        function bnFmt(d){
+            try { return d.toLocaleString('is-IS', { timeZone: 'Atlantic/Reykjavik', weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }); }
+            catch (e) { return d.toISOString().slice(0, 16).replace('T', ' '); }
+        }
+        function bnPill(p){
+            const c = bnCharge(p);
+            return c.ready
+                ? '<span class="bn-pill bn-ready">1/1 breyting í boði</span>'
+                : '<span class="bn-pill bn-wait" title="Endurhleðst einu sinni í viku">0/1 · endurhleðst vikulega · næst í boði ' + esc(bnFmt(c.next)) + '</span>';
+        }
         function displayNameOf(p){
             if (!p) return 'Meðlimur';
             return p.display_name || p.username || 'Meðlimur';
@@ -1214,7 +1235,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             if (!sb) return;
             const { data, error } = await sb
                 .from('profiles')
-                .select('id,discord_id,username,display_name,avatar_url,bio,games,elo,wins,losses,site_role,discord_roles,created_at')
+                .select('id,discord_id,username,display_name,display_name_changed_at,avatar_url,bio,games,elo,wins,losses,site_role,discord_roles,created_at')
                 .order('elo', { ascending: false })
                 .order('wins', { ascending: false })
                 .order('created_at', { ascending: true });
@@ -1278,11 +1299,10 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                 return '<div class="card member-card" data-profile-id="' + esc(m.id) + '" role="button" tabindex="0">'
                     + '<div class="member-head">'
                     + (av
-                        ? '<img class="member-avatar" src="' + esc(av) + '" alt="' + esc(name) + '" loading="lazy" decoding="async">'
+                        ? '<img class="member-avatar" src="' + esc(av) + '" alt="' + esc(handleOf(m)) + '" loading="lazy" decoding="async">'
                         : '<div class="member-avatar-fallback">' + esc(initialOf(m)) + '</div>')
                     + '<div class="member-meta">'
-                    + '<h3>#' + (idx + 1) + ' ' + esc(name) + (isMe ? ' (Þú)' : '') + '</h3>'
-                    + (m.username && m.username !== name ? '<div class="member-handle">@' + esc(m.username) + '</div>' : '')
+                    + '<h3>#' + (idx + 1) + ' ' + esc(handleOf(m)) + (isMe ? ' (Þú)' : '') + '</h3>'
                     + '</div></div>'
                     + '<div class="member-stats">'
                     + '<span class="elo-pill">' + esc(m.elo ?? 1000) + ' ELO</span>'
@@ -1356,8 +1376,8 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                 + '</div>';
 
             if (isMe) {
-                htmlInner += '<label style="display:block;font-size:.82rem;color:var(--text-muted);margin-top:.3rem">Birtingarnafn</label>'
-                    + '<input type="text" id="editDisplayName" class="hub-input" maxlength="40" value="' + esc(prof.display_name || '') + '" placeholder="Birtingarnafn">'
+                htmlInner += '<label style="display:block;font-size:.82rem;color:var(--text-muted);margin-top:.3rem">Birtingarnafn ' + bnPill(prof) + '</label>'
+                    + '<input type="text" id="editDisplayName" class="hub-input" maxlength="40" value="' + esc(prof.display_name || '') + '" placeholder="Birtingarnafn"' + (bnCharge(prof).ready ? '' : ' disabled') + '>'
                     + '<label style="display:block;font-size:.82rem;color:var(--text-muted);margin-top:.45rem">Um mig (bio)</label>'
                     + '<textarea id="editBio" class="hub-input" maxlength="240" placeholder="Stutt kynning...">' + esc(prof.bio || '') + '</textarea>'
                     + '<label style="display:block;font-size:.82rem;color:var(--text-muted);margin-top:.45rem">Leikir sem ég spila</label>'
@@ -1427,7 +1447,11 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             if (!sb || !currentUser) return;
             const btn = document.getElementById('saveProfileBtn');
             const st = document.getElementById('profileSaveStatus');
-            const display_name = (document.getElementById('editDisplayName')?.value || '').trim();
+            const dnEl = document.getElementById('editDisplayName');
+            const display_name = (dnEl?.value || '').trim();
+            const meP = profilesCache.find(x => x.id === currentUser.id) || currentProfile || {};
+            const dnChanged = !!dnEl && !dnEl.disabled && display_name !== String(meP.display_name || '').trim();
+            if (dnChanged && !display_name) { if (st) st.textContent = 'Birtingarnafn má ekki vera tómt.'; return; }
             const bio = (document.getElementById('editBio')?.value || '').trim();
             const pendingGame = (document.getElementById('newGameInput')?.value || '').trim();
             if (pendingGame && !editGamesDraft.some(g => g.toLowerCase() === pendingGame.toLowerCase())) {
@@ -1438,14 +1462,24 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             try {
                 const { error } = await sb
                     .from('profiles')
-                    .update({ display_name: display_name || null, bio: bio || null, games: editGamesDraft })
+                    .update(Object.assign({ bio: bio || null, games: editGamesDraft }, dnChanged ? { display_name } : {}))
                     .eq('id', currentUser.id);
                 if (error) throw error;
+                if (dnChanged) {
+                    const now = new Date().toISOString();
+                    [meP, currentProfile].forEach(o => { if (o) { o.display_name = display_name; o.display_name_changed_at = now; } });
+                    if (dnEl) dnEl.disabled = true;
+                    const pl = document.querySelector('#profileModal .bn-pill');
+                    if (pl) pl.outerHTML = bnPill(meP);
+                }
                 await loadProfiles();
                 if (st) st.textContent = 'Prófíll vistaður!';
                 setTimeout(() => { if (st && st.textContent === 'Prófíll vistaður!') closeProfileModal(); }, 650);
             } catch (err) {
-                if (st) st.textContent = 'Villa við vistun: ' + (err.message || err);
+                const msg = String(err && err.message || err);
+                const cm = msg.match(/BIRTINGANAFN_COOLDOWN:(\S+)/);
+                if (st) st.textContent = cm ? 'Þú hefur þegar breytt Birtingarnafni þessa vikuna. Næsta breyting í boði ' + bnFmt(new Date(cm[1])) + '.'
+                    : /BIRTINGANAFN_EMPTY/.test(msg) ? 'Birtingarnafn má ekki vera tómt.' : 'Villa við vistun: ' + msg;
             } finally {
                 if (btn) btn.disabled = false;
             }
