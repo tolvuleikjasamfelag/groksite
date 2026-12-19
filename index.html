@@ -273,13 +273,39 @@
         input[type=text],input[type=date],textarea{background:var(--input-bg) !important;color:var(--text) !important;border:1px solid var(--border) !important;border-radius:var(--radius-sm) !important;font-family:inherit}
         input::placeholder{color:var(--text-muted);opacity:1}
         .split-layout{display:grid;grid-template-columns:2fr 1fr;gap:2rem;transition:all 0.2s ease;border-radius:var(--radius);padding:1rem}
-        .streamer-banner{overflow:hidden;white-space:nowrap}
-        .streamer-track{display:flex;gap:1.25rem;width:max-content;animation:scrollLeft 45s linear infinite}
-        @keyframes scrollLeft{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
-        .streamer-card{display:inline-flex;flex-direction:column;align-items:center;background:var(--bg-card);color:var(--text);border:1px solid var(--border);border-radius:var(--radius);padding:.75rem 1rem;min-width:140px;box-shadow:var(--card-shadow)}
-        .streamer-card span:last-child{color:var(--text-muted);font-size:.85rem}
-        .live-dot{width:10px;height:10px;background:#ef4444;border-radius:50%;display:inline-block;margin-bottom:.3rem;box-shadow:0 0 6px #ef4444}
-        .live-dot.offline{background:#555;box-shadow:none}
+        .live-hub{display:grid;grid-template-columns:minmax(0,2fr) minmax(260px,1fr);gap:1.25rem;align-items:start}
+        .live-stage{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--card-shadow);min-width:0}
+        .live-video-wrap{position:relative;width:100%;aspect-ratio:16/9;background:#000}
+        .live-video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+        .live-info{padding:1rem 1.15rem;display:flex;flex-direction:column;gap:.55rem}
+        .live-info-top{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap}
+        .live-info-left{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap;min-width:0}
+        .live-badge{display:inline-flex;align-items:center;gap:.38rem;background:rgba(239,68,68,.16);color:#f87171;border:1px solid rgba(239,68,68,.45);font-size:.72rem;font-weight:800;letter-spacing:.05em;padding:.2rem .55rem;border-radius:var(--radius-sm);text-transform:uppercase;white-space:nowrap}
+        .live-pulse-dot{width:8px;height:8px;border-radius:50%;background:#ef4444;box-shadow:0 0 8px #ef4444;display:inline-block;flex-shrink:0;animation:livePulse 1.6s ease-in-out infinite}
+        @keyframes livePulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.85)}}
+        .live-streamer-name{font-size:1.08rem;font-weight:800;color:var(--text);word-break:break-word}
+        .live-title{font-size:.92rem;color:var(--text);line-height:1.4;word-break:break-word;margin:0}
+        .live-meta-row{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;font-size:.82rem;color:var(--text-muted)}
+        .live-tag{display:inline-flex;align-items:center;background:var(--bg-elevated);color:var(--text);border:1px solid var(--border);padding:.16rem .5rem;border-radius:var(--radius-sm);font-size:.76rem;font-weight:600}
+        .live-open-btn{display:inline-flex;align-items:center;gap:.35rem;font-size:.82rem;font-weight:700;padding:.42rem .8rem;border-radius:var(--radius-sm);background:var(--bg-elevated);color:var(--accent-soft);border:1px solid var(--border);text-decoration:none;white-space:nowrap}
+        .live-open-btn:hover{border-color:var(--accent-soft)}
+        .live-sidebar{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:.85rem;box-shadow:var(--card-shadow);display:flex;flex-direction:column;gap:.55rem;min-width:0}
+        .live-sidebar-head{display:flex;align-items:center;justify-content:space-between;font-size:.82rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.04em;padding:0 .25rem .35rem;border-bottom:1px solid var(--border)}
+        .live-channels{display:flex;flex-direction:column;gap:.45rem;max-height:440px;overflow-y:auto}
+        .live-ch-btn{width:100%;text-align:left;display:flex;align-items:center;justify-content:space-between;gap:.65rem;padding:.65rem .75rem;border-radius:var(--radius-sm);background:var(--bg-elevated);color:var(--text);border:1px solid var(--border);cursor:pointer;font-family:inherit;transition:border-color .15s ease,background .15s ease}
+        .live-ch-btn:hover{border-color:var(--accent-soft)}
+        .live-ch-btn.is-active{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 16%,var(--bg-elevated))}
+        .live-ch-main{display:flex;align-items:center;gap:.55rem;min-width:0;flex:1}
+        .live-ch-text{display:flex;flex-direction:column;gap:.12rem;min-width:0}
+        .live-ch-name{font-weight:700;font-size:.92rem;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+        .live-ch-sub{font-size:.76rem;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+        .live-ch-right{display:flex;flex-direction:column;align-items:flex-end;gap:.15rem;flex-shrink:0}
+        .live-plat{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:.12rem .4rem;border-radius:var(--radius-sm);background:var(--badge-bg);color:var(--badge-text)}
+        .live-viewers{font-size:.74rem;color:var(--text-muted);white-space:nowrap}
+        .live-empty{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem 1.25rem;text-align:center;color:var(--text-muted);box-shadow:var(--card-shadow);font-size:.94rem;line-height:1.5}
+        .live-opt-note{margin-top:.85rem;font-size:.82rem;color:var(--text-muted);text-align:center}
+        .live-opt-note a{color:var(--accent-soft);text-decoration:underline}
+        @media (max-width:820px){.live-hub{grid-template-columns:1fr}.live-channels{max-height:280px}}
         .modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:200;align-items:center;justify-content:center}
         .modal-overlay.active{display:flex}
         .modal{background:var(--bg-card);color:var(--text);border:1px solid var(--border);border-radius:var(--radius);padding:1.75rem;max-width:420px;width:90%;box-shadow:var(--card-shadow)}
@@ -287,14 +313,13 @@
 
         .card:hover { filter: brightness(1.08); transform: translateY(-2px); transition: all 0.2s ease; }
         .split-layout:hover { filter: brightness(1.05); background: color-mix(in srgb, var(--bg-card) 40%, transparent); }
-        .streamer-card:hover { filter: brightness(1.1); transform: translateY(-2px); transition: all 0.2s ease; }
         a:hover { filter: brightness(1.15); }
         .btn:hover { filter: brightness(1.1); }
 
         /* ===== Per-theme skin details ===== */
         /* Puffin Viking Iceland */
         [data-theme="puffin-viking"] .logo{letter-spacing:.02em;text-shadow:0 1px 0 #000,0 2px 6px rgba(0,0,0,.5);font-weight:800}
-        [data-theme="puffin-viking"] .card,[data-theme="puffin-viking"] .streamer-card,[data-theme="puffin-viking"] .modal{border-top:2px solid #d4a24c}
+        [data-theme="puffin-viking"] .card,[data-theme="puffin-viking"] .live-stage,[data-theme="puffin-viking"] .modal{border-top:2px solid #d4a24c}
         [data-theme="puffin-viking"] section h2{font-weight:800;letter-spacing:.01em;text-shadow:0 1px 0 rgba(0,0,0,.6)}
         [data-theme="puffin-viking"] .nav-pill{border-bottom:2px solid #d4a24c}
         [data-theme="puffin-viking"] .badge{border:1px solid #d4a24c}
@@ -307,7 +332,7 @@
         [data-theme="retro-98"] .logo{font-weight:700;font-size:1.2rem}
         [data-theme="retro-98"] .logo img{height:44px;border-radius:0}
         [data-theme="retro-98"] .section-nav{background:#c0c0c0;box-shadow:var(--bevel-out);border-bottom:none;top:62px}
-        [data-theme="retro-98"] .card,[data-theme="retro-98"] .streamer-card,[data-theme="retro-98"] .modal{border:none;box-shadow:var(--bevel-out),1px 1px 0 #000}
+        [data-theme="retro-98"] .card,[data-theme="retro-98"] .live-stage,[data-theme="retro-98"] .modal{border:none;box-shadow:var(--bevel-out),1px 1px 0 #000}
         [data-theme="retro-98"] .btn:not(.facebook-btn):not(.discord-btn),[data-theme="retro-98"] .theme-select,[data-theme="retro-98"] .nav-pill{border:none;box-shadow:var(--bevel-out);background:#c0c0c0;color:#111}
         [data-theme="retro-98"] .facebook-btn,[data-theme="retro-98"] .discord-btn{border:none;border-radius:0;box-shadow:var(--bevel-out);color:#fff}
         [data-theme="retro-98"] .nav-pill:hover{background:#000080;color:#fff;box-shadow:var(--bevel-out)}
@@ -327,7 +352,7 @@
         [data-theme="bliss-xp"] header .btn-primary{box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 1px 2px rgba(0,0,0,.3);border-radius:4px}
         [data-theme="bliss-xp"] .section-nav{border-bottom:1px solid #1d4ed8;box-shadow:0 2px 4px rgba(0,0,0,.15)}
         [data-theme="bliss-xp"] .card,[data-theme="bliss-xp"] .modal{border:1px solid #b9b39a;border-top:4px solid #245edb}
-        [data-theme="bliss-xp"] .streamer-card{border-top:3px solid #245edb}
+        [data-theme="bliss-xp"] .live-stage{border-top:3px solid #245edb}
         [data-theme="bliss-xp"] .btn-primary{box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 2px 4px rgba(0,0,0,.2);border-radius:4px}
         [data-theme="bliss-xp"] section h2{color:#1d4ed8;font-weight:700}
         [data-theme="bliss-xp"] .badge{border-radius:3px}
@@ -342,7 +367,7 @@
         [data-theme="retro-8bit"] header .theme-select,[data-theme="retro-8bit"] header .btn{box-shadow:3px 3px 0 #000}
         [data-theme="retro-8bit"] .section-nav{border-bottom:3px solid #1a1a1a}
         [data-theme="retro-8bit"] .nav-pill{border:2px solid #1a1a1a;box-shadow:3px 3px 0 #1a1a1a;font-weight:700}
-        [data-theme="retro-8bit"] .card,[data-theme="retro-8bit"] .streamer-card,[data-theme="retro-8bit"] .modal{border:2px solid #1a1a1a;box-shadow:3px 3px 0 #1a1a1a}
+        [data-theme="retro-8bit"] .card,[data-theme="retro-8bit"] .live-stage,[data-theme="retro-8bit"] .modal{border:2px solid #1a1a1a;box-shadow:3px 3px 0 #1a1a1a}
         [data-theme="retro-8bit"] .btn{box-shadow:3px 3px 0 #1a1a1a;font-weight:700}
         [data-theme="retro-8bit"] .btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #1a1a1a}
         [data-theme="retro-8bit"] input[type=text],input[type=date]{}
@@ -362,10 +387,10 @@
         [data-theme="retro-64"] .nav-pill:nth-child(4n+3){border-color:#f5c400}
         [data-theme="retro-64"] .nav-pill:nth-child(4n+4){border-color:#e52521}
         [data-theme="retro-64"] .nav-pill:hover{border-color:#f5c400;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 3px 0 #8a6e00}
-        [data-theme="retro-64"] .card,[data-theme="retro-64"] .streamer-card,[data-theme="retro-64"] .modal{border:1px solid #3b4050;border-top:1px solid #4d5468}
+        [data-theme="retro-64"] .card,[data-theme="retro-64"] .live-stage,[data-theme="retro-64"] .modal{border:1px solid #3b4050;border-top:1px solid #4d5468}
         [data-theme="retro-64"] .card{position:relative;overflow:hidden}
         [data-theme="retro-64"] .card::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--quad64)}
-        [data-theme="retro-64"] .streamer-card{border-bottom:3px solid #1a73e8}
+        [data-theme="retro-64"] .live-stage{border-bottom:3px solid #1a73e8}
         [data-theme="retro-64"] .modal{border-top:4px solid transparent;border-image:none;box-shadow:inset 0 4px 0 0 #1a73e8,0 6px 0 #0d0f14,0 20px 40px rgba(0,0,0,.5)}
         [data-theme="retro-64"] .btn{font-weight:700;border-radius:10px;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 3px 0 #0d0f14}
         [data-theme="retro-64"] .btn-primary{box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 4px 0 #8a6e00}
@@ -389,12 +414,12 @@
         [data-theme="retro-ps1"] .nav-pill{font-weight:600;border:2px solid var(--pill-border);box-shadow:var(--disc-btn);text-shadow:var(--disc-shadow)}
         [data-theme="retro-ps1"] .nav-pill:hover,[data-theme="retro-ps1"] .nav-pill:focus-visible{border-color:#6ef2e6;color:#ffd65a;box-shadow:inset 1px 1px 0 rgba(240,247,255,.55),inset -2px -2px 0 rgba(10,16,32,.5),0 0 0 1px #6ef2e6,3px 3px 0 rgba(11,16,30,.6)}
         [data-theme="retro-ps1"] .nav-pill:active{box-shadow:inset 2px 2px 0 rgba(10,16,32,.55),inset -1px -1px 0 rgba(235,244,255,.25)}
-        [data-theme="retro-ps1"] .card,[data-theme="retro-ps1"] .streamer-card,[data-theme="retro-ps1"] .modal,[data-theme="retro-ps1"] .split-layout{background:var(--disc-panel);border:2px solid #9eb2d9;border-radius:3px;box-shadow:var(--disc-bevel)}
+        [data-theme="retro-ps1"] .card,[data-theme="retro-ps1"] .live-stage,[data-theme="retro-ps1"] .modal,[data-theme="retro-ps1"] .split-layout{background:var(--disc-panel);border:2px solid #9eb2d9;border-radius:3px;box-shadow:var(--disc-bevel)}
         [data-theme="retro-ps1"] .split-layout:hover{background:var(--disc-panel);filter:none}
         [data-theme="retro-ps1"] .card{position:relative;overflow:hidden}
         [data-theme="retro-ps1"] .card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--disc-stripe);opacity:.95}
-        [data-theme="retro-ps1"] .streamer-card{border-top:3px solid #9eb2ff}
-        [data-theme="retro-ps1"] .streamer-card span:last-child{color:#d5e2ff}
+        [data-theme="retro-ps1"] .live-stage{border-top:3px solid #9eb2ff}
+        [data-theme="retro-ps1"] .live-stage span:last-child{color:#d5e2ff}
         [data-theme="retro-ps1"] .modal{border-top:4px solid #6ef2e6}
         [data-theme="retro-ps1"] h2,[data-theme="retro-ps1"] h3,[data-theme="retro-ps1"] .modal h3{font-family:var(--heading-font);text-shadow:var(--disc-shadow)}
         [data-theme="retro-ps1"] .hero h1{font-family:'Saira',system-ui,sans-serif;color:#f7faff;text-shadow:2px 2px 0 rgba(10,16,32,.85)}
@@ -444,7 +469,7 @@
         [data-theme="linux-term"] .logo::after{content:"_";color:#39ff14;animation:termBlink 1.1s steps(1) infinite}
         @keyframes termBlink{50%{opacity:0}}
         [data-theme="linux-term"] section h2{color:#39ff14;font-size:1.5rem;border-bottom:1px dashed #1f4029}
-        [data-theme="linux-term"] .card,[data-theme="linux-term"] .streamer-card,[data-theme="linux-term"] .modal{border:1px solid #1f4029}
+        [data-theme="linux-term"] .card,[data-theme="linux-term"] .live-stage,[data-theme="linux-term"] .modal{border:1px solid #1f4029}
         [data-theme="linux-term"] .btn-primary{text-shadow:0 0 6px rgba(57,255,20,.5)}
         [data-theme="linux-term"] .nav-pill::before{content:"> ";color:#ffb000}
         [data-theme="linux-term"] .nav-pill:hover::before{color:#06120a}
@@ -457,7 +482,7 @@
 
         /* Midnight Crystal: void black with sapphire glow and glass panels */
         [data-theme="ps2-menu"] body{background-color:#050811;background-image:radial-gradient(ellipse 80% 50% at 50% 0%,rgba(43,127,255,.28) 0%,rgba(43,127,255,0) 70%),radial-gradient(ellipse 50% 40% at 100% 100%,rgba(56,189,248,.10) 0%,rgba(56,189,248,0) 70%);background-attachment:fixed}
-        [data-theme="ps2-menu"] .card,[data-theme="ps2-menu"] .streamer-card,[data-theme="ps2-menu"] .modal{background:rgba(13,22,41,.88);border:1px solid #233a66}
+        [data-theme="ps2-menu"] .card,[data-theme="ps2-menu"] .live-stage,[data-theme="ps2-menu"] .modal{background:rgba(13,22,41,.88);border:1px solid #233a66}
         [data-theme="ps2-menu"] .logo{font-weight:600;letter-spacing:.06em}
         [data-theme="ps2-menu"] section h2{font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:1.55rem;border-bottom:2px solid #2b7fff;text-shadow:0 0 12px rgba(43,127,255,.55)}
         [data-theme="ps2-menu"] .nav-pill{letter-spacing:.04em}
@@ -472,7 +497,7 @@
         /* 2001 Mech Green: black cyber core, lime wireframe HUD, clipped corners */
         [data-theme="xbox-og"] body{background-color:#050a05;background-image:linear-gradient(rgba(110,230,30,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(110,230,30,.05) 1px,transparent 1px),radial-gradient(ellipse 70% 40% at 50% 0%,rgba(110,230,30,.12) 0%,rgba(110,230,30,0) 70%);background-size:28px 28px,28px 28px,auto;background-attachment:fixed}
         [data-theme="xbox-og"] .logo{font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:1.35rem}
-        [data-theme="xbox-og"] .card,[data-theme="xbox-og"] .streamer-card,[data-theme="xbox-og"] .modal{border:1px solid #3f8f1c;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px))}
+        [data-theme="xbox-og"] .card,[data-theme="xbox-og"] .live-stage,[data-theme="xbox-og"] .modal{border:1px solid #3f8f1c;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px))}
         [data-theme="xbox-og"] .card{border-left:3px solid #6ee61e}
         [data-theme="xbox-og"] .btn,[data-theme="xbox-og"] .theme-select,[data-theme="xbox-og"] .nav-pill{clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px))}
         [data-theme="xbox-og"] .nav-pill{font-weight:700;letter-spacing:.05em;text-transform:uppercase;font-size:.85rem}
@@ -485,7 +510,7 @@
         /* Classic MMO Gold: tavern leather, burnished gold frames, serif headings */
         [data-theme="wow-forever"] body{background-color:#14100b;background-image:radial-gradient(ellipse 70% 40% at 50% 0%,rgba(212,162,56,.14) 0%,rgba(212,162,56,0) 70%);background-attachment:fixed}
         [data-theme="wow-forever"] .logo{font-family:Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:.02em;text-shadow:0 2px 0 #000,0 0 12px rgba(212,162,56,.35)}
-        [data-theme="wow-forever"] .card,[data-theme="wow-forever"] .streamer-card{padding:1.35rem;background:linear-gradient(180deg,#261e15 0%,#211a12 100%)}
+        [data-theme="wow-forever"] .card,[data-theme="wow-forever"] .live-stage{padding:1.35rem;background:linear-gradient(180deg,#261e15 0%,#211a12 100%)}
         [data-theme="wow-forever"] #news-grid .card,[data-theme="wow-forever"] #events-grid .card{padding:1rem 1.05rem}
         [data-theme="wow-forever"] .modal{padding:1.9rem;border:1px solid #d4a238}
         [data-theme="wow-forever"] section h2{font-weight:700;color:#f0c75e;border-bottom:3px double #d4a238;letter-spacing:.02em;text-shadow:0 2px 0 #000}
@@ -499,7 +524,7 @@
         [data-theme="cs-16"] .logo{font-weight:700;font-size:1.3rem}
         [data-theme="cs-16"] .logo img{border-radius:0}
         [data-theme="cs-16"] .section-nav{box-shadow:inset 0 -1px 0 #262c22;border-bottom:none}
-        [data-theme="cs-16"] .card,[data-theme="cs-16"] .streamer-card,[data-theme="cs-16"] .modal{border:none;box-shadow:var(--vgui-out)}
+        [data-theme="cs-16"] .card,[data-theme="cs-16"] .live-stage,[data-theme="cs-16"] .modal{border:none;box-shadow:var(--vgui-out)}
         [data-theme="cs-16"] .btn:not(.facebook-btn):not(.discord-btn),[data-theme="cs-16"] .theme-select,[data-theme="cs-16"] .nav-pill{border:none;box-shadow:var(--vgui-out);background:#4a5542}
         [data-theme="cs-16"] .btn:active,[data-theme="cs-16"] .nav-pill:active{box-shadow:var(--vgui-in)}
         [data-theme="cs-16"] .nav-pill:hover{background:#596650;color:#d9c75a}
@@ -510,7 +535,7 @@
 
         /* Source HUD: dark slate tactical glass with amber accents */
         [data-theme="cs-source"] .logo{font-weight:700;letter-spacing:.03em;text-transform:uppercase;font-size:1.35rem}
-        [data-theme="cs-source"] .card,[data-theme="cs-source"] .streamer-card,[data-theme="cs-source"] .modal{border:1px solid #465264}
+        [data-theme="cs-source"] .card,[data-theme="cs-source"] .live-stage,[data-theme="cs-source"] .modal{border:1px solid #465264}
         [data-theme="cs-source"] .card{border-left:3px solid #e8941f}
         [data-theme="cs-source"] section h2{font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:1.55rem;color:#ffb74d;border-bottom:2px solid #e8941f}
         [data-theme="cs-source"] .nav-pill{text-transform:uppercase;letter-spacing:.05em;font-size:.85rem;font-weight:600}
@@ -546,9 +571,9 @@
         [data-theme="retro-16bit"] .nav-pill::before{content:"▸ ";color:#ffd84d;opacity:0}
         [data-theme="retro-16bit"] .nav-pill:hover,[data-theme="retro-16bit"] .nav-pill:focus-visible{border-color:#ffd84d;color:#ffd84d;box-shadow:inset 0 0 0 1px #08123b,0 0 0 1px #ffd84d,2px 2px 0 rgba(0,0,0,.5)}
         [data-theme="retro-16bit"] .nav-pill:hover::before,[data-theme="retro-16bit"] .nav-pill:focus-visible::before{opacity:1}
-        [data-theme="retro-16bit"] .card,[data-theme="retro-16bit"] .streamer-card,[data-theme="retro-16bit"] .modal{background:var(--menu16-grad);border:3px solid #f0f4ff;border-radius:6px;box-shadow:var(--menu16-frame)}
+        [data-theme="retro-16bit"] .card,[data-theme="retro-16bit"] .live-stage,[data-theme="retro-16bit"] .modal{background:var(--menu16-grad);border:3px solid #f0f4ff;border-radius:6px;box-shadow:var(--menu16-frame)}
         [data-theme="retro-16bit"] .card{position:relative}
-        [data-theme="retro-16bit"] .streamer-card span:last-child{color:#c6d6ff}
+        [data-theme="retro-16bit"] .live-stage span:last-child{color:#c6d6ff}
         [data-theme="retro-16bit"] h2,[data-theme="retro-16bit"] h3,[data-theme="retro-16bit"] .modal h3{font-family:var(--heading-font);text-shadow:var(--menu16-shadow)}
         [data-theme="retro-16bit"] .hero h1{font-family:'Saira',system-ui,sans-serif;text-shadow:3px 3px 0 #04081c}
         [data-theme="retro-16bit"] .hero-content>div{max-width:100%}
@@ -604,10 +629,10 @@
         [data-theme="retro-32bit"] .nav-pill::before{content:"\25B6\00a0";color:#ffe14d;font-size:.72em;opacity:0}
         [data-theme="retro-32bit"] .nav-pill:hover,[data-theme="retro-32bit"] .nav-pill:focus-visible{border-color:#5ce1ff;color:#ffe14d;box-shadow:inset 0 1px 0 rgba(230,240,255,.55),inset 0 -2px 0 rgba(0,0,0,.45),0 0 0 1px #5ce1ff,2px 2px 0 rgba(0,0,0,.75)}
         [data-theme="retro-32bit"] .nav-pill:hover::before,[data-theme="retro-32bit"] .nav-pill:focus-visible::before{opacity:1;color:#5ce1ff}
-        [data-theme="retro-32bit"] .card,[data-theme="retro-32bit"] .streamer-card,[data-theme="retro-32bit"] .modal,[data-theme="retro-32bit"] .split-layout{background:var(--bios-panel);border:2px solid #9cb4d8;border-top:3px solid #2b7bff;border-radius:4px;box-shadow:var(--bios-bevel)}
+        [data-theme="retro-32bit"] .card,[data-theme="retro-32bit"] .live-stage,[data-theme="retro-32bit"] .modal,[data-theme="retro-32bit"] .split-layout{background:var(--bios-panel);border:2px solid #9cb4d8;border-top:3px solid #2b7bff;border-radius:4px;box-shadow:var(--bios-bevel)}
         [data-theme="retro-32bit"] .split-layout:hover{background:var(--bios-panel);filter:none}
         [data-theme="retro-32bit"] .modal{border-top-color:#e8384f}
-        [data-theme="retro-32bit"] .streamer-card span:last-child{color:#b6cae8}
+        [data-theme="retro-32bit"] .live-stage span:last-child{color:#b6cae8}
         [data-theme="retro-32bit"] h2,[data-theme="retro-32bit"] h3,[data-theme="retro-32bit"] .modal h3{font-family:var(--heading-font);text-shadow:var(--bios-shadow)}
         [data-theme="retro-32bit"] .hero h1{font-family:'Saira',system-ui,sans-serif;text-shadow:3px 3px 0 #000}
         [data-theme="retro-32bit"] .hero-content>div{max-width:100%;background:linear-gradient(180deg,rgba(16,24,43,.96) 0%,rgba(9,14,28,.97) 100%) !important;border:2px solid #9cb4d8;border-top:4px solid #e8384f;border-radius:4px !important;box-shadow:var(--bios-bevel) !important}
@@ -748,7 +773,7 @@
         <div class="container">
             <a href="#highlights-samfelag" class="nav-pill">Highlights & Samfélag</a>
             <a href="#frettir-vidburdir" class="nav-pill">Fréttir & Events</a>
-            <a href="#streymi" class="nav-pill">Streymi</a>
+            <a href="#i-beinni" class="nav-pill">Í Beinni</a>
             <a href="#studios" class="nav-pill member-only">Stúdíó</a>
             <a href="#deals" class="nav-pill member-only">Markaður</a>
             <a href="#members" class="nav-pill member-only">Prófílar & ELO</a>
@@ -770,7 +795,7 @@
     <section id="highlights-samfelag"><div class="container"><div class="split-layout"><div><h2>Hólmar & Highlights</h2><p class="section-sub">Virkar áskoranir, úrslit og ELO-stigagjöf í beinni.</p><div id="duelsList" class="duel-list"><div class="card"><p style="color:var(--text-muted)">Hleður hólmum...</p></div></div></div><div><h2>Samfélag</h2><p class="section-sub">Hjartað í Tölvuleikjasamfélaginu.</p><div class="card" style="margin-bottom:1rem" id="duelFormCard"><h3>Skora á hólm</h3><div id="duelFormBody"><p style="font-size:.9rem;color:var(--text-muted)">Hleður...</p></div></div><div class="card"><span class="badge">Nýtt</span><h3>Discord serverinn er uppfærður</h3><p>Hreinsað upp og gert faglegra.</p></div></div></div></div></section>
     <section id="frettir-vidburdir"><div class="container"><div class="fv-block"><h2>Fréttir</h2><p class="section-sub">Nýjustu fréttir úr íslenska leikjaheiminum.</p><div id="news-grid" class="grid"></div></div></div></section>
     <section id="vidburdir"><div class="container"><div class="split-layout" style="grid-template-columns:1fr"><div class="fv-block"><h2>Events</h2><p class="section-sub">Mót, hátíðir, kynningar og fleira framundan.</p><div id="events-grid" class="grid"></div></div></div></div></section>
-    <section id="streymi"><div class="container"><h2>Streymi</h2><div class="streamer-banner"><div class="streamer-track"><a href="https://www.twitch.tv/gametiviis" target="_blank" class="streamer-card"><span class="live-dot"></span><strong>GameTíví</strong><span>Twitch</span></a><a href="https://www.twitch.tv/icelandicgamergirl" target="_blank" class="streamer-card"><span class="live-dot offline"></span><strong>icelandicgamergirl</strong><span>Twitch</span></a><a href="https://www.youtube.com/@JOISPOI" target="_blank" class="streamer-card"><span class="live-dot offline"></span><strong>JOISPOI</strong><span>YouTube</span></a><a href="https://www.twitch.tv/siggotv" target="_blank" class="streamer-card"><span class="live-dot"></span><strong>SiggoTV</strong><span>Twitch</span></a><a href="https://www.twitch.tv/lellzario" target="_blank" class="streamer-card"><span class="live-dot offline"></span><strong>Lellzario</strong><span>Twitch</span></a><a href="https://www.twitch.tv/gametiviis" target="_blank" class="streamer-card"><span class="live-dot"></span><strong>GameTíví</strong><span>Twitch</span></a><a href="https://www.twitch.tv/icelandicgamergirl" target="_blank" class="streamer-card"><span class="live-dot offline"></span><strong>icelandicgamergirl</strong><span>Twitch</span></a><a href="https://www.youtube.com/@JOISPOI" target="_blank" class="streamer-card"><span class="live-dot offline"></span><strong>JOISPOI</strong><span>YouTube</span></a><a href="https://www.twitch.tv/siggotv" target="_blank" class="streamer-card"><span class="live-dot"></span><strong>SiggoTV</strong><span>Twitch</span></a><a href="https://www.twitch.tv/lellzario" target="_blank" class="streamer-card"><span class="live-dot offline"></span><strong>Lellzario</strong><span>Twitch</span></a></div></div></div></section>
+    <section id="i-beinni"><div class="container"><h2>Í Beinni</h2><div id="liveRoot"><div class="live-empty">Athugar hverjir eru í beinni...</div></div><p class="live-opt-note">Viltu bæta íslenskri rás við eða láta fjarlægja þína? <a href="#contact">Hafðu samband</a>.</p></div></section>
     <section id="studios" class="member-only"><div class="container"><h2>Stúdíó</h2><div class="grid grid-4"><div class="card"><h3>CCP / Fenris</h3><p>EVE Online</p><a href="https://fenris.com" target="_blank">Síða →</a></div><div class="card"><h3>Myrkur Games</h3><p>Echoes of the End</p><a href="https://myrkur.is" target="_blank">Síða →</a></div><div class="card"><h3>1939 Games</h3><p>KARDS</p><a href="https://1939games.com" target="_blank">Síða →</a></div><div class="card"><h3>Solid Clouds</h3><p>Starborne</p><a href="https://www.solidclouds.com" target="_blank">Síða →</a></div><div class="card"><h3>Porcelain Fortress</h3><p>No Time To Relax</p><a href="https://www.porcelainfortress.com" target="_blank">Síða →</a></div><div class="card"><h3>Parity</h3><p>Island of Winds</p><a href="https://parity.is" target="_blank">Síða →</a></div><div class="card"><h3>Aldin Dynamics</h3><p>Waltz of the Wizard</p><a href="https://www.aldin.io" target="_blank">Síða →</a></div><div class="card"><h3>Mainframe</h3><p>Pax Dei</p><a href="https://themainframe.com" target="_blank">Síða →</a></div><div class="card"><h3>Kadabuda</h3><p>Indie stúdíó</p><a href="https://kadabuda.com" target="_blank">Síða →</a></div></div></div></section>
     <section id="deals" class="member-only"><div class="container"><h2>Markaður</h2><p class="section-sub">Demo verðsamanburður.</p><div class="grid grid-3"><div class="card"><span class="badge">Lægsta verð</span><h3>RTX 5060 8GB</h3><p style="font-size:1.2rem;color:var(--accent-soft);font-weight:700">57.900 kr</p><p>Computer.is</p></div><div class="card"><h3>Ryzen 7 7800X3D</h3><p style="font-size:1.2rem;color:var(--accent-soft);font-weight:700">79.900 kr</p><p>Tölvulistinn</p></div></div></div></section>
     <section id="members" class="member-only"><div class="container"><h2>Meðlimir & ELO</h2><p class="section-sub">Raunverulegir leikmannaprófílar, ELO-stigatafla og leikir sem samfélagið spilar.</p><div id="membersEmpty" class="card empty-state-card" style="display:none"></div><div class="grid grid-3" id="membersList"><div class="card"><p style="color:var(--text-muted)">Hleður meðlimum...</p></div></div></div></section>
@@ -1397,6 +1422,124 @@
         loadNews();
         async function loadEvents(){const grid=document.getElementById('events-grid');if(!grid)return;try{const res=await fetch('events.json',{cache:'default'});if(!res.ok)throw new Error(res.status);const now=new Date();const today=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;const items=(await res.json()).filter(e=>!e.isoDate||e.isoDate>=today).sort((a,b)=>(a.isoDate||'9999').localeCompare(b.isoDate||'9999'));grid.innerHTML=items.length?items.map(e=>`<div class="card"><div><div style="display:flex;justify-content:space-between;align-items:center;gap:.4rem;margin-bottom:.35rem"><span class="badge">${e.badge||'Viðburður'}</span><span style="font-size:.72rem;color:var(--text-muted);white-space:nowrap">${e.date||''}</span></div><h3>${e.title}</h3>${e.location?`<p class="event-loc">📍 ${e.location}</p>`:''}<p>${e.description||''}</p></div>${e.link?`<a href="${e.link}" target="_blank" rel="noopener noreferrer" style="color:var(--accent-soft);font-size:.8rem;font-weight:600;text-decoration:none">Nánar →</a>`:''}</div>`).join(''):'<div class="card"><p>Engir viðburðir framundan skráðir í augnablikinu.</p></div>'}catch(e){grid.innerHTML='<div class="card"><p>Ekki tókst að hlaða viðburðum.</p></div>'}}
         loadEvents();
+        let liveStreamsCache = [];
+        let activeLiveIdx = 0;
+
+        function formatViewers(n){
+            if (typeof n !== 'number' || !Number.isFinite(n) || n < 0) return '';
+            const formatted = n.toLocaleString('is-IS');
+            return formatted + (n === 1 ? ' áhorfandi' : ' áhorfendur');
+        }
+
+        function buildLiveEmbedUrl(ch){
+            const plat = String(ch.platform || '').toLowerCase();
+            if (plat === 'twitch') {
+                const handle = String(ch.handle || '').trim();
+                if (!handle) return '';
+                const parent = window.location.hostname || 'tolvuleikjasamfelag.github.io';
+                return 'https://player.twitch.tv/?channel=' + encodeURIComponent(handle) + '&parent=' + encodeURIComponent(parent) + '&muted=true';
+            }
+            if (plat === 'youtube') {
+                const vid = String(ch.video_id || '').trim();
+                if (!vid) return '';
+                return 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(vid) + '?rel=0';
+            }
+            return '';
+        }
+
+        function renderLiveStage(idx){
+            const stage = document.getElementById('liveStage');
+            if (!stage || !liveStreamsCache.length) return;
+            const ch = liveStreamsCache[idx] || liveStreamsCache[0];
+            activeLiveIdx = liveStreamsCache[idx] ? idx : 0;
+            const plat = String(ch.platform || '').toLowerCase();
+            const platLabel = plat === 'youtube' ? 'YouTube' : 'Twitch';
+            const embedUrl = buildLiveEmbedUrl(ch);
+            const extUrl = safeUrl(ch.url);
+            const viewersTxt = formatViewers(ch.viewers);
+            const iframeHtml = embedUrl
+                ? '<iframe src="' + esc(embedUrl) + '" title="Í beinni: ' + esc(ch.name || ch.handle) + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>'
+                : '<div style="display:flex;align-items:center;justify-content:center;height:100%;color:var(--text-muted);padding:1rem;text-align:center">Tókst ekki að hlaða spilara.</div>';
+
+            stage.innerHTML = ''
+                + '<div class="live-video-wrap">' + iframeHtml + '</div>'
+                + '<div class="live-info">'
+                + '  <div class="live-info-top">'
+                + '    <div class="live-info-left">'
+                + '      <span class="live-badge"><span class="live-pulse-dot" aria-hidden="true"></span>Í BEINNI</span>'
+                + '      <span class="live-streamer-name">' + esc(ch.name || ch.handle) + '</span>'
+                + '    </div>'
+                + (extUrl ? '<a class="live-open-btn" href="' + esc(extUrl) + '" target="_blank" rel="noopener noreferrer">Opna á ' + esc(platLabel) + ' ↗</a>' : '')
+                + '  </div>'
+                + (ch.title ? '<p class="live-title">' + esc(ch.title) + '</p>' : '')
+                + '  <div class="live-meta-row">'
+                + (ch.game ? '<span class="live-tag">' + esc(ch.game) + '</span>' : '')
+                + (viewersTxt ? '<span>' + esc(viewersTxt) + '</span>' : '')
+                + '  </div>'
+                + '</div>';
+
+            document.querySelectorAll('#liveChannels .live-ch-btn').forEach((btn, i) => {
+                const isActive = i === activeLiveIdx;
+                btn.classList.toggle('is-active', isActive);
+                btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+            });
+        }
+
+        function selectLiveChannel(idx){
+            if (idx < 0 || idx >= liveStreamsCache.length) return;
+            renderLiveStage(idx);
+        }
+
+        function renderLiveHub(items){
+            const root = document.getElementById('liveRoot');
+            if (!root) return;
+            liveStreamsCache = Array.isArray(items) ? items : [];
+            if (!liveStreamsCache.length) {
+                root.innerHTML = '<div class="live-empty">Enginn í beinni akkúrat núna — rásir birtast sjálfkrafa um leið og streymi hefst (athugað á 30 mínútna fresti).</div>';
+                return;
+            }
+            const listHtml = liveStreamsCache.map((ch, idx) => {
+                const plat = String(ch.platform || '').toLowerCase() === 'youtube' ? 'YouTube' : 'Twitch';
+                const viewersTxt = formatViewers(ch.viewers);
+                const sub = ch.game || ch.title || '';
+                return '<button type="button" class="live-ch-btn' + (idx === 0 ? ' is-active' : '') + '" aria-pressed="' + (idx === 0 ? 'true' : 'false') + '" onclick="selectLiveChannel(' + idx + ')">'
+                    + '<span class="live-ch-main">'
+                    + '  <span class="live-pulse-dot" aria-hidden="true"></span>'
+                    + '  <span class="live-ch-text">'
+                    + '    <span class="live-ch-name">' + esc(ch.name || ch.handle) + '</span>'
+                    + (sub ? '<span class="live-ch-sub">' + esc(sub) + '</span>' : '')
+                    + '  </span>'
+                    + '</span>'
+                    + '<span class="live-ch-right">'
+                    + '  <span class="live-plat">' + esc(plat) + '</span>'
+                    + (viewersTxt ? '<span class="live-viewers">' + esc(viewersTxt) + '</span>' : '')
+                    + '</span>'
+                    + '</button>';
+            }).join('');
+
+            root.innerHTML = '<div class="live-hub">'
+                + '<div class="live-stage" id="liveStage"></div>'
+                + '<aside class="live-sidebar" aria-label="Rásir í beinni">'
+                + '  <div class="live-sidebar-head"><span>Í beinni núna</span><span>' + esc(String(liveStreamsCache.length)) + '</span></div>'
+                + '  <div class="live-channels" id="liveChannels">' + listHtml + '</div>'
+                + '</aside>'
+                + '</div>';
+            renderLiveStage(0);
+        }
+
+        async function loadLiveStreams(){
+            const root = document.getElementById('liveRoot');
+            if (!root) return;
+            try {
+                const res = await fetch('live.json', { cache: 'default' });
+                if (!res.ok) throw new Error(res.status);
+                const data = await res.json();
+                renderLiveHub(Array.isArray(data?.live) ? data.live : []);
+            } catch (e) {
+                renderLiveHub([]);
+            }
+        }
+        loadLiveStreams();
         if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', initSupabase); } else { initSupabase(); }
     </script>
 <script>(function(){var hd=document.querySelector('header'),nv=document.querySelector('.section-nav');if(!hd)return;function u(){var hh=Math.round(hd.getBoundingClientRect().height),nh=nv?Math.round(nv.getBoundingClientRect().height):0;document.documentElement.style.setProperty('--header-h',hh+'px');document.documentElement.style.setProperty('--sticky-h',(hh+nh)+'px')}u();window.addEventListener('resize',u);window.addEventListener('load',u);if(window.ResizeObserver){var ro=new ResizeObserver(u);ro.observe(hd);if(nv)ro.observe(nv)}var ts=document.getElementById('themeSelect');if(ts)ts.addEventListener('change',function(){setTimeout(u,0)})})();</script>

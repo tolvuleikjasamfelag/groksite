@@ -1,0 +1,37 @@
+[
+  {
+    "name": "GameTíví",
+    "platform": "twitch",
+    "handle": "gametiviis",
+    "url": "https://www.twitch.tv/gametiviis",
+    "enabled": true
+  },
+  {
+    "name": "icelandicgamergirl",
+    "platform": "twitch",
+    "handle": "icelandicgamergirl",
+    "url": "https://www.twitch.tv/icelandicgamergirl",
+    "enabled": true
+  },
+  {
+    "name": "JOISPOI",
+    "platform": "youtube",
+    "handle": "JOISPOI",
+    "url": "https://www.youtube.com/@JOISPOI",
+    "enabled": true
+  },
+  {
+    "name": "SiggoTV",
+    "platform": "twitch",
+    "handle": "siggotv",
+    "url": "https://www.twitch.tv/siggotv",
+    "enabled": true
+  },
+  {
+    "name": "Lellzario",
+    "platform": "twitch",
+    "handle": "lellzario",
+    "url": "https://www.twitch.tv/lellzario",
+    "enabled": true
+  }
+]
