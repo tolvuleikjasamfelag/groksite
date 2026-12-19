@@ -752,6 +752,14 @@
         .discord-login-btn{width:100%;justify-content:center;gap:.55rem;padding:.7rem 1rem;font-size:.96rem}
         .empty-state-card{text-align:center;max-width:520px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:.65rem}
         .btn.is-loading{opacity:.7;pointer-events:none;cursor:progress}
+        .cookie-note{position:fixed;right:16px;bottom:16px;z-index:900;max-width:400px;width:calc(100% - 32px);background:var(--bg-card);color:var(--text);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:var(--radius);box-shadow:var(--card-shadow);padding:.85rem 1rem;font-size:.92rem;box-sizing:border-box}
+        .cookie-note[hidden]{display:none}
+        .cookie-note strong{display:block;font-family:var(--heading-font);margin-bottom:.25rem}
+        .cookie-note p{margin:0 0 .6rem;color:var(--text-muted)}
+        .cookie-note a{color:var(--link)}
+        .cookie-note .btn{float:right}
+        .cookie-note::after{content:"";display:block;clear:both}
+        @media (max-width:600px){.cookie-note{right:12px;left:12px;width:auto;max-width:none;bottom:12px}}
     </style>
     <script>(function(){var t='puffin-viking';try{var s=localStorage.getItem('hub_theme');if(['puffin-viking','retro-98','bliss-xp','retro-8bit','retro-16bit','retro-64','retro-ps1','retro-32bit','retro-dc','linux-term','ps2-menu','xbox-og','wow-forever','cs-16','cs-source'].indexOf(s)>=0)t=s}catch(e){}document.documentElement.setAttribute('data-theme',t)})();</script>
 </head>
@@ -1559,5 +1567,11 @@
         if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', initSupabase); } else { initSupabase(); }
     </script>
 <script>(function(){var hd=document.querySelector('header'),nv=document.querySelector('.section-nav');if(!hd)return;function u(){var hh=Math.round(hd.getBoundingClientRect().height),nh=nv?Math.round(nv.getBoundingClientRect().height):0;document.documentElement.style.setProperty('--header-h',hh+'px');document.documentElement.style.setProperty('--sticky-h',(hh+nh)+'px')}u();window.addEventListener('resize',u);window.addEventListener('load',u);if(window.ResizeObserver){var ro=new ResizeObserver(u);ro.observe(hd);if(nv)ro.observe(nv)}var ts=document.getElementById('themeSelect');if(ts)ts.addEventListener('change',function(){setTimeout(u,0)})})();</script>
+<div class="cookie-note" id="cookieNote" role="region" aria-label="Vafrakökur" hidden>
+  <strong>Engar rakningarkökur 🍪</strong>
+  <p>Við notum engar auglýsinga- eða rakningarkökur — aðeins nauðsynlega vafrageymslu ef þú skráir þig inn með Discord. <a href="skilmalar.html">Skilmálar &amp; Persónuvernd</a></p>
+  <button type="button" class="btn btn-primary" id="cookieNoteOk">Flott, skilið</button>
+</div>
+<script>(function(){var n=document.getElementById('cookieNote'),seen=false;try{seen=localStorage.getItem('tls_cookie_notice_seen')==='1'}catch(e){}if(!seen)n.hidden=false;document.getElementById('cookieNoteOk').onclick=function(){try{localStorage.setItem('tls_cookie_notice_seen','1')}catch(e){}n.remove()}})();</script>
 </body>
 </html>
