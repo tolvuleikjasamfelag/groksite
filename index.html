@@ -730,6 +730,52 @@
         .fb-label-short{display:none}
         @media (max-width:640px){.fb-label-long{display:none}.fb-label-short{display:inline}.fb-header-btn,.auth-header-btn{width:142px;max-width:142px;padding:.5rem .7rem;font-size:.86rem}}
         @media (max-width:420px){.fb-header-btn,.auth-header-btn{width:136px;max-width:136px;height:36px;padding:.45rem .6rem;gap:.4rem;font-size:.84rem}.auth-header-btn .auth-name{max-width:86px}}
+        .forum-head{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap;margin-bottom:.35rem}
+        .forum-head-left{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+        .forum-head-left h2{margin:0}
+        .forum-head-actions{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+        .forum-discord-chip{padding:.42rem .78rem;font-size:.82rem;text-decoration:none}
+        .forum-toolbar{display:flex;align-items:center;justify-content:space-between;gap:.65rem;flex-wrap:wrap;margin:.75rem 0 .9rem}
+        .forum-cats,.forum-sort{display:flex;align-items:center;gap:.38rem;flex-wrap:wrap}
+        .forum-pill{background:var(--bg-elevated);color:var(--text-muted);border:1px solid var(--border);border-radius:var(--radius-pill);padding:.3rem .72rem;font-size:.8rem;font-weight:600;cursor:pointer;font-family:inherit;transition:background .15s,color .15s,border-color .15s}
+        .forum-pill:hover{color:var(--text);border-color:var(--accent-soft)}
+        .forum-pill.active{background:var(--badge-bg);color:var(--badge-text);border-color:var(--accent)}
+        .forum-composer{margin-bottom:1rem}
+        .forum-composer[hidden]{display:none}
+        .forum-composer-grid{display:grid;grid-template-columns:200px 1fr;gap:.55rem;align-items:center}
+        @media (max-width:640px){.forum-composer-grid{grid-template-columns:1fr}}
+        .forum-list{display:flex;flex-direction:column;gap:.7rem}
+        .forum-thread{display:grid;grid-template-columns:46px 1fr;gap:.8rem;padding:.85rem .95rem;align-items:start}
+        .forum-votes{display:flex;flex-direction:column;align-items:center;gap:.18rem;background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius-sm);padding:.28rem .2rem}
+        .forum-vote-btn{background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:.86rem;line-height:1;padding:.2rem .35rem;border-radius:4px;font-family:inherit}
+        .forum-vote-btn:hover{color:var(--text);background:var(--bg-card)}
+        .forum-vote-btn.up.active{color:#3ba55d}
+        .forum-vote-btn.down.active{color:#e05252}
+        .forum-score{font-size:.84rem;font-weight:800;color:var(--text);line-height:1.1}
+        .forum-main{min-width:0}
+        .forum-meta{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;font-size:.78rem;color:var(--text-muted);margin-bottom:.28rem}
+        .forum-pin-badge{display:inline-flex;align-items:center;gap:.2rem;background:var(--badge-bg);color:var(--badge-text);font-size:.72rem;font-weight:700;padding:.12rem .48rem;border-radius:var(--radius-pill)}
+        .forum-cat-badge{display:inline-flex;align-items:center;background:var(--bg-elevated);color:var(--accent-soft);border:1px solid var(--border);font-size:.72rem;font-weight:700;padding:.12rem .48rem;border-radius:var(--radius-pill)}
+        .forum-author{display:inline-flex;align-items:center;gap:.32rem;color:var(--text);font-weight:700}
+        .forum-avatar{width:20px;height:20px;border-radius:50%;object-fit:cover;border:1px solid var(--border);flex-shrink:0}
+        .forum-avatar-fb{width:20px;height:20px;border-radius:50%;background:var(--bg-elevated);border:1px solid var(--border);color:var(--text);display:inline-flex;align-items:center;justify-content:center;font-size:.66rem;font-weight:800;flex-shrink:0}
+        .forum-title-row{display:flex;align-items:flex-start;justify-content:space-between;gap:.6rem}
+        .forum-title{margin:0;font-size:1.05rem;line-height:1.3;cursor:pointer;color:var(--text);word-break:break-word}
+        .forum-title:hover{color:var(--accent-soft)}
+        .forum-snippet{margin:.32rem 0 0;font-size:.88rem;color:var(--text-muted);line-height:1.45;word-break:break-word}
+        .forum-actions{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;margin-top:.55rem}
+        .forum-act-btn{background:var(--bg-elevated);color:var(--text-muted);border:1px solid var(--border);border-radius:var(--radius-sm);padding:.22rem .55rem;font-size:.76rem;font-weight:600;cursor:pointer;font-family:inherit}
+        .forum-act-btn:hover{color:var(--text);border-color:var(--accent-soft)}
+        .forum-act-btn.danger:hover{color:#ff7b7b;border-color:#e05252}
+        .forum-drawer{margin-top:.7rem;padding-top:.7rem;border-top:1px solid var(--border)}
+        .forum-body-full{margin:0 0 .8rem;font-size:.92rem;line-height:1.55;white-space:pre-wrap;word-break:break-word;color:var(--text)}
+        .forum-replies{display:flex;flex-direction:column;gap:.45rem;margin-bottom:.7rem}
+        .forum-reply{background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius-sm);padding:.55rem .7rem}
+        .forum-reply-head{display:flex;align-items:center;justify-content:space-between;gap:.45rem;flex-wrap:wrap;font-size:.76rem;color:var(--text-muted);margin-bottom:.25rem}
+        .forum-reply-body{margin:0;font-size:.88rem;line-height:1.45;white-space:pre-wrap;word-break:break-word;color:var(--text)}
+        .forum-reply-form{display:flex;flex-direction:column;gap:.4rem}
+        .forum-reply-form textarea{min-height:60px;margin:0}
+        @media (max-width:520px){.forum-thread{grid-template-columns:38px 1fr;gap:.55rem;padding:.72rem}.forum-votes{padding:.2rem .12rem}}
         .member-card{cursor:pointer;display:flex;flex-direction:column;gap:.55rem}
         .member-head{display:flex;align-items:center;gap:.75rem;min-width:0}
         .member-avatar{width:52px;height:52px;border-radius:50%;object-fit:cover;flex-shrink:0;border:2px solid var(--border);background:var(--bg-elevated)}
@@ -1029,6 +1075,40 @@ body:not(.is-member) #viewHub{display:none!important}
         <div class="hub-family-panel rh-live" id="i-beinni"><div id="live" class="fv-block hf-part"><div class="hf-head"><h2>Í Beinni</h2><span class="hf-tag">Ísland</span></div><div id="liveRoot"><div class="live-empty">Athugar hverjir eru í beinni...</div></div><p class="live-opt-note">Viltu bæta við rás? <a href="#contact">Hafðu samband</a>.</p></div></div>
     </div></div></section></div>
     <div id="viewHub" class="mode-view" role="tabpanel" aria-labelledby="tabHub" hidden>
+    <section id="forums" class="member-only"><div class="container">
+        <div class="forum-head">
+            <div class="forum-head-left"><h2>Spjallborð</h2><span class="hf-tag">Meðlimir</span></div>
+            <div class="forum-head-actions">
+                <a href="https://discord.gg/dtYH6SPPTP" target="_blank" rel="noopener noreferrer" class="btn forum-discord-chip">Discord →</a>
+                <button type="button" class="btn btn-primary" id="forumNewBtn" onclick="toggleForumComposer()">+ Nýr þráður</button>
+            </div>
+        </div>
+        <p class="section-sub">Umræður, hópaleit og ráð fyrir meðlimi — aðeins Birtinganafn birtist á spjallborðinu.</p>
+        <div id="forumComposer" class="card forum-composer" hidden>
+            <h3 style="margin:0 0 .5rem">Nýr þráður</h3>
+            <div class="forum-composer-grid">
+                <select id="forumCatInput" class="hub-input" style="margin:0" aria-label="Flokkur">
+                    <option value="Almennt">Almennt</option>
+                    <option value="Leikir">Leikir</option>
+                    <option value="Hólmar & Mót">Hólmar &amp; Mót</option>
+                    <option value="Leita að spilara">Leita að spilara</option>
+                    <option value="Vélbúnaður">Vélbúnaður</option>
+                </select>
+                <input type="text" id="forumTitleInput" class="hub-input" style="margin:0" maxlength="140" placeholder="Titill þráðar (3–140 stafir)">
+            </div>
+            <textarea id="forumBodyInput" class="hub-input" maxlength="4000" placeholder="Skrifaðu þráðinn þinn hér..."></textarea>
+            <div style="display:flex;align-items:center;gap:.5rem;flex-wrap:wrap">
+                <button type="button" class="btn btn-primary" id="forumSubmitBtn" onclick="submitForumThread()">Birta þráð</button>
+                <button type="button" class="btn" onclick="toggleForumComposer(false)">Hætta við</button>
+                <span id="forumComposeStatus" class="status-msg" style="margin:0"></span>
+            </div>
+        </div>
+        <div class="forum-toolbar">
+            <div class="forum-cats" id="forumCatFilters" role="tablist" aria-label="Flokkar spjallborðs"></div>
+            <div class="forum-sort" id="forumSortControls" role="group" aria-label="Röðun"></div>
+        </div>
+        <div id="forumList" class="forum-list"><div class="card"><p style="color:var(--text-muted);margin:0">Hleður spjallborði...</p></div></div>
+    </div></section>
     <section id="highlights-samfelag"><div class="container"><div class="hub-duo">
         <div class="hub-family-panel" id="holmar"><div class="hf-head"><h2>Hólmar</h2><span class="hf-tag">ELO</span></div><p class="section-sub">Virkar áskoranir, úrslit og ELO-stigagjöf í beinni.</p><div id="duelsList" class="duel-list"><div class="card"><p style="color:var(--text-muted)">Hleður hólmum...</p></div></div><div class="card" style="margin-top:1rem" id="duelFormCard"><h3>Skora á hólm</h3><div id="duelFormBody"><p style="font-size:.9rem;color:var(--text-muted)">Hleður...</p></div></div></div>
         <div class="hub-family-panel" id="samfelag"><div class="hf-head"><h2>Samfélag</h2><span class="hf-tag">Discord</span></div><p class="section-sub">Hjartað í Tölvuleikjasamfélaginu.</p><div class="card"><h3>Discord samfélagið</h3><p>Spjall, hólmar og leikjakvöld.</p><a href="https://discord.gg/dtYH6SPPTP" target="_blank" rel="noopener noreferrer">Taka þátt →</a></div></div>
@@ -1236,7 +1316,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             if (!sb) return;
             const { data, error } = await sb
                 .from('profiles')
-                .select('id,discord_id,username,display_name,display_name_changed_at,avatar_url,bio,games,elo,wins,losses,site_role,discord_roles,created_at')
+                .select('id,discord_id,username,display_name,display_name_changed_at,is_admin,avatar_url,bio,games,elo,wins,losses,site_role,discord_roles,created_at')
                 .order('elo', { ascending: false })
                 .order('wins', { ascending: false })
                 .order('created_at', { ascending: true });
@@ -1254,6 +1334,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             renderMembers();
             renderDuelForm();
             renderDuels();
+            renderForums();
         }
 
         async function loadDuels(){
@@ -1660,6 +1741,323 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             }
         }
 
+        const FORUM_CATEGORIES = ['Allt', 'Almennt', 'Leikir', 'Hólmar & Mót', 'Leita að spilara', 'Vélbúnaður'];
+        let forumThreadsCache = [];
+        let forumRepliesCache = [];
+        let forumVotesCache = [];
+        let forumActiveCategory = 'Allt';
+        let forumSortMode = 'newest';
+        let forumExpandedId = null;
+
+        function forumAuthorName(authorId){
+            const p = profilesCache.find(x => x.id === authorId);
+            const dn = p && p.display_name ? String(p.display_name).trim() : '';
+            return dn || 'Meðlimur';
+        }
+        function forumAuthorAvatarHtml(authorId){
+            const p = profilesCache.find(x => x.id === authorId);
+            const name = forumAuthorName(authorId);
+            const av = safeUrl(p && p.avatar_url);
+            if (av) return '<img class="forum-avatar" src="' + esc(av) + '" alt="' + esc(name) + '" loading="lazy" decoding="async">';
+            return '<span class="forum-avatar-fb">' + esc(name.charAt(0).toUpperCase() || 'M') + '</span>';
+        }
+        function forumFmtTime(iso){
+            if (!iso) return '';
+            const d = new Date(iso);
+            if (isNaN(d.getTime())) return '';
+            try {
+                return d.toLocaleString('is-IS', { timeZone: 'Atlantic/Reykjavik', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+            } catch (e) {
+                return d.toISOString().slice(0, 16).replace('T', ' ');
+            }
+        }
+        function forumScoreOf(threadId){
+            let sum = 0;
+            for (const v of forumVotesCache) if (v.thread_id === threadId) sum += Number(v.value || 0);
+            return sum;
+        }
+        function forumMyVote(threadId){
+            if (!currentUser) return 0;
+            const v = forumVotesCache.find(x => x.thread_id === threadId && x.user_id === currentUser.id);
+            return v ? Number(v.value || 0) : 0;
+        }
+        function toggleForumComposer(force){
+            const box = document.getElementById('forumComposer');
+            if (!box) return;
+            const show = typeof force === 'boolean' ? force : box.hidden;
+            box.hidden = !show;
+            if (show) document.getElementById('forumTitleInput')?.focus();
+        }
+        function setForumCategory(cat){
+            forumActiveCategory = cat;
+            renderForums();
+        }
+        function setForumSort(mode){
+            forumSortMode = mode;
+            renderForums();
+        }
+        function toggleForumThread(threadId){
+            forumExpandedId = forumExpandedId === threadId ? null : threadId;
+            renderForums();
+        }
+        async function loadForums(){
+            if (!sb || !currentUser) {
+                forumThreadsCache = [];
+                forumRepliesCache = [];
+                forumVotesCache = [];
+                renderForums();
+                return;
+            }
+            const [tRes, rRes, vRes] = await Promise.all([
+                sb.from('forum_threads').select('id,author_id,category,title,body,pinned,created_at,updated_at').order('pinned', { ascending: false }).order('created_at', { ascending: false }),
+                sb.from('forum_replies').select('id,thread_id,author_id,body,created_at').order('created_at', { ascending: true }),
+                sb.from('forum_votes').select('thread_id,user_id,value')
+            ]);
+            if (tRes.error) {
+                console.error('loadForums error:', tRes.error);
+                const list = document.getElementById('forumList');
+                if (list) list.innerHTML = '<div class="card"><p style="margin:0">Ekki tókst að hlaða spjallborði.</p></div>';
+                return;
+            }
+            forumThreadsCache = tRes.data || [];
+            forumRepliesCache = rRes.data || [];
+            forumVotesCache = vRes.data || [];
+            renderForums();
+        }
+        function renderForums(){
+            const catsEl = document.getElementById('forumCatFilters');
+            const sortEl = document.getElementById('forumSortControls');
+            const listEl = document.getElementById('forumList');
+            if (!listEl) return;
+            if (catsEl) {
+                catsEl.innerHTML = FORUM_CATEGORIES.map(c =>
+                    '<button type="button" role="tab" aria-selected="' + (forumActiveCategory === c ? 'true' : 'false') + '" class="forum-pill' + (forumActiveCategory === c ? ' active' : '') + '" data-forum-cat="' + esc(c) + '">' + esc(c) + '</button>'
+                ).join('');
+            }
+            if (sortEl) {
+                sortEl.innerHTML = '<button type="button" class="forum-pill' + (forumSortMode === 'newest' ? ' active' : '') + '" data-forum-sort="newest">Nýjast</button>'
+                    + '<button type="button" class="forum-pill' + (forumSortMode === 'popular' ? ' active' : '') + '" data-forum-sort="popular">Vinsælast</button>';
+            }
+            const filtered = forumActiveCategory === 'Allt'
+                ? [...forumThreadsCache]
+                : forumThreadsCache.filter(t => t.category === forumActiveCategory);
+            filtered.sort((a, b) => {
+                if (Boolean(b.pinned) !== Boolean(a.pinned)) return b.pinned ? 1 : -1;
+                if (forumSortMode === 'popular') {
+                    const sd = forumScoreOf(b.id) - forumScoreOf(a.id);
+                    if (sd !== 0) return sd;
+                }
+                return Date.parse(b.created_at || 0) - Date.parse(a.created_at || 0);
+            });
+            if (!filtered.length) {
+                const msg = forumThreadsCache.length
+                    ? 'Engir þræðir í flokknum „' + esc(forumActiveCategory) + '“ enn.'
+                    : 'Engir þræðir enn — vertu fyrst(ur) til að hefja umræðu!';
+                listEl.innerHTML = '<div class="card empty-state-card"><p style="color:var(--text-muted);margin:0">' + msg + '</p></div>';
+                return;
+            }
+            const isAdmin = Boolean(currentProfile && currentProfile.is_admin);
+            listEl.innerHTML = filtered.map(t => {
+                const score = forumScoreOf(t.id);
+                const myVote = forumMyVote(t.id);
+                const replies = forumRepliesCache.filter(r => r.thread_id === t.id);
+                const isOpen = forumExpandedId === t.id;
+                const canDel = Boolean(currentUser && (currentUser.id === t.author_id || isAdmin));
+                const authorName = forumAuthorName(t.author_id);
+                const snippet = t.body.length > 160 ? t.body.slice(0, 157) + '...' : t.body;
+                let drawerHtml = '';
+                if (isOpen) {
+                    const repliesHtml = replies.length
+                        ? replies.map(r => {
+                            const rCanDel = Boolean(currentUser && (currentUser.id === r.author_id || isAdmin));
+                            return '<div class="forum-reply">'
+                                + '<div class="forum-reply-head">'
+                                + '<span class="forum-author">' + forumAuthorAvatarHtml(r.author_id) + esc(forumAuthorName(r.author_id)) + '</span>'
+                                + '<span style="display:inline-flex;align-items:center;gap:.45rem">' + esc(forumFmtTime(r.created_at))
+                                + (rCanDel ? ' <button type="button" class="forum-act-btn danger" data-forum-del-reply="' + esc(r.id) + '">Eyða</button>' : '')
+                                + '</span></div>'
+                                + '<p class="forum-reply-body">' + esc(r.body) + '</p></div>';
+                        }).join('')
+                        : '<p style="font-size:.84rem;color:var(--text-muted);margin:0 0 .5rem">Engin svör enn — vertu fyrst(ur) til að svara!</p>';
+                    drawerHtml = '<div class="forum-drawer">'
+                        + '<p class="forum-body-full">' + esc(t.body) + '</p>'
+                        + '<div class="forum-replies">' + repliesHtml + '</div>'
+                        + '<div class="forum-reply-form">'
+                        + '<textarea class="hub-input" id="forumReplyInput-' + esc(t.id) + '" maxlength="2000" placeholder="Skrifaðu svar..."></textarea>'
+                        + '<div style="display:flex;align-items:center;gap:.5rem;flex-wrap:wrap">'
+                        + '<button type="button" class="btn btn-primary" data-forum-send-reply="' + esc(t.id) + '">Senda svar</button>'
+                        + '<span class="status-msg" id="forumReplyStatus-' + esc(t.id) + '" style="margin:0"></span>'
+                        + '</div></div></div>';
+                }
+                return '<article class="card forum-thread" data-thread-id="' + esc(t.id) + '">'
+                    + '<div class="forum-votes" aria-label="Atkvæði">'
+                    + '<button type="button" class="forum-vote-btn up' + (myVote === 1 ? ' active' : '') + '" aria-label="Kjósa upp" data-forum-vote="' + esc(t.id) + '" data-vote-val="1">▲</button>'
+                    + '<span class="forum-score">' + esc(score) + '</span>'
+                    + '<button type="button" class="forum-vote-btn down' + (myVote === -1 ? ' active' : '') + '" aria-label="Kjósa niður" data-forum-vote="' + esc(t.id) + '" data-vote-val="-1">▼</button>'
+                    + '</div>'
+                    + '<div class="forum-main">'
+                    + '<div class="forum-meta">'
+                    + (t.pinned ? '<span class="forum-pin-badge">📌 Fest</span>' : '')
+                    + '<span class="forum-cat-badge">' + esc(t.category) + '</span>'
+                    + '<span class="forum-author">' + forumAuthorAvatarHtml(t.author_id) + esc(authorName) + '</span>'
+                    + '<span>· ' + esc(forumFmtTime(t.created_at)) + '</span>'
+                    + '<span>· 💬 ' + replies.length + (replies.length === 1 ? ' svar' : ' svör') + '</span>'
+                    + '</div>'
+                    + '<div class="forum-title-row"><h3 class="forum-title" data-forum-open="' + esc(t.id) + '" role="button" tabindex="0">' + esc(t.title) + '</h3></div>'
+                    + (isOpen ? '' : '<p class="forum-snippet">' + esc(snippet) + '</p>')
+                    + '<div class="forum-actions">'
+                    + '<button type="button" class="forum-act-btn" data-forum-open="' + esc(t.id) + '">' + (isOpen ? 'Fela þráð' : 'Opna &amp; svara (' + replies.length + ')') + '</button>'
+                    + (isAdmin ? '<button type="button" class="forum-act-btn" data-forum-pin="' + esc(t.id) + '">' + (t.pinned ? 'Losa' : '📌 Festa') + '</button>' : '')
+                    + (canDel ? '<button type="button" class="forum-act-btn danger" data-forum-del-thread="' + esc(t.id) + '">Eyða</button>' : '')
+                    + '</div>'
+                    + drawerHtml
+                    + '</div></article>';
+            }).join('');
+        }
+        async function submitForumThread(){
+            if (!sb || !currentUser) return;
+            const cat = document.getElementById('forumCatInput')?.value || 'Almennt';
+            const titleEl = document.getElementById('forumTitleInput');
+            const bodyEl = document.getElementById('forumBodyInput');
+            const btn = document.getElementById('forumSubmitBtn');
+            const st = document.getElementById('forumComposeStatus');
+            const title = (titleEl?.value || '').trim();
+            const body = (bodyEl?.value || '').trim();
+            if (title.length < 3 || title.length > 140) { if (st) st.textContent = 'Titill þarf að vera 3–140 stafir.'; return; }
+            if (!body || body.length > 4000) { if (st) st.textContent = 'Skrifaðu texta fyrir þráðinn.'; return; }
+            if (btn) btn.disabled = true;
+            if (st) st.textContent = 'Birtir þráð...';
+            try {
+                const { data, error } = await sb
+                    .from('forum_threads')
+                    .insert({ author_id: currentUser.id, category: cat, title, body })
+                    .select('id,author_id,category,title,body,pinned,created_at,updated_at')
+                    .single();
+                if (error) throw error;
+                if (titleEl) titleEl.value = '';
+                if (bodyEl) bodyEl.value = '';
+                if (st) st.textContent = '';
+                toggleForumComposer(false);
+                if (data) {
+                    forumThreadsCache.unshift(data);
+                    forumExpandedId = data.id;
+                    renderForums();
+                } else {
+                    await loadForums();
+                }
+            } catch (err) {
+                if (st) st.textContent = 'Villa: ' + (err.message || err);
+            } finally {
+                if (btn) btn.disabled = false;
+            }
+        }
+        async function voteForumThread(threadId, value){
+            if (!sb || !currentUser) return;
+            const prevIdx = forumVotesCache.findIndex(v => v.thread_id === threadId && v.user_id === currentUser.id);
+            const prev = prevIdx >= 0 ? { ...forumVotesCache[prevIdx] } : null;
+            const removing = prev && Number(prev.value) === value;
+            if (removing) forumVotesCache.splice(prevIdx, 1);
+            else if (prevIdx >= 0) forumVotesCache[prevIdx].value = value;
+            else forumVotesCache.push({ thread_id: threadId, user_id: currentUser.id, value });
+            renderForums();
+            try {
+                if (removing) {
+                    const { error } = await sb.from('forum_votes').delete().eq('thread_id', threadId).eq('user_id', currentUser.id);
+                    if (error) throw error;
+                } else {
+                    const { error } = await sb.from('forum_votes').upsert({ thread_id: threadId, user_id: currentUser.id, value }, { onConflict: 'thread_id,user_id' });
+                    if (error) throw error;
+                }
+            } catch (err) {
+                console.error('voteForumThread error:', err);
+                await loadForums();
+            }
+        }
+        async function submitForumReply(threadId){
+            if (!sb || !currentUser) return;
+            const inp = document.getElementById('forumReplyInput-' + threadId);
+            const st = document.getElementById('forumReplyStatus-' + threadId);
+            const body = (inp?.value || '').trim();
+            if (!body || body.length > 2000) { if (st) st.textContent = 'Skrifaðu svar (1–2000 stafir).'; return; }
+            if (st) st.textContent = 'Sendir svar...';
+            try {
+                const { data, error } = await sb
+                    .from('forum_replies')
+                    .insert({ thread_id: threadId, author_id: currentUser.id, body })
+                    .select('id,thread_id,author_id,body,created_at')
+                    .single();
+                if (error) throw error;
+                if (inp) inp.value = '';
+                if (st) st.textContent = '';
+                if (data) {
+                    forumRepliesCache.push(data);
+                    renderForums();
+                } else {
+                    await loadForums();
+                }
+            } catch (err) {
+                if (st) st.textContent = 'Villa: ' + (err.message || err);
+            }
+        }
+        async function togglePinForumThread(threadId){
+            if (!sb || !currentUser || !currentProfile?.is_admin) return;
+            const t = forumThreadsCache.find(x => x.id === threadId);
+            if (!t) return;
+            const nextPinned = !t.pinned;
+            t.pinned = nextPinned;
+            renderForums();
+            try {
+                const { error } = await sb.from('forum_threads').update({ pinned: nextPinned }).eq('id', threadId);
+                if (error) throw error;
+            } catch (err) {
+                console.error('togglePinForumThread error:', err);
+                await loadForums();
+            }
+        }
+        async function deleteForumThread(threadId){
+            if (!sb || !currentUser) return;
+            try {
+                const { error } = await sb.from('forum_threads').delete().eq('id', threadId);
+                if (error) throw error;
+                forumThreadsCache = forumThreadsCache.filter(x => x.id !== threadId);
+                forumRepliesCache = forumRepliesCache.filter(x => x.thread_id !== threadId);
+                forumVotesCache = forumVotesCache.filter(x => x.thread_id !== threadId);
+                if (forumExpandedId === threadId) forumExpandedId = null;
+                renderForums();
+            } catch (err) {
+                console.error('deleteForumThread error:', err);
+            }
+        }
+        async function deleteForumReply(replyId){
+            if (!sb || !currentUser) return;
+            try {
+                const { error } = await sb.from('forum_replies').delete().eq('id', replyId);
+                if (error) throw error;
+                forumRepliesCache = forumRepliesCache.filter(x => x.id !== replyId);
+                renderForums();
+            } catch (err) {
+                console.error('deleteForumReply error:', err);
+            }
+        }
+        document.getElementById('forums')?.addEventListener('click', e => {
+            const catBtn = e.target.closest('[data-forum-cat]');
+            if (catBtn) { setForumCategory(catBtn.getAttribute('data-forum-cat')); return; }
+            const sortBtn = e.target.closest('[data-forum-sort]');
+            if (sortBtn) { setForumSort(sortBtn.getAttribute('data-forum-sort')); return; }
+            const voteBtn = e.target.closest('[data-forum-vote]');
+            if (voteBtn) { voteForumThread(voteBtn.getAttribute('data-forum-vote'), Number(voteBtn.getAttribute('data-vote-val'))); return; }
+            const openEl = e.target.closest('[data-forum-open]');
+            if (openEl) { toggleForumThread(openEl.getAttribute('data-forum-open')); return; }
+            const pinBtn = e.target.closest('[data-forum-pin]');
+            if (pinBtn) { togglePinForumThread(pinBtn.getAttribute('data-forum-pin')); return; }
+            const delThreadBtn = e.target.closest('[data-forum-del-thread]');
+            if (delThreadBtn) { deleteForumThread(delThreadBtn.getAttribute('data-forum-del-thread')); return; }
+            const sendReplyBtn = e.target.closest('[data-forum-send-reply]');
+            if (sendReplyBtn) { submitForumReply(sendReplyBtn.getAttribute('data-forum-send-reply')); return; }
+            const delReplyBtn = e.target.closest('[data-forum-del-reply]');
+            if (delReplyBtn) { deleteForumReply(delReplyBtn.getAttribute('data-forum-del-reply')); return; }
+        });
+
         async function initSupabase(){
             if (!window.supabase || !window.supabase.createClient) {
                 console.error('Supabase SDK failed to load');
@@ -1683,14 +2081,14 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                 document.body.classList.toggle('is-member', Boolean(currentUser));
                 if (!currentUser) currentProfile = null;
                 updateAuthUI();
-                await Promise.all([loadProfiles(), loadDuels()]);
+                await Promise.all([loadProfiles(), loadDuels(), loadForums()]);
             });
 
             const { data: { session } } = await sb.auth.getSession();
             currentUser = session?.user || null;
                 document.body.classList.toggle('is-member', Boolean(currentUser));
             updateAuthUI();
-            await Promise.all([loadProfiles(), loadDuels()]);
+            await Promise.all([loadProfiles(), loadDuels(), loadForums()]);
         }
         const HUB_THEMES=['puffin-viking','retro-98','bliss-xp','retro-8bit','retro-16bit','retro-64','retro-ps1','retro-32bit','retro-dc','linux-term','ps2-menu','xbox-og','wow-forever','cs-16','cs-source'];
         function applyTheme(t){if(HUB_THEMES.indexOf(t)<0)t='puffin-viking';document.documentElement.setAttribute('data-theme',t);const sel=document.getElementById('themeSelect');if(sel)sel.value=t;try{localStorage.setItem('hub_theme',t)}catch(e){}}
