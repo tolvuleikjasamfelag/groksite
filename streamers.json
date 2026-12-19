@@ -32,10 +32,19 @@
     },
     {
       "name": "Lellzario",
-      "platform": "twitch",
-      "handle": "lellzario",
-      "url": "https://www.twitch.tv/lellzario",
-      "enabled": true
+      "enabled": true,
+      "channels": [
+        {
+          "platform": "twitch",
+          "handle": "lellzario",
+          "url": "https://www.twitch.tv/lellzario"
+        },
+        {
+          "platform": "youtube",
+          "handle": "lellzario",
+          "url": "https://www.youtube.com/@lellzario"
+        }
+      ]
     }
   ]
 }
