@@ -934,6 +934,28 @@ body:not(.is-member) #viewHub{display:none!important}
         @keyframes bugLeg{to{transform:rotate(9deg)}}
         @media (prefers-reduced-motion:reduce){body:not(.is-member) #tabHub:hover,body:not(.is-member) #tabHub.clack{transform:none;animation:none}}
         footer{padding:6px 1rem 8px;font-size:.78rem;line-height:1.3}
+        .rh-bento{grid-template-columns:minmax(300px,1fr) minmax(420px,1.618fr) minmax(280px,1fr)}
+        .rh-live .live-hub{grid-template-columns:1fr;gap:.6rem}
+        .rh-live .live-channels{max-height:none}
+        .rh-live .live-empty{padding:.9rem 1rem;font-size:.86rem}
+        .rh-live .live-opt-note{margin-top:.5rem;font-size:.76rem}
+        @media (max-width:1180px){.rh-bento{grid-template-columns:minmax(300px,1fr) minmax(420px,1.618fr)}.rh-live{grid-column:1/-1}}
+        @media (max-width:960px){.rh-bento{grid-template-columns:1fr}}
+        @media (min-width:1024px) and (min-height:760px){
+          body.mode-raunheimar #live{display:flex;flex-direction:column;flex:1 1 auto;min-height:0}
+          body.mode-raunheimar #liveRoot{flex:1 1 auto;min-height:0;overflow:hidden;display:flex;flex-direction:column}
+          body.mode-raunheimar .rh-live .live-hub{flex:1 1 auto;min-height:0;grid-template-rows:auto minmax(0,1fr)}
+          body.mode-raunheimar .rh-live .live-info{padding:.55rem .75rem;gap:.35rem}
+          body.mode-raunheimar .rh-live .live-sidebar{min-height:0;overflow:hidden;padding:.55rem}
+          body.mode-raunheimar .rh-live .live-channels{overflow-y:auto;min-height:0}
+          body.mode-raunheimar .rh-live .live-ch-btn{padding:.45rem .6rem}
+          body.mode-raunheimar .rh-live .live-open-btn{display:none}
+          body.mode-raunheimar .rh-live .live-title{font-size:.84rem;line-height:1.3}
+        }
+        @media (min-width:1024px) and (min-height:760px) and (max-height:1000px){
+          body.mode-raunheimar .rh-live .live-meta-row{display:none}
+          body.mode-raunheimar .rh-live .live-sidebar-head{padding-bottom:.2rem}
+        }
         @media (min-width:1024px) and (min-height:760px){
           html:has(body.mode-raunheimar){height:100%;overflow:hidden}
           body.mode-raunheimar{height:100vh;overflow:hidden;display:flex;flex-direction:column}
@@ -1003,9 +1025,9 @@ body:not(.is-member) #viewHub{display:none!important}
         <div class="hf-divider" role="separator" aria-hidden="true"></div>
         <div id="highlights" class="fv-block hf-part"><div class="hf-head"><h2>Highlights</h2><span class="hf-tag">Ísland</span></div><div id="highlightsList" class="rh-hl"><div class="card"><span class="badge">Nýtt</span><h3>Discord serverinn er uppfærður</h3><p>Hreinsað upp og gert faglegra.</p></div><div class="card"><span class="badge">Íslenskt</span><h3>EVE Online · CCP</h3><p>Flaggskip íslenskrar leikjaþróunar.</p></div><div class="card"><span class="badge">Íslenskt</span><h3>Echoes of the End · Myrkur</h3><p>Íslenskt hasarævintýri.</p></div></div></div>
         </div>
+        <div class="hub-family-panel rh-live" id="i-beinni"><div id="live" class="fv-block hf-part"><div class="hf-head"><h2>Í Beinni</h2><span class="hf-tag">Ísland</span></div><div id="liveRoot"><div class="live-empty">Athugar hverjir eru í beinni...</div></div><p class="live-opt-note">Viltu bæta við rás? <a href="#contact">Hafðu samband</a>.</p></div></div>
     </div></div></section></div>
     <div id="viewHub" class="mode-view" role="tabpanel" aria-labelledby="tabHub" hidden>
-    <section id="i-beinni"><div class="container"><div class="hub-family-panel"><h2>Í Beinni</h2><div id="liveRoot"><div class="live-empty">Athugar hverjir eru í beinni...</div></div><p class="live-opt-note">Viltu bæta íslenskri rás við eða láta fjarlægja þína? <a href="#contact">Hafðu samband</a>.</p></div></div></section>
     <section id="highlights-samfelag"><div class="container"><div class="hub-duo">
         <div class="hub-family-panel" id="holmar"><div class="hf-head"><h2>Hólmar</h2><span class="hf-tag">ELO</span></div><p class="section-sub">Virkar áskoranir, úrslit og ELO-stigagjöf í beinni.</p><div id="duelsList" class="duel-list"><div class="card"><p style="color:var(--text-muted)">Hleður hólmum...</p></div></div><div class="card" style="margin-top:1rem" id="duelFormCard"><h3>Skora á hólm</h3><div id="duelFormBody"><p style="font-size:.9rem;color:var(--text-muted)">Hleður...</p></div></div></div>
         <div class="hub-family-panel" id="samfelag"><div class="hf-head"><h2>Samfélag</h2><span class="hf-tag">Discord</span></div><p class="section-sub">Hjartað í Tölvuleikjasamfélaginu.</p><div class="card"><h3>Discord samfélagið</h3><p>Spjall, hólmar og leikjakvöld.</p><a href="https://discord.gg/dtYH6SPPTP" target="_blank" rel="noopener noreferrer">Taka þátt →</a></div></div>
@@ -1017,7 +1039,7 @@ body:not(.is-member) #viewHub{display:none!important}
 <script>(function(){var tr=document.getElementById('tabRaunheimar'),th=document.getElementById('tabHub'),vr=document.getElementById('viewRaunheimar'),vh=document.getElementById('viewHub'),B=document.body;function mem(){return B.classList.contains('is-member')}function go(h,push){if(h&&!mem())h=false;B.classList.toggle('mode-raunheimar',!h);B.classList.toggle('mode-hub',!!h);vr.hidden=h;vh.hidden=!h;vr.classList.toggle('active',!h);vh.classList.toggle('active',h);tr.classList.toggle('active',!h);th.classList.toggle('active',h);tr.setAttribute('aria-selected',h?'false':'true');th.setAttribute('aria-selected',h?'true':'false');if(push)history.replaceState(null,'',h?'#hub':location.pathname+location.search);}
 var bugs=0,RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;var SVG='<svg viewBox="0 0 14 14"><g stroke="#2b2118" stroke-width=".8" stroke-linecap="round"><path class="lg" d="M4 5L1.5 3.5M4 7H1M4 9L1.5 10.5"/><path class="lg lg2" d="M10 5l2.5-1.5M10 7h3M10 9l2.5 1.5"/><path d="M6 3L5 1M8 3l1-2" stroke-width=".6"/></g><ellipse cx="7" cy="8" rx="3.2" ry="4.2" fill="#3a2a17"/><circle cx="7" cy="3.6" r="1.6" fill="#1f1810"/><path d="M7 4.6V12" stroke="#120d08" stroke-width=".5"/><ellipse cx="6" cy="6.8" rx=".8" ry="1.4" fill="#8a5a22" opacity=".45"/></svg>';
 function bug(){th.classList.remove('clack');void th.offsetWidth;th.classList.add('clack');setTimeout(function(){th.classList.remove('clack')},200);if(RM||bugs>=3)return;bugs++;var r=th.getBoundingClientRect(),el=document.createElement('div');el.className='hub-crack-bug';el.innerHTML=SVG;document.body.appendChild(el);var x0=r.left+r.width*.58,y0=r.bottom-6,dir=Math.random()<.5?-1:1,dx=dir*(40+Math.random()*100),dy=60+Math.random()*90,cx=dir*(20+Math.random()*60),t0=null,D=1400+Math.random()*400,px=x0,py=y0;function f(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/D),q=p<.35?p:p<.45?.35+(p-.35)*.2:.37+(p-.45)*(.63/.55);var e=q*q*(3-2*q),x=x0+cx*Math.sin(Math.PI*e)+dx*e,y=y0+dy*e+Math.sin(e*18)*1.5,ang=Math.atan2(y-py,x-px)*57.3+90;if(p>0)el.style.transform='translate('+(x-6)+'px,'+(y-6)+'px) rotate('+ang+'deg)';px=x;py=y;el.style.opacity=p<.1?p*10:p>.75?(1-p)*4:1;if(p<1)requestAnimationFrame(f);else{el.remove();bugs--;}}el.style.transform='translate('+(x0-6)+'px,'+(y0-6)+'px)';requestAnimationFrame(f);}
-tr.addEventListener('click',function(){go(false,true)});th.addEventListener('click',function(e){if(!mem()){e.preventDefault();bug();return;}go(true,true)});var hubIds=['hub','i-beinni','highlights-samfelag','holmar','samfelag','studios','deals','members'];function fromHash(){var id=location.hash.slice(1);if(hubIds.indexOf(id)>=0)go(mem(),false);else if(id==='frettir-vidburdir'||id==='news'||id==='events'||id==='highlights')go(false,false);}B.classList.add('mode-raunheimar');fromHash();window.addEventListener('hashchange',fromHash);window.showHubMode=function(){go(true,false)};new MutationObserver(function(){if(!mem()&&!vh.hidden)go(false,false);else if(mem()&&hubIds.indexOf(location.hash.slice(1))>=0&&vh.hidden)go(true,false);}).observe(B,{attributes:true,attributeFilter:['class']});})();</script>
+tr.addEventListener('click',function(){go(false,true)});th.addEventListener('click',function(e){if(!mem()){e.preventDefault();bug();return;}go(true,true)});var hubIds=['hub','highlights-samfelag','holmar','samfelag','studios','deals','members'];function fromHash(){var id=location.hash.slice(1);if(hubIds.indexOf(id)>=0)go(mem(),false);else if(id==='frettir-vidburdir'||id==='news'||id==='events'||id==='highlights'||id==='i-beinni'||id==='live')go(false,false);}B.classList.add('mode-raunheimar');fromHash();window.addEventListener('hashchange',fromHash);window.showHubMode=function(){go(true,false)};new MutationObserver(function(){if(!mem()&&!vh.hidden)go(false,false);else if(mem()&&hubIds.indexOf(location.hash.slice(1))>=0&&vh.hidden)go(true,false);}).observe(B,{attributes:true,attributeFilter:['class']});})();</script>
     <section id="contact" class="contact-bar"><picture><source srcset="pako.webp?v=3" type="image/webp"><img class="contact-pako" src="pako.png?v=3" alt="" aria-hidden="true" draggable="false" width="214" height="234" loading="lazy" decoding="async"></picture><p>Samstarf, kynning eða þátttaka? Ekki hika við að senda línu.</p><a class="contact-pill" href="mailto:tolvuleikjasamfelagid@gmail.com">Hafa samband</a></section>
     <footer>Tölvuleikjasamfélagið · Ísland · <a href="https://discord.gg/dtYH6SPPTP" target="_blank" rel="noopener noreferrer" id="discordLink">Discord samfélagið</a> · <a href="skilmalar.html">Skilmálar &amp; Persónuvernd</a></footer>
     <div class="modal-overlay" id="profileModal" onclick="if(event.target===this)closeProfileModal()"></div>
