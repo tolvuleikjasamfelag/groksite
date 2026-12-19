@@ -765,6 +765,88 @@
         .cookie-note .btn{float:right}
         .cookie-note::after{content:"";display:block;clear:both}
         @media (max-width:600px){.cookie-note{right:12px;left:12px;width:auto;max-width:none;bottom:12px}}
+
+        /* ===== Golden-ratio (φ) responsive layout layer — layout/sizing only, themes untouched ===== */
+        :root{--phi:1.618;--g0:.618rem;--g1:1rem;--g2:1.618rem;--g3:2.618rem;--g4:4.236rem;--wrap:1000px}
+        .container{width:100%;max-width:var(--wrap);box-sizing:border-box}
+        section p,.section-sub,.card p{max-width:65ch}
+        section{padding:clamp(var(--g3),5vw,var(--g4)) 0}
+        section h2{font-size:clamp(1.5rem,1.1rem + 1.4vw,2.4rem)}
+        .card h3{font-size:clamp(1.05rem,.95rem + .35vw,1.3rem)}
+        .grid{gap:var(--g2)}
+        .live-stage .live-thumb,.live-stage img{aspect-ratio:16/9;width:100%;object-fit:cover}
+        /* Mobile ≤640 */
+        @media (max-width:640px){
+            .container{padding:0 var(--g1)}
+            header{padding:.6rem 0}
+            header .container{flex-wrap:wrap;justify-content:center;row-gap:.5rem}
+            .logo{justify-content:center;width:100%}
+            .nav-right{width:100%;flex:1 1 100%;justify-content:center !important;gap:.5rem}
+            .section-nav{padding:.5rem 0}
+            .section-nav .container{scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-right:var(--g1)}
+            .section-nav .container::-webkit-scrollbar{display:none}
+            .nav-pill{scroll-snap-align:start;min-height:40px;display:inline-flex;align-items:center}
+            .hero{min-height:min(61.8svh,520px);padding:var(--g2) 0}
+            .hero-content>div{max-width:100% !important;width:100% !important}
+            .hero h1{font-size:clamp(1.6rem,7.4vw,2.1rem);line-height:1.2}
+            .hero .lead{font-size:1rem}
+            .hero-buttons .btn{min-height:44px}
+            .grid,.grid-3,.grid-4,#news-grid,#events-grid{grid-template-columns:1fr}
+            .live-hub{grid-template-columns:1fr;gap:var(--g1)}
+            body{padding-bottom:var(--g2)}
+        }
+        @media (max-width:640px) and (min-width:400px){ .fb-header-btn,.auth-header-btn{width:156px;max-width:156px;height:44px} }
+        /* Tablet 641–1080 */
+        @media (min-width:641px) and (max-width:1080px){
+            :root{--wrap:92vw}
+            .container{padding:0 var(--g1)}
+            header .container{flex-wrap:wrap;row-gap:.5rem;justify-content:space-between}
+            .nav-right{margin-left:auto}
+            .nav-right{flex:0 0 auto;width:auto;justify-content:flex-end}
+            .logo{font-size:1.25rem}
+            .hero{min-height:clamp(420px,52vh,600px)}
+            .grid-3,.grid-4,#news-grid,#events-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+            .live-hub{grid-template-columns:1fr}
+            .live-channels{max-height:320px}
+        }
+        @media (min-width:960px) and (max-width:1080px){ .live-hub{grid-template-columns:minmax(0,1.618fr) minmax(0,1fr)} .live-channels{max-height:440px} }
+        /* PC ≥1081 */
+        @media (min-width:1081px){
+            :root{--wrap:min(90vw,1200px)}
+            .container{padding:0 var(--g2)}
+            .split-layout{grid-template-columns:minmax(0,1.618fr) minmax(0,1fr);gap:var(--g3)}
+            .live-hub{grid-template-columns:minmax(0,1.618fr) minmax(0,1fr);gap:var(--g2)}
+            .live-channels{max-height:min(62vh,560px)}
+            .hero{min-height:clamp(520px,61.8vh,720px)}
+            .hero h1{font-size:clamp(2.4rem,1.2rem + 2.6vw,4.2rem);line-height:1.15}
+            .hero .lead{font-size:clamp(1.05rem,.9rem + .3vw,1.3rem)}
+            .grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+            .grid-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+            .grid>.card,#news-grid>*,#events-grid>*{height:100%;box-sizing:border-box}
+        }
+        @media (min-width:1440px){ :root{--wrap:min(92vw,1320px)} #news-grid,#events-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g2)} }
+        @media (min-width:1500px){ :root{--wrap:min(92vw,1480px)} }
+        @media (min-width:1800px){ body{font-size:1.0625rem} .container{padding:0 var(--g3)} .live-channels{max-height:620px} }
+        /* PC fullscreen flagship ≥1440 */
+        @media (min-width:1440px){
+            .hero{min-height:clamp(560px,66vh,760px)}
+            .hero-content>div{min-width:min(640px,50vw)}
+            .hero h1{font-size:clamp(3.2rem,1.4rem + 2.4vw,4.4rem)}
+            section{padding:var(--g4) 0}
+            section h2{margin-bottom:var(--g0)}
+            .section-sub{margin-bottom:var(--g2)}
+            .live-hub{gap:var(--g3)}
+            .split-layout{gap:var(--g4)}
+        }
+        /* PC HUD command deck ≥1440 — uses each theme's own variables only */
+        @media (min-width:1440px){
+            .live-hub{position:relative;padding:var(--g2);border:1px solid color-mix(in srgb,var(--accent) 28%,transparent);border-radius:var(--radius);background:linear-gradient(135deg,color-mix(in srgb,var(--bg-card) 55%,transparent),color-mix(in srgb,var(--accent) 6%,transparent));box-shadow:inset 0 1px 0 color-mix(in srgb,var(--accent) 18%,transparent)}
+            .live-hub::after{content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;background:linear-gradient(var(--accent),var(--accent)) top left/38.2% 2px no-repeat,linear-gradient(var(--accent),var(--accent)) bottom right/23.6% 2px no-repeat;opacity:.7}
+            section+section{border-top:1px solid color-mix(in srgb,var(--accent) 14%,transparent)}
+            .grid>.card,#news-grid>*,#events-grid>*{transition:transform .2s ease,filter .2s ease}
+            .grid>.card:hover,#news-grid>*:hover,#events-grid>*:hover{transform:translateY(-3px);filter:brightness(1.06)}
+        }
+        @media (min-width:1440px) and (prefers-reduced-motion:reduce){.grid>.card,#news-grid>*,#events-grid>*{transition:none}.grid>.card:hover,#news-grid>*:hover,#events-grid>*:hover{transform:none}}
     </style>
     <script>(function(){var t='puffin-viking';try{var s=localStorage.getItem('hub_theme');if(['puffin-viking','retro-98','bliss-xp','retro-8bit','retro-16bit','retro-64','retro-ps1','retro-32bit','retro-dc','linux-term','ps2-menu','xbox-og','wow-forever','cs-16','cs-source'].indexOf(s)>=0)t=s}catch(e){}document.documentElement.setAttribute('data-theme',t)})();</script>
 </head>
