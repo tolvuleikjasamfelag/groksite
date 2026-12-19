@@ -235,6 +235,7 @@ def check_youtube_live(handle):
         bc = micro.get("liveBroadcastDetails") or {}
         live = (bc.get("isLiveNow") is True or vd.get("isLive") is True)
         if not live or bc.get("endTimestamp") or vd.get("isUpcoming") is True:
+            _yt_log(handle, f"player JSON says not live (video {vd.get('videoId')}, status {(player.get('playabilityStatus') or {}).get('status')}, {len(html)} bytes) -> offline")
             return None  # confirmed offline/ended/upcoming
         vid = vd.get("videoId")
         title = vd.get("title") or ""
@@ -251,6 +252,7 @@ def check_youtube_live(handle):
     else:
         # Channel page without a live video (normal offline) carries channel metadata.
         if ('"channelId"' in html or "og:url" in html or '"externalId"' in html):
+            _yt_log(handle, f"channel page without live video ({len(html)} bytes, player={'yes' if isinstance(player, dict) else 'no'}) -> offline")
             return None
         _yt_log(handle, f"unparseable page ({len(html)} bytes, no channel/video metadata) -> unknown")
         return YT_UNKNOWN
