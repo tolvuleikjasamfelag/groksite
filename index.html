@@ -1274,7 +1274,7 @@ body:not(.is-member) #viewHub{display:none!important}
         .deal-link{color:var(--accent-soft);font-weight:700;text-decoration:none;white-space:nowrap}
         .deal-link:hover{text-decoration:underline}
 </style>
-    <script>(function(){var V=['puffin-viking','retro-98','bliss-xp','retro-8bit','holiday-1989','retro-16bit','retro-64','retro-ps1','retro-32bit','retro-dc','linux-term','ps2-menu','xbox-og','wow-forever','cs-16','cs-source'],t='puffin-viking';try{var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Atlantic/Reykjavik',month:'numeric',day:'numeric'}).formatToParts(new Date()),m=0,d=0;p.forEach(function(x){if(x.type==='month')m=+x.value;if(x.type==='day')d=+x.value});var md=m*100+d;if(md>=1201||md<=106)t='holiday-1989'}catch(e){}try{var o=localStorage.getItem('tls_occasion_theme');if(o&&V.indexOf(o)>=0)t=o;var a=localStorage.getItem('tls_admin_theme');if(localStorage.getItem('tls_is_admin')==='1'&&a&&V.indexOf(a)>=0)t=a;else if(localStorage.getItem('tls_is_member')==='1'){var mt=localStorage.getItem('tls_member_theme');if(mt==='retro-32bit'||(mt==='bliss-xp'&&localStorage.getItem('tls_bliss_unlocked')==='1'))t=mt}}catch(e){}document.documentElement.setAttribute('data-theme',t)})();</script>
+    <script>(function(){var V=['puffin-viking','retro-98','bliss-xp','retro-8bit','holiday-1989','retro-16bit','retro-64','retro-ps1','retro-32bit','retro-dc','linux-term','ps2-menu','xbox-og','wow-forever','cs-16','cs-source'],t='puffin-viking';try{var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Atlantic/Reykjavik',month:'numeric',day:'numeric'}).formatToParts(new Date()),m=0,d=0;p.forEach(function(x){if(x.type==='month')m=+x.value;if(x.type==='day')d=+x.value});var md=m*100+d;if(md>=1201||md<=106)t='holiday-1989'}catch(e){}try{var o=localStorage.getItem('tls_occasion_theme');if(o&&V.indexOf(o)>=0)t=o;var a=localStorage.getItem('tls_admin_theme');if(localStorage.getItem('tls_is_admin')==='1'&&a&&V.indexOf(a)>=0)t=a;else if(localStorage.getItem('tls_is_member')==='1'){var mt=localStorage.getItem('tls_member_theme');if(mt==='retro-32bit'||mt==='puffin-viking'||(mt==='bliss-xp'&&localStorage.getItem('tls_bliss_unlocked')==='1'))t=mt}}catch(e){}document.documentElement.setAttribute('data-theme',t)})();</script>
 </head>
 <body>
     <header><div class="container" style="display:flex;align-items:center;justify-content:space-between;width:100%;">
@@ -2928,7 +2928,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
         try { memberBlissUnlocked = localStorage.getItem('tls_bliss_unlocked') === '1'; } catch (e) {}
         function isMemberNow(){ return Boolean(currentUser) && !isAdminNow(); }
         function memberUnlockedThemes(){
-            const set = [getSiteDefaultTheme()].concat(MEMBER_BASE_THEMES);
+            const set = ['puffin-viking', getSiteDefaultTheme()].concat(MEMBER_BASE_THEMES);
             if (memberBlissUnlocked) set.push(MEMBER_BLISS);
             return set.filter((k, i) => set.indexOf(k) === i);
         }
