@@ -846,6 +846,10 @@
         .at-occ-toggle[aria-checked="true"] .at-occ-sw::after{transform:translateX(12px)}
         .at-occ-mini{font-weight:600;font-size:.74rem}
         .at-occ-note{font-size:.7rem;color:var(--text-muted);line-height:1.25}
+        .admin-theme-menu li.at-locked{opacity:.55;cursor:not-allowed}
+        .admin-theme-menu li.at-locked:hover{background:none}
+        .admin-theme-menu li .at-hint{font-size:.68rem;color:var(--text-muted);white-space:nowrap}
+        .theme-unlock-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9999;max-width:calc(100vw - 24px);padding:.7rem 1.1rem;border-radius:var(--radius-sm,8px);background:var(--bg-card);color:var(--text);border:1px solid var(--accent);box-shadow:0 6px 24px rgba(0,0,0,.45);font-weight:700;text-align:center}
         @media (max-width:640px){.admin-theme-btn{width:44px;height:36px}.admin-theme-menu{position:fixed;top:60px;right:8px;width:min(260px,calc(100vw - 16px))}}
         /* ===== Admin hardware controls (keyed by data-ctrl, not theme CSS) ===== */
         #adminThemeBtn{--hw-body:#3a3f47;--hw-edge:#1d2026;--hw-knob:#c9ccd1;--hw-track:#15171b;--hw-led:#ffb347;width:52px;height:40px;padding:0;color:inherit;background:linear-gradient(180deg,color-mix(in srgb,var(--hw-body) 100%,#fff 14%),var(--hw-body) 55%,color-mix(in srgb,var(--hw-body) 100%,#000 25%));border:1px solid var(--hw-edge);border-radius:9px;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -3px 0 rgba(0,0,0,.35),0 2px 5px rgba(0,0,0,.45);overflow:visible;transform:none}
@@ -1270,7 +1274,7 @@ body:not(.is-member) #viewHub{display:none!important}
         .deal-link{color:var(--accent-soft);font-weight:700;text-decoration:none;white-space:nowrap}
         .deal-link:hover{text-decoration:underline}
 </style>
-    <script>(function(){var V=['puffin-viking','retro-98','bliss-xp','retro-8bit','holiday-1989','retro-16bit','retro-64','retro-ps1','retro-32bit','retro-dc','linux-term','ps2-menu','xbox-og','wow-forever','cs-16','cs-source'],t='puffin-viking';try{var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Atlantic/Reykjavik',month:'numeric',day:'numeric'}).formatToParts(new Date()),m=0,d=0;p.forEach(function(x){if(x.type==='month')m=+x.value;if(x.type==='day')d=+x.value});var md=m*100+d;if(md>=1201||md<=106)t='holiday-1989'}catch(e){}try{var o=localStorage.getItem('tls_occasion_theme');if(o&&V.indexOf(o)>=0)t=o;var a=localStorage.getItem('tls_admin_theme');if(localStorage.getItem('tls_is_admin')==='1'&&a&&V.indexOf(a)>=0)t=a}catch(e){}document.documentElement.setAttribute('data-theme',t)})();</script>
+    <script>(function(){var V=['puffin-viking','retro-98','bliss-xp','retro-8bit','holiday-1989','retro-16bit','retro-64','retro-ps1','retro-32bit','retro-dc','linux-term','ps2-menu','xbox-og','wow-forever','cs-16','cs-source'],t='puffin-viking';try{var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Atlantic/Reykjavik',month:'numeric',day:'numeric'}).formatToParts(new Date()),m=0,d=0;p.forEach(function(x){if(x.type==='month')m=+x.value;if(x.type==='day')d=+x.value});var md=m*100+d;if(md>=1201||md<=106)t='holiday-1989'}catch(e){}try{var o=localStorage.getItem('tls_occasion_theme');if(o&&V.indexOf(o)>=0)t=o;var a=localStorage.getItem('tls_admin_theme');if(localStorage.getItem('tls_is_admin')==='1'&&a&&V.indexOf(a)>=0)t=a;else if(localStorage.getItem('tls_is_member')==='1'){var mt=localStorage.getItem('tls_member_theme');if(mt==='retro-32bit'||(mt==='bliss-xp'&&localStorage.getItem('tls_bliss_unlocked')==='1'))t=mt}}catch(e){}document.documentElement.setAttribute('data-theme',t)})();</script>
 </head>
 <body>
     <header><div class="container" style="display:flex;align-items:center;justify-content:space-between;width:100%;">
@@ -1321,13 +1325,13 @@ body:not(.is-member) #viewHub{display:none!important}
     <div id="viewHub" class="mode-view" role="tabpanel" aria-labelledby="tabHub" hidden>
     <section id="forums" class="member-only"><div class="container">
         <div class="forum-head">
-            <div class="forum-head-left"><h2>Spjallborð</h2><span class="hf-tag">Meðlimir</span></div>
+            <div class="forum-head-left"><h2>Þræðir</h2><span class="hf-tag">Meðlimir</span></div>
             <div class="forum-head-actions">
                 
                 <button type="button" class="btn btn-primary" id="forumNewBtn" onclick="toggleForumComposer()">+ Nýr þráður</button>
             </div>
         </div>
-        <p class="section-sub">Umræður, hópaleit og ráð fyrir meðlimi — aðeins Birtinganafn birtist á spjallborðinu.</p>
+        <p class="section-sub">Umræður, hópaleit og ráð fyrir meðlimi — aðeins Birtinganafn birtist í þráðunum.</p>
         <div id="forumGraceBar" class="forum-grace-bar" role="status" hidden></div>
         <div id="forumNotice" class="forum-notice" role="status" hidden></div>
         <div id="forumComposer" class="card forum-composer" hidden>
@@ -1352,10 +1356,10 @@ body:not(.is-member) #viewHub{display:none!important}
             </div>
         </div>
         <div class="forum-toolbar">
-            <div class="forum-cats" id="forumCatFilters" role="tablist" aria-label="Flokkar spjallborðs"></div>
+            <div class="forum-cats" id="forumCatFilters" role="tablist" aria-label="Flokkar þráða"></div>
             <div class="forum-search-sort"><input type="search" id="forumSearchInput" class="hub-input forum-search" placeholder="Leita í þráðum..." aria-label="Leita í þráðum" maxlength="80"><div class="forum-sort" id="forumSortControls" role="group" aria-label="Röðun"></div></div>
         </div>
-        <div id="forumList" class="forum-list"><div class="card"><p style="color:var(--text-muted);margin:0">Hleður spjallborði...</p></div></div>
+        <div id="forumList" class="forum-list"><div class="card"><p style="color:var(--text-muted);margin:0">Hleður þráðum...</p></div></div>
     </div></section>
     <section id="highlights-samfelag"><div class="container"><div class="hub-duo">
         <div class="hub-family-panel" id="members"><div class="hf-head"><h2>Meðlimir & ELO</h2><span class="hf-tag">ELO</span></div><p class="section-sub">Raunverulegir leikmannaprófílar, ELO-stigatafla og leikir sem samfélagið spilar.</p><div id="membersEmpty" class="card empty-state-card" style="display:none"></div><div class="grid" id="membersList"><div class="card"><p style="color:var(--text-muted)">Hleður meðlimum...</p></div></div></div>
@@ -1825,11 +1829,11 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
         function forumErrMsg(err){
             const msg = String(err && err.message || err);
             const m = msg.match(/FORUM_NAME_GRACE_LOCK:(\S+)/);
-            if (m) return 'Spjallborðið er læst í 10 mín eftir breytingu á Birtinganafni — opnast aftur ' + bnFmt(new Date(m[1])) + '.';
+            if (m) return 'Þræðir eru læstir í 10 mín eftir breytingu á Birtinganafni — opnast aftur ' + bnFmt(new Date(m[1])) + '.';
             return 'Villa: ' + msg;
         }
         function bnPill(p){
-            if (getNameGraceRemainingMs(p) > 0) return '<span class="bn-pill bn-grace">Lagfæringargluggi · ' + graceMinutesLeft(p) + ' mín eftir (spjallborð læst)</span>';
+            if (getNameGraceRemainingMs(p) > 0) return '<span class="bn-pill bn-grace">Lagfæringargluggi · ' + graceMinutesLeft(p) + ' mín eftir (þræðir læstir)</span>';
             const c = bnCharge(p);
             return c.ready
                 ? '<span class="bn-pill bn-ready">1/1 breyting í boði</span>'
@@ -2604,7 +2608,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             if (tRes.error) {
                 console.error('loadForums error:', tRes.error);
                 const list = document.getElementById('forumList');
-                if (list) list.innerHTML = '<div class="card"><p style="margin:0">Ekki tókst að hlaða spjallborði.</p></div>';
+                if (list) list.innerHTML = '<div class="card"><p style="margin:0">Ekki tókst að hlaða þráðum.</p></div>';
                 return;
             }
             forumThreadsCache = tRes.data || [];
@@ -2622,7 +2626,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             const gBar = document.getElementById('forumGraceBar');
             if (gBar) {
                 gBar.hidden = !(graceMs > 0);
-                if (graceMs > 0) gBar.textContent = 'Þú breyttir nýlega um Birtinganafn — spjallborðið opnast aftur eftir ' + graceMinutesLeft(currentProfile) + ' mín (þú getur lagað stafsetningu á nafninu á meðan).';
+                if (graceMs > 0) gBar.textContent = 'Þú breyttir nýlega um Birtinganafn — Þræðir opnast aftur eftir ' + graceMinutesLeft(currentProfile) + ' mín (þú getur lagað stafsetningu á nafninu á meðan).';
             }
             const newBtn = document.getElementById('forumNewBtn');
             if (newBtn) newBtn.disabled = graceMs > 0;
@@ -2754,6 +2758,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                 } else {
                 toggleForumComposer(false);
                 }
+                if (!liveReq) onPublicThreadPosted();
                 if (liveReq) {} else if (data) {
                     forumThreadsCache.unshift(data);
                     forumExpandedId = data.id;
@@ -2917,13 +2922,49 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
         })();
         function isAdminNow(){ return Boolean(currentUser && currentProfile && currentProfile.is_admin === true); }
         function currentThemeKey(){ return document.documentElement.getAttribute('data' + '-theme') || 'puffin-viking'; }
+        const MEMBER_BASE_THEMES = ['retro-32bit'];
+        const MEMBER_BLISS = 'bliss-xp';
+        let memberBlissUnlocked = false;
+        try { memberBlissUnlocked = localStorage.getItem('tls_bliss_unlocked') === '1'; } catch (e) {}
+        function isMemberNow(){ return Boolean(currentUser) && !isAdminNow(); }
+        function memberUnlockedThemes(){
+            const set = [getSiteDefaultTheme()].concat(MEMBER_BASE_THEMES);
+            if (memberBlissUnlocked) set.push(MEMBER_BLISS);
+            return set.filter((k, i) => set.indexOf(k) === i);
+        }
+        function setBlissUnlocked(v){ memberBlissUnlocked = !!v; try { localStorage.setItem('tls_bliss_unlocked', v ? '1' : '0'); } catch (e) {} }
+        async function refreshMemberUnlocks(){
+            if (!sb || !currentUser) return;
+            try {
+                const { count, error } = await sb.from('forum_threads').select('id', { count: 'exact', head: true }).eq('author_id', currentUser.id).neq('category', 'Í Beinni');
+                if (error) return;
+                setBlissUnlocked((count || 0) >= 1);
+                applyDefaultThemeForViewer();
+                const menu = document.getElementById('adminThemeMenu'); if (menu && !menu.hidden) renderAdminThemeMenu();
+            } catch (e) {}
+        }
+        function showThemeUnlockToast(msg){
+            const t = document.createElement('div'); t.className = 'theme-unlock-toast'; t.setAttribute('role', 'status'); t.textContent = msg;
+            document.body.appendChild(t); setTimeout(() => t.remove(), 5000);
+        }
+        function onPublicThreadPosted(){
+            if (!isMemberNow() || memberBlissUnlocked) return;
+            setBlissUnlocked(true);
+            const menu = document.getElementById('adminThemeMenu'); if (menu && !menu.hidden) renderAdminThemeMenu();
+            showThemeUnlockToast('🎉 Nýtt þema opnað: Bliss 2001!');
+        }
         function renderAdminThemeMenu(){
             const menu = document.getElementById('adminThemeMenu');
             if (!menu) return;
             const cur = currentThemeKey();
-            menu.innerHTML = ADMIN_THEMES.map(([k, n, y]) =>
-                '<li role="option" tabindex="0" data-tk="' + k + '" aria-selected="' + (k === cur) + '"><span class="at-check">' + (k === cur ? '✓' : '') + '</span><span class="at-name">' + esc(n) + '</span><span class="at-year">' + esc(y) + '</span></li>'
-            ).join('') + occasionFooterHtml(cur);
+            const row = ([k, n, y]) => '<li role="option" tabindex="0" data-tk="' + k + '" aria-selected="' + (k === cur) + '"><span class="at-check">' + (k === cur ? '✓' : '') + '</span><span class="at-name">' + esc(n) + '</span><span class="at-year">' + esc(y) + '</span></li>';
+            if (!isAdminNow()) {
+                const un = memberUnlockedThemes();
+                menu.innerHTML = ADMIN_THEMES.filter(e => un.indexOf(e[0]) >= 0 || e[0] === MEMBER_BLISS).map(e => un.indexOf(e[0]) >= 0 ? row(e)
+                    : '<li role="option" class="at-locked" aria-disabled="true" aria-selected="false" title="Opnast við 1. þráð"><span class="at-check">🔒</span><span class="at-name">' + esc(e[1]) + '</span><span class="at-hint">Opnast við 1. þráð</span></li>').join('');
+                return;
+            }
+            menu.innerHTML = ADMIN_THEMES.map(row).join('') + occasionFooterHtml(cur);
         }
         function occasionFooterHtml(cur){
             const occ = siteOccasionTheme && HUB_THEMES.indexOf(siteOccasionTheme) >= 0 ? siteOccasionTheme : null;
@@ -2944,27 +2985,30 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
         function syncAdminTheme(){
             const wrap = document.getElementById('adminThemeWrap');
             const admin = isAdminNow();
-            if (wrap) wrap.hidden = !admin;
-            try { localStorage.setItem('tls_is_admin', admin ? '1' : '0'); } catch (e) {}
-            if (!admin) closeAdminThemeMenu();
+            const member = Boolean(currentUser);
+            if (wrap) wrap.hidden = !member;
+            try { localStorage.setItem('tls_is_admin', admin ? '1' : '0'); localStorage.setItem('tls_is_member', member ? '1' : '0'); } catch (e) {}
+            if (!member) closeAdminThemeMenu();
+            if (wrap) { const b = document.getElementById('adminThemeBtn'); if (b) { b.setAttribute('aria-label', admin ? 'Þemu (stjórnandi)' : 'Þemu'); b.title = admin ? 'Þemu (aðeins stjórnandi)' : 'Þemu'; } }
             applyDefaultThemeForViewer();
+            if (member && !admin) refreshMemberUnlocks();
         }
         (function(){
             const btn = document.getElementById('adminThemeBtn'), menu = document.getElementById('adminThemeMenu'), wrap = document.getElementById('adminThemeWrap');
             if (!btn || !menu) return;
             btn.addEventListener('click', e => {
                 e.stopPropagation();
-                if (!isAdminNow()) return;
+                if (!currentUser) return;
                 const open = menu.hidden;
                 if (open) renderAdminThemeMenu();
                 menu.hidden = !open;
                 btn.setAttribute('aria-expanded', String(open));
             });
             const pick = li => {
-                if (!li || !isAdminNow()) return;
+                if (!li || !currentUser) return;
                 const k = li.getAttribute('data-tk');
-                applyTheme(k);
-                try { localStorage.setItem('tls_admin_theme', k); } catch (e) {}
+                if (isAdminNow()) { applyTheme(k); try { localStorage.setItem('tls_admin_theme', k); } catch (e) {} }
+                else { if (memberUnlockedThemes().indexOf(k) < 0) return; applyTheme(k); try { localStorage.setItem('tls_member_theme', k); } catch (e) {} }
                 closeAdminThemeMenu();
             };
             menu.addEventListener('click', e => { e.stopPropagation(); const ob = e.target.closest('[data-occ]'); if (ob) { if (isAdminNow()) setSiteOccasion(ob.getAttribute('data-occ') === 'set' ? currentThemeKey() : null); return; } pick(e.target.closest('li[data-tk]')); });
@@ -3034,6 +3078,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
         function applyDefaultThemeForViewer(){
             let t = getSiteDefaultTheme();
             if (typeof isAdminNow === 'function' && isAdminNow()) { try { const a = localStorage.getItem('tls_admin_theme'); if (a && HUB_THEMES.indexOf(a) >= 0) t = a; } catch (e) {} }
+            else if (typeof currentUser !== 'undefined' && currentUser && typeof memberUnlockedThemes === 'function') { try { const m = localStorage.getItem('tls_member_theme'); if (m && memberUnlockedThemes().indexOf(m) >= 0) t = m; } catch (e) {} }
             if (t !== document.documentElement.getAttribute('data-theme')) applyTheme(t);
         }
         async function fetchSiteSettings(){
