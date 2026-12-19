@@ -176,8 +176,27 @@ def extract_json_object(text, marker):
     return None
 
 
+YT_UNKNOWN = "unknown"  # sentinel: YouTube fetch blocked/ambiguous, status not confirmed
+
+
+def _yt_log(handle, msg):
+    print(f"[youtube] {handle}: {msg}", file=sys.stderr)
+
+
+def _yt_oembed_title(video_id):
+    try:
+        url = ("https://www.youtube.com/oembed?format=json&url="
+               + urllib.parse.quote(f"https://www.youtube.com/watch?v={video_id}", safe=""))
+        return (json.loads(http_request(url, timeout=10)).get("title") or "")
+    except Exception:
+        return ""
+
+
 def check_youtube_live(handle):
-    """Check if a YouTube channel (@handle or UC... channel ID) is live right now."""
+    """Check if a YouTube channel (@handle or UC... id) is live.
+
+    Returns a dict when live, None when definitively offline, or YT_UNKNOWN when
+    YouTube returned an error / consent wall / bot page so status can't be confirmed."""
     clean = handle.strip().lstrip("@")
     if clean.startswith("UC") and len(clean) == 24:
         url = f"https://www.youtube.com/channel/{urllib.parse.quote(clean)}/live"
@@ -185,55 +204,65 @@ def check_youtube_live(handle):
         url = f"https://www.youtube.com/@{urllib.parse.quote(clean)}/live"
 
     try:
-        html = http_request(
-            url,
-            headers={
-                "Accept-Language": "en-US,en;q=0.9",
-                "Cookie": "CONSENT=YES+cb.20210328-17-p0.en+FX+667; SOCS=CAI",
-            },
-        )
+        html = http_request(url, headers={
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-US,en;q=0.9",
+            "Cookie": "CONSENT=YES+cb.20210328-17-p0.en+FX+667; SOCS=CAI",
+        })
     except Exception as exc:
-        print(f"[warn] YouTube fetch failed for {handle}: {exc}", file=sys.stderr)
-        return None
+        _yt_log(handle, f"fetch error ({exc}) -> unknown")
+        return YT_UNKNOWN
+    if not html or len(html) < 2000:
+        _yt_log(handle, f"empty/tiny body ({len(html or '')} bytes) -> unknown")
+        return YT_UNKNOWN
+    low = html[:20000].lower()
+    if "consent.youtube.com" in low or "unusual traffic" in low or "/sorry/" in low or "confirm you" in low and "not a bot" in low:
+        _yt_log(handle, "consent/bot-check page -> unknown")
+        return YT_UNKNOWN
 
-    player = extract_json_object(html, "ytInitialPlayerResponse =")
-    if not isinstance(player, dict):
-        return None
+    player = None
+    for marker in ("ytInitialPlayerResponse =", 'window["ytInitialPlayerResponse"] =', "ytInitialPlayerResponse="):
+        player = extract_json_object(html, marker)
+        if isinstance(player, dict):
+            break
 
-    video_details = player.get("videoDetails") or {}
-    micro = (player.get("microformat") or {}).get("playerMicroformatRenderer") or {}
-    broadcast = micro.get("liveBroadcastDetails") or {}
+    canon = re.search(r'<link rel="canonical" href="https://www\.youtube\.com/watch\?v=([A-Za-z0-9_-]{11})"', html)
+    vid = None
+    title = ""
+    if isinstance(player, dict) and player.get("videoDetails"):
+        vd = player.get("videoDetails") or {}
+        micro = (player.get("microformat") or {}).get("playerMicroformatRenderer") or {}
+        bc = micro.get("liveBroadcastDetails") or {}
+        live = (bc.get("isLiveNow") is True or vd.get("isLive") is True)
+        if not live or bc.get("endTimestamp") or vd.get("isUpcoming") is True:
+            return None  # confirmed offline/ended/upcoming
+        vid = vd.get("videoId")
+        title = vd.get("title") or ""
+        if not vid:
+            _yt_log(handle, "player live but no videoId -> unknown")
+            return YT_UNKNOWN
+    elif canon:
+        live_sig = ('"isLive":true' in html or '"isLiveNow":true' in html or "hqdefault_live.jpg" in html)
+        if not live_sig or '"endTimestamp"' in html or '"isUpcoming":true' in html:
+            _yt_log(handle, f"no player JSON; canonical {canon.group(1)} not live -> offline")
+            return None
+        vid = canon.group(1)
+        _yt_log(handle, f"no player JSON; live via HTML fallback ({vid})")
+    else:
+        # Channel page without a live video (normal offline) carries channel metadata.
+        if ('"channelId"' in html or "og:url" in html or '"externalId"' in html):
+            return None
+        _yt_log(handle, f"unparseable page ({len(html)} bytes, no channel/video metadata) -> unknown")
+        return YT_UNKNOWN
 
-    is_live_now = broadcast.get("isLiveNow") is True
-    has_ended = bool(broadcast.get("endTimestamp"))
-    is_live_flag = video_details.get("isLive") is True
-    is_upcoming = video_details.get("isUpcoming") is True
-
-    if not ((is_live_now or is_live_flag) and not has_ended and not is_upcoming):
-        return None
-
-    video_id = video_details.get("videoId")
-    if not video_id:
-        return None
-
-    title = video_details.get("title") or ""
+    if not title:
+        title = _yt_oembed_title(vid)
     viewers = None
-    # Try to parse concurrent viewers from initial data if present
-    vc_match = re.search(
-        r'"viewCount":\{"videoViewCountRenderer":\{"viewCount":\{"runs":\[\{"text":"([\d,\.]+)"\}',
-        html,
-    )
-    if vc_match:
-        digits = re.sub(r"[^\d]", "", vc_match.group(1))
-        if digits.isdigit():
-            viewers = int(digits)
-
-    return {
-        "title": title,
-        "game": "",
-        "viewers": viewers,
-        "video_id": video_id,
-    }
+    vc = re.search(r'"viewCount":\{"videoViewCountRenderer":\{"viewCount":\{"runs":\[\{"text":"([\d,\.]+)"\}', html)
+    if vc:
+        d = re.sub(r"[^\d]", "", vc.group(1))
+        viewers = int(d) if d else None
+    return {"title": title, "game": "", "viewers": viewers, "video_id": vid}
 
 
 PLATFORM_PRIORITY = {"twitch": 0, "youtube": 1}
@@ -358,7 +387,17 @@ def build_entry(s, ch, info):
     }
 
 
-def scan_streamers(streamers, twitch_checker=None, single_checker=None):
+PRESERVE_MINUTES = 60
+
+
+def _parse_ts(v):
+    try:
+        return datetime.datetime.strptime(v, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=datetime.timezone.utc)
+    except Exception:
+        return None
+
+
+def scan_streamers(streamers, twitch_checker=None, single_checker=None, previous=None, now=None):
     """Each streamer appears at most once, on their highest-priority live platform
     (twitch > youtube > other). Lower-priority platforms are not checked once live."""
     twitch_checker = twitch_checker or check_twitch_many
@@ -375,8 +414,18 @@ def scan_streamers(streamers, twitch_checker=None, single_checker=None):
                 info = twitch_live.get(ch["handle"].lower())
             else:
                 info = single_checker(ch["platform"], ch["handle"])
+            if info == YT_UNKNOWN:
+                prev = (previous or {}).get((ch["platform"], ch["handle"].lower()))
+                ts = _parse_ts((prev or {}).get("confirmed_at") or "")
+                if prev and ts and now and (now - ts).total_seconds() <= PRESERVE_MINUTES * 60:
+                    print(f"[youtube] {ch['handle']}: keeping previous live entry (confirmed {prev['confirmed_at']})", file=sys.stderr)
+                    live_list.append(prev)
+                    break
+                continue
             if info:
-                live_list.append(build_entry(s, ch, info))
+                e = build_entry(s, ch, info)
+                e["confirmed_at"] = now.strftime("%Y-%m-%dT%H:%M:%SZ") if now else None
+                live_list.append(e)
                 break  # highest-priority live platform wins; stop checking this streamer
     live_list.sort(key=lambda e: (
         platform_rank(e["platform"]),
@@ -402,21 +451,40 @@ def main():
         return 1
 
     streamers = load_streamers(json.loads(STREAMERS_PATH.read_text(encoding="utf-8")))
-    live_list = scan_streamers(streamers)
+    now = datetime.datetime.now(datetime.timezone.utc)
 
     existing_live = None
+    existing_updated = None
     if LIVE_PATH.exists():
         try:
             existing_data = json.loads(LIVE_PATH.read_text(encoding="utf-8"))
             existing_live = existing_data.get("live")
+            existing_updated = existing_data.get("updated_at")
         except Exception:
             existing_live = None
+    previous = {}
+    for e in existing_live or []:
+        if isinstance(e, dict) and e.get("platform") and e.get("handle"):
+            e = dict(e)
+            e.setdefault("confirmed_at", existing_updated)  # older live.json without confirmed_at
+            previous[(e["platform"], e["handle"].lower())] = e
 
-    if not args.force and existing_live == live_list:
+    live_list = scan_streamers(streamers, previous=previous, now=now)
+
+    def strip(lst):
+        return [{k: v for k, v in e.items() if k != "confirmed_at"} for e in (lst or [])]
+
+    # Refresh confirmed_at at most every 20 min so the 60-min preserve window stays valid
+    # without committing on every run.
+    stale_confirm = any(
+        (lambda t: t is None or (now - t).total_seconds() > 20 * 60)(_parse_ts(e.get("confirmed_at") or ""))
+        for e in (existing_live or []) if isinstance(e, dict)
+    )
+    if not args.force and strip(existing_live) == strip(live_list) and not (live_list and stale_confirm):
         print(f"No live changes ({len(live_list)} live). Leaving live.json untouched.")
         return 0
 
-    now_iso = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    now_iso = now.strftime("%Y-%m-%dT%H:%M:%SZ")
     output = {
         "updated_at": now_iso,
         "live": live_list,

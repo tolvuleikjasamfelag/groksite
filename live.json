@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T03:05:11Z",
+  "updated_at": "2026-12-19T03:07:29Z",
   "live": [
     {
       "name": "Lellzario",
@@ -10,7 +10,8 @@
       "game": "",
       "viewers": null,
       "video_id": "xDnETCdHD4Y",
-      "thumbnail": "https://i.ytimg.com/vi/xDnETCdHD4Y/hqdefault.jpg"
+      "thumbnail": "https://i.ytimg.com/vi/xDnETCdHD4Y/hqdefault.jpg",
+      "confirmed_at": "2026-12-19T03:07:29Z"
     }
   ]
 }
