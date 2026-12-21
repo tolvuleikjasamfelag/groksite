@@ -1222,50 +1222,109 @@ body:not(.is-member) #viewHub{display:none!important}
         .gamingcrib-btn.crib-icon .gamingcrib-stencil{inset:7px;width:34px;height:34px;filter:drop-shadow(0 0 2px var(--accent)) drop-shadow(0 0 5px color-mix(in srgb,var(--accent) 45%,transparent));transition:filter .16s ease}
         .gamingcrib-btn.crib-icon:hover,.gamingcrib-btn.crib-icon:focus-visible{background:transparent;box-shadow:none;color:var(--accent-soft,var(--accent))}
         .gamingcrib-btn.crib-icon:hover .gamingcrib-stencil,.gamingcrib-btn.crib-icon:focus-visible .gamingcrib-stencil{filter:drop-shadow(0 0 3px var(--accent)) drop-shadow(0 0 10px var(--accent))}
-        #gamingcribModal{background:rgba(16,10,6,.82);backdrop-filter:blur(4px);padding:1rem;z-index:260}
-        .crib-shell{width:min(940px,96vw);max-height:94vh;display:flex;flex-direction:column;background:#2a1a10;color:#f7e8d0;border:2px solid #c69148;border-radius:16px;box-shadow:0 28px 70px rgba(0,0,0,.72),inset 0 1px 0 rgba(255,228,176,.22);overflow:hidden;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
-        .crib-bar{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:.65rem 1rem;background:linear-gradient(180deg,#3b2416,#2c1b10);border-bottom:1px solid rgba(200,150,75,.38);flex-wrap:wrap}
+        #gamingcribModal{background:rgba(10,14,22,.84);backdrop-filter:blur(5px);padding:.85rem;z-index:340}
+        .crib-shell{width:min(1120px,96vw);max-height:94vh;display:flex;flex-direction:column;background:#1c1512;color:#f7e8d0;border:2px solid #c69148;border-radius:16px;box-shadow:0 28px 72px rgba(0,0,0,.76),inset 0 1px 0 rgba(255,228,176,.2);overflow:hidden;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+        .crib-bar{display:flex;align-items:center;justify-content:space-between;gap:.65rem;padding:.6rem .95rem;background:linear-gradient(180deg,#332116,#24170f);border-bottom:1px solid rgba(200,150,75,.36);flex-wrap:wrap}
         .crib-bar-left{display:flex;align-items:center;gap:.55rem;min-width:0}
-        .crib-bar-title{font-weight:800;font-size:.98rem;color:#ffe6b5;letter-spacing:.01em;white-space:nowrap}
-        .crib-bar-owner{font-size:.86rem;color:#d8b78a;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-        .crib-bar-right{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap}
-        .crib-hint{font-size:.76rem;color:#cfb086;background:rgba(255,214,145,.08);border:1px solid rgba(255,214,145,.18);border-radius:999px;padding:.22rem .62rem;white-space:nowrap}
-        .crib-close{background:#4d2f1c;color:#ffebd0;border:1px solid #c69148;border-radius:8px;padding:.32rem .72rem;font-size:.82rem;font-weight:700;cursor:pointer;font-family:inherit;transition:background .15s,transform .12s}
+        .crib-bar-title{font-weight:800;font-size:.96rem;color:#ffe6b5;letter-spacing:.01em;white-space:nowrap}
+        .crib-bar-owner{font-size:.84rem;color:#d8b78a;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+        .crib-bar-right{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+        .crib-status-pill{font-size:.76rem;color:#fde6b8;background:rgba(255,214,145,.1);border:1px solid rgba(255,214,145,.26);border-radius:999px;padding:.24rem .68rem;max-width:52vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+        .crib-close{background:#4d2f1c;color:#ffebd0;border:1px solid #c69148;border-radius:8px;padding:.3rem .72rem;font-size:.82rem;font-weight:700;cursor:pointer;font-family:inherit;transition:background .14s,transform .12s}
         .crib-close:hover{background:#643d25}
         .crib-close:active{transform:scale(.97)}
-        .crib-stage{position:relative;width:100%;aspect-ratio:900 / 540;background:#3a2315;overflow:hidden;user-select:none}
-        .crib-svg{display:block;width:100%;height:100%}
-        .crib-frame-wrap{position:absolute;left:47.5%;top:12.5%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;pointer-events:none;z-index:3}
-        .crib-nail{width:8px;height:8px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe7a3,#a6722b);box-shadow:0 2px 3px rgba(0,0,0,.55);position:relative;z-index:2}
-        .crib-cord{width:34px;height:14px;border-top:2px solid #d4a65a;border-left:2px solid #d4a65a;transform:rotate(45deg);margin-top:-3px;margin-bottom:-9px;opacity:.85}
-        .crib-frame{position:relative;width:106px;height:106px;padding:7px;background:linear-gradient(145deg,#7c4a24,#4e2b13 55%,#6b3d1c);border:2px solid #c99249;border-radius:6px;box-shadow:0 10px 20px rgba(24,11,4,.58),inset 0 0 0 2px #3c200d;transition:width .18s ease,height .18s ease,padding .18s ease}
-        .crib-frame-mat{width:100%;height:100%;background:#f5ead6;padding:4px;border-radius:2px;box-shadow:inset 0 1px 3px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+
+        .crib-stage{position:relative;width:100%;aspect-ratio:16 / 9;background:#1a130e;overflow:hidden;user-select:none}
+        .crib-base-img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+        .crib-slot{position:absolute;pointer-events:none}
+
+        /* Exact measured black window pane: left=31.797%, top=13.611%, width=10.547%, height=29.861% */
+        .crib-window{left:31.797%;top:13.611%;width:10.547%;height:29.861%;overflow:hidden;z-index:2;pointer-events:auto;border-radius:1px;background:linear-gradient(180deg,#091229,#15284d)}
+        .crib-window[data-phase="night"]{background:linear-gradient(180deg,#050a18 0%,#0d1b38 58%,#192d52 100%)}
+        .crib-window[data-phase="morning"]{background:linear-gradient(180deg,#25224a 0%,#9e576c 52%,#f4b87c 100%)}
+        .crib-window[data-phase="day"]{background:linear-gradient(180deg,#4889c7 0%,#86bce4 60%,#cde4f6 100%)}
+        .crib-window[data-phase="evening"]{background:linear-gradient(180deg,#151836 0%,#683862 52%,#df8252 100%)}
+        .crib-sky-stars{position:absolute;inset:0;opacity:0;transition:opacity .4s;background-image:radial-gradient(1.2px 1.2px at 18% 16%,#fff,transparent),radial-gradient(1px 1px at 64% 12%,#e2f1ff,transparent),radial-gradient(1.3px 1.3px at 82% 28%,#fff7d6,transparent),radial-gradient(1px 1px at 34% 34%,#fff,transparent),radial-gradient(1.1px 1.1px at 52% 22%,#dbeafe,transparent),radial-gradient(1px 1px at 22% 48%,#fff,transparent),radial-gradient(1.2px 1.2px at 76% 42%,#fff,transparent)}
+        .crib-window[data-phase="night"] .crib-sky-stars{opacity:.9}
+        .crib-window[data-phase="evening"] .crib-sky-stars,.crib-window[data-phase="morning"] .crib-sky-stars{opacity:.32}
+        .crib-horizon-hills{position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(180deg,rgba(15,24,42,.38),rgba(10,16,30,.78));clip-path:polygon(0 65%,18% 42%,38% 58%,62% 30%,84% 52%,100% 38%,100% 100%,0 100%)}
+        .crib-window[data-phase="day"] .crib-horizon-hills{background:linear-gradient(180deg,rgba(182,204,224,.7),rgba(118,146,174,.92))}
+
+        /* Snow clipped inside window pane */
+        .crib-snow{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+        .crib-snow[hidden]{display:none}
+        .crib-flake{position:absolute;top:-8%;width:3px;height:3px;border-radius:50%;background:rgba(255,255,255,.92);box-shadow:0 0 3px rgba(255,255,255,.7);animation:cribSnowFall var(--d,4.5s) linear infinite;animation-delay:var(--dl,0s);left:var(--x,50%)}
+        @keyframes cribSnowFall{0%{transform:translate3d(0,0,0);opacity:0}12%{opacity:.95}90%{opacity:.9}100%{transform:translate3d(var(--dx,6px),230px,0);opacity:0}}
+
+        /* Random window event layer */
+        .crib-win-event{position:absolute;inset:0;pointer-events:none}
+        .crib-win-event[hidden]{display:none}
+        .crib-yule-shadow{position:absolute;left:4%;bottom:0;width:54%;height:56%;pointer-events:auto;filter:drop-shadow(0 0 4px rgba(0,0,0,.65));animation:cribYulePeek 5s ease-in-out infinite}
+        @keyframes cribYulePeek{0%,100%{transform:translateY(6%)}50%{transform:translateY(0%)}}
+        .crib-aurora{position:absolute;left:-15%;top:4%;width:130%;height:46%;background:radial-gradient(ellipse at 35% 50%,rgba(52,211,153,.55),transparent 62%),radial-gradient(ellipse at 70% 45%,rgba(45,212,191,.42),transparent 58%);filter:blur(5px);animation:cribAuroraWave 6s ease-in-out infinite alternate}
+        @keyframes cribAuroraWave{0%{transform:translateX(-6%) skewX(-8deg);opacity:.65}100%{transform:translateX(6%) skewX(8deg);opacity:.95}}
+        .crib-fireworks{position:absolute;inset:0}
+        .crib-fw-burst{position:absolute;width:24px;height:24px;border-radius:50%;border:2px dotted #fde047;box-shadow:0 0 8px #f59e0b;animation:cribFwPop 2.4s ease-out infinite}
+        .crib-fw-burst:nth-child(2){left:56%;top:18%;border-color:#38bdf8;box-shadow:0 0 8px #38bdf8;animation-delay:.9s}
+        .crib-fw-burst:nth-child(3){left:28%;top:28%;border-color:#fb7185;box-shadow:0 0 8px #fb7185;animation-delay:1.6s}
+        @keyframes cribFwPop{0%{transform:scale(.2);opacity:0}25%{opacity:1}100%{transform:scale(1.55);opacity:0}}
+
+        /* Classic Red & White Outdoor Thermometer along bottom-right edge of window */
+        .crib-thermo{position:absolute;right:3%;bottom:2.5%;width:24%;height:34%;z-index:4;pointer-events:auto;filter:drop-shadow(0 1px 2px rgba(0,0,0,.55))}
+
+        /* Seasonal indoor Christmas lights around inside rim of white window frame */
+        .crib-lights{left:31.05%;top:12.4%;width:12.05%;height:32.3%;z-index:4;pointer-events:none}
+        .crib-lights[hidden]{display:none}
+        .crib-lights svg{width:100%;height:100%;display:block;overflow:visible}
+        .crib-bulb{animation:cribTwinkle 2.2s ease-in-out infinite alternate}
+        .crib-bulb:nth-child(even){animation-delay:1.1s}
+        @keyframes cribTwinkle{0%{opacity:.58}100%{opacity:1}}
+
+        /* Hanging picture frame right of window */
+        .crib-picture-slot{left:48.5%;top:16.5%;width:10.4%;z-index:3;display:flex;flex-direction:column;align-items:center}
+        .crib-nail{width:7px;height:7px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe7a3,#8f5e24);box-shadow:0 1px 2px rgba(0,0,0,.5);position:relative;z-index:2}
+        .crib-cord{width:28%;aspect-ratio:2.4 / 1;border-top:1.5px solid #c2914d;border-left:1.5px solid #c2914d;transform:rotate(45deg);margin-top:-2px;margin-bottom:-6px;opacity:.85}
+        .crib-frame{width:100%;aspect-ratio:1 / 1;padding:6.5%;box-sizing:border-box;background:linear-gradient(145deg,#8c572b,#5c3518 60%,#7a4a23);border:2px solid #44240d;border-radius:5px;box-shadow:0 8px 16px rgba(32,16,6,.36),inset 0 0 0 1px rgba(255,222,173,.28)}
+        .crib-frame-mat{width:100%;height:100%;background:#f7efe0;padding:5%;box-sizing:border-box;border-radius:2px;box-shadow:inset 0 1px 2px rgba(0,0,0,.28);overflow:hidden}
         .crib-avatar-img{width:100%;height:100%;object-fit:cover;display:block;border-radius:1px}
-        .crib-frame-fallback{display:none;width:100%;height:100%;align-items:center;justify-content:center;background:linear-gradient(180deg,#2a4a6e,#1d3550);border-radius:1px}
-        .crib-frame--small{width:58px;height:58px;padding:4px;border-radius:5px}
-        .crib-frame--small .crib-frame-mat{padding:2px}
-        .crib-frame--small .crib-avatar-img{image-rendering:pixelated}
-        .crib-frame--fallback .crib-avatar-img{display:none}
-        .crib-frame--fallback .crib-frame-fallback{display:flex}
-        .crib-frame-plaque{margin-top:4px;padding:1px 6px;border-radius:3px;background:linear-gradient(180deg,#d8a85a,#9b6a27);color:#2b1608;font-size:9px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;box-shadow:0 2px 4px rgba(0,0,0,.4);max-width:118px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-        .crib-tv-btn{position:absolute;left:11.6%;top:43.5%;width:18.4%;height:23.2%;background:transparent;border:none;border-radius:10px;cursor:pointer;z-index:4;padding:0;transition:box-shadow .16s ease}
-        .crib-tv-btn:hover{box-shadow:0 0 0 2px rgba(255,222,150,.7),0 0 18px rgba(255,204,102,.35)}
-        .crib-tv-btn:focus-visible{outline:2px solid #ffd27a;outline-offset:2px}
-        .crib-tv-mode-screen{display:none}
-        .crib-stage[data-tv-mode="pako"] .crib-tv-pako,
-        .crib-stage[data-tv-mode="bars"] .crib-tv-bars,
-        .crib-stage[data-tv-mode="rpg"] .crib-tv-rpg,
-        .crib-stage[data-tv-mode="off"] .crib-tv-off{display:inline}
-        .crib-stage[data-tv-mode="off"] .crib-tv-glow{opacity:0}
-        .crib-stage[data-tv-mode="off"] .crib-tv-led{fill:#5a1f1b}
-        .crib-stage[data-tv-mode="pako"] .crib-pako-hop{animation:cribHop 1.5s ease-in-out infinite}
-        @keyframes cribHop{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+
+        /* Right-of-desk floor slot: Tier 1 cardboard moving box / Tier 2 blue plastic bin */
+        .crib-box-slot{left:61.2%;top:51.5%;width:14.8%;height:23.8%;z-index:4;pointer-events:auto}
+        .crib-box-svg{width:100%;height:100%;display:block;pointer-events:none;filter:drop-shadow(0 6px 8px rgba(38,20,8,.34))}
+        .crib-console-btn{position:absolute;left:16%;top:-4%;width:66%;height:34%;padding:0;background:transparent;border:none;cursor:pointer;z-index:5;transition:transform .16s ease,filter .18s ease}
+        .crib-console-btn:hover,.crib-console-btn:focus-visible{transform:translateY(-4px) scale(1.04);filter:drop-shadow(0 0 5px #fbbf24) drop-shadow(0 0 12px rgba(251,191,36,.75));outline:none}
+        .crib-console-btn[hidden]{display:none}
+        .crib-console-btn svg{width:100%;height:100%;display:block}
+        .crib-bin-collectibles{position:absolute;left:10%;top:-2%;width:80%;height:30%;display:flex;align-items:flex-end;justify-content:space-around;gap:6%;pointer-events:none;z-index:5}
+        .crib-bin-collectibles[hidden]{display:none}
+        .crib-bin-chip{display:inline-flex;align-items:center;justify-content:center;padding:2px 6px;border-radius:6px;background:rgba(15,23,42,.88);border:1.5px solid #fbbf24;color:#fef3c7;font-size:clamp(8px,.8vw,11px);font-weight:800;white-space:nowrap;box-shadow:0 3px 6px rgba(0,0,0,.35)}
+
+        /* TV-table under slot: lower shelf of the rolling TV cart */
+        .crib-tv-under-slot{left:83.4%;top:65.6%;width:10.6%;height:10.4%;z-index:4;pointer-events:none}
+        .crib-tv-console{width:100%;height:100%;display:block;filter:drop-shadow(0 3px 4px rgba(0,0,0,.45))}
+        .crib-tv-console[hidden]{display:none}
+
+        /* Pakó carrying animation sprite (GPU-composited transform) */
+        .crib-pako-carry{position:absolute;left:64%;top:45%;width:11%;z-index:8;pointer-events:none;opacity:0;transform:translate3d(0,0,0) scale(.92);will-change:transform,opacity}
+        .crib-pako-carry img{width:100%;height:auto;display:block;filter:drop-shadow(0 6px 10px rgba(0,0,0,.42))}
+        .crib-pako-carry-item{position:absolute;left:22%;top:44%;width:64%;display:block}
+        .crib-pako-carry.is-carrying{animation:cribPakoRun 1.25s cubic-bezier(.4,0,.2,1) forwards}
+        @keyframes cribPakoRun{
+          0%{opacity:0;transform:translate3d(-18%,8%,0) scale(.86)}
+          16%{opacity:1;transform:translate3d(0,0,0) scale(1)}
+          42%{opacity:1;transform:translate3d(58%,-8%,0) scale(1.02)}
+          78%{opacity:1;transform:translate3d(156%,18%,0) scale(.96)}
+          100%{opacity:0;transform:translate3d(168%,22%,0) scale(.88)}
+        }
+
+        @media (prefers-reduced-motion:reduce){
+          .crib-flake,.crib-bulb,.crib-yule-shadow,.crib-aurora,.crib-fw-burst{animation:none!important}
+          .crib-pako-carry.is-carrying{animation-duration:.01ms!important}
+        }
         @media (max-width:640px){
-          .crib-bar{padding:.55rem .75rem}
-          .crib-hint{display:none}
-          .crib-frame{width:76px;height:76px;padding:5px}
-          .crib-frame--small{width:46px;height:46px;padding:3px}
-          .crib-frame-plaque{font-size:8px}
+          #gamingcribModal{padding:.45rem}
+          .crib-bar{padding:.5rem .7rem}
+          .crib-bar-right{min-width:0;max-width:100%}.crib-status-pill{max-width:100%;font-size:.72rem;white-space:normal;line-height:1.25}
         }
         .deal-card{display:flex;flex-direction:column;justify-content:space-between;gap:.4rem}
         .deal-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.35rem;margin-bottom:.1rem}
@@ -1371,7 +1430,7 @@ body:not(.is-member) #viewHub{display:none!important}
 }
 
 </style>
-    <script>(function(){var V=['puffin-viking','retro-98','bliss-xp','retro-8bit','holiday-1989','retro-16bit','retro-64','retro-ps1','retro-32bit','retro-dc','linux-term','ps2-menu','xbox-og','wow-forever','cs-16','cs-source'],t='puffin-viking';try{var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Atlantic/Reykjavik',month:'numeric',day:'numeric'}).formatToParts(new Date()),m=0,d=0;p.forEach(function(x){if(x.type==='month')m=+x.value;if(x.type==='day')d=+x.value});var md=m*100+d;if(md>=1201||md<=106)t='holiday-1989'}catch(e){}try{var o=localStorage.getItem('tls_occasion_theme');if(o&&V.indexOf(o)>=0)t=o;var a=localStorage.getItem('tls_admin_theme');if(localStorage.getItem('tls_is_admin')==='1'&&a&&V.indexOf(a)>=0)t=a;else if(localStorage.getItem('tls_is_member')==='1'){var mt=localStorage.getItem('tls_member_theme');if(mt==='retro-32bit'||mt==='puffin-viking'||(mt==='bliss-xp'&&localStorage.getItem('tls_bliss_unlocked')==='1'))t=mt}}catch(e){}document.documentElement.setAttribute('data-theme',t)})();</script>
+    <script>(function(){var V=['puffin-viking','retro-98','bliss-xp','retro-8bit','holiday-1989','retro-16bit','retro-64','retro-ps1','retro-32bit','retro-dc','linux-term','ps2-menu','xbox-og','wow-forever','cs-16','cs-source'],t='puffin-viking';try{var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Atlantic/Reykjavik',month:'numeric',day:'numeric'}).formatToParts(new Date()),m=0,d=0;p.forEach(function(x){if(x.type==='month')m=+x.value;if(x.type==='day')d=+x.value});var md=m*100+d;if(md>=1201||md<=106)t='holiday-1989'}catch(e){}try{var o=localStorage.getItem('tls_occasion_theme');if(o&&V.indexOf(o)>=0)t=o;var a=localStorage.getItem('tls_admin_theme');if(localStorage.getItem('tls_is_admin')==='1'&&a&&V.indexOf(a)>=0)t=a;else if(localStorage.getItem('tls_is_member')==='1'){var mt=localStorage.getItem('tls_member_theme');if(mt==='puffin-viking'||(mt==='retro-32bit'&&localStorage.getItem('tls_32bit_unlocked')==='1')||(mt==='bliss-xp'&&localStorage.getItem('tls_bliss_unlocked')==='1'))t=mt}}catch(e){}document.documentElement.setAttribute('data-theme',t)})();</script>
 </head>
 <body>
     <header><div class="container" style="display:flex;align-items:center;justify-content:space-between;width:100%;">
@@ -1621,400 +1680,133 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
       <div class="crib-shell">
         <div class="crib-bar">
           <div class="crib-bar-left">
-            <svg width="22" height="18" viewBox="0 0 24 20" fill="none" aria-hidden="true"><path d="M2 9.5 L12 2 L22 9.5" stroke="#ffd585" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 10.5 V18 H19 V10.5" stroke="#ffd585" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <span class="crib-bar-title" id="cribTitle">Gamingcrib</span>
-            <span class="crib-bar-owner" id="cribOwnerName">· Herbergið þitt</span>
+            <span class="crib-bar-title" id="cribTitle">🏠 My Crib</span>
+            <span class="crib-bar-owner" id="cribOwner"></span>
           </div>
           <div class="crib-bar-right">
-            <span class="crib-hint" id="cribTvStatus">1992 CRT · Pakó rás (smelltu á TV)</span>
-            <button type="button" class="crib-close" onclick="closeGamingcrib()" aria-label="Loka Gamingcrib">Loka ×</button>
+            <span class="crib-status-pill" id="cribStatusPill">Smelltu á tölvuna á kassanum til að tengja 32-Bit BIOS</span>
+            <button type="button" class="crib-close" onclick="closeGamingcrib()" aria-label="Loka My Crib">Loka ×</button>
           </div>
         </div>
-        <div class="crib-stage" id="cribStage" data-tv-mode="pako">
-          <svg class="crib-svg" viewBox="0 0 900 540" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kósí Gamingcrib herbergi með hillum, 1992 sjónvarpi, rúmi og myndaramma á veggnum">
-            <defs>
-              <linearGradient id="cribWallGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#8b552c"/>
-                <stop offset="65%" stop-color="#9e6436"/>
-                <stop offset="100%" stop-color="#7c4a24"/>
-              </linearGradient>
-              <linearGradient id="cribFloorGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#a86d37"/>
-                <stop offset="45%" stop-color="#bf8247"/>
-                <stop offset="100%" stop-color="#8c5829"/>
-              </linearGradient>
-              <linearGradient id="cribSkyGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#2e3f6e"/>
-                <stop offset="48%" stop-color="#c46b5e"/>
-                <stop offset="100%" stop-color="#f7b96b"/>
-              </linearGradient>
-              <linearGradient id="cribSunBeam" x1="1" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#ffd585" stop-opacity=".28"/>
-                <stop offset="100%" stop-color="#ffd585" stop-opacity="0"/>
-              </linearGradient>
-              <radialGradient id="cribLampHalo" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stop-color="#ffe08f" stop-opacity=".55"/>
-                <stop offset="60%" stop-color="#ffaa4c" stop-opacity=".18"/>
-                <stop offset="100%" stop-color="#ffaa4c" stop-opacity="0"/>
-              </radialGradient>
-              <radialGradient id="cribTvGlowGrad" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stop-color="#69c8ff" stop-opacity=".35"/>
-                <stop offset="100%" stop-color="#69c8ff" stop-opacity="0"/>
-              </radialGradient>
-              <pattern id="cribScanlines" width="4" height="4" patternUnits="userSpaceOnUse">
-                <rect width="4" height="2" fill="rgba(0,0,0,0.22)"/>
-              </pattern>
-              <pattern id="cribPlaid" width="28" height="28" patternUnits="userSpaceOnUse">
-                <rect width="28" height="28" fill="#b93a2f"/>
-                <rect x="0" y="0" width="28" height="6" fill="#d8a245" fill-opacity=".45"/>
-                <rect x="0" y="0" width="6" height="28" fill="#d8a245" fill-opacity=".45"/>
-                <rect x="14" y="0" width="4" height="28" fill="#2c593c" fill-opacity=".55"/>
-                <rect x="0" y="14" width="28" height="4" fill="#2c593c" fill-opacity=".55"/>
-              </pattern>
-              <radialGradient id="cribVignette" cx="50%" cy="46%" r="68%">
-                <stop offset="62%" stop-color="#000" stop-opacity="0"/>
-                <stop offset="100%" stop-color="#170b04" stop-opacity=".5"/>
-              </radialGradient>
-            </defs>
+        <div class="crib-stage" id="cribStage">
+          <img class="crib-base-img" id="cribBaseImg" data-src="crib-base.webp" alt="My Crib herbergi" decoding="async">
 
-            <!-- Back wall (warm honey-oak vertical paneling) -->
-            <rect x="0" y="0" width="900" height="340" fill="url(#cribWallGrad)"/>
-            <g stroke="#5e3618" stroke-opacity=".36" stroke-width="2">
-              <line x1="60" y1="22" x2="60" y2="338"/><line x1="120" y1="22" x2="120" y2="338"/>
-              <line x1="180" y1="22" x2="180" y2="338"/><line x1="240" y1="22" x2="240" y2="338"/>
-              <line x1="300" y1="22" x2="300" y2="338"/><line x1="360" y1="22" x2="360" y2="338"/>
-              <line x1="420" y1="22" x2="420" y2="338"/><line x1="480" y1="22" x2="480" y2="338"/>
-              <line x1="540" y1="22" x2="540" y2="338"/><line x1="600" y1="22" x2="600" y2="338"/>
-              <line x1="660" y1="22" x2="660" y2="338"/><line x1="720" y1="22" x2="720" y2="338"/>
-              <line x1="780" y1="22" x2="780" y2="338"/><line x1="840" y1="22" x2="840" y2="338"/>
-            </g>
-            <!-- Ceiling timber beam & baseboard trim -->
-            <rect x="0" y="0" width="900" height="24" fill="#522f16"/>
-            <rect x="0" y="22" width="900" height="4" fill="#b47a43" fill-opacity=".4"/>
-            <rect x="0" y="320" width="900" height="22" fill="#5b3419"/>
-            <rect x="0" y="320" width="900" height="3" fill="#c78e52" fill-opacity=".5"/>
+          <!-- 18-zone semantic slot hooks -->
+          <div class="crib-slot" data-slot="extra-left" hidden></div>
+          <div class="crib-slot" data-slot="extra-bed" hidden></div>
+          <div class="crib-slot" data-slot="windowsill" hidden></div>
+          <div class="crib-slot" data-slot="bed-sheet" hidden></div>
+          <div class="crib-slot" data-slot="on-bed" hidden></div>
+          <div class="crib-slot" data-slot="nightstand" hidden></div>
+          <div class="crib-slot" data-slot="sofa" hidden></div>
+          <div class="crib-slot" data-slot="desk-1" hidden></div>
+          <div class="crib-slot" data-slot="desk-2" hidden></div>
+          <div class="crib-slot" data-slot="chair" hidden></div>
+          <div class="crib-slot" data-slot="rug" hidden></div>
+          <div class="crib-slot" data-slot="floor-misc" hidden></div>
+          <div class="crib-slot" data-slot="tv-table-top" hidden></div>
 
-            <!-- Wood-plank floor -->
-            <rect x="0" y="342" width="900" height="198" fill="url(#cribFloorGrad)"/>
-            <g stroke="#6b3e1b" stroke-opacity=".35" stroke-width="2">
-              <line x1="0" y1="374" x2="900" y2="374"/><line x1="0" y1="412" x2="900" y2="412"/>
-              <line x1="0" y1="456" x2="900" y2="456"/><line x1="0" y1="504" x2="900" y2="504"/>
-              <line x1="140" y1="342" x2="90" y2="540"/><line x1="330" y1="342" x2="290" y2="540"/>
-              <line x1="560" y1="342" x2="600" y2="540"/><line x1="760" y1="342" x2="820" y2="540"/>
-            </g>
-
-            <!-- Cozy woven Banjo-Kazooie rug in center -->
-            <g transform="translate(275,392)">
-              <path d="M22,8 L328,8 L352,110 L-2,110 Z" fill="#8b2a24" stroke="#e4b358" stroke-width="4" stroke-linejoin="round"/>
-              <path d="M36,20 L314,20 L332,96 L18,96 Z" fill="#a8352d" stroke="#2c6142" stroke-width="4"/>
-              <polygon points="175,30 235,58 175,86 115,58" fill="#d99d3b"/>
-              <polygon points="175,41 212,58 175,75 138,58" fill="#2c6142"/>
-              <polygon points="175,49 194,58 175,67 156,58" fill="#f5dca0"/>
-              <!-- Rug tassels -->
-              <g stroke="#f0d9a8" stroke-width="2.5" stroke-linecap="round">
-                <line x1="-10" y1="22" x2="12" y2="22"/><line x1="-14" y1="42" x2="8" y2="42"/>
-                <line x1="-17" y1="62" x2="5" y2="62"/><line x1="-20" y1="82" x2="2" y2="82"/>
-                <line x1="-22" y1="100" x2="0" y2="100"/>
-                <line x1="336" y1="22" x2="358" y2="22"/><line x1="340" y1="42" x2="362" y2="42"/>
-                <line x1="344" y1="62" x2="366" y2="62"/><line x1="348" y1="82" x2="370" y2="82"/>
-                <line x1="352" y1="100" x2="374" y2="100"/>
-              </g>
-            </g>
-
-            <!-- Curtained Window (right-center wall) -->
-            <g transform="translate(612,56)">
-              <!-- Sky & distant Icelandic mountain -->
-              <rect x="12" y="12" width="166" height="142" rx="4" fill="url(#cribSkyGrad)"/>
-              <circle cx="136" cy="54" r="18" fill="#ffe19e" opacity=".9"/>
-              <path d="M12,130 L56,88 L94,118 L136,80 L178,124 L178,154 L12,154 Z" fill="#47344d" opacity=".78"/>
-              <path d="M12,140 L68,112 L114,132 L152,106 L178,136 L178,154 L12,154 Z" fill="#2f2338" opacity=".88"/>
-              <!-- Window frame & mullions -->
-              <rect x="12" y="12" width="166" height="142" fill="none" stroke="#532f17" stroke-width="10"/>
-              <line x1="95" y1="12" x2="95" y2="154" stroke="#532f17" stroke-width="6"/>
-              <line x1="12" y1="83" x2="178" y2="83" stroke="#532f17" stroke-width="6"/>
-              <!-- Cozy forest-green curtains -->
-              <path d="M2,8 Q28,46 18,98 Q8,132 24,158 L-4,158 L-4,8 Z" fill="#2e5c3e" stroke="#1e3d29" stroke-width="2"/>
-              <path d="M188,8 Q162,46 172,98 Q182,132 166,158 L194,158 L194,8 Z" fill="#2e5c3e" stroke="#1e3d29" stroke-width="2"/>
-              <!-- Curtain rod & tiebacks -->
-              <rect x="-12" y="2" width="214" height="7" rx="3.5" fill="#442511"/>
-              <circle cx="-12" cy="5.5" r="5" fill="#c99249"/><circle cx="202" cy="5.5" r="5" fill="#c99249"/>
-              <rect x="2" y="100" width="18" height="5" rx="2" fill="#d9a44b"/>
-              <rect x="170" y="100" width="18" height="5" rx="2" fill="#d9a44b"/>
-              <!-- Window sill & tiny potted cactus -->
-              <rect x="-8" y="152" width="206" height="12" rx="3" fill="#63391c" stroke="#3c200d" stroke-width="2"/>
-              <path d="M84,152 L88,136 L104,136 L108,152 Z" fill="#b85b35"/>
-              <rect x="86" y="132" width="20" height="5" rx="2" fill="#cf6c42"/>
-              <ellipse cx="96" cy="123" rx="7" ry="11" fill="#3f8f4b"/>
-              <ellipse cx="88" cy="124" rx="3.5" ry="6" fill="#3f8f4b"/>
-              <circle cx="96" cy="112" r="2.6" fill="#ff738f"/>
-            </g>
-            <!-- Warm diagonal sunlight from window -->
-            <polygon points="624,68 790,68 580,455 375,455" fill="url(#cribSunBeam)" pointer-events="none"/>
-
-            <!-- 1. WOODEN SHELVES (left wall) -->
-            <g id="cribShelves">
-              <!-- Top shelf board & brackets -->
-              <path d="M88,132 L88,152 L106,132 Z" fill="#4b2912"/>
-              <path d="M286,132 L286,152 L268,132 Z" fill="#4b2912"/>
-              <rect x="66" y="120" width="242" height="13" rx="3" fill="#6b3d1c" stroke="#3e210e" stroke-width="2"/>
-              <rect x="68" y="121" width="238" height="3" fill="#b67c44" fill-opacity=".45"/>
-
-              <!-- Potted trailing plant (left of top shelf) -->
-              <path d="M82,120 L86,98 L108,98 L112,120 Z" fill="#b95a36" stroke="#703119" stroke-width="1.5"/>
-              <rect x="84" y="94" width="26" height="5" rx="2" fill="#cf6a42"/>
-              <path d="M97,94 C86,82 78,84 74,98 C70,110 74,126 70,136" fill="none" stroke="#3b7d3c" stroke-width="2.6" stroke-linecap="round"/>
-              <ellipse cx="90" cy="84" rx="7" ry="4.5" transform="rotate(-25 90 84)" fill="#4ca34d"/>
-              <ellipse cx="104" cy="85" rx="7" ry="4.5" transform="rotate(20 104 85)" fill="#3b8c3f"/>
-              <ellipse cx="97" cy="79" rx="6" ry="4" fill="#59b859"/>
-              <ellipse cx="75" cy="108" rx="5.5" ry="3.5" transform="rotate(-35 75 108)" fill="#4ca34d"/>
-              <ellipse cx="71" cy="128" rx="5" ry="3" transform="rotate(-20 71 128)" fill="#3f8f43"/>
-
-              <!-- Colorful retro game cartridges on top shelf -->
-              <g transform="translate(132,82)">
-                <!-- Gold Banjo cart -->
-                <rect x="0" y="2" width="18" height="36" rx="3" fill="#d9a12b" stroke="#6e4d0c" stroke-width="1.5"/>
-                <rect x="3" y="8" width="12" height="16" rx="1" fill="#fff2cc"/>
-                <rect x="5" y="11" width="8" height="5" fill="#c93b2b"/>
-                <!-- Red Pokemon cart -->
-                <rect x="21" y="4" width="17" height="34" rx="3" fill="#c9352e" stroke="#631612" stroke-width="1.5"/>
-                <rect x="24" y="10" width="11" height="15" rx="1" fill="#ffe9d6"/>
-                <circle cx="29.5" cy="17.5" r="3.2" fill="#e65100"/>
-                <!-- Blue cart -->
-                <rect x="41" y="4" width="17" height="34" rx="3" fill="#2c6eb5" stroke="#14375e" stroke-width="1.5"/>
-                <rect x="44" y="10" width="11" height="15" rx="1" fill="#dff0ff"/>
-                <rect x="46" y="14" width="7" height="6" fill="#1d4d82"/>
-                <!-- Charcoal SNES cart -->
-                <rect x="61" y="1" width="19" height="37" rx="3" fill="#6f737d" stroke="#363940" stroke-width="1.5"/>
-                <rect x="64" y="7" width="13" height="17" rx="1" fill="#cfd4de"/>
-                <rect x="66" y="10" width="9" height="4" fill="#6c43b8"/>
-              </g>
-
-              <!-- Miniature Pakó figurine/trophy (right of top shelf) -->
-              <g transform="translate(238,76)">
-                <rect x="4" y="36" width="32" height="8" rx="2" fill="#522c14" stroke="#c99249" stroke-width="1.4"/>
-                <ellipse cx="20" cy="24" rx="10" ry="12" fill="#1e2736"/>
-                <ellipse cx="20" cy="26" rx="6.5" ry="9" fill="#f7f5f0"/>
-                <circle cx="20" cy="12" r="7.5" fill="#1e2736"/>
-                <circle cx="21" cy="12" r="4.8" fill="#f7f5f0"/>
-                <circle cx="22.5" cy="11" r="1.4" fill="#111"/>
-                <polygon points="26,11 33,13.5 26,16" fill="#f06c24"/>
-                <path d="M12,9 Q20,1 28,9" fill="none" stroke="#d9a441" stroke-width="2.5" stroke-linecap="round"/>
-              </g>
-
-              <!-- Bottom shelf board & brackets -->
-              <path d="M88,205 L88,225 L106,205 Z" fill="#4b2912"/>
-              <path d="M286,205 L286,225 L268,205 Z" fill="#4b2912"/>
-              <rect x="66" y="193" width="242" height="13" rx="3" fill="#6b3d1c" stroke="#3e210e" stroke-width="2"/>
-              <rect x="68" y="194" width="238" height="3" fill="#b67c44" fill-opacity=".45"/>
-
-              <!-- Books & game guides on bottom shelf -->
-              <g transform="translate(78,153)">
-                <rect x="0" y="4" width="13" height="36" rx="1.5" fill="#2d5a3c" stroke="#183321" stroke-width="1.4"/>
-                <rect x="3" y="10" width="7" height="2" fill="#e5c16c"/>
-                <rect x="14" y="0" width="15" height="40" rx="1.5" fill="#8f2d27" stroke="#4f1613" stroke-width="1.4"/>
-                <rect x="17" y="8" width="9" height="3" fill="#f0d186"/>
-                <rect x="30" y="6" width="12" height="34" rx="1.5" fill="#325587" stroke="#1a2f4d" stroke-width="1.4"/>
-                <rect x="43" y="2" width="14" height="38" rx="1.5" fill="#b87b28" stroke="#613f11" stroke-width="1.4"/>
-                <rect x="60" y="9" width="11" height="31" rx="1.5" fill="#633a75" stroke="#331c3d" stroke-width="1.4" transform="rotate(-11 65 40)"/>
-              </g>
-              <!-- Golden puzzle trinket (Banjo Jiggy nod) + red/white orb (Pokémon nod) -->
-              <g transform="translate(186,162)">
-                <rect x="0" y="8" width="20" height="20" rx="3" fill="#f0bd3e" stroke="#8a5f10" stroke-width="1.5"/>
-                <circle cx="10" cy="8" r="4.5" fill="#f0bd3e"/>
-                <circle cx="20" cy="18" r="4.5" fill="#f0bd3e"/>
-              </g>
-              <g transform="translate(232,169)">
-                <circle cx="12" cy="12" r="11" fill="#f4f4f2" stroke="#222" stroke-width="1.8"/>
-                <path d="M1,12 A11,11 0 0,1 23,12 Z" fill="#d9382e" stroke="#222" stroke-width="1.8"/>
-                <line x1="1" y1="12" x2="23" y2="12" stroke="#222" stroke-width="2.2"/>
-                <circle cx="12" cy="12" r="3.6" fill="#fff" stroke="#222" stroke-width="1.8"/>
-              </g>
-              <!-- Little handheld console on bottom shelf -->
-              <g transform="translate(268,162)">
-                <rect x="0" y="0" width="22" height="31" rx="3" fill="#d7d2c4" stroke="#6d685c" stroke-width="1.5"/>
-                <rect x="3" y="4" width="16" height="12" rx="1" fill="#7c9650" stroke="#45542c" stroke-width="1"/>
-                <rect x="5" y="21" width="5" height="2" fill="#333"/><rect x="6.5" y="19.5" width="2" height="5" fill="#333"/>
-                <circle cx="16.5" cy="21" r="1.4" fill="#9c2848"/><circle cx="13.8" cy="23.5" r="1.4" fill="#9c2848"/>
-              </g>
-            </g>
-
-            <!-- 2. SMALL 1992 CRT TV ON WOODEN STAND (left-center) -->
-            <g id="cribTvUnit">
-              <!-- Ambient TV screen glow on cabinet/floor -->
-              <ellipse class="crib-tv-glow" cx="187" cy="336" rx="118" ry="64" fill="url(#cribTvGlowGrad)"/>
-
-              <!-- Sturdy wooden TV cabinet -->
-              <rect x="90" y="356" width="194" height="84" rx="5" fill="#6b3e1d" stroke="#3c200d" stroke-width="2.5"/>
-              <rect x="84" y="350" width="206" height="12" rx="3" fill="#7e4a24" stroke="#3c200d" stroke-width="2"/>
-              <rect x="102" y="370" width="84" height="56" rx="3" fill="#3b200e"/>
-              <rect x="194" y="370" width="78" height="56" rx="3" fill="#3b200e"/>
-              <!-- Cabinet feet -->
-              <rect x="98" y="440" width="14" height="10" rx="2" fill="#3c200d"/>
-              <rect x="262" y="440" width="14" height="10" rx="2" fill="#3c200d"/>
-
-              <!-- Tiny retro console + two controllers inside left cubby -->
-              <rect x="112" y="405" width="62" height="16" rx="2.5" fill="#c7c4be" stroke="#5f5d58" stroke-width="1.4"/>
-              <rect x="118" y="409" width="26" height="5" rx="1" fill="#827e9e"/>
-              <circle cx="166" cy="413" r="2" fill="#e53935"/>
-              <!-- Controller 1 & 2 on top/beside -->
-              <rect x="115" y="391" width="24" height="10" rx="4" fill="#d9d6cf" stroke="#5f5d58" stroke-width="1.2"/>
-              <circle cx="133" cy="396" r="1.5" fill="#7a4eb8"/><circle cx="136" cy="394.5" r="1.5" fill="#388e3c"/>
-              <rect x="145" y="391" width="24" height="10" rx="4" fill="#d9d6cf" stroke="#5f5d58" stroke-width="1.2"/>
-              <circle cx="163" cy="396" r="1.5" fill="#d32f2f"/><circle cx="166" cy="394.5" r="1.5" fill="#fbc02d"/>
-
-              <!-- VHS / Game boxes in right cubby -->
-              <rect x="204" y="408" width="58" height="14" rx="2" fill="#2c5385" stroke="#162b47" stroke-width="1.2"/>
-              <rect x="208" y="395" width="52" height="13" rx="2" fill="#a8342a" stroke="#541813" stroke-width="1.2"/>
-              <rect x="212" y="383" width="46" height="12" rx="2" fill="#d49c33" stroke="#6b4d12" stroke-width="1.2"/>
-
-              <!-- Rabbit-ear antennas on top of 1992 CRT TV -->
-              <rect x="174" y="232" width="26" height="10" rx="3" fill="#46433f"/>
-              <line x1="183" y1="234" x2="148" y2="195" stroke="#b8bec7" stroke-width="2.6" stroke-linecap="round"/>
-              <line x1="191" y1="234" x2="230" y2="198" stroke="#b8bec7" stroke-width="2.6" stroke-linecap="round"/>
-              <circle cx="148" cy="195" r="3.5" fill="#e0e5ec"/>
-              <circle cx="230" cy="198" r="3.5" fill="#e0e5ec"/>
-
-              <!-- Chunky 1992 Boxy CRT TV body -->
-              <rect x="108" y="240" width="158" height="114" rx="10" fill="#4d4843" stroke="#262320" stroke-width="3"/>
-              <rect x="114" y="246" width="146" height="102" rx="7" fill="#5e5851"/>
-              <!-- CRT recessed bezel -->
-              <rect x="122" y="254" width="104" height="82" rx="10" fill="#232220" stroke="#35322e" stroke-width="2"/>
-
-              <!-- TV Screen Mode 1: PAKO (default ON) -->
-              <g class="crib-tv-mode-screen crib-tv-pako">
-                <rect x="126" y="258" width="96" height="74" rx="8" fill="#17385c"/>
-                <rect x="126" y="312" width="96" height="20" rx="2" fill="#2a6b3f"/>
-                <g class="crib-pako-hop">
-                  <rect x="166" y="286" width="16" height="18" rx="3" fill="#1c2330"/>
-                  <rect x="169" y="290" width="10" height="12" rx="2" fill="#f7f7f2"/>
-                  <rect x="168" y="278" width="12" height="10" rx="3" fill="#1c2330"/>
-                  <rect x="171" y="280" width="7" height="6" rx="2" fill="#fff"/>
-                  <rect x="175" y="282" width="2" height="2" fill="#111"/>
-                  <polygon points="180,282 187,284 180,286" fill="#ff7a29"/>
-                  <rect x="168" y="304" width="4" height="4" fill="#ff7a29"/>
-                  <rect x="176" y="304" width="4" height="4" fill="#ff7a29"/>
-                </g>
-                <text x="174" y="271" text-anchor="middle" fill="#ffe28a" font-size="8.5" font-weight="800" font-family="monospace">PAKÓ '92</text>
-                <rect x="126" y="258" width="96" height="74" rx="8" fill="url(#cribScanlines)"/>
-              </g>
-
-              <!-- TV Screen Mode 2: 1992 Color Bars -->
-              <g class="crib-tv-mode-screen crib-tv-bars">
-                <clipPath id="cribScreenClip"><rect x="126" y="258" width="96" height="74" rx="8"/></clipPath>
-                <g clip-path="url(#cribScreenClip)">
-                  <rect x="126" y="258" width="14" height="74" fill="#e6e6e6"/>
-                  <rect x="140" y="258" width="14" height="74" fill="#e6d638"/>
-                  <rect x="154" y="258" width="14" height="74" fill="#35c9d6"/>
-                  <rect x="168" y="258" width="14" height="74" fill="#41c44b"/>
-                  <rect x="182" y="258" width="14" height="74" fill="#c73cc9"/>
-                  <rect x="196" y="258" width="13" height="74" fill="#d93838"/>
-                  <rect x="209" y="258" width="13" height="74" fill="#2e49c9"/>
-                  <rect x="144" y="286" width="60" height="18" rx="2" fill="rgba(16,16,20,.82)"/>
-                  <text x="174" y="298" text-anchor="middle" fill="#fff" font-size="9" font-weight="800" font-family="monospace">CH 03 · 1992</text>
-                  <rect x="126" y="258" width="96" height="74" fill="url(#cribScanlines)"/>
-                </g>
-              </g>
-
-              <!-- TV Screen Mode 3: Cozy Retro RPG Meadow -->
-              <g class="crib-tv-mode-screen crib-tv-rpg">
-                <rect x="126" y="258" width="96" height="74" rx="8" fill="#8fb359"/>
-                <rect x="126" y="258" width="96" height="24" rx="6" fill="#a8c973"/>
-                <rect x="134" y="286" width="14" height="14" fill="#4e6b32"/>
-                <rect x="198" y="284" width="14" height="14" fill="#4e6b32"/>
-                <rect x="162" y="290" width="24" height="22" fill="#354f22" stroke="#1f3013" stroke-width="1.5"/>
-                <polygon points="159,290 174,277 189,290" fill="#2c421c"/>
-                <rect x="171" y="302" width="6" height="10" fill="#a8c973"/>
-                <rect x="132" y="316" width="84" height="12" rx="2" fill="#1e2b14"/>
-                <text x="174" y="325" text-anchor="middle" fill="#d7ebad" font-size="7.2" font-weight="700" font-family="monospace">PRESS START</text>
-                <rect x="126" y="258" width="96" height="74" rx="8" fill="url(#cribScanlines)"/>
-              </g>
-
-              <!-- TV Screen Mode 4: OFF -->
-              <g class="crib-tv-mode-screen crib-tv-off">
-                <rect x="126" y="258" width="96" height="74" rx="8" fill="#1c2124"/>
-                <path d="M134,266 Q164,262 194,268 Q162,272 134,284 Z" fill="#fff" fill-opacity=".1"/>
-              </g>
-
-              <!-- Subtle CRT glass specular highlight -->
-              <path d="M131,263 Q146,260 162,262 Q144,266 132,276 Z" fill="#fff" fill-opacity=".16" pointer-events="none"/>
-
-              <!-- Right-side speaker grille, dials & power LED -->
-              <g stroke="#292623" stroke-width="2" stroke-linecap="round">
-                <line x1="234" y1="260" x2="253" y2="260"/><line x1="234" y1="266" x2="253" y2="266"/>
-                <line x1="234" y1="272" x2="253" y2="272"/><line x1="234" y1="278" x2="253" y2="278"/>
-                <line x1="234" y1="284" x2="253" y2="284"/><line x1="234" y1="290" x2="253" y2="290"/>
-              </g>
-              <circle cx="243" cy="306" r="6.5" fill="#2e2b28" stroke="#7c756c" stroke-width="1.4"/>
-              <line x1="243" y1="306" x2="247" y2="302" stroke="#d8cfc4" stroke-width="1.5"/>
-              <circle cx="243" cy="323" r="5.5" fill="#2e2b28" stroke="#7c756c" stroke-width="1.4"/>
-              <circle class="crib-tv-led" cx="243" cy="338" r="3.4" fill="#52e068"/>
-            </g>
-
-            <!-- 3. COZY BED & NIGHTSTAND (right corner — classic Pokémon starting room vibe) -->
-            <g id="cribBedUnit">
-              <!-- Nightstand beside bed -->
-              <rect x="536" y="316" width="68" height="76" rx="4" fill="#6b3e1d" stroke="#3c200d" stroke-width="2"/>
-              <rect x="532" y="312" width="76" height="9" rx="2.5" fill="#7f4c26" stroke="#3c200d" stroke-width="1.8"/>
-              <rect x="544" y="328" width="52" height="22" rx="2" fill="#593216" stroke="#3c200d" stroke-width="1.4"/>
-              <circle cx="570" cy="339" r="3" fill="#d9a44b"/>
-              <rect x="544" y="356" width="52" height="26" rx="2" fill="#593216" stroke="#3c200d" stroke-width="1.4"/>
-              <circle cx="570" cy="369" r="3" fill="#d9a44b"/>
-              <!-- Warm glowing bedside lamp -->
-              <circle cx="570" cy="274" r="78" fill="url(#cribLampHalo)" pointer-events="none"/>
-              <rect x="562" y="302" width="16" height="10" rx="2" fill="#c99249" stroke="#5e3e12" stroke-width="1.3"/>
-              <rect x="567" y="286" width="6" height="17" fill="#a87630"/>
-              <path d="M551,288 L558,260 L582,260 L589,288 Z" fill="#f7d588" stroke="#996828" stroke-width="1.6"/>
-
-              <!-- Wooden Bed Frame & Headboard -->
-              <rect x="646" y="246" width="212" height="104" rx="10" fill="#6c3e1d" stroke="#3b1f0c" stroke-width="3"/>
-              <rect x="660" y="258" width="184" height="72" rx="6" fill="#824d26" stroke="#4d2911" stroke-width="2"/>
-              <circle cx="654" cy="242" r="7.5" fill="#8d552b" stroke="#3b1f0c" stroke-width="2"/>
-              <circle cx="850" cy="242" r="7.5" fill="#8d552b" stroke="#3b1f0c" stroke-width="2"/>
-
-              <!-- Mattress base -->
-              <path d="M622,340 L862,340 L876,438 L602,438 Z" fill="#f4ebdc" stroke="#593216" stroke-width="2.5"/>
-              <!-- Plump white pillow -->
-              <ellipse cx="754" cy="336" rx="64" ry="22" fill="#faf6ee" stroke="#c7b8a0" stroke-width="2"/>
-              <path d="M704,335 Q754,348 804,335" fill="none" stroke="#ded2be" stroke-width="2"/>
-              <!-- Folded cream sheet edge -->
-              <path d="M614,358 L866,358 L870,378 L610,378 Z" fill="#f7efe2" stroke="#cbbba2" stroke-width="1.6"/>
-              <!-- Warm patchwork / plaid quilt -->
-              <path d="M610,374 L870,374 L882,456 L596,456 Z" fill="url(#cribPlaid)" stroke="#5c1b15" stroke-width="2.5" stroke-linejoin="round"/>
-              <!-- Wooden footboard & legs -->
-              <rect x="594" y="446" width="290" height="22" rx="5" fill="#6b3e1d" stroke="#3b1f0c" stroke-width="2.5"/>
-              <rect x="602" y="468" width="16" height="16" rx="2" fill="#3b1f0c"/>
-              <rect x="860" y="468" width="16" height="16" rx="2" fill="#3b1f0c"/>
-            </g>
-
-            <!-- Soft cozy vignette -->
-            <rect x="0" y="0" width="900" height="540" fill="url(#cribVignette)" pointer-events="none"/>
-          </svg>
-
-          <!-- 4. WALL PICTURE FRAME (User's Discord Profile Picture with smart resolution sizing) -->
-          <div class="crib-frame-wrap">
-            <div class="crib-nail" aria-hidden="true"></div>
-            <div class="crib-cord" aria-hidden="true"></div>
-            <div class="crib-frame crib-frame--small crib-frame--fallback" id="cribWallFrame">
-              <div class="crib-frame-mat">
-                <img id="cribAvatarImg" class="crib-avatar-img" alt="Prófílmynd eiganda" decoding="async">
-                <div class="crib-frame-fallback" aria-hidden="true">
-                  <svg viewBox="0 0 64 64" width="100%" height="100%">
-                    <rect width="64" height="64" fill="#234160"/>
-                    <circle cx="32" cy="36" r="17" fill="#18202c"/>
-                    <ellipse cx="32" cy="40" rx="11" ry="13" fill="#f7f5f0"/>
-                    <circle cx="32" cy="24" r="11" fill="#18202c"/>
-                    <circle cx="33.5" cy="24" r="7.5" fill="#f7f5f0"/>
-                    <circle cx="35.5" cy="22.5" r="2" fill="#111"/>
-                    <polygon points="40,22 51,25.5 40,29" fill="#f06c24"/>
-                  </svg>
-                </div>
-              </div>
+          <!-- Live Icelandic Window (exact pixel-matched black pane) -->
+          <div class="crib-slot crib-window" id="cribWindow" data-slot="window" data-phase="night" title="Reykjavík í beinni">
+            <div class="crib-sky-stars" aria-hidden="true"></div>
+            <div class="crib-horizon-hills" aria-hidden="true"></div>
+            <div class="crib-snow" id="cribSnowLayer" hidden aria-hidden="true">
+              <span class="crib-flake" style="--x:8%;--d:4.2s;--dl:-.6s;--dx:7px"></span>
+              <span class="crib-flake" style="--x:21%;--d:5.1s;--dl:-2.1s;--dx:-5px"></span>
+              <span class="crib-flake" style="--x:35%;--d:3.9s;--dl:-1.3s;--dx:6px"></span>
+              <span class="crib-flake" style="--x:49%;--d:4.8s;--dl:-3.2s;--dx:-4px"></span>
+              <span class="crib-flake" style="--x:63%;--d:4.1s;--dl:-.9s;--dx:8px"></span>
+              <span class="crib-flake" style="--x:78%;--d:5.4s;--dl:-2.6s;--dx:-6px"></span>
+              <span class="crib-flake" style="--x:90%;--d:4.5s;--dl:-1.8s;--dx:5px"></span>
             </div>
-            <div class="crib-frame-plaque" id="cribFramePlaque">Meðlimur</div>
+            <div class="crib-win-event" id="cribWinEvent" hidden></div>
+            <!-- Classic red & white outdoor thermometer along bottom-right edge -->
+            <div class="crib-thermo" id="cribThermo" title="Hiti í Reykjavík">
+              <svg viewBox="0 0 36 86" fill="none" aria-hidden="true">
+                <rect x="6" y="4" width="24" height="78" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+                <rect x="15" y="14" width="6" height="44" rx="3" fill="#e2e8f0"/>
+                <rect id="cribThermoBar" x="15.5" y="34" width="5" height="24" rx="2.5" fill="#dc2626"/>
+                <circle cx="18" cy="61" r="6.5" fill="#dc2626" stroke="#b91c1c" stroke-width="1"/>
+                <line x1="23" y1="20" x2="27" y2="20" stroke="#64748b" stroke-width="1.4"/>
+                <line x1="23" y1="30" x2="26" y2="30" stroke="#64748b" stroke-width="1.2"/>
+                <line x1="23" y1="40" x2="27" y2="40" stroke="#dc2626" stroke-width="1.5"/>
+                <line x1="23" y1="50" x2="26" y2="50" stroke="#64748b" stroke-width="1.2"/>
+                <text id="cribThermoText" x="18" y="77" text-anchor="middle" font-size="8.5" font-weight="800" fill="#0f172a">--°</text>
+              </svg>
+            </div>
           </div>
 
-          <!-- Interactive 1992 CRT TV clickable hotspot -->
-          <button type="button" class="crib-tv-btn" id="cribTvBtn" onclick="cycleCribTv()" aria-label="Kveikja eða skipta um rás á 1992 sjónvarpinu" title="Smelltu til að skipta um rás / slökkva á sjónvarpinu"></button>
+          <!-- Seasonal indoor Christmas lights around inside rim of window frame -->
+          <div class="crib-slot crib-lights" id="cribLights" data-slot="light" hidden aria-hidden="true">
+            <svg viewBox="0 0 120 220" fill="none">
+              <path d="M5 10 Q32 16 60 10 Q88 16 115 10 L114 210 Q88 205 60 210 Q32 205 6 210 Z" stroke="#2f4f38" stroke-width="2" fill="none" opacity=".88"/>
+              <g class="crib-bulb"><circle cx="14" cy="12" r="3.4" fill="#ffe29a"/><circle cx="14" cy="12" r="6" fill="#ffe29a" opacity=".28"/></g>
+              <g class="crib-bulb"><circle cx="38" cy="13" r="3.4" fill="#ff7a7a"/><circle cx="38" cy="13" r="6" fill="#ff7a7a" opacity=".28"/></g>
+              <g class="crib-bulb"><circle cx="62" cy="11" r="3.4" fill="#7ef5c4"/><circle cx="62" cy="11" r="6" fill="#7ef5c4" opacity=".28"/></g>
+              <g class="crib-bulb"><circle cx="86" cy="13" r="3.4" fill="#ffd166"/><circle cx="86" cy="13" r="6" fill="#ffd166" opacity=".28"/></g>
+              <g class="crib-bulb"><circle cx="110" cy="12" r="3.4" fill="#ff7a7a"/><circle cx="110" cy="12" r="6" fill="#ff7a7a" opacity=".28"/></g>
+              <g class="crib-bulb"><circle cx="114" cy="54" r="3.2" fill="#ffe29a"/><circle cx="114" cy="54" r="5.5" fill="#ffe29a" opacity=".26"/></g>
+              <g class="crib-bulb"><circle cx="114" cy="104" r="3.2" fill="#7ef5c4"/><circle cx="114" cy="104" r="5.5" fill="#7ef5c4" opacity=".26"/></g>
+              <g class="crib-bulb"><circle cx="114" cy="154" r="3.2" fill="#ff7a7a"/><circle cx="114" cy="154" r="5.5" fill="#ff7a7a" opacity=".26"/></g>
+              <g class="crib-bulb"><circle cx="111" cy="206" r="3.2" fill="#ffd166"/><circle cx="111" cy="206" r="5.5" fill="#ffd166" opacity=".26"/></g>
+              <g class="crib-bulb"><circle cx="60" cy="209" r="3.2" fill="#ffe29a"/><circle cx="60" cy="209" r="5.5" fill="#ffe29a" opacity=".26"/></g>
+              <g class="crib-bulb"><circle cx="11" cy="206" r="3.2" fill="#7ef5c4"/><circle cx="11" cy="206" r="5.5" fill="#7ef5c4" opacity=".26"/></g>
+              <g class="crib-bulb"><circle cx="6" cy="154" r="3.2" fill="#ffd166"/><circle cx="6" cy="154" r="5.5" fill="#ffd166" opacity=".26"/></g>
+              <g class="crib-bulb"><circle cx="6" cy="104" r="3.2" fill="#ff7a7a"/><circle cx="6" cy="104" r="5.5" fill="#ff7a7a" opacity=".26"/></g>
+              <g class="crib-bulb"><circle cx="6" cy="54" r="3.2" fill="#ffe29a"/><circle cx="6" cy="54" r="5.5" fill="#ffe29a" opacity=".26"/></g>
+            </svg>
+          </div>
+
+          <!-- Hanging picture frame (member avatar) -->
+          <div class="crib-slot crib-picture-slot" data-slot="hanging-picture">
+            <div class="crib-nail"></div>
+            <div class="crib-cord"></div>
+            <div class="crib-frame">
+              <div class="crib-frame-mat">
+                <img class="crib-avatar-img" id="cribAvatarImg" alt="Prófílmynd meðlims" decoding="async">
+              </div>
+            </div>
+          </div>
+
+          <!-- Right-of-desk floor slot: Tier 1 Cardboard Moving Box / Tier 2 Blue Storage Bin -->
+          <div class="crib-slot crib-box-slot" id="cribBoxSlot" data-slot="right-of-desk">
+            <div id="cribBoxVisual"></div>
+            <button type="button" class="crib-console-btn" id="cribConsoleBtn" onclick="onCribConsoleClick()" title="Smelltu til að láta Pakó tengja 32-Bit BIOS tölvuna!" aria-label="Tengja 32-Bit BIOS tölvu">
+              <svg viewBox="0 0 120 62" fill="none" aria-hidden="true">
+                <rect x="8" y="20" width="104" height="32" rx="7" fill="#1e222b" stroke="#0d1017" stroke-width="2.6"/>
+                <rect x="16" y="14" width="88" height="10" rx="4" fill="#2a303d" stroke="#0d1017" stroke-width="2"/>
+                <circle cx="52" cy="34" r="11" fill="#14171f" stroke="#3b4354" stroke-width="2"/>
+                <circle cx="52" cy="34" r="4.5" fill="#262c38"/>
+                <rect x="74" y="27" width="24" height="5" rx="2" fill="#3b4354"/>
+                <rect x="74" y="36" width="14" height="5" rx="2" fill="#e11d48"/>
+                <circle cx="24" cy="35" r="3.2" fill="#22c55e"/>
+                <text x="52" y="50" text-anchor="middle" font-size="7.2" font-weight="800" fill="#cbd5e1" letter-spacing=".5">32-BIT BIOS</text>
+              </svg>
+            </button>
+            <div class="crib-bin-collectibles" id="cribBinCollectibles" hidden></div>
+          </div>
+
+          <!-- TV-table under slot (where Pakó places the plugged-in console) -->
+          <div class="crib-slot crib-tv-under-slot" id="cribTvUnderSlot" data-slot="tv-table-under">
+            <svg class="crib-tv-console" id="cribPluggedConsole" viewBox="0 0 120 62" fill="none" hidden aria-label="32-Bit BIOS tölva tengd">
+              <rect x="8" y="20" width="104" height="32" rx="7" fill="#1e222b" stroke="#0d1017" stroke-width="2.6"/>
+              <rect x="16" y="14" width="88" height="10" rx="4" fill="#2a303d" stroke="#0d1017" stroke-width="2"/>
+              <circle cx="52" cy="34" r="11" fill="#14171f" stroke="#3b4354" stroke-width="2"/>
+              <rect x="74" y="27" width="24" height="5" rx="2" fill="#3b4354"/>
+              <rect x="74" y="36" width="14" height="5" rx="2" fill="#e11d48"/>
+              <circle cx="24" cy="35" r="3.6" fill="#34d399"/>
+            </svg>
+          </div>
+
+          <!-- Pakó carrying animation sprite -->
+          <div class="crib-pako-carry" id="cribPakoCarry" aria-hidden="true">
+            <img id="cribPakoCarryImg" data-src="pako.webp" alt="">
+            <svg class="crib-pako-carry-item" viewBox="0 0 120 62" fill="none">
+              <rect x="8" y="20" width="104" height="32" rx="7" fill="#1e222b" stroke="#0d1017" stroke-width="2.6"/>
+              <circle cx="52" cy="34" r="10" fill="#14171f" stroke="#3b4354" stroke-width="2"/>
+              <circle cx="24" cy="35" r="3.2" fill="#34d399"/>
+            </svg>
+          </div>
         </div>
       </div>
     </div>
@@ -2120,85 +1912,269 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
         function closeModal(){ document.getElementById('loginModal').classList.remove('active'); }
         function closeProfileModal(){ document.getElementById('profileModal').classList.remove('active'); }
         function closeWinnerModal(){ document.getElementById('winnerModal').classList.remove('active'); }
+        let cribStateCache = {
+            unlocked_themes: [],
+            active_console: null,
+            shelf_tier: 1,
+            placed_items: {},
+            first_visit_done: false
+        };
+        let cribPendingExitTheme = null;
+        let cribAnimating = false;
+
+        function cribBoxTier1Svg(){
+            return '<svg class="crib-box-svg" viewBox="0 0 180 155" fill="none" aria-label="Flutningskassi">'
+                + '<polygon points="22,42 128,42 158,24 56,24" fill="#d9a66c" stroke="#5c391a" stroke-width="2.8" stroke-linejoin="round"/>'
+                + '<polygon points="22,42 128,42 128,136 22,136" fill="#c78f52" stroke="#5c391a" stroke-width="2.8" stroke-linejoin="round"/>'
+                + '<polygon points="128,42 158,24 158,116 128,136" fill="#a8723a" stroke="#5c391a" stroke-width="2.8" stroke-linejoin="round"/>'
+                + '<line x1="75" y1="24" x2="75" y2="42" stroke="#7c4f24" stroke-width="2.4"/>'
+                + '<rect x="64" y="42" width="22" height="32" fill="#e8c391" opacity=".75" stroke="#7c4f24" stroke-width="1.4"/>'
+                + '<text x="75" y="102" text-anchor="middle" font-size="12" font-weight="800" fill="#6b401b" opacity=".82">MY CRIB</text>'
+                + '</svg>';
+        }
+        function cribBoxTier2Svg(){
+            return '<svg class="crib-box-svg" viewBox="0 0 180 155" fill="none" aria-label="Blár plastkassi með snúrum">'
+                + '<polygon points="18,40 132,40 162,24 52,24" fill="#60a5fa" fill-opacity=".55" stroke="#1e3a8a" stroke-width="2.6" stroke-linejoin="round"/>'
+                + '<polygon points="22,44 128,44 124,136 26,136" fill="#3b82f6" fill-opacity=".46" stroke="#1e3a8a" stroke-width="2.6" stroke-linejoin="round"/>'
+                + '<polygon points="128,44 158,27 154,116 124,136" fill="#2563eb" fill-opacity=".56" stroke="#1e3a8a" stroke-width="2.6" stroke-linejoin="round"/>'
+                + '<path d="M36 96 C48 70, 74 118, 92 86 C104 66, 118 98, 114 116" stroke="#0f172a" stroke-width="4.2" stroke-linecap="round" fill="none" opacity=".72"/>'
+                + '<path d="M44 114 C62 84, 86 126, 110 96" stroke="#ef4444" stroke-width="3.2" stroke-linecap="round" fill="none" opacity=".78"/>'
+                + '<path d="M38 78 C64 96, 84 68, 116 84" stroke="#facc15" stroke-width="3" stroke-linecap="round" fill="none" opacity=".78"/>'
+                + '<rect x="16" y="37" width="118" height="10" rx="4" fill="#93c5fd" stroke="#1e3a8a" stroke-width="2.2"/>'
+                + '</svg>';
+        }
+        function getReykjavikSolarPhase(date = new Date()){
+            const lat = 64.1466 * Math.PI / 180;
+            const lon = -21.9426;
+            const start = new Date(Date.UTC(date.getUTCFullYear(), 0, 0));
+            const dayOfYear = Math.floor((date - start) / 86400000);
+            const utcHours = date.getUTCHours() + date.getUTCMinutes() / 60;
+            const gamma = (2 * Math.PI / 365) * (dayOfYear - 1 + (utcHours - 12) / 24);
+            const decl = 0.006918 - 0.399912 * Math.cos(gamma) + 0.070257 * Math.sin(gamma)
+                - 0.006758 * Math.cos(2 * gamma) + 0.000907 * Math.sin(2 * gamma)
+                - 0.002697 * Math.cos(3 * gamma) + 0.00148 * Math.sin(3 * gamma);
+            const eqTime = 229.18 * (0.000075 + 0.001868 * Math.cos(gamma) - 0.032077 * Math.sin(gamma)
+                - 0.014615 * Math.cos(2 * gamma) - 0.040849 * Math.sin(2 * gamma));
+            const trueSolarMin = (utcHours * 60 + eqTime + 4 * lon + 1440) % 1440;
+            const ha = ((trueSolarMin / 4) - 180) * Math.PI / 180;
+            const sinElev = Math.sin(lat) * Math.sin(decl) + Math.cos(lat) * Math.cos(decl) * Math.cos(ha);
+            const elevDeg = Math.asin(Math.max(-1, Math.min(1, sinElev))) * 180 / Math.PI;
+            if (elevDeg < -6) return 'night';
+            if (elevDeg >= 4) return 'day';
+            return trueSolarMin < 720 ? 'morning' : 'evening';
+        }
+        function updateCribThermometer(tempC){
+            const txt = document.getElementById('cribThermoText');
+            const bar = document.getElementById('cribThermoBar');
+            const wrap = document.getElementById('cribThermo');
+            if (!txt || !bar) return;
+            if (typeof tempC !== 'number' || !Number.isFinite(tempC)) {
+                txt.textContent = '--°';
+                return;
+            }
+            const rounded = Math.round(tempC);
+            txt.textContent = rounded + '°';
+            const clamped = Math.max(-20, Math.min(25, tempC));
+            const ratio = (clamped + 20) / 45;
+            const hPx = Math.round(6 + ratio * 38);
+            bar.setAttribute('y', String(58 - hPx));
+            bar.setAttribute('height', String(hPx));
+            if (wrap) wrap.title = 'Reykjavík núna: ' + rounded + '°C';
+        }
+        async function loadCribReykjavikWeather(){
+            const snowEl = document.getElementById('cribSnowLayer');
+            const applyWeather = w => {
+                if (!w) return;
+                updateCribThermometer(w.temp);
+                const snowCodes = [71, 73, 75, 77, 85, 86];
+                if (snowEl) snowEl.hidden = snowCodes.indexOf(w.code) < 0;
+            };
+            try {
+                const cached = JSON.parse(sessionStorage.getItem('tls_rvk_weather_v1') || 'null');
+                if (cached && Date.now() - cached.ts < 900000) { applyWeather(cached); return; }
+            } catch (e) {}
+            try {
+                const res = await fetch('https://api.open-meteo.com/v1/forecast?latitude=64.1466&longitude=-21.9426&current=temperature_2m,weather_code&timezone=Atlantic%2FReykjavik');
+                if (!res.ok) return;
+                const d = await res.json();
+                const w = { temp: Number(d?.current?.temperature_2m), code: Number(d?.current?.weather_code), ts: Date.now() };
+                try { sessionStorage.setItem('tls_rvk_weather_v1', JSON.stringify(w)); } catch (e) {}
+                applyWeather(w);
+            } catch (e) {}
+        }
+        function rollCribWindowEvent(phase){
+            const evEl = document.getElementById('cribWinEvent');
+            if (!evEl) return;
+            evEl.hidden = true;
+            evEl.innerHTML = '';
+            if (!siteSettingsState.window_events_enabled || siteSettingsState.window_event_mode === 'off') return;
+            const pct = Math.max(0, Math.min(100, Number(siteSettingsState.window_event_chance_pct ?? 3.33)));
+            if (Math.random() * 100 >= pct) return;
+            const now = new Date();
+            const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Atlantic/Reykjavik', month: 'numeric', day: 'numeric' }).formatToParts(now);
+            let m = 0, d = 0; parts.forEach(x => { if (x.type === 'month') m = +x.value; if (x.type === 'day') d = +x.value; });
+            let kind = siteSettingsState.window_event_mode || 'auto';
+            if (kind === 'auto') {
+                if (m === 12 && d >= 12 && d <= 24) kind = 'yule_lads';
+                else if (m === 12 && d === 31) kind = 'fireworks';
+                else if ((m >= 10 || m <= 3) && phase === 'night') kind = 'aurora';
+                else return;
+            }
+            if (kind === 'yule_lads') {
+                const lad = (typeof YULE_LADS_IS !== 'undefined' && YULE_LADS_IS.find(x => x[0] === d)) || [21, 'Gluggagægir'];
+                evEl.innerHTML = '<svg class="crib-yule-shadow" viewBox="0 0 80 110" fill="none" aria-label="' + esc(lad[1]) + '"><title>' + esc(lad[1]) + ' gægist inn um gluggann!</title><path d="M12 110 C12 78, 22 66, 38 66 C56 66, 66 80, 68 110 Z" fill="#060912" opacity=".88"/><circle cx="39" cy="48" r="16" fill="#060912" opacity=".9"/><path d="M22 44 C26 16, 48 6, 62 18 C54 24, 52 34, 55 44 Z" fill="#060912" opacity=".9"/><circle cx="62" cy="18" r="4" fill="#0b1222"/><circle cx="34" cy="47" r="1.8" fill="#fef08a" opacity=".85"/><circle cx="44" cy="47" r="1.8" fill="#fef08a" opacity=".85"/></svg>';
+                evEl.hidden = false;
+            } else if (kind === 'aurora') {
+                evEl.innerHTML = '<div class="crib-aurora" title="Norðurljós yfir Reykjavík"></div>';
+                evEl.hidden = false;
+            } else if (kind === 'fireworks') {
+                evEl.innerHTML = '<div class="crib-fireworks" title="Áramótaflugeldar"><span class="crib-fw-burst" style="left:16%;top:14%"></span><span class="crib-fw-burst"></span><span class="crib-fw-burst"></span></div>';
+                evEl.hidden = false;
+            }
+        }
+        function renderCribBoxAndConsole(){
+            const boxVis = document.getElementById('cribBoxVisual');
+            const conBtn = document.getElementById('cribConsoleBtn');
+            const plugged = document.getElementById('cribPluggedConsole');
+            const binChips = document.getElementById('cribBinCollectibles');
+            const pill = document.getElementById('cribStatusPill');
+            const unlockedSet = new Set(Array.isArray(cribStateCache.unlocked_themes) ? cribStateCache.unlocked_themes : []);
+            if (member32BitUnlocked) unlockedSet.add('retro-32bit');
+            if (memberBlissUnlocked) unlockedSet.add('bliss-xp');
+            const isTier2 = unlockedSet.size >= 2 || (cribStateCache.shelf_tier || 1) >= 2;
+            if (boxVis) boxVis.innerHTML = isTier2 ? cribBoxTier2Svg() : cribBoxTier1Svg();
+            const isPlugged = cribStateCache.active_console === 'retro-32bit' || member32BitUnlocked;
+            if (conBtn) conBtn.hidden = isPlugged;
+            if (plugged) plugged.hidden = !isPlugged;
+            if (binChips) {
+                if (isTier2 && isPlugged) {
+                    const labels = [];
+                    if (unlockedSet.has('retro-32bit')) labels.push('1 · 32-Bit');
+                    if (unlockedSet.has('bliss-xp')) labels.push('2 · Bliss');
+                    binChips.innerHTML = labels.slice(0, 2).map(l => '<span class="crib-bin-chip">' + esc(l) + '</span>').join('');
+                    binChips.hidden = false;
+                } else {
+                    binChips.hidden = true;
+                }
+            }
+            if (pill && !cribPendingExitTheme) {
+                pill.textContent = isPlugged
+                    ? (isTier2 ? 'Stig 2 · Blár snúrukassi (2 hólf) · 32-Bit BIOS tengd' : '32-Bit BIOS tölvan er tengd undir sjónvarpsborðinu')
+                    : 'Smelltu á tölvuna á kassanum til að láta Pakó tengja 32-Bit BIOS';
+            }
+        }
+        async function loadCribStateForCurrentUser(){
+            if (!sb || !currentUser) return;
+            try {
+                const { data, error } = await sb.from('crib_state').select('unlocked_themes,active_console,shelf_tier,placed_items,first_visit_done').eq('user_id', currentUser.id).maybeSingle();
+                if (error || !data) return;
+                cribStateCache = {
+                    unlocked_themes: Array.isArray(data.unlocked_themes) ? data.unlocked_themes : [],
+                    active_console: data.active_console || null,
+                    shelf_tier: Number(data.shelf_tier) || 1,
+                    placed_items: data.placed_items || {},
+                    first_visit_done: Boolean(data.first_visit_done)
+                };
+                if (cribStateCache.unlocked_themes.indexOf('retro-32bit') >= 0 || cribStateCache.active_console === 'retro-32bit') {
+                    set32BitUnlocked(true);
+                }
+                renderCribBoxAndConsole();
+            } catch (e) {}
+        }
+        async function onCribConsoleClick(){
+            if (cribAnimating) return;
+            cribAnimating = true;
+            const conBtn = document.getElementById('cribConsoleBtn');
+            const plugged = document.getElementById('cribPluggedConsole');
+            const pako = document.getElementById('cribPakoCarry');
+            const pill = document.getElementById('cribStatusPill');
+            if (conBtn) conBtn.hidden = true;
+            if (pill) pill.textContent = 'Pakó sækir 32-Bit BIOS tölvuna…';
+            if (pako) {
+                pako.classList.remove('is-carrying');
+                void pako.offsetWidth;
+                pako.classList.add('is-carrying');
+            }
+            const nextUnlocked = Array.from(new Set([...(cribStateCache.unlocked_themes || []), 'retro-32bit']));
+            if (memberBlissUnlocked && nextUnlocked.indexOf('bliss-xp') < 0) nextUnlocked.push('bliss-xp');
+            const nextTier = nextUnlocked.length >= 2 ? 2 : 1;
+            cribStateCache.unlocked_themes = nextUnlocked;
+            cribStateCache.active_console = 'retro-32bit';
+            cribStateCache.first_visit_done = true;
+            cribStateCache.shelf_tier = nextTier;
+            set32BitUnlocked(true);
+            cribPendingExitTheme = 'retro-32bit';
+
+            if (sb && currentUser) {
+                sb.from('crib_state').upsert({
+                    user_id: currentUser.id,
+                    unlocked_themes: nextUnlocked,
+                    active_console: 'retro-32bit',
+                    shelf_tier: nextTier,
+                    placed_items: cribStateCache.placed_items || {},
+                    first_visit_done: true,
+                    updated_at: new Date().toISOString()
+                }, { onConflict: 'user_id' }).then(() => {}).catch(() => {});
+            }
+
+            setTimeout(() => {
+                if (pako) pako.classList.remove('is-carrying');
+                if (plugged) plugged.hidden = false;
+                renderCribBoxAndConsole();
+                if (pill) pill.textContent = 'Pakó tengdi 32-Bit BIOS tölvuna! Þemað birtist þegar þú ferð út úr herberginu.';
+                cribAnimating = false;
+            }, 1220);
+        }
+        function openGamingcrib(){
+            const m = document.getElementById('gamingcribModal');
+            if (!m) return;
+            const baseImg = document.getElementById('cribBaseImg');
+            if (baseImg && !baseImg.getAttribute('src')) baseImg.setAttribute('src', baseImg.dataset.src || 'crib-base.webp');
+            const pakoImg = document.getElementById('cribPakoCarryImg');
+            if (pakoImg && !pakoImg.getAttribute('src')) pakoImg.setAttribute('src', pakoImg.dataset.src || 'pako.webp');
+
+            const prof = currentProfile || (currentUser ? {
+                display_name: currentUser.user_metadata?.full_name || currentUser.user_metadata?.name || 'Meðlimur',
+                avatar_url: currentUser.user_metadata?.avatar_url || ''
+            } : { display_name: 'Meðlimur', avatar_url: '' });
+            const ownerEl = document.getElementById('cribOwner');
+            if (ownerEl) ownerEl.textContent = '· ' + displayNameOf(prof);
+            const avImg = document.getElementById('cribAvatarImg');
+            if (avImg) {
+                const av = safeUrl(prof.avatar_url);
+                avImg.onerror = () => { avImg.onerror = null; avImg.src = 'pako.webp'; };
+                avImg.src = av || 'pako.webp';
+            }
+
+            const phase = getReykjavikSolarPhase();
+            const winEl = document.getElementById('cribWindow');
+            if (winEl) winEl.setAttribute('data-phase', phase);
+            const lightsEl = document.getElementById('cribLights');
+            const isHoliday = Boolean((typeof getSeasonalTheme === 'function' && getSeasonalTheme()?.id === 'holiday-1989') || siteSettingsState.occasion_theme === 'holiday-1989');
+            if (lightsEl) lightsEl.hidden = !isHoliday;
+
+            rollCribWindowEvent(phase);
+            loadCribReykjavikWeather();
+            renderCribBoxAndConsole();
+            loadCribStateForCurrentUser();
+            m.classList.add('active');
+        }
         function closeGamingcrib(){
             const m = document.getElementById('gamingcribModal');
             if (m) m.classList.remove('active');
-        }
-        const CRIB_TV_MODES = [
-            { id: 'pako', label: '1992 CRT · Pakó rás (smelltu á TV)' },
-            { id: 'bars', label: '1992 CRT · Litastika CH 03 (smelltu á TV)' },
-            { id: 'rpg',  label: '1992 CRT · Retro ævintýri (smelltu á TV)' },
-            { id: 'off',  label: '1992 CRT · Slökkt (smelltu til að kveikja)' }
-        ];
-        let cribTvIdx = 0;
-        function cycleCribTv(){
-            cribTvIdx = (cribTvIdx + 1) % CRIB_TV_MODES.length;
-            const mode = CRIB_TV_MODES[cribTvIdx];
-            const stage = document.getElementById('cribStage');
-            const st = document.getElementById('cribTvStatus');
-            if (stage) stage.setAttribute('data-tv-mode', mode.id);
-            if (st) st.textContent = mode.label;
-        }
-        function safeCribAvatarUrl(u){
-            if (!u || typeof u !== 'string') return '';
-            if (/^data:image\/(png|jpeg|jpg|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(u)) return u;
-            return safeUrl(u);
-        }
-        function applyCribAvatar(rawUrl){
-            const frame = document.getElementById('cribWallFrame');
-            const img = document.getElementById('cribAvatarImg');
-            if (!frame || !img) return;
-            const url = safeCribAvatarUrl(rawUrl);
-            if (!url) {
-                img.onload = null;
-                img.onerror = null;
-                img.removeAttribute('src');
-                frame.classList.remove('crib-frame--standard');
-                frame.classList.add('crib-frame--small', 'crib-frame--fallback');
-                frame.dataset.avatarRes = 'none';
-                return;
+            if (cribPendingExitTheme) {
+                const nextT = cribPendingExitTheme;
+                cribPendingExitTheme = null;
+                applyTheme(nextT);
+                try {
+                    if (isAdminNow()) localStorage.setItem('tls_admin_theme', nextT);
+                    else localStorage.setItem('tls_member_theme', nextT);
+                } catch (e) {}
+                const menu = document.getElementById('adminThemeMenu');
+                if (menu && !menu.hidden) renderAdminThemeMenu();
+                showThemeUnlockToast('🎮 1 · 32-Bit BIOS opnað og virkjað!');
             }
-            const applySize = () => {
-                const nw = img.naturalWidth || 0;
-                const nh = img.naturalHeight || 0;
-                const minSide = Math.min(nw, nh);
-                frame.classList.remove('crib-frame--fallback');
-                frame.dataset.avatarRes = nw + 'x' + nh;
-                if (minSide >= 160) {
-                    frame.classList.remove('crib-frame--small');
-                    frame.classList.add('crib-frame--standard');
-                } else {
-                    frame.classList.remove('crib-frame--standard');
-                    frame.classList.add('crib-frame--small');
-                }
-            };
-            img.onload = applySize;
-            img.onerror = () => {
-                frame.classList.remove('crib-frame--standard');
-                frame.classList.add('crib-frame--small', 'crib-frame--fallback');
-                frame.dataset.avatarRes = 'error';
-            };
-            img.src = url;
-            if (img.complete && img.naturalWidth > 0) applySize();
         }
-        function openGamingcrib(opts){
-            const m = document.getElementById('gamingcribModal');
-            if (!m) return;
-            const p = currentProfile || (currentUser && profilesCache.find(x => x.id === currentUser.id)) || null;
-            const ownerName = (opts && opts.name)
-                ? String(opts.name)
-                : (p ? displayNameOf(p) : (currentUser?.user_metadata?.full_name || currentUser?.user_metadata?.custom_claims?.global_name || currentUser?.user_metadata?.name || 'Herbergið þitt'));
-            const avatarUrl = (opts && typeof opts.avatarUrl === 'string')
-                ? opts.avatarUrl
-                : (p?.avatar_url || currentUser?.user_metadata?.avatar_url || currentUser?.user_metadata?.picture || '');
-            const nameEl = document.getElementById('cribOwnerName');
-            const plaqueEl = document.getElementById('cribFramePlaque');
-            if (nameEl) nameEl.textContent = '· ' + ownerName;
-            if (plaqueEl) plaqueEl.textContent = ownerName;
-            applyCribAvatar(avatarUrl);
-            m.classList.add('active');
-        }
-
         document.addEventListener('keydown', e => {
             if (e.key === 'Escape') { closeModal(); closeProfileModal(); closeWinnerModal(); closeGamingcrib(); }
         });
@@ -3166,23 +3142,40 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
         })();
         function isAdminNow(){ return Boolean(currentUser && currentProfile && currentProfile.is_admin === true); }
         function currentThemeKey(){ return document.documentElement.getAttribute('data' + '-theme') || 'puffin-viking'; }
-        const MEMBER_BASE_THEMES = ['retro-32bit'];
+        const MEMBER_BASE_THEMES = [];
+        const MEMBER_32BIT = 'retro-32bit';
         const MEMBER_BLISS = 'bliss-xp';
+        let member32BitUnlocked = false;
         let memberBlissUnlocked = false;
-        try { memberBlissUnlocked = localStorage.getItem('tls_bliss_unlocked') === '1'; } catch (e) {}
+        try { member32BitUnlocked = localStorage.getItem('tls_32bit_unlocked') === '1'; memberBlissUnlocked = localStorage.getItem('tls_bliss_unlocked') === '1'; } catch (e) {}
         function isMemberNow(){ return Boolean(currentUser) && !isAdminNow(); }
         function memberUnlockedThemes(){
             const set = ['puffin-viking', getSiteDefaultTheme()].concat(MEMBER_BASE_THEMES);
+            if (member32BitUnlocked) set.push(MEMBER_32BIT);
             if (memberBlissUnlocked) set.push(MEMBER_BLISS);
             return set.filter((k, i) => set.indexOf(k) === i);
         }
+        function set32BitUnlocked(v){ member32BitUnlocked = !!v; try { localStorage.setItem('tls_32bit_unlocked', v ? '1' : '0'); } catch (e) {} }
         function setBlissUnlocked(v){ memberBlissUnlocked = !!v; try { localStorage.setItem('tls_bliss_unlocked', v ? '1' : '0'); } catch (e) {} }
         async function refreshMemberUnlocks(){
             if (!sb || !currentUser) return;
             try {
-                const { count, error } = await sb.from('forum_threads').select('id', { count: 'exact', head: true }).eq('author_id', currentUser.id).neq('category', 'Í Beinni');
-                if (error) return;
-                setBlissUnlocked((count || 0) >= 1);
+                const [fRes, cRes] = await Promise.all([
+                    sb.from('forum_threads').select('id', { count: 'exact', head: true }).eq('author_id', currentUser.id).neq('category', 'Í Beinni'),
+                    sb.from('crib_state').select('unlocked_themes,active_console,shelf_tier,placed_items,first_visit_done').eq('user_id', currentUser.id).maybeSingle()
+                ]);
+                if (!fRes.error) setBlissUnlocked((fRes.count || 0) >= 1);
+                if (!cRes.error && cRes.data) {
+                    const ut = Array.isArray(cRes.data.unlocked_themes) ? cRes.data.unlocked_themes : [];
+                    cribStateCache = {
+                        unlocked_themes: ut,
+                        active_console: cRes.data.active_console || null,
+                        shelf_tier: Number(cRes.data.shelf_tier) || 1,
+                        placed_items: cRes.data.placed_items || {},
+                        first_visit_done: Boolean(cRes.data.first_visit_done)
+                    };
+                    set32BitUnlocked(ut.indexOf(MEMBER_32BIT) >= 0 || cRes.data.active_console === MEMBER_32BIT);
+                }
                 applyDefaultThemeForViewer();
                 const menu = document.getElementById('adminThemeMenu'); if (menu && !menu.hidden) renderAdminThemeMenu();
             } catch (e) {}
@@ -3204,8 +3197,8 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             const row = ([k, n, y]) => '<li role="option" tabindex="0" data-tk="' + k + '" aria-selected="' + (k === cur) + '"><span class="at-check">' + (k === cur ? '✓' : '') + '</span><span class="at-name">' + esc(themeNumLabel(k)) + '</span><span class="at-year">' + esc(y) + '</span></li>';
             if (!isAdminNow()) {
                 const un = memberUnlockedThemes();
-                menu.innerHTML = ADMIN_THEMES.filter(e => un.indexOf(e[0]) >= 0 || e[0] === MEMBER_BLISS).map(e => un.indexOf(e[0]) >= 0 ? row(e)
-                    : '<li role="option" class="at-locked" aria-disabled="true" aria-selected="false" title="Opnast við 1. þráð"><span class="at-check">🔒</span><span class="at-name">' + esc(themeNumLabel(e[0])) + '</span><span class="at-hint">Opnast við 1. þráð</span></li>').join('');
+                menu.innerHTML = ADMIN_THEMES.filter(e => un.indexOf(e[0]) >= 0 || e[0] === MEMBER_32BIT || e[0] === MEMBER_BLISS).map(e => un.indexOf(e[0]) >= 0 ? row(e)
+                    : '<li role="option" class="at-locked" aria-disabled="true" aria-selected="false" title="' + (e[0] === MEMBER_32BIT ? 'Opnast í My Crib' : 'Opnast við 1. þráð') + '"><span class="at-check">🔒</span><span class="at-name">' + esc(themeNumLabel(e[0])) + '</span><span class="at-hint">' + (e[0] === MEMBER_32BIT ? 'Opnast í My Crib' : 'Opnast við 1. þráð') + '</span></li>').join('');
                 return;
             }
             menu.innerHTML = ADMIN_THEMES.map(row).join('') + occasionFooterHtml(cur);
