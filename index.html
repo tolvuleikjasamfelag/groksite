@@ -1575,6 +1575,23 @@ body:not(.is-member) #viewHub{display:none!important}
 .ap-dm-src.c{background:rgba(251,191,36,.16);color:#fcd34d}
 .ap-dm-row button{font:inherit;font-size:.7rem;font-weight:800;border-radius:7px;padding:.2rem .5rem;cursor:pointer;border:1px solid rgba(148,163,184,.35);background:transparent;color:#cbd5e1}
 .ap-dm-row button.x{border-color:transparent;color:#f87171;padding:.2rem .35rem}
+.ap-master{display:inline-flex;align-items:center;margin-left:.45rem;padding:.12rem .55rem;border-radius:999px;font-size:.66rem;font-weight:900;letter-spacing:.05em;vertical-align:middle;color:#1f1300;background:linear-gradient(90deg,#f59e0b,#fde68a,#f59e0b);box-shadow:0 0 12px rgba(251,191,36,.35)}
+#apTabLore:not([hidden]){display:flex;flex-direction:column;gap:.75rem}
+.ap-lore-banner{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-bottom:.2rem}
+.ap-lore-priv{font-size:.68rem;font-weight:800;padding:.18rem .55rem;border-radius:999px;background:rgba(52,211,153,.14);color:#6ee7b7;border:1px solid rgba(52,211,153,.35)}
+.ap-lore-filters{display:flex;flex-wrap:wrap;gap:.3rem;width:100%}
+.ap-lore-filters button{font:inherit;font-size:.74rem;font-weight:700;padding:.22rem .65rem;border-radius:999px;border:1px solid rgba(148,163,184,.3);background:transparent;color:#cbd5e1;cursor:pointer}
+.ap-lore-filters button.active{background:rgba(192,132,252,.2);border-color:rgba(192,132,252,.5);color:#e9d5ff}
+.ap-lore-grid{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.ap-lore-card{position:relative;padding:.75rem .85rem;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(148,163,184,.2);border-left:3px solid var(--lc,#94a3b8);display:flex;flex-direction:column;gap:.4rem;color:#e2e8f0}
+.ap-lore-card h4{margin:0;font-size:.9rem;font-weight:800;color:#f8fafc}
+.ap-lore-card p{margin:0;font-size:.8rem;line-height:1.5;color:#cbd5e1;white-space:pre-wrap}
+.ap-lore-pills{display:flex;gap:.3rem;flex-wrap:wrap;padding-right:1.4rem}
+.ap-lore-pill{font-size:.64rem;font-weight:800;padding:.1rem .45rem;border-radius:999px;background:color-mix(in srgb,var(--lc) 18%,transparent);color:var(--lc)}
+.ap-lore-stat{font:inherit;font-size:.64rem;font-weight:800;padding:.1rem .45rem;border-radius:999px;border:1px solid rgba(148,163,184,.35);background:transparent;color:#e2e8f0;cursor:pointer}
+.ap-lore-del{position:absolute;top:.4rem;right:.45rem;border:0;background:none;color:#f87171;font-size:1rem;cursor:pointer}
+.ap-lore-empty{grid-column:1/-1;text-align:center;color:#94a3b8;font-size:.84rem;padding:1rem}
+@media (max-width:600px){.ap-lore-grid{grid-template-columns:1fr}}
 .ap-dm-btns .ap-save-btn.ap-ghost{background:transparent;border:1px solid rgba(148,163,184,.4);color:#cbd5e1}
 @media (max-width:600px){.ap-dm-2{grid-template-columns:1fr}.dm-btn{font-size:.74rem;padding:.28rem .55rem}}
 
@@ -1701,7 +1718,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                 <div class="ap-head-left">
                     <div class="ap-badge"><img src="logo.png" alt="Pakó" width="30" height="30"></div>
                     <div class="ap-title-wrap">
-                        <h2 class="ap-title" id="adminPanelTitle">Stjórnborð stjórnanda</h2>
+                        <h2 class="ap-title" id="adminPanelTitle">Stjórnborð stjórnanda <span class="ap-master" title="Master">👑 Master</span></h2>
                         <div class="ap-clock" id="apReykjavikClock">Atlantic/Reykjavik · Hleður tíma…</div>
                     </div>
                 </div>
@@ -1713,6 +1730,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             <div class="ap-tabs" role="tablist">
                 <button type="button" class="ap-tab active" id="apTabControl" role="tab" aria-selected="true" onclick="switchAdminTab('control')">🎛️ Stjórnborð</button>
                 <button type="button" class="ap-tab" id="apTabRoadmap" role="tab" aria-selected="false" onclick="switchAdminTab('roadmap')">🗺️ Staða &amp; Vegvísir</button>
+                <button type="button" class="ap-tab" id="apTabLoreBtn" role="tab" aria-selected="false" onclick="switchAdminTab('lore')">📖 Saga &amp; Lore</button>
             </div>
             <div class="ap-body" id="apPaneControl" role="tabpanel">
                 <!-- Card 1: Live Hub Overview -->
@@ -1866,6 +1884,17 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                     </div>
                     <details class="ap-dm-hist" id="apDmHist" open><summary>📜 Fyrri spil <span class="ap-card-tag" id="apDmHistCount">0 spil í sögu</span></summary><ul class="ap-dm-list" id="apDmHistList"></ul></details>
                 </section>
+            </div>
+            <div class="ap-body ap-lore" id="apTabLore" role="tabpanel" aria-labelledby="apTabLoreBtn" hidden>
+                <div class="ap-lore-banner"><h3 class="ap-card-title">📖 Saga &amp; Lore · Sögustefna</h3><span class="ap-lore-priv">🔒 Aðeins stjórnandi (RLS)</span>
+                    <div class="ap-lore-filters" id="apLoreFilters"><button type="button" class="active" data-c="">Allt</button><button type="button" data-c="Persónur">Persónur</button><button type="button" data-c="Heimur">Heimur</button><button type="button" data-c="Leyndarmál">Leyndarmál</button><button type="button" data-c="Atburðir">Atburðir</button></div></div>
+                <section class="ap-card ap-card-violet">
+                    <div class="ap-dm-2"><select id="apLoreCat" class="ap-select" aria-label="Flokkur"><option>Persónur</option><option>Heimur</option><option selected>Leyndarmál</option><option>Atburðir</option></select><select id="apLoreStatus" class="ap-select" aria-label="Staða"><option>Í mótun</option><option>Virkt í heiminum</option><option>Langtímaleindarmál</option></select></div>
+                    <input id="apLoreTitle" class="ap-input" maxlength="120" placeholder="Titill sögupunkts">
+                    <textarea id="apLoreBody" class="ap-input" rows="3" maxlength="4000" placeholder="Saga, vísbendingar, tengingar..."></textarea>
+                    <div class="ap-dm-btns"><span class="ap-save-status" id="apLoreSt"></span><button type="button" class="ap-save-btn" onclick="saveLoreNote()">✨ Vista í Sögubók</button></div>
+                </section>
+                <div class="ap-lore-grid" id="apLoreGrid"></div>
             </div>
             <div class="ap-body" id="apPaneRoadmap" role="tabpanel" aria-labelledby="apTabRoadmap" hidden>
                 <div class="ap-rm-progress"><div class="ap-card-head"><h3 class="ap-card-title">📍 Staða verkefnisins</h3><span class="ap-card-tag">6 / 17 komið í loftið</span></div><div class="ap-rm-bar" aria-hidden="true"><span style="flex:6;background:#34d399"></span><span style="flex:5;background:#fbbf24"></span><span style="flex:4;background:#38bdf8"></span><span style="flex:2;background:#c084fc"></span></div><div class="ap-rm-legend"><span><span class="ap-rm-dot" style="background:#34d399"></span>Komið í loftið <b>6</b></span><span><span class="ap-rm-dot" style="background:#fbbf24"></span>Fyrir opnun <b>5</b></span><span><span class="ap-rm-dot" style="background:#38bdf8"></span>Næstu skref <b>4</b></span><span><span class="ap-rm-dot" style="background:#c084fc"></span>Strategize pokinn <b>2</b></span></div></div>
@@ -4140,12 +4169,49 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             }
         }
         function switchAdminTab(t){
-            const ro = t === 'roadmap';
-            document.getElementById('apPaneControl').hidden = ro;
-            document.getElementById('apPaneRoadmap').hidden = !ro;
-            const a = document.getElementById('apTabControl'), b = document.getElementById('apTabRoadmap');
-            a.classList.toggle('active', !ro); b.classList.toggle('active', ro);
-            a.setAttribute('aria-selected', String(!ro)); b.setAttribute('aria-selected', String(ro));
+            const panes = { control: ['apPaneControl', 'apTabControl'], roadmap: ['apPaneRoadmap', 'apTabRoadmap'], lore: ['apTabLore', 'apTabLoreBtn'] };
+            if (!panes[t]) t = 'control';
+            Object.keys(panes).forEach(k => { const on = k === t; const p = document.getElementById(panes[k][0]), b = document.getElementById(panes[k][1]); if (p) p.hidden = !on; if (b) { b.classList.toggle('active', on); b.setAttribute('aria-selected', String(on)); } });
+            if (t === 'lore') loadLoreNotes();
+        }
+        /* 📖 Saga & Lore — admin-only, rows come from public.admin_lore_notes (RLS), never hardcoded */
+        const LORE_COLORS = { 'Persónur': '#f472b6', 'Heimur': '#38bdf8', 'Leyndarmál': '#fbbf24', 'Atburðir': '#34d399' };
+        const LORE_STATUS = ['Í mótun', 'Virkt í heiminum', 'Langtímaleindarmál'];
+        let loreRows = [], loreFilter = '';
+        async function loadLoreNotes(){
+            const g = document.getElementById('apLoreGrid'); if (!g) return;
+            if (!sb || !isAdminNow()) { loreRows = []; g.innerHTML = '<div class="ap-lore-empty">Skráðu þig inn sem stjórnandi til að skoða sögubókina.</div>'; return; }
+            const { data, error } = await sb.from('admin_lore_notes').select('id,category,status,title,body,created_at').order('created_at', { ascending: false });
+            if (error) { g.innerHTML = '<div class="ap-lore-empty">Villa við að sækja sögubók.</div>'; return; }
+            loreRows = data || []; renderLoreNotes();
+        }
+        function renderLoreNotes(){
+            const g = document.getElementById('apLoreGrid'); if (!g) return;
+            const rows = loreRows.filter(r => !loreFilter || r.category === loreFilter);
+            g.innerHTML = rows.length ? rows.map(r => '<article class="ap-lore-card" style="--lc:' + (LORE_COLORS[r.category] || '#94a3b8') + '"><button type="button" class="ap-lore-del" aria-label="Eyða" onclick="deleteLoreNote(\'' + esc(r.id) + '\')">×</button><div class="ap-lore-pills"><span class="ap-lore-pill">' + esc(r.category) + '</span><button type="button" class="ap-lore-stat" title="Smelltu til að breyta stöðu" onclick="cycleLoreStatus(\'' + esc(r.id) + '\')">' + esc(r.status) + '</button></div><h4>' + esc(r.title) + '</h4><p>' + esc(r.body) + '</p></article>').join('') : '<div class="ap-lore-empty">Engir sögupunktar í þessum flokki.</div>';
+        }
+        document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('#apLoreFilters button'); if (!b) return; loreFilter = b.dataset.c || ''; document.querySelectorAll('#apLoreFilters button').forEach(x => x.classList.toggle('active', x === b)); renderLoreNotes(); });
+        async function saveLoreNote(){
+            const st = document.getElementById('apLoreSt'); const v = id => String(document.getElementById(id)?.value || '').trim();
+            if (!sb || !isAdminNow()) return;
+            if (!v('apLoreTitle') || !v('apLoreBody')) { if (st) st.textContent = 'Fylltu út titil og sögu'; return; }
+            if (st) st.textContent = 'Vista…';
+            const { error } = await sb.from('admin_lore_notes').insert({ category: v('apLoreCat'), status: v('apLoreStatus'), title: v('apLoreTitle'), body: v('apLoreBody') });
+            if (error) { if (st) st.textContent = 'Villa við vistun'; return; }
+            document.getElementById('apLoreTitle').value = ''; document.getElementById('apLoreBody').value = '';
+            if (st) st.textContent = 'Vistað ✓'; loadLoreNotes();
+        }
+        async function cycleLoreStatus(id){
+            const r = loreRows.find(x => x.id === id); if (!r || !sb || !isAdminNow()) return;
+            const next = LORE_STATUS[(LORE_STATUS.indexOf(r.status) + 1) % LORE_STATUS.length];
+            const prev = r.status; r.status = next; renderLoreNotes();
+            const { error } = await sb.from('admin_lore_notes').update({ status: next, updated_at: new Date().toISOString() }).eq('id', id);
+            if (error) { r.status = prev; renderLoreNotes(); }
+        }
+        async function deleteLoreNote(id){
+            if (!sb || !isAdminNow() || !confirm('Eyða þessum sögupunkti?')) return;
+            const { error } = await sb.from('admin_lore_notes').delete().eq('id', id);
+            if (!error) { loreRows = loreRows.filter(x => x.id !== id); renderLoreNotes(); }
         }
         function openAdminPanel(){
             if (!isAdminNow()) return;
@@ -4158,6 +4224,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             modal.classList.add('active');
             fetchSiteSettings();
             loadAdminOverviewCounts();
+            loadLoreNotes();
         }
         function closeAdminPanel(){
             const modal = document.getElementById('adminPanelModal');
