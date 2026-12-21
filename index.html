@@ -1291,7 +1291,7 @@ body:not(.is-member) #viewHub{display:none!important}
         @keyframes cribFwPop{0%{transform:scale(.2);opacity:0}25%{opacity:1}100%{transform:scale(1.55);opacity:0}}
 
         /* Classic Red & White Outdoor Thermometer along bottom-right edge of window */
-        .crib-window{container-type:size}.crib-thermo{position:absolute;right:0;bottom:0;height:33%;width:19%;border-top-left-radius:5px;border-top:1px solid rgba(15,23,42,.55);z-index:4;pointer-events:auto;background:linear-gradient(90deg,rgba(241,245,249,.9),rgba(226,232,240,.94));border-left:1px solid rgba(15,23,42,.55);box-shadow:-1px 0 3px rgba(0,0,0,.35)}.ct-num{position:absolute;right:0;bottom:1.5%;padding:.12em .2em .1em .25em;background:#f8fafc;border:1px solid rgba(15,23,42,.6);border-right:0;border-radius:4px 0 0 4px;font:900 clamp(10px,15cqw,34px)/1 system-ui,sans-serif;color:#0f172a;letter-spacing:-.05em;white-space:nowrap;box-shadow:-1px 1px 3px rgba(0,0,0,.3)}.ct-scale{position:absolute;left:50%;top:8%;bottom:40%;width:3px;margin-left:-1.5px;border-radius:2px;background:linear-gradient(180deg,#ef4444 0,#dc2626 50%,#2563eb 50%,#3b82f6 100%)}.ct-ticks{position:absolute;left:30%;right:30%;top:8%;bottom:40%;background:repeating-linear-gradient(180deg,transparent 0 calc(25% - 1px),rgba(71,85,105,.6) calc(25% - 1px) 25%)}.ct-zero{position:absolute;left:18%;right:18%;top:calc(8% + 26% - 1px);height:2px;background:#0f172a}.ct-ind{position:absolute;left:8%;right:8%;height:3px;margin-bottom:-1.5px;border-radius:2px;background:#0f172a;box-shadow:0 0 0 1px #fff;transition:bottom .6s ease,background .3s}.ct-ind.warm{background:#b91c1c}.ct-ind.cold{background:#1d4ed8}
+        .crib-window{container-type:size}.crib-thermo{position:absolute;right:0;bottom:1%;height:40%;width:14%;z-index:4;pointer-events:auto}.ct-cap{position:absolute;left:0;top:0;bottom:0;right:18%;background:#fff;border:2px solid #111;border-radius:999px;box-shadow:0 1px 3px rgba(0,0,0,.3)}.ct-peg{position:absolute;right:0;width:20%;height:max(3px,1.6%);background:#111;border-radius:2px}.ct-peg.p1{top:52%}.ct-peg.p2{bottom:6%}.ct-scale{position:absolute;left:50%;top:8%;bottom:25%;width:max(3px,9%);transform:translateX(-50%);background:linear-gradient(180deg,#ef2323 0,#e61919 50%,#0ea5e9 50%,#0284c7 100%)}.ct-tick{position:absolute;left:32%;right:32%;height:max(2px,1.2%);background:#111;border-radius:2px}.ct-tick.t{top:8%}.ct-tick.b{bottom:25%}.ct-ind{position:absolute;left:24%;right:24%;height:max(3px,2.4%);transform:translateY(50%);border-radius:999px;background:#111;transition:bottom .6s ease}.ct-num{position:absolute;left:0;right:0;bottom:5%;text-align:center;font:900 clamp(8px,6.2cqw,24px)/1 system-ui,sans-serif;color:#111;letter-spacing:-.05em;white-space:nowrap}
 
         /* Seasonal indoor Christmas lights around inside rim of white window frame */
         .crib-lights{left:31.797%;top:13.611%;width:10.547%;height:29.861%;z-index:4;pointer-events:none}.cl-b{animation:clTw 2.4s ease-in-out var(--dl,0s) infinite alternate}@keyframes clTw{0%{opacity:1;filter:brightness(1.15)}100%{opacity:.72;filter:brightness(.85)}}@media (prefers-reduced-motion:reduce){.cl-b{animation:none}}
@@ -1743,11 +1743,12 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
               <span class="crib-flake" style="--x:90%;--d:4.5s;--dl:-1.8s;--dx:5px"></span>
             </div>
             <div class="crib-win-event" id="cribWinEvent" hidden></div>
-            <!-- Slim flush-right thermometer: blue below 0°, red above, sliding horizontal indicator -->
+            <!-- Slim white capsule thermometer bolted to right frame: red/blue bar, black slider, readout inside -->
             <div class="crib-thermo" id="cribThermo" title="Hiti í Reykjavík">
-              <div class="ct-scale"></div><div class="ct-ticks"></div><div class="ct-zero"></div>
-              <div class="ct-ind" id="cribThermoBar" style="bottom:66%"></div>
-              <div class="ct-num" id="cribThermoText">--°</div>
+              <div class="ct-peg p1"></div><div class="ct-peg p2"></div>
+              <div class="ct-cap"><div class="ct-scale"></div><div class="ct-tick t"></div><div class="ct-tick b"></div>
+              <div class="ct-ind" id="cribThermoBar" style="bottom:59%"></div>
+              <div class="ct-num" id="cribThermoText">--°</div></div>
             </div>
           </div>
 
@@ -1994,13 +1995,13 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             const wrap = document.getElementById('cribThermo');
             if (!txt || !bar) return;
             if (typeof tempC !== 'number' || !Number.isFinite(tempC)) {
-                txt.textContent = '--°'; bar.style.bottom = '66%';
+                txt.textContent = '--°'; bar.style.bottom = '59%';
                 return;
             }
             const rounded = Math.round(tempC);
             txt.textContent = (rounded > 0 ? '+' : '') + rounded + '°';
             const ratio = (Math.max(-15, Math.min(15, tempC)) + 15) / 30;
-            bar.style.bottom = (40 + ratio * 52).toFixed(2) + '%';
+            bar.style.bottom = (25 + ratio * 67).toFixed(2) + '%';
             bar.classList.toggle('warm', tempC > 0); bar.classList.toggle('cold', tempC < 0);
             if (wrap) wrap.title = CRIB_REGIONS[cribRegionKey()][0] + ' núna: ' + rounded + '°C';
         }
