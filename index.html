@@ -1281,6 +1281,95 @@ body:not(.is-member) #viewHub{display:none!important}
         .deal-link:hover{text-decoration:underline}
 
 #studios .hf-head{display:flex;align-items:center;flex-wrap:wrap;gap:6px}.leikjanet-btn{margin-left:auto;display:inline-flex;align-items:center;gap:5px;padding:3px 13px;border-radius:999px;font-size:.8rem;font-weight:800;line-height:1.4;white-space:nowrap;text-decoration:none;color:var(--text);background:var(--surface);border:3px solid var(--accent);box-shadow:0 0 0 1px var(--border),0 2px 0 var(--border);transition:transform .15s,box-shadow .15s}.leikjanet-btn:hover,.leikjanet-btn:focus-visible{transform:translateY(-1px);box-shadow:0 0 10px var(--accent);color:var(--text)}
+
+/* Admin Control Panel & Site Notice Banner */
+#profileModal .member-head.has-crib.has-admin{padding-right:108px}
+.admin-panel-icon-btn{position:absolute;top:12px;right:64px;width:44px;height:44px;padding:0;display:inline-flex;align-items:center;justify-content:center;background:rgba(16,27,45,.86);color:#fbbf24;border:1px solid rgba(251,191,36,.45);border-radius:12px;cursor:pointer;z-index:2;transition:transform .14s ease,border-color .16s ease,box-shadow .16s ease,background .16s ease}
+.admin-panel-icon-btn:hover,.admin-panel-icon-btn:focus-visible{transform:translateY(-1px);border-color:#fbbf24;background:rgba(22,37,62,.96);box-shadow:0 0 12px rgba(251,191,36,.32);outline:none}
+.admin-panel-icon-btn svg{width:22px;height:22px;display:block}
+.at-admin-open{display:flex;align-items:center;justify-content:center;gap:.4rem;width:100%;margin-top:.45rem;padding:.42rem .65rem;border-radius:8px;border:1px solid rgba(251,191,36,.45);background:linear-gradient(180deg,rgba(251,191,36,.18),rgba(245,158,11,.08));color:var(--text);font-family:inherit;font-size:.78rem;font-weight:700;cursor:pointer;transition:background .15s,border-color .15s,transform .12s}
+.at-admin-open:hover,.at-admin-open:focus-visible{background:linear-gradient(180deg,rgba(251,191,36,.28),rgba(245,158,11,.16));border-color:#fbbf24;transform:translateY(-1px);outline:none}
+
+#adminPanelModal{background:rgba(5,10,20,.82);backdrop-filter:blur(6px);padding:1rem;z-index:350}
+.ap-shell{width:min(960px,96vw);max-height:92vh;display:flex;flex-direction:column;background:radial-gradient(120% 80% at 0% 0%,rgba(20,184,166,.12),transparent 55%),radial-gradient(100% 80% at 100% 0%,rgba(245,158,11,.11),transparent 50%),linear-gradient(180deg,#0e1829,#09111e);color:#f1f5f9;border:1px solid rgba(56,189,248,.32);border-radius:18px;box-shadow:0 28px 72px rgba(0,0,0,.74),inset 0 1px 0 rgba(255,255,255,.08);overflow:hidden;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.ap-head{display:flex;align-items:center;justify-content:space-between;gap:.85rem;padding:.95rem 1.2rem;background:linear-gradient(180deg,rgba(19,32,54,.92),rgba(12,21,36,.92));border-bottom:1px solid rgba(56,189,248,.22);flex-wrap:wrap}
+.ap-head-left{display:flex;align-items:center;gap:.75rem;min-width:0}
+.ap-badge{width:42px;height:42px;border-radius:11px;background:linear-gradient(145deg,#182944,#0d1728);border:1.5px solid rgba(251,191,36,.55);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+.ap-badge img{width:30px;height:30px;object-fit:contain;display:block}
+.ap-title-wrap{min-width:0}
+.ap-title{margin:0;font-size:1.08rem;font-weight:800;letter-spacing:-.01em;color:#f8fafc;line-height:1.2}
+.ap-clock{margin-top:.18rem;font-size:.78rem;color:#94a3b8;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ap-head-right{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap}
+.ap-status-pill{display:inline-flex;align-items:center;gap:.42rem;padding:.3rem .72rem;border-radius:999px;background:rgba(16,185,129,.12);border:1px solid rgba(52,211,153,.42);color:#6ee7b7;font-size:.76rem;font-weight:700;white-space:nowrap}
+.ap-status-dot{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 8px #34d399}
+.ap-close{width:34px;height:34px;border-radius:9px;background:rgba(255,255,255,.06);border:1px solid rgba(148,163,184,.28);color:#e2e8f0;font-size:1rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:background .14s,border-color .14s}
+.ap-close:hover,.ap-close:focus-visible{background:rgba(248,113,113,.16);border-color:rgba(248,113,113,.55);color:#fff;outline:none}
+
+.ap-body{padding:1.1rem 1.2rem 1.2rem;overflow-y:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.ap-card{background:linear-gradient(180deg,rgba(19,31,51,.88),rgba(13,22,38,.92));border:1px solid rgba(56,189,248,.22);border-radius:14px;padding:1rem 1.05rem;display:flex;flex-direction:column;gap:.78rem;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+.ap-card.ap-card-gold{border-color:rgba(251,191,36,.32)}
+.ap-card.ap-card-teal{border-color:rgba(45,212,191,.3)}
+.ap-card-head{display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+.ap-card-title{margin:0;font-size:.95rem;font-weight:800;color:#f8fafc;display:flex;align-items:center;gap:.45rem}
+.ap-card-tag{font-size:.68rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:.18rem .52rem;border-radius:999px;background:rgba(56,189,248,.14);color:#7dd3fc;border:1px solid rgba(56,189,248,.3);white-space:nowrap}
+.ap-card-gold .ap-card-tag{background:rgba(251,191,36,.14);color:#fcd34d;border-color:rgba(251,191,36,.34)}
+.ap-card-teal .ap-card-tag{background:rgba(20,184,166,.14);color:#5eead4;border-color:rgba(45,212,191,.34)}
+
+.ap-stats-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem}
+.ap-stat{background:rgba(8,15,27,.68);border:1px solid rgba(148,163,184,.18);border-radius:10px;padding:.58rem .65rem;display:flex;flex-direction:column;gap:.16rem}
+.ap-stat-val{font-size:1.25rem;font-weight:800;color:#f8fafc;font-variant-numeric:tabular-nums;line-height:1.15}
+.ap-stat-lbl{font-size:.72rem;color:#94a3b8;line-height:1.2}
+.ap-stat.ap-stat-alert .ap-stat-val{color:#fbbf24}
+.ap-info-row{display:flex;align-items:center;justify-content:space-between;gap:.6rem;background:rgba(8,15,27,.64);border:1px solid rgba(148,163,184,.18);border-radius:10px;padding:.58rem .72rem;font-size:.8rem;color:#cbd5e1}
+.ap-info-row strong{color:#f8fafc}
+.ap-quick-btn{display:inline-flex;align-items:center;justify-content:center;gap:.35rem;padding:.46rem .8rem;border-radius:9px;border:1px solid rgba(56,189,248,.42);background:rgba(56,189,248,.14);color:#e0f2fe;font-family:inherit;font-size:.8rem;font-weight:700;cursor:pointer;transition:background .14s,border-color .14s,transform .12s}
+.ap-quick-btn:hover,.ap-quick-btn:focus-visible{background:rgba(56,189,248,.24);border-color:#7dd3fc;transform:translateY(-1px);outline:none}
+
+.ap-field{display:flex;flex-direction:column;gap:.32rem}
+.ap-label{font-size:.76rem;font-weight:700;color:#cbd5e1;display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+.ap-hint{font-size:.73rem;color:#94a3b8;font-weight:500}
+#adminPanelModal .ap-input,#adminPanelModal .ap-select{width:100%;box-sizing:border-box;padding:.52rem .72rem;border-radius:9px;border:1px solid rgba(148,163,184,.3)!important;background:#08101d!important;color:#f8fafc!important;font-family:inherit;font-size:.84rem;box-shadow:none!important;transition:border-color .15s,box-shadow .15s}
+#adminPanelModal .ap-input::placeholder{color:#64748b}
+#adminPanelModal .ap-input:focus,#adminPanelModal .ap-select:focus{outline:none;border-color:#38bdf8;box-shadow:0 0 0 2px rgba(56,189,248,.2)}
+.ap-row-2{display:grid;grid-template-columns:1.35fr 1fr;gap:.6rem}
+
+.ap-switch-row{display:flex;align-items:center;justify-content:space-between;gap:.75rem;background:rgba(8,15,27,.64);border:1px solid rgba(148,163,184,.18);border-radius:10px;padding:.55rem .75rem;cursor:pointer;user-select:none}
+.ap-switch-text{display:flex;flex-direction:column;gap:.1rem}
+.ap-switch-title{font-size:.83rem;font-weight:700;color:#f8fafc}
+.ap-switch-sub{font-size:.72rem;color:#94a3b8}
+.ap-switch{position:relative;width:42px;height:24px;flex-shrink:0}
+.ap-switch input{opacity:0;width:0;height:0;position:absolute}
+.ap-switch-track{position:absolute;inset:0;border-radius:999px;background:#1e293b;border:1px solid rgba(148,163,184,.35);transition:background .16s,border-color .16s}
+.ap-switch-track::after{content:"";position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:#cbd5e1;transition:transform .16s,background .16s}
+.ap-switch input:checked + .ap-switch-track{background:rgba(20,184,166,.35);border-color:#2dd4bf}
+.ap-switch input:checked + .ap-switch-track::after{transform:translateX(18px);background:#5eead4}
+.ap-switch input:focus-visible + .ap-switch-track{box-shadow:0 0 0 2px rgba(56,189,248,.45)}
+
+.ap-cal-pill{display:flex;align-items:center;gap:.55rem;padding:.52rem .72rem;border-radius:10px;background:rgba(251,191,36,.09);border:1px solid rgba(251,191,36,.28);font-size:.78rem;color:#fde68a;line-height:1.35}
+.ap-cal-pill strong{color:#fffbeb}
+.ap-actions{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding-top:.2rem}
+.ap-save-btn{padding:.5rem .92rem;border-radius:9px;border:1px solid rgba(251,191,36,.52);background:linear-gradient(180deg,#f59e0b,#d97706);color:#0b1422;font-family:inherit;font-size:.82rem;font-weight:800;cursor:pointer;transition:filter .14s,transform .12s}
+.ap-save-btn:hover,.ap-save-btn:focus-visible{filter:brightness(1.08);transform:translateY(-1px);outline:none}
+.ap-save-btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.ap-save-btn.ap-save-teal{border-color:rgba(45,212,191,.55);background:linear-gradient(180deg,#14b8a6,#0d9488);color:#042f2e}
+.ap-save-status{font-size:.74rem;color:#94a3b8}
+
+.site-notice-banner{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:220;max-width:min(760px,calc(100vw - 24px));display:flex;align-items:center;gap:.65rem;padding:.55rem .85rem .55rem .95rem;border-radius:999px;background:linear-gradient(180deg,rgba(14,24,41,.95),rgba(9,17,30,.96));color:#f8fafc;border:1px solid rgba(251,191,36,.52);box-shadow:0 12px 32px rgba(0,0,0,.55),0 0 0 1px rgba(56,189,248,.16);font-size:.84rem;font-weight:600;line-height:1.35;backdrop-filter:blur(8px)}
+.site-notice-banner[hidden]{display:none}
+.site-notice-dot{width:8px;height:8px;border-radius:50%;background:#fbbf24;box-shadow:0 0 8px #fbbf24;flex-shrink:0}
+.site-notice-text{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.site-notice-dismiss{flex-shrink:0;width:24px;height:24px;border-radius:50%;border:1px solid rgba(148,163,184,.3);background:rgba(255,255,255,.06);color:#cbd5e1;font-size:.78rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:background .14s,color .14s}
+.site-notice-dismiss:hover,.site-notice-dismiss:focus-visible{background:rgba(255,255,255,.16);color:#fff;outline:none}
+
+@media (max-width: 760px){
+  #adminPanelModal{padding:.55rem}
+  .ap-body{grid-template-columns:1fr;padding:.85rem}
+  .ap-head{padding:.8rem .9rem}
+  .ap-row-2{grid-template-columns:1fr}
+  .site-notice-banner{border-radius:14px;bottom:12px}
+  .site-notice-text{white-space:normal}
+}
+
 </style>
     <script>(function(){var V=['puffin-viking','retro-98','bliss-xp','retro-8bit','holiday-1989','retro-16bit','retro-64','retro-ps1','retro-32bit','retro-dc','linux-term','ps2-menu','xbox-og','wow-forever','cs-16','cs-source'],t='puffin-viking';try{var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Atlantic/Reykjavik',month:'numeric',day:'numeric'}).formatToParts(new Date()),m=0,d=0;p.forEach(function(x){if(x.type==='month')m=+x.value;if(x.type==='day')d=+x.value});var md=m*100+d;if(md>=1201||md<=106)t='holiday-1989'}catch(e){}try{var o=localStorage.getItem('tls_occasion_theme');if(o&&V.indexOf(o)>=0)t=o;var a=localStorage.getItem('tls_admin_theme');if(localStorage.getItem('tls_is_admin')==='1'&&a&&V.indexOf(a)>=0)t=a;else if(localStorage.getItem('tls_is_member')==='1'){var mt=localStorage.getItem('tls_member_theme');if(mt==='retro-32bit'||mt==='puffin-viking'||(mt==='bliss-xp'&&localStorage.getItem('tls_bliss_unlocked')==='1'))t=mt}}catch(e){}document.documentElement.setAttribute('data-theme',t)})();</script>
 </head>
@@ -1383,6 +1472,150 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
     <section id="contact" class="contact-bar"><span class="pako-hat-wrap"><span class="santa-hat santa-hat-contact" aria-hidden="true"><svg viewBox="0 0 100 80" width="100%" height="100%"><defs><linearGradient id="shR2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f04a4c"/><stop offset=".6" stop-color="#d9383a"/><stop offset="1" stop-color="#9e1f24"/></linearGradient></defs><path d="M14 62 C20 34 40 10 62 8 C76 7 88 18 92 34 L84 40 C80 28 72 22 64 24 C70 36 76 48 86 60 Z" fill="url(#shR2)"/><path d="M30 40 C38 24 50 14 60 12" stroke="#ff8a8a" stroke-width="3" fill="none" opacity=".6" stroke-linecap="round"/><circle cx="88" cy="40" r="9" fill="#fff"/><circle cx="85" cy="37" r="3" fill="#fff" opacity=".9"/><path d="M8 66 q6 -8 12 -2 q6 -7 12 -1 q6 -7 12 -1 q6 -7 12 -1 q6 -7 12 -1 q6 -7 12 0 q5 -4 8 2 q2 10 -6 12 q-6 6 -12 1 q-6 6 -12 1 q-6 6 -12 1 q-6 6 -12 1 q-6 6 -12 1 q-6 5 -11 -2 q-6 -4 -4 -12 z" fill="#fff" stroke="#e3e8ef" stroke-width="1"/></svg></span><picture><source srcset="pako.webp?v=3" type="image/webp"><img class="contact-pako" src="pako.png?v=3" alt="" aria-hidden="true" draggable="false" width="214" height="234" loading="lazy" decoding="async"></picture></span><p>Samstarf, kynning eða þátttaka? Ekki hika við að senda línu.</p><a class="contact-pill" href="mailto:tolvuleikjasamfelagid@gmail.com">Hafa samband</a></section>
     <footer>Tölvuleikjasamfélagið · Ísland · <a href="https://discord.gg/dtYH6SPPTP" target="_blank" rel="noopener noreferrer" id="discordLink">Discord samfélagið</a> · <a href="skilmalar.html">Skilmálar &amp; Persónuvernd</a></footer>
     <div class="modal-overlay" id="profileModal" onclick="if(event.target===this)closeProfileModal()"></div>
+    <div class="modal-overlay" id="adminPanelModal" role="dialog" aria-modal="true" aria-labelledby="adminPanelTitle" onclick="if(event.target===this)closeAdminPanel()">
+        <div class="ap-shell">
+            <div class="ap-head">
+                <div class="ap-head-left">
+                    <div class="ap-badge"><img src="logo.png" alt="Pakó" width="30" height="30"></div>
+                    <div class="ap-title-wrap">
+                        <h2 class="ap-title" id="adminPanelTitle">Stjórnborð stjórnanda</h2>
+                        <div class="ap-clock" id="apReykjavikClock">Atlantic/Reykjavik · Hleður tíma…</div>
+                    </div>
+                </div>
+                <div class="ap-head-right">
+                    <span class="ap-status-pill"><span class="ap-status-dot" aria-hidden="true"></span>Backend OK · RLS virkt</span>
+                    <button type="button" class="ap-close" onclick="closeAdminPanel()" aria-label="Loka stjórnborði" title="Loka (ESC)">✕</button>
+                </div>
+            </div>
+            <div class="ap-body">
+                <!-- Card 1: Live Hub Overview -->
+                <section class="ap-card">
+                    <div class="ap-card-head">
+                        <h3 class="ap-card-title">📊 Staða vefsins</h3>
+                        <span class="ap-card-tag">Í beinni</span>
+                    </div>
+                    <div class="ap-stats-grid">
+                        <div class="ap-stat">
+                            <span class="ap-stat-val" id="apStatMembers">–</span>
+                            <span class="ap-stat-lbl">Meðlimir</span>
+                        </div>
+                        <div class="ap-stat">
+                            <span class="ap-stat-val" id="apStatThreads">–</span>
+                            <span class="ap-stat-lbl">Opinberir þræðir</span>
+                        </div>
+                        <div class="ap-stat ap-stat-alert">
+                            <span class="ap-stat-val" id="apStatLiveReqs">–</span>
+                            <span class="ap-stat-lbl">Í Beinni beiðnir</span>
+                        </div>
+                    </div>
+                    <div class="ap-info-row">
+                        <span>Gestir sjá núna:</span>
+                        <strong id="apVisitorThemeReadout">Pakó (Sjálfgefið)</strong>
+                    </div>
+                    <div class="ap-actions">
+                        <span class="ap-save-status" id="apOverviewStatus">Uppfært úr Supabase</span>
+                        <button type="button" class="ap-quick-btn" onclick="adminJumpToLiveRequests()">Opna Í Beinni →</button>
+                    </div>
+                </section>
+
+                <!-- Card 2: Theme & Season Control -->
+                <section class="ap-card ap-card-gold">
+                    <div class="ap-card-head">
+                        <h3 class="ap-card-title">🎨 Þema &amp; Árstíð</h3>
+                        <span class="ap-card-tag">Allir gestir</span>
+                    </div>
+                    <label class="ap-switch-row">
+                        <span class="ap-switch-text">
+                            <span class="ap-switch-title">Sérstakt tilefni (allir)</span>
+                            <span class="ap-switch-sub">Yfirskrifar árstíðarreglu og sjálfgefið þema</span>
+                        </span>
+                        <span class="ap-switch">
+                            <input type="checkbox" id="apOccasionToggle">
+                            <span class="ap-switch-track"></span>
+                        </span>
+                    </label>
+                    <div class="ap-field">
+                        <label class="ap-label" for="apOccasionSelect">Þema fyrir sérstakt tilefni <span class="ap-hint">16 þemu</span></label>
+                        <select id="apOccasionSelect" class="ap-select"></select>
+                    </div>
+                    <div class="ap-actions">
+                        <span class="ap-save-status" id="apThemeSaveStatus"></span>
+                        <button type="button" class="ap-save-btn" id="apSaveThemeBtn" onclick="saveAdminThemeSettings()">Vista þemastillingu</button>
+                    </div>
+                </section>
+
+                <!-- Card 3: My Crib Random Window Events -->
+                <section class="ap-card ap-card-teal">
+                    <div class="ap-card-head">
+                        <h3 class="ap-card-title">🪟 Gluggaviðburðir í My Crib</h3>
+                        <span class="ap-card-tag">My Crib</span>
+                    </div>
+                    <label class="ap-switch-row">
+                        <span class="ap-switch-text">
+                            <span class="ap-switch-title">Virkja handahófskennda viðburði</span>
+                            <span class="ap-switch-sub">Sjaldgæfir skuggar og veðurviðburðir utan glugga</span>
+                        </span>
+                        <span class="ap-switch">
+                            <input type="checkbox" id="apWinEventsToggle">
+                            <span class="ap-switch-track"></span>
+                        </span>
+                    </label>
+                    <div class="ap-row-2">
+                        <div class="ap-field">
+                            <label class="ap-label" for="apWinEventMode">Tegund viðburðar</label>
+                            <select id="apWinEventMode" class="ap-select">
+                                <option value="auto">Sjálfvirkt (Árstíð / Jólasveinar)</option>
+                                <option value="yule_lads">Jólasveinar (12.–24. des)</option>
+                                <option value="aurora">Norðurljós</option>
+                                <option value="fireworks">Áramótaflugeldar</option>
+                                <option value="off">Slökkt</option>
+                            </select>
+                        </div>
+                        <div class="ap-field">
+                            <label class="ap-label" for="apWinEventChance">Líkur (%) <span class="ap-hint" id="apWinChanceHint">≈ 2 í 60</span></label>
+                            <input type="number" id="apWinEventChance" class="ap-input" min="0" max="100" step="0.01" value="3.33">
+                        </div>
+                    </div>
+                    <div class="ap-cal-pill" id="apYuleCalendarReadout">🎅 Athugar íslenskt dagatal…</div>
+                    <div class="ap-actions">
+                        <span class="ap-save-status" id="apWinSaveStatus"></span>
+                        <button type="button" class="ap-save-btn ap-save-teal" id="apSaveWinBtn" onclick="saveAdminWindowSettings()">Vista gluggastillingar</button>
+                    </div>
+                </section>
+
+                <!-- Card 4: Site-Wide Notice Banner -->
+                <section class="ap-card">
+                    <div class="ap-card-head">
+                        <h3 class="ap-card-title">📣 Tilkynningaborði</h3>
+                        <span class="ap-card-tag">1-línu borði</span>
+                    </div>
+                    <label class="ap-switch-row">
+                        <span class="ap-switch-text">
+                            <span class="ap-switch-title">Sýna tilkynningaborða</span>
+                            <span class="ap-switch-sub">Fljótandi borði neðst án þess að hækka forsíðu</span>
+                        </span>
+                        <span class="ap-switch">
+                            <input type="checkbox" id="apNoticeToggle">
+                            <span class="ap-switch-track"></span>
+                        </span>
+                    </label>
+                    <div class="ap-field">
+                        <label class="ap-label" for="apNoticeText">Texti tilkynningar <span class="ap-hint" id="apNoticeCharCount">0 / 240</span></label>
+                        <input type="text" id="apNoticeText" class="ap-input" maxlength="240" placeholder="t.d. Nýtt mót hefst á föstudag kl. 20:00 — skráning opin!">
+                    </div>
+                    <div class="ap-actions">
+                        <span class="ap-save-status" id="apNoticeSaveStatus"></span>
+                        <button type="button" class="ap-save-btn" id="apSaveNoticeBtn" onclick="saveAdminNoticeSettings()">Vista tilkynningu</button>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+    <div class="site-notice-banner" id="siteNoticeBanner" role="status" aria-live="polite" hidden>
+        <span class="site-notice-dot" aria-hidden="true"></span>
+        <span class="site-notice-text" id="siteNoticeBannerText"></span>
+        <button type="button" class="site-notice-dismiss" id="siteNoticeDismissBtn" onclick="dismissSiteNotice()" aria-label="Loka tilkynningu" title="Loka">✕</button>
+    </div>
     <div class="modal-overlay" id="winnerModal" onclick="if(event.target===this)closeWinnerModal()"></div>
     <div class="modal-overlay" id="gamingcribModal" role="dialog" aria-modal="true" aria-labelledby="cribTitle" onclick="if(event.target===this)closeGamingcrib()">
       <div class="crib-shell">
@@ -2198,9 +2431,11 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             const role = roleLabel(prof.site_role);
             editGamesDraft = Array.isArray(prof.games) ? [...prof.games] : [];
 
+            const showAdminBtn = isMe && isAdminNow();
             let htmlInner = '<div class="modal">'
+                + (showAdminBtn ? '<button type="button" class="admin-panel-icon-btn" id="adminPanelBtn" onclick="closeProfileModal();openAdminPanel()" title="Stjórnborð stjórnanda" aria-label="Stjórnborð stjórnanda"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.5L4.5 5.6V11.3C4.5 16.3 7.7 20.6 12 22C16.3 20.6 19.5 16.3 19.5 11.3V5.6L12 2.5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9.2 12.2L11.1 14.1L15 10.2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' : '')
                 + (isMe ? '<button type="button" class="gamingcrib-btn crib-icon" id="gamingcribBtn" onclick="closeProfileModal();openGamingcrib()" title="Gamingcrib" aria-label="Gamingcrib"><svg class="gamingcrib-stencil" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M4 21 L24 4 L44 21" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M33 11.5 V6 H38 V15.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 17 V39 Q10 40 11 40 H37 Q38 40 38 39 V17" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' : '')
-                + '<div class="member-head' + (isMe ? ' has-crib' : '') + '" style="margin-bottom:.75rem">'
+                + '<div class="member-head' + (isMe ? ' has-crib' : '') + (showAdminBtn ? ' has-admin' : '') + '" style="margin-bottom:.75rem">'
                 + (av
                     ? '<img class="member-avatar" src="' + esc(av) + '" alt="' + esc(name) + '">'
                     : '<div class="member-avatar-fallback">' + esc(initialOf(prof)) + '</div>')
@@ -2983,7 +3218,8 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             const note = occ ? (occ === cur ? 'Þetta þema er í loftinu fyrir alla.' : 'Þú forskoðar ' + esc(themeLabel(cur)) + ' — aðeins þú sérð það.') : 'Forskoðun er aðeins fyrir þig.';
             return '<li class="at-occ" role="presentation"><span class="at-occ-status" id="atOccStatus">' + esc(status) + '</span>'
                 + '<button type="button" class="at-occ-toggle" role="switch" aria-checked="' + Boolean(occ) + '" data-occ="' + (occ ? 'clear' : 'set') + '"><span class="at-occ-sw"></span>Sérstakt tilefni (allir)</button>'
-                + extra + '<span class="at-occ-note">' + note + '</span></li>';
+                + extra + '<span class="at-occ-note">' + note + '</span>'
+                + '<button type="button" class="at-admin-open" data-admin-panel="open">🛡️ Stjórnborð</button></li>';
         }
         function closeAdminThemeMenu(){
             const menu = document.getElementById('adminThemeMenu'), btn = document.getElementById('adminThemeBtn');
@@ -3019,7 +3255,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                 else { if (memberUnlockedThemes().indexOf(k) < 0) return; applyTheme(k); try { localStorage.setItem('tls_member_theme', k); } catch (e) {} }
                 closeAdminThemeMenu();
             };
-            menu.addEventListener('click', e => { e.stopPropagation(); const ob = e.target.closest('[data-occ]'); if (ob) { if (isAdminNow()) setSiteOccasion(ob.getAttribute('data-occ') === 'set' ? currentThemeKey() : null); return; } pick(e.target.closest('li[data-tk]')); });
+            menu.addEventListener('click', e => { e.stopPropagation(); const ap = e.target.closest('[data-admin-panel]'); if (ap) { closeAdminThemeMenu(); if (isAdminNow()) openAdminPanel(); return; } const ob = e.target.closest('[data-occ]'); if (ob) { if (isAdminNow()) setSiteOccasion(ob.getAttribute('data-occ') === 'set' ? currentThemeKey() : null); return; } pick(e.target.closest('li[data-tk]')); });
             menu.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(e.target.closest('li[data-tk]')); } });
             document.addEventListener('click', e => { if (!menu.hidden && !wrap.contains(e.target)) closeAdminThemeMenu(); });
             document.addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { closeAdminThemeMenu(); btn.focus(); } });
@@ -3089,14 +3325,72 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             else if (typeof currentUser !== 'undefined' && currentUser && typeof memberUnlockedThemes === 'function') { try { const m = localStorage.getItem('tls_member_theme'); if (m && memberUnlockedThemes().indexOf(m) >= 0) t = m; } catch (e) {} }
             if (t !== document.documentElement.getAttribute('data-theme')) applyTheme(t);
         }
+        const siteSettingsState = {
+            occasion_theme: siteOccasionTheme,
+            window_events_enabled: true,
+            window_event_mode: 'auto',
+            window_event_chance_pct: 3.33,
+            notice_enabled: false,
+            notice_text: ''
+        };
+        const YULE_LADS_IS = [
+            [12, 'Stekkjastaur'],
+            [13, 'Giljagaur'],
+            [14, 'Stúfur'],
+            [15, 'Þvörusleikir'],
+            [16, 'Pottaskefill'],
+            [17, 'Askasleikir'],
+            [18, 'Hurðaskellir'],
+            [19, 'Skyrgámur'],
+            [20, 'Bjúgnakrækir'],
+            [21, 'Gluggagægir'],
+            [22, 'Gáttaþefur'],
+            [23, 'Ketkrókur'],
+            [24, 'Kertasníkir']
+        ];
+        function applySiteSettingsRow(row){
+            if (!row || typeof row !== 'object') return;
+            if ('occasion_theme' in row) {
+                siteSettingsState.occasion_theme = row.occasion_theme || null;
+                setOccasionCache(siteSettingsState.occasion_theme);
+            }
+            if (typeof row.window_events_enabled === 'boolean') siteSettingsState.window_events_enabled = row.window_events_enabled;
+            if (typeof row.window_event_mode === 'string' && row.window_event_mode) siteSettingsState.window_event_mode = row.window_event_mode;
+            if (row.window_event_chance_pct != null && !isNaN(Number(row.window_event_chance_pct))) siteSettingsState.window_event_chance_pct = Number(row.window_event_chance_pct);
+            if (typeof row.notice_enabled === 'boolean') siteSettingsState.notice_enabled = row.notice_enabled;
+            if (typeof row.notice_text === 'string') siteSettingsState.notice_text = row.notice_text;
+            renderSiteNoticeBanner();
+        }
+        function renderSiteNoticeBanner(){
+            const el = document.getElementById('siteNoticeBanner');
+            const txtEl = document.getElementById('siteNoticeBannerText');
+            if (!el || !txtEl) return;
+            const txt = String(siteSettingsState.notice_text || '').trim();
+            let dismissed = '';
+            try { dismissed = sessionStorage.getItem('tls_notice_dismissed') || ''; } catch (e) {}
+            if (siteSettingsState.notice_enabled && txt && dismissed !== txt) {
+                txtEl.textContent = txt;
+                el.hidden = false;
+            } else {
+                el.hidden = true;
+            }
+        }
+        function dismissSiteNotice(){
+            const txt = String(siteSettingsState.notice_text || '').trim();
+            try { if (txt) sessionStorage.setItem('tls_notice_dismissed', txt); } catch (e) {}
+            const el = document.getElementById('siteNoticeBanner');
+            if (el) el.hidden = true;
+        }
         async function fetchSiteSettings(){
             try {
-                const r = await fetch(SUPABASE_URL + '/rest/v1/site_settings?id=eq.1&select=occasion_theme', { headers: { apikey: SUPABASE_KEY } });
+                const r = await fetch(SUPABASE_URL + '/rest/v1/site_settings?id=eq.1&select=occasion_theme,window_events_enabled,window_event_mode,window_event_chance_pct,notice_enabled,notice_text', { headers: { apikey: SUPABASE_KEY } });
                 if (!r.ok) return;
                 const rows = await r.json();
-                setOccasionCache(rows && rows[0] ? rows[0].occasion_theme : null);
+                if (rows && rows[0]) applySiteSettingsRow(rows[0]);
+                else setOccasionCache(null);
                 applyDefaultThemeForViewer();
                 const menu = document.getElementById('adminThemeMenu'); if (menu && !menu.hidden) renderAdminThemeMenu();
+                const ap = document.getElementById('adminPanelModal'); if (ap && ap.classList.contains('active')) syncAdminPanelForm();
             } catch (e) {}
         }
         function themeLabel(k){ const e = ADMIN_THEMES.find(x => x[0] === k); return e ? e[1] : k; }
@@ -3105,9 +3399,244 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             const st = document.getElementById('atOccStatus'); if (st) st.textContent = 'Vista…';
             const { data, error } = await sb.from('site_settings').update({ occasion_theme: v, updated_at: new Date().toISOString(), updated_by: currentUser.id }).eq('id', 1).select('occasion_theme');
             if (error || !data || !data.length) { if (st) st.textContent = 'Villa við vistun'; return; }
-            setOccasionCache(data[0].occasion_theme);
+            applySiteSettingsRow(data[0]);
             renderAdminThemeMenu();
+            const ap = document.getElementById('adminPanelModal'); if (ap && ap.classList.contains('active')) syncAdminPanelForm();
         }
+
+        let adminClockTimer = null;
+        function updateAdminReykjavikClock(){
+            const el = document.getElementById('apReykjavikClock');
+            if (!el) return;
+            try {
+                const now = new Date();
+                const str = new Intl.DateTimeFormat('is-IS', {
+                    timeZone: 'Atlantic/Reykjavik',
+                    weekday: 'short', day: 'numeric', month: 'short', year: 'numeric',
+                    hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
+                }).format(now);
+                el.textContent = 'Atlantic/Reykjavik · ' + str + ' GMT';
+            } catch (e) {
+                el.textContent = 'Atlantic/Reykjavik (GMT)';
+            }
+        }
+        function getIcelandicWindowCalendarNote(date = new Date()){
+            const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Atlantic/Reykjavik', month: 'numeric', day: 'numeric' }).formatToParts(date);
+            let m = 0, d = 0; parts.forEach(x => { if (x.type === 'month') m = +x.value; if (x.type === 'day') d = +x.value; });
+            if (m === 12 && d >= 12 && d <= 24) {
+                const lad = YULE_LADS_IS.find(x => x[0] === d);
+                return '<span aria-hidden="true">🎅</span><span><strong>Í dag (' + d + '. des): ' + esc(lad ? lad[1] : 'Jólasveinn') + '</strong> — 2 í 60 gluggaskuggi virkur (12.–24. des).</span>';
+            }
+            if ((m === 12 && d >= 25) || (m === 1 && d <= 6)) {
+                return '<span aria-hidden="true">🎆</span><span><strong>Næsti árstíðarviðburður: Áramótaflugeldar</strong> (31. des – 6. jan) · Jólasveinar 12. des.</span>';
+            }
+            if (m >= 10 || m <= 3) {
+                return '<span aria-hidden="true">🌌</span><span><strong>Vetrargluggi: Norðurljós</strong> virk á dimmum kvöldum · Næsti jólasveinn: Stekkjastaur 12. des.</span>';
+            }
+            return '<span aria-hidden="true">☀️</span><span><strong>Sumarbirta í Reykjavík</strong> · Næsti árstíðarviðburður: Norðurljós &amp; Jólasveinar (12.–24. des).</span>';
+        }
+        function updateAdminChanceHint(){
+            const inp = document.getElementById('apWinEventChance');
+            const hint = document.getElementById('apWinChanceHint');
+            if (!inp || !hint) return;
+            const pct = Math.max(0, Math.min(100, Number(inp.value) || 0));
+            const per60 = Math.round((pct / 100) * 60 * 10) / 10;
+            const fmt = Number.isInteger(per60) ? String(per60) : per60.toFixed(1).replace(/.0$/, '');
+            hint.textContent = pct.toFixed(2).replace(/.00$/, '') + '% ≈ ' + fmt + ' í 60';
+        }
+        function updateAdminNoticeCount(){
+            const inp = document.getElementById('apNoticeText');
+            const cnt = document.getElementById('apNoticeCharCount');
+            if (inp && cnt) cnt.textContent = String(inp.value.length) + ' / 240';
+        }
+        function updateAdminVisitorThemeReadout(){
+            const el = document.getElementById('apVisitorThemeReadout');
+            if (!el) return;
+            const occ = siteSettingsState.occasion_theme && HUB_THEMES.indexOf(siteSettingsState.occasion_theme) >= 0 ? siteSettingsState.occasion_theme : null;
+            const seas = getSeasonalTheme();
+            if (occ) el.textContent = 'Sérstakt tilefni · ' + themeLabel(occ);
+            else if (seas) el.textContent = 'Árstíð · ' + themeLabel(seas.id);
+            else el.textContent = 'Pakó (Sjálfgefið)';
+        }
+        function syncAdminPanelForm(){
+            const sel = document.getElementById('apOccasionSelect');
+            if (sel && !sel.options.length) {
+                sel.innerHTML = ADMIN_THEMES.map(([k, n, y]) => '<option value="' + esc(k) + '">' + esc(n) + ' (' + esc(y) + ')</option>').join('');
+            }
+            const occOn = Boolean(siteSettingsState.occasion_theme && HUB_THEMES.indexOf(siteSettingsState.occasion_theme) >= 0);
+            const occToggle = document.getElementById('apOccasionToggle');
+            if (occToggle) occToggle.checked = occOn;
+            if (sel) sel.value = occOn ? siteSettingsState.occasion_theme : getSiteDefaultTheme();
+
+            const winToggle = document.getElementById('apWinEventsToggle');
+            const winMode = document.getElementById('apWinEventMode');
+            const winChance = document.getElementById('apWinEventChance');
+            if (winToggle) winToggle.checked = Boolean(siteSettingsState.window_events_enabled);
+            if (winMode) winMode.value = siteSettingsState.window_event_mode || 'auto';
+            if (winChance) winChance.value = Number(siteSettingsState.window_event_chance_pct ?? 3.33).toFixed(2);
+            updateAdminChanceHint();
+
+            const cal = document.getElementById('apYuleCalendarReadout');
+            if (cal) cal.innerHTML = getIcelandicWindowCalendarNote();
+
+            const noticeToggle = document.getElementById('apNoticeToggle');
+            const noticeText = document.getElementById('apNoticeText');
+            if (noticeToggle) noticeToggle.checked = Boolean(siteSettingsState.notice_enabled);
+            if (noticeText) noticeText.value = siteSettingsState.notice_text || '';
+            updateAdminNoticeCount();
+            updateAdminVisitorThemeReadout();
+        }
+        async function loadAdminOverviewCounts(){
+            const mEl = document.getElementById('apStatMembers');
+            const tEl = document.getElementById('apStatThreads');
+            const lEl = document.getElementById('apStatLiveReqs');
+            const stEl = document.getElementById('apOverviewStatus');
+            const fallbackMembers = Array.isArray(profilesCache) ? profilesCache.length : 0;
+            const fallbackThreads = Array.isArray(forumThreadsCache) ? forumThreadsCache.filter(t => t.category !== FORUM_LIVE_CAT).length : 0;
+            const fallbackLive = Array.isArray(forumThreadsCache) ? forumThreadsCache.filter(t => t.category === FORUM_LIVE_CAT).length : 0;
+            if (mEl) mEl.textContent = String(fallbackMembers);
+            if (tEl) tEl.textContent = String(fallbackThreads);
+            if (lEl) lEl.textContent = String(fallbackLive);
+            if (!sb || !isAdminNow()) return;
+            if (stEl) stEl.textContent = 'Sæki nýjustu tölur…';
+            try {
+                const [pRes, pubRes, liveRes] = await Promise.all([
+                    sb.from('profiles').select('id', { count: 'exact', head: true }),
+                    sb.from('forum_threads').select('id', { count: 'exact', head: true }).neq('category', FORUM_LIVE_CAT),
+                    sb.from('forum_threads').select('id', { count: 'exact', head: true }).eq('category', FORUM_LIVE_CAT)
+                ]);
+                if (!pRes.error && typeof pRes.count === 'number' && mEl) mEl.textContent = String(pRes.count);
+                if (!pubRes.error && typeof pubRes.count === 'number' && tEl) tEl.textContent = String(pubRes.count);
+                if (!liveRes.error && typeof liveRes.count === 'number' && lEl) lEl.textContent = String(liveRes.count);
+                if (stEl) stEl.textContent = 'Uppfært úr Supabase';
+            } catch (e) {
+                if (stEl) stEl.textContent = 'Sýni skyndiminni';
+            }
+        }
+        function openAdminPanel(){
+            if (!isAdminNow()) return;
+            const modal = document.getElementById('adminPanelModal');
+            if (!modal) return;
+            syncAdminPanelForm();
+            updateAdminReykjavikClock();
+            clearInterval(adminClockTimer);
+            adminClockTimer = setInterval(updateAdminReykjavikClock, 1000);
+            modal.classList.add('active');
+            fetchSiteSettings();
+            loadAdminOverviewCounts();
+        }
+        function closeAdminPanel(){
+            const modal = document.getElementById('adminPanelModal');
+            if (modal) modal.classList.remove('active');
+            clearInterval(adminClockTimer);
+            adminClockTimer = null;
+        }
+        function adminJumpToLiveRequests(){
+            if (!isAdminNow()) return;
+            closeAdminPanel();
+            if (window.showHubMode) window.showHubMode();
+            setForumCategory(FORUM_LIVE_CAT);
+            setTimeout(() => {
+                document.getElementById('forums')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 60);
+        }
+        async function saveAdminThemeSettings(){
+            if (!sb || !isAdminNow()) return;
+            const btn = document.getElementById('apSaveThemeBtn');
+            const st = document.getElementById('apThemeSaveStatus');
+            const on = Boolean(document.getElementById('apOccasionToggle')?.checked);
+            const chosen = document.getElementById('apOccasionSelect')?.value || 'puffin-viking';
+            const nextVal = on && HUB_THEMES.indexOf(chosen) >= 0 ? chosen : null;
+            if (btn) btn.disabled = true;
+            if (st) st.textContent = 'Vista…';
+            try {
+                const { data, error } = await sb.from('site_settings').update({
+                    occasion_theme: nextVal,
+                    updated_at: new Date().toISOString(),
+                    updated_by: currentUser.id
+                }).eq('id', 1).select('occasion_theme');
+                if (error || !data || !data.length) {
+                    if (st) st.textContent = 'Villa við vistun';
+                    return;
+                }
+                applySiteSettingsRow(data[0]);
+                applyDefaultThemeForViewer();
+                renderAdminThemeMenu();
+                updateAdminVisitorThemeReadout();
+                if (st) st.textContent = 'Vistað ✓';
+                showThemeUnlockToast(nextVal ? '🎨 Sérstakt tilefni vistað: ' + themeLabel(nextVal) : '🎨 Sérstakt tilefni slökkt (sjálfvirk árstíð virk)');
+            } finally {
+                if (btn) btn.disabled = false;
+            }
+        }
+        async function saveAdminWindowSettings(){
+            if (!sb || !isAdminNow()) return;
+            const btn = document.getElementById('apSaveWinBtn');
+            const st = document.getElementById('apWinSaveStatus');
+            const enabled = Boolean(document.getElementById('apWinEventsToggle')?.checked);
+            const mode = document.getElementById('apWinEventMode')?.value || 'auto';
+            const rawPct = Number(document.getElementById('apWinEventChance')?.value);
+            const pct = Number.isFinite(rawPct) ? Math.max(0, Math.min(100, Math.round(rawPct * 100) / 100)) : 3.33;
+            if (btn) btn.disabled = true;
+            if (st) st.textContent = 'Vista…';
+            try {
+                const { data, error } = await sb.from('site_settings').update({
+                    window_events_enabled: enabled,
+                    window_event_mode: mode,
+                    window_event_chance_pct: pct,
+                    updated_at: new Date().toISOString(),
+                    updated_by: currentUser.id
+                }).eq('id', 1).select('window_events_enabled,window_event_mode,window_event_chance_pct');
+                if (error || !data || !data.length) {
+                    if (st) st.textContent = 'Villa við vistun';
+                    return;
+                }
+                applySiteSettingsRow(data[0]);
+                syncAdminPanelForm();
+                if (st) st.textContent = 'Vistað ✓';
+                showThemeUnlockToast('🪟 Gluggastillingar vistaðar (' + (enabled ? pct + '%' : 'slökkt') + ')');
+            } finally {
+                if (btn) btn.disabled = false;
+            }
+        }
+        async function saveAdminNoticeSettings(){
+            if (!sb || !isAdminNow()) return;
+            const btn = document.getElementById('apSaveNoticeBtn');
+            const st = document.getElementById('apNoticeSaveStatus');
+            const enabled = Boolean(document.getElementById('apNoticeToggle')?.checked);
+            const text = String(document.getElementById('apNoticeText')?.value || '').trim().slice(0, 240);
+            if (btn) btn.disabled = true;
+            if (st) st.textContent = 'Vista…';
+            try {
+                const { data, error } = await sb.from('site_settings').update({
+                    notice_enabled: enabled,
+                    notice_text: text,
+                    updated_at: new Date().toISOString(),
+                    updated_by: currentUser.id
+                }).eq('id', 1).select('notice_enabled,notice_text');
+                if (error || !data || !data.length) {
+                    if (st) st.textContent = 'Villa við vistun';
+                    return;
+                }
+                try { sessionStorage.removeItem('tls_notice_dismissed'); } catch (e) {}
+                applySiteSettingsRow(data[0]);
+                syncAdminPanelForm();
+                if (st) st.textContent = 'Vistað ✓';
+                showThemeUnlockToast(enabled && text ? '📣 Tilkynningaborði í loftinu' : '📣 Tilkynningaborði slökktur');
+            } finally {
+                if (btn) btn.disabled = false;
+            }
+        }
+        (function(){
+            document.getElementById('apWinEventChance')?.addEventListener('input', updateAdminChanceHint);
+            document.getElementById('apNoticeText')?.addEventListener('input', updateAdminNoticeCount);
+            document.addEventListener('keydown', e => {
+                if (e.key === 'Escape') {
+                    const ap = document.getElementById('adminPanelModal');
+                    if (ap && ap.classList.contains('active')) closeAdminPanel();
+                }
+            });
+        })();
         function applyTheme(t){if(HUB_THEMES.indexOf(t)<0)t='puffin-viking';document.documentElement.setAttribute('data-theme',t);const sel=document.getElementById('themeSelect');if(sel)sel.value=t;try{localStorage.setItem('hub_theme',t)}catch(e){}}
         applyDefaultThemeForViewer();
         fetchSiteSettings();
