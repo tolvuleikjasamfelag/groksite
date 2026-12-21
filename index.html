@@ -1580,6 +1580,8 @@ body:not(.is-member) #viewHub{display:none!important}
 .ap-dm-row button{font:inherit;font-size:.7rem;font-weight:800;border-radius:7px;padding:.2rem .5rem;cursor:pointer;border:1px solid rgba(148,163,184,.35);background:transparent;color:#cbd5e1}
 .ap-dm-row button.x{border-color:transparent;color:#f87171;padding:.2rem .35rem}
 .ap-master{display:inline-flex;align-items:center;margin-left:.45rem;padding:.12rem .55rem;border-radius:999px;font-size:.66rem;font-weight:900;letter-spacing:.05em;vertical-align:middle;color:#1f1300;background:linear-gradient(90deg,#f59e0b,#fde68a,#f59e0b);box-shadow:0 0 12px rgba(251,191,36,.35)}
+.ap-mod-badge{display:inline-flex;align-items:center;margin-left:.45rem;padding:.12rem .55rem;border-radius:999px;font-size:.66rem;font-weight:900;letter-spacing:.05em;vertical-align:middle;color:#eff6ff;background:linear-gradient(90deg,#1d4ed8,#3b82f6,#0ea5e9);box-shadow:0 0 12px rgba(59,130,246,.45)}
+#adminPanelModal.is-mod-view #apPaneRoadmap{grid-template-columns:1fr}
 #apTabLore:not([hidden]){display:flex;flex-direction:column;gap:.75rem}
 #apRolesCard{align-self:start}
 .ap-role-list{list-style:none;margin:0;padding:0;max-height:230px;overflow:auto;display:flex;flex-direction:column;gap:.3rem}
@@ -1735,12 +1737,12 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                 <div class="ap-head-left">
                     <div class="ap-badge"><img src="logo.png" alt="Pakó" width="30" height="30"></div>
                     <div class="ap-title-wrap">
-                        <h2 class="ap-title" id="adminPanelTitle">Stjórnborð stjórnanda <span class="ap-master" title="Master">👑 Master</span></h2>
+                        <h2 class="ap-title" id="adminPanelTitle">Stjórnborð stjórnanda <span class="ap-master" id="apMasterBadge" title="Master">👑 Master</span><span class="ap-mod-badge" id="apModBadge" title="Moderator" hidden>🛡️ Moderator</span></h2>
                         <div class="ap-clock" id="apReykjavikClock">Atlantic/Reykjavik · Hleður tíma…</div>
                     </div>
                 </div>
                 <div class="ap-head-right">
-                    <span class="ap-status-pill"><span class="ap-status-dot" aria-hidden="true"></span>Backend OK · RLS virkt</span>
+                    <span class="ap-status-pill"><span class="ap-status-dot" aria-hidden="true"></span>Backend OK · Öryggi virkt</span>
                     <button type="button" class="ap-close" onclick="closeAdminPanel()" aria-label="Loka stjórnborði" title="Loka (ESC)">✕</button>
                 </div>
             </div>
@@ -1807,7 +1809,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                 </section>
 
                 <!-- Card 3: My Crib Random Window Events -->
-                <section class="ap-card ap-card-teal">
+                <section class="ap-card ap-card-teal" data-master-only>
                     <div class="ap-card-head">
                         <h3 class="ap-card-title">🪟 Gluggaviðburðir í My Crib</h3>
                         <span class="ap-card-tag">My Crib</span>
@@ -1847,7 +1849,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                 </section>
 
                 <!-- Card 4: Site-Wide Notice Banner -->
-                <section class="ap-card">
+                <section class="ap-card" data-master-only>
                     <div class="ap-card-head">
                         <h3 class="ap-card-title">📣 Tilkynningaborði</h3>
                         <span class="ap-card-tag">1-línu borði</span>
@@ -1872,7 +1874,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                     </div>
                 </section>
                 <!-- Card: private roles (Master only) -->
-                <section class="ap-card ap-card-teal" id="apRolesCard">
+                <section class="ap-card ap-card-teal" id="apRolesCard" data-master-only>
                     <div class="ap-card-head">
                         <h3 class="ap-card-title">🛡️ Hlutverk &amp; Stjórnendur</h3>
                         <span class="ap-lore-priv">🔒 Aðeins Master sér</span>
@@ -1881,7 +1883,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                     <span class="ap-save-status" id="apRoleSt"></span>
                 </section>
                 <!-- Card 5: DM daily card writer -->
-                <section class="ap-card ap-card-violet" id="apDmCard">
+                <section class="ap-card ap-card-violet" id="apDmCard" data-master-only>
                     <div class="ap-card-head">
                         <h3 class="ap-card-title">🎲 Leikjastjórnandi · Spil dagsins</h3>
                         <span class="ap-card-tag" id="apDmBadge">Sjálfvirkur stokkur virkur</span>
@@ -1912,9 +1914,9 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                 </section>
             </div>
             <div class="ap-body ap-lore" id="apTabLore" role="tabpanel" aria-labelledby="apTabLoreBtn" hidden>
-                <div class="ap-lore-banner"><h3 class="ap-card-title">📖 Saga &amp; Lore · Sögustefna</h3><span class="ap-lore-priv">🔒 Aðeins stjórnandi (RLS)</span>
-                    <div class="ap-lore-filters" id="apLoreFilters"><button type="button" class="active" data-c="">Allt</button><button type="button" data-c="Persónur">Persónur</button><button type="button" data-c="Heimur">Heimur</button><button type="button" data-c="Leyndarmál">Leyndarmál</button><button type="button" data-c="Atburðir">Atburðir</button></div></div>
-                <section class="ap-card ap-card-violet">
+                <div class="ap-lore-banner"><h3 class="ap-card-title">📖 Saga &amp; Lore · Sögustefna</h3><span class="ap-lore-priv" id="apLorePrivBadge">🔒 Aðeins Master sér</span>
+                    <div class="ap-lore-filters" id="apLoreFilters" data-master-only><button type="button" class="active" data-c="">Allt</button><button type="button" data-c="Persónur">Persónur</button><button type="button" data-c="Heimur">Heimur</button><button type="button" data-c="Leyndarmál">Leyndarmál</button><button type="button" data-c="Atburðir">Atburðir</button></div></div>
+                <section class="ap-card ap-card-violet" data-master-only>
                     <div class="ap-dm-2"><select id="apLoreCat" class="ap-select" aria-label="Flokkur"><option>Persónur</option><option>Heimur</option><option selected>Leyndarmál</option><option>Atburðir</option></select><select id="apLoreStatus" class="ap-select" aria-label="Staða"><option>Í mótun</option><option>Virkt í heiminum</option><option>Langtímaleindarmál</option></select></div>
                     <input id="apLoreTitle" class="ap-input" maxlength="120" placeholder="Titill sögupunkts">
                     <textarea id="apLoreBody" class="ap-input" rows="3" maxlength="4000" placeholder="Saga, vísbendingar, tengingar..."></textarea>
@@ -1923,11 +1925,11 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                 <div class="ap-lore-grid" id="apLoreGrid"></div>
             </div>
             <div class="ap-body" id="apPaneRoadmap" role="tabpanel" aria-labelledby="apTabRoadmap" hidden>
-                <div class="ap-rm-progress"><div class="ap-card-head"><h3 class="ap-card-title">📍 Staða verkefnisins</h3><span class="ap-card-tag">6 / 17 komið í loftið</span></div><div class="ap-rm-bar" aria-hidden="true"><span style="flex:6;background:#34d399"></span><span style="flex:5;background:#fbbf24"></span><span style="flex:4;background:#38bdf8"></span><span style="flex:2;background:#c084fc"></span></div><div class="ap-rm-legend"><span><span class="ap-rm-dot" style="background:#34d399"></span>Komið í loftið <b>6</b></span><span><span class="ap-rm-dot" style="background:#fbbf24"></span>Fyrir opnun <b>5</b></span><span><span class="ap-rm-dot" style="background:#38bdf8"></span>Næstu skref <b>4</b></span><span><span class="ap-rm-dot" style="background:#c084fc"></span>Strategize pokinn <b>2</b></span></div></div>
-                <section class="ap-card ap-card-teal"><div class="ap-card-head"><h3 class="ap-card-title">✅ Komið í loftið</h3><span class="ap-card-tag">Live</span></div><ul class="ap-rm-list"><li><span class="ap-rm-pill ap-rm-live">Live</span><span>Raunheimar (<code>0px</code> PC scroll) &amp; HUB + <code>skilmalar.html</code></span></li><li><span class="ap-rm-pill ap-rm-live">Live</span><span>1-click Discord OAuth, prófílar &amp; <code>Þræðir</code> spjallborð</span></li><li><span class="ap-rm-pill ap-rm-live">Live</span><span><code>Í Beinni</code> live-only GitHub Actions skanni (30 mín)</span></li><li><span class="ap-rm-pill ap-rm-live">Live</span><span>16 þemu + <code>🌙 Augnhvíld</code> (19:00–06:00 ljósarofi)</span></li><li><span class="ap-rm-pill ap-rm-live">Live</span><span><code>My Crib</code> (12 landshlutar, veður, jólasveinar, 4 ljósahamir, heimsóknir)</span></li><li><span class="ap-rm-pill ap-rm-live">Live</span><span>Admin <code>Stjórnborð</code> &amp; tilkynningaborði</span></li></ul></section>
-                <section class="ap-card ap-card-gold"><div class="ap-card-head"><h3 class="ap-card-title">🔧 Fyrir opnun</h3><span class="ap-card-tag">Gátlisti</span></div><ul class="ap-rm-list"><li><span class="ap-rm-pill ap-rm-todo">Fyrir opnun</span><span>Herða <code>complete_duel</code> réttindi í Supabase (<code>SECURITY DEFINER</code>)</span></li><li><span class="ap-rm-pill ap-rm-todo">Fyrir opnun</span><span>Skipta út 2 placeholder kortum í <code>Highlights</code></span></li><li><span class="ap-rm-pill ap-rm-todo">Fyrir opnun</span><span>Staðfesta netfang (<code>tolvuleikjasamfelagid@gmail.com</code>)</span></li><li><span class="ap-rm-pill ap-rm-todo">Fyrir opnun</span><span>Klára Discord uppsetningar-yfirferð</span></li><li><span class="ap-rm-pill ap-rm-todo">Fyrir opnun</span><span>Yfirfara 7. janúar sjálfvirka skiptingu úr <code>Jólafrí 1989</code></span></li></ul></section>
+                <div class="ap-rm-progress" data-master-only><div class="ap-card-head"><h3 class="ap-card-title">📍 Staða verkefnisins</h3><span class="ap-card-tag">6 / 17 komið í loftið</span></div><div class="ap-rm-bar" aria-hidden="true"><span style="flex:6;background:#34d399"></span><span style="flex:5;background:#fbbf24"></span><span style="flex:4;background:#38bdf8"></span><span style="flex:2;background:#c084fc"></span></div><div class="ap-rm-legend"><span><span class="ap-rm-dot" style="background:#34d399"></span>Komið í loftið <b>6</b></span><span><span class="ap-rm-dot" style="background:#fbbf24"></span>Fyrir opnun <b>5</b></span><span><span class="ap-rm-dot" style="background:#38bdf8"></span>Næstu skref <b>4</b></span><span><span class="ap-rm-dot" style="background:#c084fc"></span>Strategize pokinn <b>2</b></span></div></div>
+                <section class="ap-card ap-card-teal" data-master-only><div class="ap-card-head"><h3 class="ap-card-title">✅ Komið í loftið</h3><span class="ap-card-tag">Live</span></div><ul class="ap-rm-list"><li><span class="ap-rm-pill ap-rm-live">Live</span><span>Raunheimar (<code>0px</code> PC scroll) &amp; HUB + <code>skilmalar.html</code></span></li><li><span class="ap-rm-pill ap-rm-live">Live</span><span>1-click Discord OAuth, prófílar &amp; <code>Þræðir</code> spjallborð</span></li><li><span class="ap-rm-pill ap-rm-live">Live</span><span><code>Í Beinni</code> live-only GitHub Actions skanni (30 mín)</span></li><li><span class="ap-rm-pill ap-rm-live">Live</span><span>16 þemu + <code>🌙 Augnhvíld</code> (19:00–06:00 ljósarofi)</span></li><li><span class="ap-rm-pill ap-rm-live">Live</span><span><code>My Crib</code> (12 landshlutar, veður, jólasveinar, 4 ljósahamir, heimsóknir)</span></li><li><span class="ap-rm-pill ap-rm-live">Live</span><span>Admin <code>Stjórnborð</code> &amp; tilkynningaborði</span></li></ul></section>
+                <section class="ap-card ap-card-gold" data-master-only><div class="ap-card-head"><h3 class="ap-card-title">🔧 Fyrir opnun</h3><span class="ap-card-tag">Gátlisti</span></div><ul class="ap-rm-list"><li><span class="ap-rm-pill ap-rm-todo">Fyrir opnun</span><span>Herða <code>complete_duel</code> réttindi í Supabase (<code>SECURITY DEFINER</code>)</span></li><li><span class="ap-rm-pill ap-rm-todo">Fyrir opnun</span><span>Skipta út 2 placeholder kortum í <code>Highlights</code></span></li><li><span class="ap-rm-pill ap-rm-todo">Fyrir opnun</span><span>Staðfesta netfang (<code>tolvuleikjasamfelagid@gmail.com</code>)</span></li><li><span class="ap-rm-pill ap-rm-todo">Fyrir opnun</span><span>Klára Discord uppsetningar-yfirferð</span></li><li><span class="ap-rm-pill ap-rm-todo">Fyrir opnun</span><span>Yfirfara 7. janúar sjálfvirka skiptingu úr <code>Jólafrí 1989</code></span></li></ul></section>
                 <section class="ap-card "><div class="ap-card-head"><h3 class="ap-card-title">🚀 Næstu skref</h3><span class="ap-card-tag">Vegvísir</span></div><ul class="ap-rm-list"><li><span class="ap-rm-pill ap-rm-next">Næst</span><span>Stærri hillur í <code>My Crib</code> + snyrtisýningar-hólf (hlutir snúa fram)</span></li><li><span class="ap-rm-pill ap-rm-next">Næst</span><span>Skiptanlegar loftljósakrónur &amp; fleiri herbergishlutir</span></li><li><span class="ap-rm-pill ap-rm-next">Næst</span><span>Miðalda-RTS 1999 heiðursþema (<code>#17</code> veggspjald)</span></li><li><span class="ap-rm-pill ap-rm-next">Næst</span><span>Lýsa fjallabrúnir aðeins í næturgluggum</span></li></ul></section>
-                <section class="ap-card ap-card-violet"><div class="ap-card-head"><h3 class="ap-card-title">💡 Strategize pokinn</h3><span class="ap-card-tag">Framtíðarsýn</span></div><ul class="ap-rm-list"><li><span class="ap-rm-pill ap-rm-idea">Hugmynd</span><span><strong>„Steam Íslands“</strong> — samfélagslag, prófílar &amp; uppgötvun íslenskra leikja (aldrei keppa við Steam um niðurhal/DRM)</span></li><li><span class="ap-rm-pill ap-rm-idea">Hugmynd</span><span><strong>Samstarf við íslensk leikjafyrirtæki</strong> — playtest, AMA &amp; sérstakir leikjahlutir (leikmenn fyrst, óháður vettvangur)</span></li></ul></section>
+                <section class="ap-card ap-card-violet" data-master-only><div class="ap-card-head"><h3 class="ap-card-title">💡 Strategize pokinn</h3><span class="ap-card-tag">Framtíðarsýn</span></div><ul class="ap-rm-list"><li><span class="ap-rm-pill ap-rm-idea">Hugmynd</span><span><strong>„Steam Íslands“</strong> — samfélagslag, prófílar &amp; uppgötvun íslenskra leikja (aldrei keppa við Steam um niðurhal/DRM)</span></li><li><span class="ap-rm-pill ap-rm-idea">Hugmynd</span><span><strong>Samstarf við íslensk leikjafyrirtæki</strong> — playtest, AMA &amp; sérstakir leikjahlutir (leikmenn fyrst, óháður vettvangur)</span></li></ul></section>
             </div>
         </div>
     </div>
@@ -2085,6 +2087,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
         let sb = null;
         let currentUser = null;
         let currentProfile = null;
+        let currentIsMod = false;
         let profilesCache = [];
         let duelsCache = [];
         let editGamesDraft = [];
@@ -2905,6 +2908,8 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             currentUser = null;
             document.body.classList.remove('is-member');
             currentProfile = null;
+            currentIsMod = false;
+            closeAdminPanel();
             closeProfileModal();
             closeGamingcrib();
             updateAuthUI();
@@ -2954,6 +2959,9 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             profilesCache = data || [];
             if (currentUser) {
                 currentProfile = profilesCache.find(p => p.id === currentUser.id) || null;
+                await refreshModStatus();
+            } else {
+                currentIsMod = false;
             }
             updateAuthUI();
             syncAdminTheme();
@@ -3067,7 +3075,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             const role = roleLabel(prof.site_role);
             editGamesDraft = Array.isArray(prof.games) ? [...prof.games] : [];
 
-            const showAdminBtn = isMe && isAdminNow();
+            const showAdminBtn = isMe && isStaffNow();
             let htmlInner = '<div class="modal">'
                 + (showAdminBtn ? '<button type="button" class="admin-panel-icon-btn" id="adminPanelBtn" onclick="closeProfileModal();openAdminPanel()" title="Stjórnborð stjórnanda" aria-label="Stjórnborð stjórnanda"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.5L4.5 5.6V11.3C4.5 16.3 7.7 20.6 12 22C16.3 20.6 19.5 16.3 19.5 11.3V5.6L12 2.5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9.2 12.2L11.1 14.1L15 10.2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' : '')
                 + ('<button type="button" class="gamingcrib-btn crib-icon" id="gamingcribBtn" onclick="closeProfileModal();' + (isMe ? 'openGamingcrib()' : 'openCribVisitById(\'' + esc(prof.id) + '\')') + '" title="' + esc(isMe ? 'My Crib' : 'Heimsækja My Crib · ' + name) + '" aria-label="' + esc(isMe ? 'My Crib' : 'Heimsækja My Crib · ' + name) + '"><svg class="gamingcrib-stencil" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M4 21 L24 4 L44 21" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M33 11.5 V6 H38 V15.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 17 V39 Q10 40 11 40 H37 Q38 40 38 39 V17" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>')
@@ -3823,6 +3831,15 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             new MutationObserver(sync).observe(document.documentElement, { attributes: true, attributeFilter: ['data' + '-theme'] });
         })();
         function isAdminNow(){ return Boolean(currentUser && currentProfile && currentProfile.is_admin === true); }
+        function isModNow(){ return Boolean(currentUser && currentIsMod && !isAdminNow()); }
+        function isStaffNow(){ return isAdminNow() || isModNow(); }
+        async function refreshModStatus(){
+            if (!sb || !currentUser || isAdminNow()) { currentIsMod = false; return; }
+            try {
+                const { data, error } = await sb.rpc('is_moderator');
+                currentIsMod = !error && data === true;
+            } catch (e) { currentIsMod = false; }
+        }
         function currentThemeKey(){ return document.documentElement.getAttribute('data' + '-theme') || 'puffin-viking'; }
         const MEMBER_BASE_THEMES = [];
         const MEMBER_32BIT = 'retro-32bit';
@@ -3879,8 +3896,9 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             const row = ([k, n, y]) => '<li role="option" tabindex="0" data-tk="' + k + '" aria-selected="' + (k === cur) + '"><span class="at-check">' + (k === cur ? '✓' : '') + '</span><span class="at-name">' + esc(themeNumLabel(k)) + '</span><span class="at-year">' + esc(y) + '</span></li>';
             if (!isAdminNow()) {
                 const un = memberUnlockedThemes();
-                menu.innerHTML = ADMIN_THEMES.filter(e => un.indexOf(e[0]) >= 0 || e[0] === 'augnhvild' || e[0] === MEMBER_32BIT || e[0] === MEMBER_BLISS).map(e => (un.indexOf(e[0]) >= 0 || e[0] === 'augnhvild') ? row(e)
+                const items = ADMIN_THEMES.filter(e => un.indexOf(e[0]) >= 0 || e[0] === 'augnhvild' || e[0] === MEMBER_32BIT || e[0] === MEMBER_BLISS).map(e => (un.indexOf(e[0]) >= 0 || e[0] === 'augnhvild') ? row(e)
                     : '<li role="option" class="at-locked" aria-disabled="true" aria-selected="false" title="' + (e[0] === MEMBER_32BIT ? 'Opnast í My Crib' : 'Opnast við 1. þráð') + '"><span class="at-check">🔒</span><span class="at-name">' + esc(themeNumLabel(e[0])) + '</span><span class="at-hint">' + (e[0] === MEMBER_32BIT ? 'Opnast í My Crib' : 'Opnast við 1. þráð') + '</span></li>').join('');
+                menu.innerHTML = items + (isModNow() ? '<li class="at-occ" role="presentation"><button type="button" class="at-admin-open" data-admin-panel="open">🛡️ Stjórnborð</button></li>' : '');
                 return;
             }
             menu.innerHTML = ADMIN_THEMES.map(row).join('') + occasionFooterHtml(cur);
@@ -3933,7 +3951,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                 else { if (memberUnlockedThemes().indexOf(k) < 0) return; applyTheme(k); try { localStorage.setItem('tls_member_theme', k); } catch (e) {} }
                 closeAdminThemeMenu();
             };
-            menu.addEventListener('click', e => { e.stopPropagation(); const ap = e.target.closest('[data-admin-panel]'); if (ap) { closeAdminThemeMenu(); if (isAdminNow()) openAdminPanel(); return; } const ob = e.target.closest('[data-occ]'); if (ob) { if (isAdminNow()) setSiteOccasion(ob.getAttribute('data-occ') === 'set' ? currentThemeKey() : null); return; } pick(e.target.closest('li[data-tk]')); });
+            menu.addEventListener('click', e => { e.stopPropagation(); const ap = e.target.closest('[data-admin-panel]'); if (ap) { closeAdminThemeMenu(); if (isStaffNow()) openAdminPanel(); return; } const ob = e.target.closest('[data-occ]'); if (ob) { if (isAdminNow()) setSiteOccasion(ob.getAttribute('data-occ') === 'set' ? currentThemeKey() : null); return; } pick(e.target.closest('li[data-tk]')); });
             menu.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(e.target.closest('li[data-tk]')); } });
             document.addEventListener('click', e => { if (!menu.hidden && !wrap.contains(e.target)) closeAdminThemeMenu(); });
             document.addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { closeAdminThemeMenu(); btn.focus(); } });
@@ -3960,7 +3978,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             sb.auth.onAuthStateChange(async (_event, session) => {
                 currentUser = session?.user || null;
                 document.body.classList.toggle('is-member', Boolean(currentUser));
-                if (!currentUser) currentProfile = null;
+                if (!currentUser) { currentProfile = null; currentIsMod = false; closeAdminPanel(); }
                 updateAuthUI();
                 await Promise.all([loadProfiles(), loadDuels(), loadForums()]);
             });
@@ -4195,7 +4213,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             if (mEl) mEl.textContent = String(fallbackMembers);
             if (tEl) tEl.textContent = String(fallbackThreads);
             if (lEl) lEl.textContent = String(fallbackLive);
-            if (!sb || !isAdminNow()) return;
+            if (!sb || !isStaffNow()) return;
             if (stEl) stEl.textContent = 'Sæki nýjustu tölur…';
             try {
                 const [pRes, pubRes, liveRes] = await Promise.all([
@@ -4250,15 +4268,17 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
         let loreRows = [], loreFilter = '';
         async function loadLoreNotes(){
             const g = document.getElementById('apLoreGrid'); if (!g) return;
-            if (!sb || !isAdminNow()) { loreRows = []; g.innerHTML = '<div class="ap-lore-empty">Skráðu þig inn sem stjórnandi til að skoða sögubókina.</div>'; return; }
+            if (!sb || !isStaffNow()) { loreRows = []; g.innerHTML = '<div class="ap-lore-empty">Skráðu þig inn sem stjórnandi til að skoða sögubókina.</div>'; return; }
             const { data, error } = await sb.from('admin_lore_notes').select('id,category,status,title,body,created_at').order('created_at', { ascending: false });
             if (error) { g.innerHTML = '<div class="ap-lore-empty">Villa við að sækja sögubók.</div>'; return; }
             loreRows = data || []; renderLoreNotes();
         }
         function renderLoreNotes(){
             const g = document.getElementById('apLoreGrid'); if (!g) return;
-            const rows = loreRows.filter(r => !loreFilter || r.category === loreFilter);
-            g.innerHTML = rows.length ? rows.map(r => '<article class="ap-lore-card" style="--lc:' + (LORE_COLORS[r.category] || '#94a3b8') + '"><button type="button" class="ap-lore-del" aria-label="Eyða" onclick="deleteLoreNote(\'' + esc(r.id) + '\')">×</button><div class="ap-lore-pills"><span class="ap-lore-pill">' + esc(r.category) + '</span><button type="button" class="ap-lore-stat" title="Smelltu til að breyta stöðu" onclick="cycleLoreStatus(\'' + esc(r.id) + '\')">' + esc(r.status) + '</button></div><h4>' + esc(r.title) + '</h4><p>' + esc(r.body) + '</p></article>').join('') : '<div class="ap-lore-empty">Engir sögupunktar í þessum flokki.</div>';
+            const admin = isAdminNow();
+            const activeFilter = admin ? loreFilter : 'Heimur';
+            const rows = loreRows.filter(r => !activeFilter || r.category === activeFilter);
+            g.innerHTML = rows.length ? rows.map(r => '<article class="ap-lore-card" style="--lc:' + (LORE_COLORS[r.category] || '#94a3b8') + '">' + (admin ? '<button type="button" class="ap-lore-del" aria-label="Eyða" onclick="deleteLoreNote(\'' + esc(r.id) + '\')">×</button>' : '') + '<div class="ap-lore-pills"><span class="ap-lore-pill">' + esc(r.category) + '</span>' + (admin ? '<button type="button" class="ap-lore-stat" title="Smelltu til að breyta stöðu" onclick="cycleLoreStatus(\'' + esc(r.id) + '\')">' + esc(r.status) + '</button>' : '<span class="ap-lore-stat" style="cursor:default">' + esc(r.status) + '</span>') + '</div><h4>' + esc(r.title) + '</h4><p>' + esc(r.body) + '</p></article>').join('') : '<div class="ap-lore-empty">Engir sögupunktar í þessum flokki.</div>';
         }
         document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('#apLoreFilters button'); if (!b) return; loreFilter = b.dataset.c || ''; document.querySelectorAll('#apLoreFilters button').forEach(x => x.classList.toggle('active', x === b)); renderLoreNotes(); });
         async function saveLoreNote(){
@@ -4283,10 +4303,26 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             const { error } = await sb.from('admin_lore_notes').delete().eq('id', id);
             if (!error) { loreRows = loreRows.filter(x => x.id !== id); renderLoreNotes(); }
         }
-        function openAdminPanel(){
-            if (!isAdminNow()) return;
+        function applyPanelRoleScope(){
             const modal = document.getElementById('adminPanelModal');
             if (!modal) return;
+            const admin = isAdminNow();
+            const mod = isModNow();
+            modal.classList.toggle('is-mod-view', mod);
+            const mb = document.getElementById('apMasterBadge');
+            const modb = document.getElementById('apModBadge');
+            if (mb) mb.hidden = !admin;
+            if (modb) modb.hidden = !mod;
+            modal.querySelectorAll('[data-master-only]').forEach(el => { el.hidden = !admin; });
+            const lp = document.getElementById('apLorePrivBadge');
+            if (lp) lp.textContent = admin ? '🔒 Aðeins Master sér' : '🔒 Heimur · Moderator';
+            if (mod) loreFilter = 'Heimur';
+        }
+        function openAdminPanel(){
+            if (!isStaffNow()) return;
+            const modal = document.getElementById('adminPanelModal');
+            if (!modal) return;
+            applyPanelRoleScope();
             syncAdminPanelForm();
             updateAdminReykjavikClock();
             clearInterval(adminClockTimer);
@@ -4295,7 +4331,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             fetchSiteSettings();
             loadAdminOverviewCounts();
             loadLoreNotes();
-            loadAdminRoles();
+            if (isAdminNow()) loadAdminRoles();
         }
         function closeAdminPanel(){
             const modal = document.getElementById('adminPanelModal');
@@ -4304,7 +4340,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             adminClockTimer = null;
         }
         function adminJumpToLiveRequests(){
-            if (!isAdminNow()) return;
+            if (!isStaffNow()) return;
             closeAdminPanel();
             if (window.showHubMode) window.showHubMode();
             setForumCategory(FORUM_LIVE_CAT);
@@ -4313,7 +4349,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             }, 60);
         }
         async function saveAdminThemeSettings(){
-            if (!sb || !isAdminNow()) return;
+            if (!sb || !isStaffNow()) return;
             const btn = document.getElementById('apSaveThemeBtn');
             const st = document.getElementById('apThemeSaveStatus');
             const on = Boolean(document.getElementById('apOccasionToggle')?.checked);
@@ -4322,11 +4358,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             if (btn) btn.disabled = true;
             if (st) st.textContent = 'Vista…';
             try {
-                const { data, error } = await sb.from('site_settings').update({
-                    occasion_theme: nextVal,
-                    updated_at: new Date().toISOString(),
-                    updated_by: currentUser.id
-                }).eq('id', 1).select('occasion_theme');
+                const { data, error } = await sb.rpc('mod_update_theme_settings', { p_occasion_theme: nextVal });
                 if (error || !data || !data.length) {
                     if (st) st.textContent = 'Villa við vistun';
                     return;
