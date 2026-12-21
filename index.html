@@ -1626,6 +1626,7 @@ body:not(.is-member) #viewHub{display:none!important}
   .site-notice-text{white-space:normal}
 }
 
+.ap-chance-list{display:flex;flex-direction:column;gap:6px;margin:6px 0 10px}.ap-chance-row{display:grid;grid-template-columns:28px minmax(110px,1fr) 2fr 92px;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;background:rgba(127,127,127,.08)}.ap-chance-ico{font-size:1.25rem;text-align:center}.ap-chance-name{display:flex;flex-direction:column;line-height:1.15}.ap-chance-name small{opacity:.7;font-size:.72rem}.ap-chance-row input[type=range]{width:100%;accent-color:#14b8a6}.ap-chance-badge{font-weight:700;font-size:.78rem;text-align:center;padding:3px 6px;border-radius:999px;background:rgba(20,184,166,.18)}
 </style>
     <script>(function(){var V=['puffin-viking','retro-98','bliss-xp','retro-8bit','holiday-1989','retro-16bit','retro-64','retro-ps1','retro-32bit','retro-dc','linux-term','ps2-menu','xbox-og','wow-forever','cs-16','cs-source'],t='puffin-viking';try{var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Atlantic/Reykjavik',month:'numeric',day:'numeric'}).formatToParts(new Date()),m=0,d=0;p.forEach(function(x){if(x.type==='month')m=+x.value;if(x.type==='day')d=+x.value});var md=m*100+d;if(md>=1201||md<=106)t='holiday-1989'}catch(e){}try{var o=localStorage.getItem('tls_occasion_theme');if(o&&V.indexOf(o)>=0)t=o;var a=localStorage.getItem('tls_admin_theme');if(localStorage.getItem('tls_is_admin')==='1'&&a&&V.indexOf(a)>=0)t=a;else if(localStorage.getItem('tls_is_member')==='1'){var mt=localStorage.getItem('tls_member_theme');if(mt==='puffin-viking'||(mt==='retro-32bit'&&localStorage.getItem('tls_32bit_unlocked')==='1')||(mt==='bliss-xp'&&localStorage.getItem('tls_bliss_unlocked')==='1'))t=mt}}catch(e){}try{if(localStorage.getItem('tls_crib_lights_on')==='false'&&sessionStorage.getItem('tls_augn_skip')!=='1'){var hh=+new Intl.DateTimeFormat('en-GB',{timeZone:'Atlantic/Reykjavik',hour:'2-digit',hour12:false}).format(new Date())%24;if(hh>=19||hh<6)t='augnhvild'}if(localStorage.getItem('tls_augn_manual')==='1')t='augnhvild'}catch(e){}document.documentElement.setAttribute('data-theme',t)})();</script>
 </head>
@@ -1828,22 +1829,18 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                             <span class="ap-switch-track"></span>
                         </span>
                     </label>
-                    <div class="ap-row-2">
-                        <div class="ap-field">
-                            <label class="ap-label" for="apWinEventMode">Tegund viðburðar</label>
-                            <select id="apWinEventMode" class="ap-select">
-                                <option value="auto">Sjálfvirkt (Árstíð / Jólasveinar)</option>
-                                <option value="yule_lads">Jólasveinar (12.–24. des)</option>
-                                <option value="aurora">Norðurljós</option>
-                                <option value="fireworks">Áramótaflugeldar</option>
-                                <option value="off">Slökkt</option>
-                            </select>
-                        </div>
-                        <div class="ap-field">
-                            <label class="ap-label" for="apWinEventChance">Líkur (%) <span class="ap-hint" id="apWinChanceHint">≈ 2 í 60</span></label>
-                            <input type="number" id="apWinEventChance" class="ap-input" min="0" max="100" step="0.01" value="3.33">
-                        </div>
+                    <div class="ap-field">
+                        <label class="ap-label" for="apWinEventMode">Hvaða viðburðir mega birtast</label>
+                        <select id="apWinEventMode" class="ap-select">
+                            <option value="auto">Sjálfvirkt (Árstíð / Jólasveinar)</option>
+                            <option value="yule_lads">Aðeins Jólasveinar</option>
+                            <option value="aurora">Aðeins Norðurljós</option>
+                            <option value="fireworks">Aðeins Áramótaflugeldar</option>
+                            <option value="off">Slökkt</option>
+                        </select>
                     </div>
+                    <div class="ap-label" style="margin-top:10px">Líkur eftir tegund viðburðar <span class="ap-hint">(0% = aldrei · 100% = alltaf)</span></div>
+                    <div class="ap-chance-list" id="apWinChanceList"></div>
                     <div class="ap-cal-pill" id="apYuleCalendarReadout">🎅 Athugar íslenskt dagatal…</div>
                     <div class="ap-actions">
                         <span class="ap-save-status" id="apWinSaveStatus"></span>
@@ -2721,14 +2718,24 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             const p = YL_PROPS[lad[0]] || YL_PROPS[12];
             return '<div class="yl" data-lad="' + lad[0] + '" title="' + t + '" style="--b:' + p[0] + '"><svg viewBox="0 0 60 80"><g transform="translate(30 80) scale(' + p[1] + ' ' + p[2] + ') translate(-30 -80)"><path d="M18 80C18 52 22 40 30 40S42 52 42 80Z"/><circle cx="30" cy="32" r="8"/><path d="M22 32C22 14 36 8 46 18 40 20 38 26 38 32Z"/></g>' + p[3] + '</svg></div>';
         }
+        const CRIB_WIN_EVENT_TYPES = [
+            { key: 'yule_lads', icon: '🎅', name: 'Jólasveinar', sub: '12.–24. des', def: 5 },
+            { key: 'aurora', icon: '🌌', name: 'Norðurljós', sub: 'Dimm kvöld okt.–mars', def: 5 },
+            { key: 'fireworks', icon: '🎆', name: 'Áramótaflugeldar', sub: '31. des', def: 5 }
+        ];
+        function cribWinChance(key){
+            const c = siteSettingsState.window_event_chances || {};
+            const t = CRIB_WIN_EVENT_TYPES.find(x => x.key === key);
+            let v = Number(c[key]);
+            if (!Number.isFinite(v)) v = siteSettingsState.window_event_chance_pct != null ? Number(siteSettingsState.window_event_chance_pct) : (t ? t.def : 5);
+            return Math.max(0, Math.min(100, Number.isFinite(v) ? v : 5));
+        }
         function rollCribWindowEvent(phase, force){
             const evEl = document.getElementById('cribWinEvent');
             if (!evEl) return;
             evEl.hidden = true;
             evEl.innerHTML = '';
             if (!force && (!siteSettingsState.window_events_enabled || siteSettingsState.window_event_mode === 'off')) return;
-            const pct = Math.max(0, Math.min(100, Number(siteSettingsState.window_event_chance_pct ?? 3.33)));
-            if (!force && Math.random() * 100 >= pct) return;
             const now = new Date();
             const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Atlantic/Reykjavik', month: 'numeric', day: 'numeric' }).formatToParts(now);
             let m = 0, d = 0; parts.forEach(x => { if (x.type === 'month') m = +x.value; if (x.type === 'day') d = +x.value; });
@@ -2739,6 +2746,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                 else if ((m >= 10 || m <= 3) && phase === 'night') kind = 'aurora';
                 else return;
             }
+            if (!force && Math.random() * 100 >= cribWinChance(kind)) return;
             if (kind === 'yule_lads') {
                 const day = (m === 12 && d >= 12 && d <= 24) ? d : 21;
                 evEl.innerHTML = yuleLadCameoSvg(day);
@@ -4142,6 +4150,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             window_events_enabled: true,
             window_event_mode: 'auto',
             window_event_chance_pct: 3.33,
+            window_event_chances: null,
             notice_enabled: false,
             notice_text: ''
         };
@@ -4169,6 +4178,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             if (typeof row.window_events_enabled === 'boolean') siteSettingsState.window_events_enabled = row.window_events_enabled;
             if (typeof row.window_event_mode === 'string' && row.window_event_mode) siteSettingsState.window_event_mode = row.window_event_mode;
             if (row.window_event_chance_pct != null && !isNaN(Number(row.window_event_chance_pct))) siteSettingsState.window_event_chance_pct = Number(row.window_event_chance_pct);
+            if (row.window_event_chances && typeof row.window_event_chances === 'object') siteSettingsState.window_event_chances = row.window_event_chances;
             if (typeof row.notice_enabled === 'boolean') siteSettingsState.notice_enabled = row.notice_enabled;
             if (typeof row.notice_text === 'string') siteSettingsState.notice_text = row.notice_text;
             if (Array.isArray(row.dm_card_history)) siteSettingsState.dm_card_history = row.dm_card_history;
@@ -4199,7 +4209,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
         }
         async function fetchSiteSettings(){
             try {
-                const r = await fetch(SUPABASE_URL + '/rest/v1/site_settings?id=eq.1&select=occasion_theme,window_events_enabled,window_event_mode,window_event_chance_pct,notice_enabled,notice_text,dm_custom_card,dm_cards_per_day,dm_card_history', { headers: { apikey: SUPABASE_KEY } });
+                const r = await fetch(SUPABASE_URL + '/rest/v1/site_settings?id=eq.1&select=occasion_theme,window_events_enabled,window_event_mode,window_event_chance_pct,window_event_chances,notice_enabled,notice_text,dm_custom_card,dm_cards_per_day,dm_card_history', { headers: { apikey: SUPABASE_KEY } });
                 if (!r.ok) return;
                 const rows = await r.json();
                 if (rows && rows[0]) applySiteSettingsRow(rows[0]);
@@ -4251,15 +4261,20 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             }
             return '<span aria-hidden="true">☀️</span><span><strong>Sumarbirta í Reykjavík</strong> · Næsti árstíðarviðburður: Norðurljós &amp; Jólasveinar (12.–24. des).</span>';
         }
-        function updateAdminChanceHint(){
-            const inp = document.getElementById('apWinEventChance');
-            const hint = document.getElementById('apWinChanceHint');
-            if (!inp || !hint) return;
-            const pct = Math.max(0, Math.min(100, Number(inp.value) || 0));
-            const per60 = Math.round((pct / 100) * 60 * 10) / 10;
-            const fmt = Number.isInteger(per60) ? String(per60) : per60.toFixed(1).replace(/.0$/, '');
-            hint.textContent = pct.toFixed(2).replace(/.00$/, '') + '% ≈ ' + fmt + ' í 60';
+        function chanceLabel(v){ return v <= 0 ? '0% · aldrei' : v >= 100 ? '100% · alltaf' : v + '%'; }
+        function renderAdminChanceList(){
+            const box = document.getElementById('apWinChanceList');
+            if (!box) return;
+            box.innerHTML = CRIB_WIN_EVENT_TYPES.map(t => {
+                const v = Math.round(cribWinChance(t.key));
+                return '<div class="ap-chance-row"><span class="ap-chance-ico" aria-hidden="true">' + t.icon + '</span><span class="ap-chance-name"><strong>' + esc(t.name) + '</strong><small>' + esc(t.sub) + '</small></span><input type="range" min="0" max="100" step="1" value="' + v + '" data-chance-key="' + t.key + '" aria-label="Líkur: ' + esc(t.name) + '"><span class="ap-chance-badge" data-chance-badge="' + t.key + '">' + chanceLabel(v) + '</span></div>';
+            }).join('');
+            box.querySelectorAll('input[type=range]').forEach(inp => inp.addEventListener('input', () => {
+                const bd = box.querySelector('[data-chance-badge="' + inp.dataset.chanceKey + '"]');
+                if (bd) bd.textContent = chanceLabel(Number(inp.value));
+            }));
         }
+        function updateAdminChanceHint(){}
         function updateAdminNoticeCount(){
             const inp = document.getElementById('apNoticeText');
             const cnt = document.getElementById('apNoticeCharCount');
@@ -4287,10 +4302,9 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
 
             const winToggle = document.getElementById('apWinEventsToggle');
             const winMode = document.getElementById('apWinEventMode');
-            const winChance = document.getElementById('apWinEventChance');
             if (winToggle) winToggle.checked = Boolean(siteSettingsState.window_events_enabled);
             if (winMode) winMode.value = siteSettingsState.window_event_mode || 'auto';
-            if (winChance) winChance.value = Number(siteSettingsState.window_event_chance_pct ?? 3.33).toFixed(2);
+            renderAdminChanceList();
             updateAdminChanceHint();
 
             const cal = document.getElementById('apYuleCalendarReadout');
@@ -4486,18 +4500,22 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             const st = document.getElementById('apWinSaveStatus');
             const enabled = Boolean(document.getElementById('apWinEventsToggle')?.checked);
             const mode = document.getElementById('apWinEventMode')?.value || 'auto';
-            const rawPct = Number(document.getElementById('apWinEventChance')?.value);
-            const pct = Number.isFinite(rawPct) ? Math.max(0, Math.min(100, Math.round(rawPct * 100) / 100)) : 3.33;
+            const chances = {};
+            CRIB_WIN_EVENT_TYPES.forEach(t => {
+                const inp = document.querySelector('#apWinChanceList input[data-chance-key="' + t.key + '"]');
+                const v = Number(inp ? inp.value : cribWinChance(t.key));
+                chances[t.key] = Number.isFinite(v) ? Math.max(0, Math.min(100, Math.round(v))) : t.def;
+            });
             if (btn) btn.disabled = true;
             if (st) st.textContent = 'Vista…';
             try {
                 const { data, error } = await sb.from('site_settings').update({
                     window_events_enabled: enabled,
                     window_event_mode: mode,
-                    window_event_chance_pct: pct,
+                    window_event_chances: chances,
                     updated_at: new Date().toISOString(),
                     updated_by: currentUser.id
-                }).eq('id', 1).select('window_events_enabled,window_event_mode,window_event_chance_pct');
+                }).eq('id', 1).select('window_events_enabled,window_event_mode,window_event_chance_pct,window_event_chances');
                 if (error || !data || !data.length) {
                     if (st) st.textContent = 'Villa við vistun';
                     return;
@@ -4505,7 +4523,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                 applySiteSettingsRow(data[0]);
                 syncAdminPanelForm();
                 if (st) st.textContent = 'Vistað ✓';
-                showThemeUnlockToast('🪟 Gluggastillingar vistaðar (' + (enabled ? pct + '%' : 'slökkt') + ')');
+                showThemeUnlockToast('🪟 Gluggastillingar vistaðar (' + (enabled ? CRIB_WIN_EVENT_TYPES.map(t => t.icon + ' ' + chances[t.key] + '%').join(' · ') : 'slökkt') + ')');
             } finally {
                 if (btn) btn.disabled = false;
             }
@@ -4539,7 +4557,6 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             }
         }
         (function(){
-            document.getElementById('apWinEventChance')?.addEventListener('input', updateAdminChanceHint);
             document.getElementById('apNoticeText')?.addEventListener('input', updateAdminNoticeCount);
             document.addEventListener('keydown', e => {
                 if (e.key === 'Escape') {
