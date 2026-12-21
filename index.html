@@ -1887,6 +1887,21 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                     <span class="ap-save-status" id="apRoleSt"></span>
                 </section>
                 <!-- Card 5: DM daily card writer -->
+                <section class="ap-card ap-card-teal" id="apLegalCard" data-master-only>
+                    <div class="ap-card-head"><h3 class="ap-card-title">⚖️ Lög &amp; Sanngirni (PINCH skrá)</h3><span class="ap-lore-priv">🔒 Aðeins Master sér</span></div>
+                    <p style="margin:.1rem 0 .5rem;font-size:.78rem;color:#94a3b8"><b style="color:#34d399">Staðfest 21. des 2026</b> · allt heiðarlegt, löglegt &amp; sanngjarnt · skráð í <code>LEGAL-COMPLIANCE.md</code></p>
+                    <ul style="list-style:none;margin:0 0 .55rem;padding:0;display:grid;gap:.28rem;font-size:.8rem;color:#e2e8f0">
+                        <li>✅ Engin vörumerki — þemu &amp; safngripir eru frumsamin virðingarverk</li>
+                        <li>✅ <code>Í Beinni</code>: aðeins hlekkir (engin innfelling) + streymari tekinn út strax</li>
+                        <li>✅ <code>skilmalar.html</code>: GDPR/Persónuvernd, 13+, engar vefkökur, DSA tilkynningar, ELO án fjárhættu</li>
+                        <li>✅ Fréttir: fyrirsögn + eigin samantekt + hlekkur á heimild</li>
+                        <li>✅ Páskaegg &amp; lyklaraðir án vörumerkja þriðja aðila</li>
+                        <li>✅ GDPR eyðing: <code>🗑️ Eyða aðganginum mínum</code> + eyðing innan 30 daga</li>
+                        <li>✅ Samstarf/Kynning alltaf merkt (Neytendastofa)</li>
+                        <li>✅ Málfrelsi + ólöglegt efni fjarlægt eftir tilkynningu</li>
+                    </ul>
+                    <a href="skilmalar.html" target="_blank" rel="noopener" style="font-size:.8rem;color:#38bdf8;font-weight:700">Opna Skilmála ↗</a>
+                </section>
                 <section class="ap-card ap-card-violet" id="apDmCard" data-master-only>
                     <div class="ap-card-head">
                         <h3 class="ap-card-title">🎲 Leikjastjórnandi · Spil dagsins</h3>
@@ -3123,6 +3138,20 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             }
         });
 
+        async function deleteMyAccount(){
+            if (!sb || !currentUser || isAdminNow()) return;
+            if (!confirm('Ertu alveg viss?\n\nÞetta eyðir aðganginum þínum VARANLEGA: prófílnum, My Crib, öllum færslum og svörum í Þráðum, atkvæðum og hólmum.\n\nEkki er hægt að afturkalla þetta.')) return;
+            try {
+                const { error } = await sb.rpc('delete_my_account');
+                if (error) throw error;
+                try { await sb.auth.signOut(); } catch (e) {}
+                closeProfileModal();
+                alert('Aðganginum þínum og gögnum hefur verið eytt. Takk fyrir samveruna 💙');
+                location.reload();
+            } catch (e) {
+                alert('Tókst ekki að eyða aðgangi: ' + (e && e.message ? e.message : e) + '\nSendu okkur línu á tolvuleikjasamfelagid@gmail.com og við klárum það innan 30 daga.');
+            }
+        }
         function openProfileById(id){
             const modal = document.getElementById('profileModal');
             if (!modal) return;
@@ -3179,7 +3208,8 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                     + '<button type="button" class="btn btn-primary" id="saveProfileBtn" onclick="saveMyProfile()">Vista breytingar</button>'
                     + '<button type="button" class="btn" onclick="signOutUser()">Útskrá</button>'
                     + '<button type="button" class="btn" onclick="closeProfileModal()">Loka</button>'
-                    + '</div>';
+                    + '</div>'
+                    + (isAdminNow() ? '' : '<div style="margin-top:1rem;padding-top:.6rem;border-top:1px solid rgba(148,163,184,.18);text-align:center"><button type="button" onclick="deleteMyAccount()" style="background:none;border:none;color:var(--text-muted);font-size:.74rem;opacity:.7;cursor:pointer;text-decoration:underline;font-family:inherit">🗑️ Eyða aðganginum mínum</button></div>');
             } else {
                 htmlInner += (prof.bio ? '<p style="font-size:.9rem;margin-bottom:.75rem">' + esc(prof.bio) + '</p>' : '')
                     + '<p style="font-size:.85rem;font-weight:700;margin-bottom:.35rem">Leikir sem ' + esc(name) + ' spilar:</p>'
