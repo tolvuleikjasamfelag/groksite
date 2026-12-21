@@ -1526,6 +1526,47 @@ body:not(.is-member) #viewHub{display:none!important}
 .ap-rm-idea{background:rgba(192,132,252,.14);color:#d8b4fe;border:1px solid rgba(192,132,252,.4)}
 .ap-card.ap-card-violet{border-color:rgba(192,132,252,.32)}
 .ap-card-violet .ap-card-tag{background:rgba(192,132,252,.14);color:#d8b4fe;border-color:rgba(192,132,252,.34)}
+/* DM daily card */
+.dm-btn{position:relative;display:inline-flex;align-items:center;gap:.3rem;padding:.32rem .7rem;border-radius:999px;border:1px solid var(--pill-border,rgba(251,191,36,.4));background:var(--pill-bg,rgba(251,191,36,.1));color:var(--pill-text,#fcd34d);font:inherit;font-size:.8rem;font-weight:800;cursor:pointer;white-space:nowrap;flex:none}
+.dm-btn:hover{background:var(--pill-hover-bg,rgba(251,191,36,.2));color:var(--pill-hover-text,#fde68a)}
+.dm-dot{position:absolute;top:-2px;right:-2px;width:9px;height:9px;border-radius:50%;background:#f43f5e;box-shadow:0 0 0 2px var(--nav-bg,#0b1220);animation:dmPulse 1.6s ease-in-out infinite}
+@keyframes dmPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.35);opacity:.55}}
+#dmCardModal{z-index:400;padding:1rem;background:rgba(5,10,20,.78);backdrop-filter:blur(5px)}
+.dm-card{position:relative;width:min(440px,100%);max-height:calc(100vh - 2rem);overflow:auto;box-sizing:border-box;border-radius:20px;padding:1.1rem 1.15rem 1rem;color:var(--text,#f8fafc);background:radial-gradient(120% 70% at 50% 0%,rgba(251,191,36,.16),transparent 60%),linear-gradient(180deg,var(--input-bg,#141c2c),#0a0f1a);border:2px solid rgba(251,191,36,.45);box-shadow:0 0 0 6px rgba(251,191,36,.07),0 24px 60px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.08)}
+.dm-card::before{content:"";position:absolute;inset:8px;border:1px dashed rgba(251,191,36,.25);border-radius:14px;pointer-events:none}
+.dm-top{display:flex;justify-content:space-between;align-items:center;gap:.5rem;font-size:.66rem;font-weight:800;letter-spacing:.08em;color:#fcd34d}
+.dm-date{color:var(--text-muted,#94a3b8);font-weight:600;letter-spacing:.02em;text-transform:none}
+.dm-prog{padding:.1rem .45rem;border-radius:999px;background:rgba(251,191,36,.15)}
+.dm-close{position:absolute;top:.45rem;right:.55rem;background:none;border:0;color:var(--text-muted,#94a3b8);font-size:1.15rem;cursor:pointer;z-index:2}
+.dm-star{display:inline-block;margin-top:.55rem;font-size:.64rem;font-weight:800;letter-spacing:.06em;padding:.16rem .5rem;border-radius:999px;background:linear-gradient(90deg,#f59e0b,#fbbf24);color:#1f1300}
+.dm-emblem{width:84px;height:84px;margin:.7rem auto .5rem;border-radius:50%;display:grid;place-items:center;font-size:2.6rem;background:radial-gradient(circle,rgba(251,191,36,.28),rgba(251,191,36,.05) 70%);border:2px solid rgba(251,191,36,.55);box-shadow:0 0 26px rgba(251,191,36,.35)}
+.dm-title{margin:.2rem 0 .45rem;text-align:center;font-size:1.25rem;font-weight:900;line-height:1.2}
+.dm-prompt{margin:0 0 .9rem;text-align:center;font-size:.92rem;line-height:1.5;color:var(--text,#e2e8f0);opacity:.92}
+.dm-choices{display:grid;grid-template-columns:1fr 1fr;gap:.55rem}
+.dm-ch{position:relative;min-height:56px;padding:.6rem .55rem;border-radius:12px;border:2px solid rgba(148,163,184,.35);background:rgba(255,255,255,.04);color:inherit;font:inherit;font-size:.84rem;font-weight:700;line-height:1.25;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none;transition:transform .12s,border-color .12s,background .12s}
+.dm-ch:hover{border-color:rgba(251,191,36,.6)}
+.dm-ch.dm-destiny{grid-column:1/-1;justify-self:center;min-height:44px;padding:.5rem 1.3rem;border-radius:999px;border-color:rgba(192,132,252,.5);background:rgba(192,132,252,.1)}
+.dm-ch.armed{border-color:#fbbf24;background:rgba(251,191,36,.18);transform:translateY(-2px);box-shadow:0 0 0 3px rgba(251,191,36,.25)}
+.dm-ch.held{opacity:.5}
+.dm-ch .dm-cue{display:none;margin-top:.25rem;font-size:.64rem;font-weight:800;color:#fcd34d;letter-spacing:.03em}
+.dm-ch.armed .dm-cue{display:block}
+.dm-hint{margin:.55rem 0 0;text-align:center;font-size:.7rem;color:var(--text-muted,#94a3b8)}
+.dm-result{margin-top:.2rem;padding:.8rem .9rem;border-radius:12px;border:1px solid rgba(52,211,153,.45);background:rgba(52,211,153,.1)}
+.dm-result b{display:block;font-size:.78rem;color:#6ee7b7;margin-bottom:.3rem}
+.dm-result p{margin:0;font-size:.9rem;line-height:1.5}
+.dm-foot{margin:.75rem 0 0;text-align:center;font-size:.74rem;color:var(--text-muted,#94a3b8)}
+.dm-next{display:block;margin:.6rem auto 0;padding:.45rem 1.1rem;border-radius:999px;border:1px solid rgba(251,191,36,.5);background:rgba(251,191,36,.15);color:#fcd34d;font:inherit;font-weight:800;cursor:pointer}
+.dm-dice{display:inline-block}
+.dm-rolling .dm-dice{animation:dmRoll .45s ease-out}
+@keyframes dmRoll{0%{transform:rotate(0) scale(1)}50%{transform:rotate(380deg) scale(1.4)}100%{transform:rotate(720deg) scale(1)}}
+@media (prefers-reduced-motion:reduce){.dm-dot,.dm-rolling .dm-dice{animation:none}.dm-ch{transition:none}}
+.ap-dm-grid{display:grid;grid-template-columns:70px 1fr;gap:.5rem}
+.ap-dm-2{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+#adminPanelModal textarea.ap-input{resize:vertical;min-height:58px}
+.ap-dm-btns{display:flex;flex-wrap:wrap;gap:.45rem;justify-content:flex-end;align-items:center}
+.ap-dm-btns .ap-save-btn.ap-ghost{background:transparent;border:1px solid rgba(148,163,184,.4);color:#cbd5e1}
+@media (max-width:600px){.ap-dm-2{grid-template-columns:1fr}.dm-btn{font-size:.74rem;padding:.28rem .55rem}}
+
 
 @media (max-width: 760px){
   #adminPanelModal{padding:.55rem}
@@ -1543,6 +1584,7 @@ body:not(.is-member) #viewHub{display:none!important}
     <header><div class="container" style="display:flex;align-items:center;justify-content:space-between;width:100%;">
         <a href="#" class="logo"><span class="pako-hat-wrap"><span class="santa-hat santa-hat-logo" aria-hidden="true"><svg viewBox="0 0 100 80" width="100%" height="100%"><defs><linearGradient id="shR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f04a4c"/><stop offset=".6" stop-color="#d9383a"/><stop offset="1" stop-color="#9e1f24"/></linearGradient></defs><path d="M14 62 C20 34 40 10 62 8 C76 7 88 18 92 34 L84 40 C80 28 72 22 64 24 C70 36 76 48 86 60 Z" fill="url(#shR)"/><path d="M30 40 C38 24 50 14 60 12" stroke="#ff8a8a" stroke-width="3" fill="none" opacity=".6" stroke-linecap="round"/><circle cx="88" cy="40" r="9" fill="#fff"/><circle cx="85" cy="37" r="3" fill="#fff" opacity=".9"/><path d="M8 66 q6 -8 12 -2 q6 -7 12 -1 q6 -7 12 -1 q6 -7 12 -1 q6 -7 12 -1 q6 -7 12 0 q5 -4 8 2 q2 10 -6 12 q-6 6 -12 1 q-6 6 -12 1 q-6 6 -12 1 q-6 6 -12 1 q-6 6 -12 1 q-6 5 -11 -2 q-6 -4 -4 -12 z" fill="#fff" stroke="#e3e8ef" stroke-width="1"/></svg></span><picture><source srcset="logo.webp" type="image/webp"><img src="logo.png" alt="Pakó" width="206" height="180" decoding="async"></picture></span> Tölvuleikjasamfélagið</a>
         <div class="nav-right">
+            <button type="button" class="dm-btn" id="dmOpenBtn" onclick="openDmCard()" aria-label="Spil dagsins">🎲 Spil dagsins<span class="dm-dot" id="dmDot" aria-hidden="true"></span></button>
             <span class="theme-select-wrap" hidden style="display:none"><select id="themeSelect" class="theme-select">
                 <option value="puffin-viking">Pakó</option>
                 <option value="retro-8bit">8-Bit Console</option>
@@ -1638,6 +1680,10 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
     <section id="contact" class="contact-bar"><span class="pako-hat-wrap"><span class="santa-hat santa-hat-contact" aria-hidden="true"><svg viewBox="0 0 100 80" width="100%" height="100%"><defs><linearGradient id="shR2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f04a4c"/><stop offset=".6" stop-color="#d9383a"/><stop offset="1" stop-color="#9e1f24"/></linearGradient></defs><path d="M14 62 C20 34 40 10 62 8 C76 7 88 18 92 34 L84 40 C80 28 72 22 64 24 C70 36 76 48 86 60 Z" fill="url(#shR2)"/><path d="M30 40 C38 24 50 14 60 12" stroke="#ff8a8a" stroke-width="3" fill="none" opacity=".6" stroke-linecap="round"/><circle cx="88" cy="40" r="9" fill="#fff"/><circle cx="85" cy="37" r="3" fill="#fff" opacity=".9"/><path d="M8 66 q6 -8 12 -2 q6 -7 12 -1 q6 -7 12 -1 q6 -7 12 -1 q6 -7 12 -1 q6 -7 12 0 q5 -4 8 2 q2 10 -6 12 q-6 6 -12 1 q-6 6 -12 1 q-6 6 -12 1 q-6 6 -12 1 q-6 6 -12 1 q-6 5 -11 -2 q-6 -4 -4 -12 z" fill="#fff" stroke="#e3e8ef" stroke-width="1"/></svg></span><picture><source srcset="pako.webp?v=3" type="image/webp"><img class="contact-pako" src="pako.png?v=3" alt="" aria-hidden="true" draggable="false" width="214" height="234" loading="lazy" decoding="async"></picture></span><p>Samstarf, kynning eða þátttaka? Ekki hika við að senda línu.</p><a class="contact-pill" href="mailto:tolvuleikjasamfelagid@gmail.com">Hafa samband</a></section>
     <footer>Tölvuleikjasamfélagið · Ísland · <a href="https://discord.gg/dtYH6SPPTP" target="_blank" rel="noopener noreferrer" id="discordLink">Discord samfélagið</a> · <a href="skilmalar.html">Skilmálar &amp; Persónuvernd</a></footer>
     <div class="modal-overlay" id="profileModal" onclick="if(event.target===this)closeProfileModal()"></div>
+
+    <div class="modal-overlay" id="dmCardModal" role="dialog" aria-modal="true" aria-label="Spil dagsins" onclick="if(event.target===this)closeDmCard()">
+        <div class="dm-card" id="dmCardBody"></div>
+    </div>
     <div class="modal-overlay" id="adminPanelModal" role="dialog" aria-modal="true" aria-labelledby="adminPanelTitle" onclick="if(event.target===this)closeAdminPanel()">
         <div class="ap-shell">
             <div class="ap-head">
@@ -1777,6 +1823,35 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                     <div class="ap-actions">
                         <span class="ap-save-status" id="apNoticeSaveStatus"></span>
                         <button type="button" class="ap-save-btn" id="apSaveNoticeBtn" onclick="saveAdminNoticeSettings()">Vista tilkynningu</button>
+                    </div>
+                </section>
+                <!-- Card 5: DM daily card writer -->
+                <section class="ap-card ap-card-violet" id="apDmCard">
+                    <div class="ap-card-head">
+                        <h3 class="ap-card-title">🎲 Leikjastjórnandi · Spil dagsins</h3>
+                        <span class="ap-card-tag" id="apDmBadge">Sjálfvirkur stokkur virkur</span>
+                    </div>
+                    <div class="ap-field">
+                        <label class="ap-label" for="apDmPerDay">Spil á dag <span class="ap-hint" id="apDmPerDayStatus"></span></label>
+                        <select id="apDmPerDay" class="ap-select" onchange="saveDmPerDay()"><option value="1">1 spil</option><option value="2">2 spil</option><option value="3">3 spil</option></select>
+                    </div>
+                    <div class="ap-dm-grid">
+                        <div class="ap-field"><label class="ap-label" for="apDmIcon">Tákn</label><input id="apDmIcon" class="ap-input" maxlength="4" value="🎲"></div>
+                        <div class="ap-field"><label class="ap-label" for="apDmTitle">Titill</label><input id="apDmTitle" class="ap-input" maxlength="60" placeholder="t.d. Snjóstormur á LAN-inu"></div>
+                    </div>
+                    <div class="ap-field"><label class="ap-label" for="apDmPrompt">Atburður / Spurning</label><textarea id="apDmPrompt" class="ap-input" maxlength="320" rows="2" placeholder="Hvað gerist? 1–2 setningar."></textarea></div>
+                    <div class="ap-dm-2">
+                        <div class="ap-field"><label class="ap-label" for="apDmAL">Valkostur A</label><input id="apDmAL" class="ap-input" maxlength="60"></div>
+                        <div class="ap-field"><label class="ap-label" for="apDmAO">Niðurstaða A</label><input id="apDmAO" class="ap-input" maxlength="240"></div>
+                        <div class="ap-field"><label class="ap-label" for="apDmBL">Valkostur B</label><input id="apDmBL" class="ap-input" maxlength="60"></div>
+                        <div class="ap-field"><label class="ap-label" for="apDmBO">Niðurstaða B</label><input id="apDmBO" class="ap-input" maxlength="240"></div>
+                    </div>
+                    <div class="ap-field"><label class="ap-label" for="apDmDest">🎲 Örlög (valfrjálst)</label><input id="apDmDest" class="ap-input" maxlength="240" placeholder="Óvænt niðurstaða ef einhver kastar teningnum"></div>
+                    <div class="ap-dm-btns">
+                        <span class="ap-save-status" id="apDmStatus"></span>
+                        <button type="button" class="ap-save-btn ap-ghost" onclick="clearDmCustomCard()">↩️ Nota sjálfvirkan stokk</button>
+                        <button type="button" class="ap-save-btn ap-ghost" onclick="previewDmCustomCard()">👁️ Forskoða</button>
+                        <button type="button" class="ap-save-btn" id="apDmSaveBtn" onclick="saveDmCustomCard()">✨ Vista &amp; Birta strax</button>
                     </div>
                 </section>
             </div>
@@ -2121,6 +2196,175 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             if (!sb || !currentUser || isVisitorMode) return;
             sb.from('crib_state').upsert({ user_id: currentUser.id, unlocked_themes: cribStateCache.unlocked_themes || [], active_console: cribStateCache.active_console || null, shelf_tier: cribStateCache.shelf_tier || 1, placed_items: cribStateCache.placed_items || {}, first_visit_done: Boolean(cribStateCache.first_visit_done), updated_at: new Date().toISOString() }, { onConflict: 'user_id' }).then(() => {}, () => {});
         }
+
+        /* 🎲 Spil dagsins — Dungeon Master daily card */
+        const DM_LS = 'tg_dm_daily_v1';
+        let dmDeck = null, dmQueue = [], dmIdx = 0, dmPreviewCard = null, dmArmed = null, dmBusy = false;
+        function dmToday(){ try { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Atlantic/Reykjavik', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); } catch (e) { return new Date().toISOString().slice(0, 10); } }
+        function dmDateLabel(){ const d = dmToday().split('-').map(Number); const wd = ['sunnudagur','mánudagur','þriðjudagur','miðvikudagur','fimmtudagur','föstudagur','laugardagur'][new Date(Date.UTC(d[0], d[1] - 1, d[2])).getUTCDay()]; const mo = ['janúar','febrúar','mars','apríl','maí','júní','júlí','ágúst','september','október','nóvember','desember'][d[1] - 1]; return wd.charAt(0).toUpperCase() + wd.slice(1) + ' ' + d[2] + '. ' + mo; }
+        function dmValid(c){ return Boolean(c && typeof c === 'object' && String(c.title || '').trim() && String(c.prompt || '').trim() && c.choiceA && String(c.choiceA.label || '').trim() && c.choiceB && String(c.choiceB.label || '').trim()); }
+        function dmHash(s){ let x = 0; s = String(s); for (let i = 0; i < s.length; i++) x = (x * 31 + s.charCodeAt(i)) | 0; return Math.abs(x).toString(36); }
+        function dmLocal(){ try { const o = JSON.parse(localStorage.getItem(DM_LS) || '{}') || {}; return o.date === dmToday() ? o : { date: dmToday(), answers: {} }; } catch (e) { return { date: dmToday(), answers: {} }; } }
+        async function dmLoadDeck(){
+            if (dmDeck) return dmDeck;
+            try { const r = await fetch('dm-cards.json', { cache: 'no-cache' }); const d = await r.json(); dmDeck = Array.isArray(d) ? d.filter(dmValid) : []; } catch (e) { dmDeck = []; }
+            return dmDeck;
+        }
+        function dmBuildQueue(){
+            const n = Math.max(1, Math.min(5, Number(siteSettingsState.dm_cards_per_day) || 1));
+            const q = [];
+            const cc = siteSettingsState.dm_custom_card;
+            if (dmValid(cc)) q.push(Object.assign({}, cc, { id: 'custom-' + dmHash(JSON.stringify(cc)), custom: true }));
+            const deck = dmDeck || [];
+            if (deck.length) {
+                const day = Math.floor(Date.parse(dmToday() + 'T00:00:00Z') / 864e5);
+                let i = (day * n) % deck.length;
+                while (q.length < n && q.length < deck.length + 1) { q.push(deck[i % deck.length]); i++; }
+            }
+            return q.slice(0, n);
+        }
+        function dmUpdateDot(){
+            const dot = document.getElementById('dmDot'); if (!dot) return;
+            const st = dmLocal();
+            const q = dmDeck ? dmBuildQueue() : null;
+            const done = q ? q.length > 0 && q.every(c => st.answers[c.id]) : Object.keys(st.answers).length >= (Number(siteSettingsState.dm_cards_per_day) || 1);
+            dot.hidden = done;
+        }
+        async function openDmCard(){
+            await dmLoadDeck();
+            dmPreviewCard = null;
+            dmQueue = dmBuildQueue();
+            const st = dmLocal();
+            dmIdx = dmQueue.findIndex(c => !st.answers[c.id]); if (dmIdx < 0) dmIdx = Math.max(0, dmQueue.length - 1);
+            dmRender();
+            document.getElementById('dmCardModal').classList.add('active');
+        }
+        function openDmPreview(card){
+            dmPreviewCard = Object.assign({ icon: '🎲' }, card, { id: 'preview', custom: true });
+            dmQueue = [dmPreviewCard]; dmIdx = 0;
+            dmRender();
+            document.getElementById('dmCardModal').classList.add('active');
+        }
+        function closeDmCard(){ document.getElementById('dmCardModal')?.classList.remove('active'); dmArmed = null; dmUpdateDot(); }
+        function dmRender(answer){
+            const el = document.getElementById('dmCardBody'); if (!el) return;
+            dmArmed = null;
+            const c = dmQueue[dmIdx];
+            const n = dmQueue.length;
+            const head = '<button type="button" class="dm-close" aria-label="Loka" onclick="closeDmCard()">×</button><div class="dm-top"><span>🎲 LEIKJASTJÓRNANDI · SPIL DAGSINS</span>' + (n > 1 ? '<span class="dm-prog">' + (dmIdx + 1) + ' / ' + n + '</span>' : '') + '</div><div class="dm-date">' + esc(dmDateLabel()) + (dmPreviewCard ? ' · forskoðun' : '') + '</div>';
+            if (!c) { el.innerHTML = head + '<p class="dm-prompt" style="margin-top:1rem">Stokkurinn er tómur í dag.</p>'; return; }
+            const ans = answer || (dmPreviewCard ? null : dmLocal().answers[c.id]);
+            let html = head + (c.custom ? '<div style="text-align:center"><span class="dm-star">⭐ FRÁ LEIKJASTJÓRNANDA</span></div>' : '') + '<div class="dm-emblem" aria-hidden="true">' + esc(c.icon || '🎲') + '</div><h3 class="dm-title">' + esc(c.title) + '</h3><p class="dm-prompt">' + esc(c.prompt) + '</p>';
+            if (ans) {
+                html += '<div class="dm-result" role="status"><b>' + esc(ans.label) + '</b><p>' + esc(ans.outcome) + '</p></div><p class="dm-foot">✓ Komið í dag — nýtt spil á morgun</p>';
+                if (dmIdx < n - 1) html += '<button type="button" class="dm-next" onclick="dmIdx++;dmRender()">Næsta spil →</button>';
+            } else {
+                html += '<div class="dm-choices" id="dmChoices"><button type="button" class="dm-ch" data-dm="A">' + esc(c.choiceA.label) + '<span class="dm-cue">Smelltu aftur til að staðfesta</span></button><button type="button" class="dm-ch" data-dm="B">' + esc(c.choiceB.label) + '<span class="dm-cue">Smelltu aftur til að staðfesta</span></button><button type="button" class="dm-ch dm-destiny" data-dm="D"><span class="dm-dice">🎲</span> Örlög (Tilviljun)<span class="dm-cue">Smelltu aftur til að staðfesta</span></button></div><p class="dm-hint">Veldu einu sinni, smelltu svo aftur til að staðfesta.</p>';
+            }
+            el.innerHTML = html;
+        }
+        function dmArm(btn){
+            const k = btn.dataset.dm;
+            if (dmBusy) return;
+            if (dmArmed === k) { dmChoose(k, btn); return; }
+            dmArmed = k;
+            document.querySelectorAll('#dmChoices .dm-ch').forEach(b => { const on = b === btn; b.classList.toggle('armed', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+        }
+        function dmChoose(k, btn){
+            const c = dmQueue[dmIdx]; if (!c) return;
+            let ans;
+            if (k === 'A') ans = { k, label: c.choiceA.label, outcome: c.choiceA.outcome || '' };
+            else if (k === 'B') ans = { k, label: c.choiceB.label, outcome: c.choiceB.outcome || '' };
+            else {
+                let out = c.destiny && String(c.destiny.outcome || '').trim();
+                const pool = (dmDeck || []).map(x => x.destiny && x.destiny.outcome).filter(Boolean);
+                if (!out || Math.random() < .25) out = out || (pool.length ? pool[Math.floor(Math.random() * pool.length)] : (Math.random() < .5 ? c.choiceA.outcome : c.choiceB.outcome));
+                ans = { k: 'D', label: '🎲 Örlögin réðu', outcome: out };
+            }
+            const finish = () => {
+                dmBusy = false;
+                if (!dmPreviewCard) dmSave(c.id, ans);
+                dmRender(ans);
+                dmUpdateDot();
+            };
+            let reduced = false; try { reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+            if (k === 'D' && !reduced) { dmBusy = true; btn.classList.add('dm-rolling'); setTimeout(finish, 450); } else finish();
+        }
+        function dmSave(id, ans){
+            const st = dmLocal();
+            st.answers[id] = { k: ans.k, label: ans.label, outcome: ans.outcome };
+            try { localStorage.setItem(DM_LS, JSON.stringify(st)); } catch (e) {}
+            if (sb && currentUser && !isVisitorMode) {
+                const pi = Object.assign({}, cribStateCache.placed_items || {});
+                const hist = Array.isArray(pi.dm_history) ? pi.dm_history.slice() : [];
+                hist.push({ d: dmToday(), id, c: ans.k });
+                const cutoff = Math.floor(Date.parse(dmToday() + 'T00:00:00Z') / 864e5) - 13;
+                pi.dm_history = hist.filter(h => Math.floor(Date.parse(h.d + 'T00:00:00Z') / 864e5) >= cutoff).slice(-42);
+                cribStateCache.placed_items = pi;
+                saveCribState();
+            }
+        }
+        (function(){
+            const HOLD = 750; let press = null;
+            document.addEventListener('pointerdown', e => {
+                const b = e.target.closest && e.target.closest('#dmChoices .dm-ch'); if (!b) return;
+                press = { b, t: performance.now(), id: e.pointerId };
+                press.timer = setTimeout(() => { if (press && press.b === b) { b.classList.add('held'); press.cancelled = true; } }, HOLD);
+            });
+            const drop = () => { if (press) { clearTimeout(press.timer); press.b.classList.remove('held'); } press = null; };
+            document.addEventListener('pointerup', e => {
+                if (!press) return;
+                const b = e.target.closest && e.target.closest('#dmChoices .dm-ch');
+                const ok = b === press.b && !press.cancelled && performance.now() - press.t <= HOLD;
+                const btn = press.b; drop();
+                if (ok) dmArm(btn);
+            });
+            document.addEventListener('pointercancel', drop);
+            document.addEventListener('pointerout', e => { if (press && e.target.closest && e.target.closest('.dm-ch') === press.b && !press.b.contains(e.relatedTarget)) drop(); });
+            document.addEventListener('click', e => {
+                const b = e.target.closest && e.target.closest('#dmChoices .dm-ch'); if (!b) return;
+                e.preventDefault();
+                if (e.detail === 0) dmArm(b); /* keyboard Enter/Space: same arm → confirm flow */
+            });
+            document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.getElementById('dmCardModal')?.classList.contains('active')) closeDmCard(); });
+        })();
+        /* Admin DM card writer */
+        function dmFormCard(){
+            const v = id => String(document.getElementById(id)?.value || '').trim();
+            const card = { icon: v('apDmIcon') || '🎲', title: v('apDmTitle'), prompt: v('apDmPrompt'), choiceA: { label: v('apDmAL'), outcome: v('apDmAO') }, choiceB: { label: v('apDmBL'), outcome: v('apDmBO') } };
+            if (v('apDmDest')) card.destiny = { outcome: v('apDmDest') };
+            return card;
+        }
+        function dmSyncAdmin(){
+            const cc = siteSettingsState.dm_custom_card;
+            const on = dmValid(cc);
+            const badge = document.getElementById('apDmBadge'); if (badge) badge.textContent = on ? 'Sérsniðið spil í loftinu' : 'Sjálfvirkur stokkur virkur';
+            const sel = document.getElementById('apDmPerDay'); if (sel) sel.value = String(Math.min(3, Number(siteSettingsState.dm_cards_per_day) || 1));
+            const set = (id, val) => { const el = document.getElementById(id); if (el && document.activeElement !== el) el.value = val || ''; };
+            if (on) { set('apDmIcon', cc.icon || '🎲'); set('apDmTitle', cc.title); set('apDmPrompt', cc.prompt); set('apDmAL', cc.choiceA.label); set('apDmAO', cc.choiceA.outcome); set('apDmBL', cc.choiceB.label); set('apDmBO', cc.choiceB.outcome); set('apDmDest', cc.destiny && cc.destiny.outcome); }
+        }
+        async function dmUpdateSettings(patch, st){
+            if (!sb || !isAdminNow()) return false;
+            if (st) st.textContent = 'Vista…';
+            const { data, error } = await sb.from('site_settings').update(Object.assign({ updated_at: new Date().toISOString(), updated_by: currentUser.id }, patch)).eq('id', 1).select('dm_custom_card,dm_cards_per_day');
+            if (error || !data || !data.length) { if (st) st.textContent = 'Villa við vistun'; return false; }
+            applySiteSettingsRow(data[0]); dmSyncAdmin(); dmUpdateDot();
+            if (st) st.textContent = 'Vistað ✓';
+            return true;
+        }
+        function saveDmPerDay(){ const n = Number(document.getElementById('apDmPerDay')?.value) || 1; dmUpdateSettings({ dm_cards_per_day: n }, document.getElementById('apDmPerDayStatus')); }
+        async function saveDmCustomCard(){
+            const card = dmFormCard(); const st = document.getElementById('apDmStatus');
+            if (!dmValid(card)) { if (st) st.textContent = 'Fylltu út titil, atburð og báða valkosti'; return; }
+            if (await dmUpdateSettings({ dm_custom_card: card }, st)) openDmPreview(card);
+        }
+        function previewDmCustomCard(){
+            const card = dmFormCard(); const st = document.getElementById('apDmStatus');
+            if (!dmValid(card)) { if (st) st.textContent = 'Fylltu út titil, atburð og báða valkosti'; return; }
+            if (st) st.textContent = ''; openDmPreview(card);
+        }
+        function clearDmCustomCard(){ dmUpdateSettings({ dm_custom_card: null }, document.getElementById('apDmStatus')); }
+        dmLoadDeck().then(dmUpdateDot);
         /* Easter eggs: central registry + tiny runner (state lives in crib_state.placed_items.easter_eggs) */
         const EASTER_EGGS = {
             light_switch_screw: { id: 'light_switch_screw', title: 'Týnda skrúfan í ljósarofanum', permanent: true, cooldownMs: 800, enabled: true, states: ['hidden', 'found', 'completed'] }
@@ -3685,6 +3929,9 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             if (row.window_event_chance_pct != null && !isNaN(Number(row.window_event_chance_pct))) siteSettingsState.window_event_chance_pct = Number(row.window_event_chance_pct);
             if (typeof row.notice_enabled === 'boolean') siteSettingsState.notice_enabled = row.notice_enabled;
             if (typeof row.notice_text === 'string') siteSettingsState.notice_text = row.notice_text;
+            if ('dm_custom_card' in row) siteSettingsState.dm_custom_card = row.dm_custom_card || null;
+            if (row.dm_cards_per_day != null && !isNaN(Number(row.dm_cards_per_day))) siteSettingsState.dm_cards_per_day = Number(row.dm_cards_per_day);
+            if (typeof dmUpdateDot === 'function') dmUpdateDot();
             renderSiteNoticeBanner();
         }
         function renderSiteNoticeBanner(){
@@ -3709,7 +3956,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
         }
         async function fetchSiteSettings(){
             try {
-                const r = await fetch(SUPABASE_URL + '/rest/v1/site_settings?id=eq.1&select=occasion_theme,window_events_enabled,window_event_mode,window_event_chance_pct,notice_enabled,notice_text', { headers: { apikey: SUPABASE_KEY } });
+                const r = await fetch(SUPABASE_URL + '/rest/v1/site_settings?id=eq.1&select=occasion_theme,window_events_enabled,window_event_mode,window_event_chance_pct,notice_enabled,notice_text,dm_custom_card,dm_cards_per_day', { headers: { apikey: SUPABASE_KEY } });
                 if (!r.ok) return;
                 const rows = await r.json();
                 if (rows && rows[0]) applySiteSettingsRow(rows[0]);
@@ -3785,6 +4032,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             else el.textContent = 'Pakó (Sjálfgefið)';
         }
         function syncAdminPanelForm(){
+            if (typeof dmSyncAdmin === 'function') dmSyncAdmin();
             const sel = document.getElementById('apOccasionSelect');
             if (sel && !sel.options.length) {
                 sel.innerHTML = ADMIN_THEMES.map(([k, n, y]) => '<option value="' + esc(k) + '">' + esc(themeNumLabel(k)) + ' (' + esc(y) + ')</option>').join('');
