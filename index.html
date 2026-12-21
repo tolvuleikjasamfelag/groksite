@@ -3142,22 +3142,23 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
         }, 30000);
         const ADMIN_THEMES = [
             ['puffin-viking', 'Pakó', 'Sjálfgefið'],
-            ['retro-8bit', '8-Bit Console', '1983'],
             ['holiday-1989', 'Jólafrí 1989', '1989', 'breaker-1989'],
+            ['retro-32bit', '32-Bit BIOS', '1994'],
+            ['bliss-xp', 'Bliss 2001', '2001'],
+            ['retro-8bit', '8-Bit Console', '1983'],
             ['retro-16bit', '16-Bit Menu', '1990'],
             ['linux-term', 'Linux Terminal', '1991'],
-            ['retro-32bit', '32-Bit BIOS', '1994'],
             ['retro-ps1', '1994 Disc', '1994'],
             ['retro-64', '64-Bit Cartridge', '1996'],
             ['retro-98', 'Retro 98', '1998'],
             ['retro-dc', '1999 Swirl', '1999'],
             ['ps2-menu', 'Blue Towers 2000', '2000'],
-            ['bliss-xp', 'Bliss 2001', '2001'],
             ['xbox-og', 'Green Core 2001', '2001'],
             ['cs-16', 'Canner 1.6', '2003'],
             ['cs-source', 'Canner Source', '2004'],
             ['wow-forever', 'MMO Classic Gold', '2004']
         ];
+        function themeNumLabel(k){ const i = ADMIN_THEMES.findIndex(x => x[0] === k); const n = i >= 0 ? ADMIN_THEMES[i][1] : k; return i === 0 ? '(Default) ' + n : (i > 0 ? (i - 1) + ' · ' + n : n); }
         (function(){
             const sync = () => { const b = document.getElementById('adminThemeBtn'); if (b) { const t = document.documentElement.getAttribute('data' + '-theme') || 'puffin-viking'; const e = ADMIN_THEMES.find(x => x[0] === t); b.setAttribute('data-ctrl', (e && e[3]) || t); } };
             sync();
@@ -3200,11 +3201,11 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             const menu = document.getElementById('adminThemeMenu');
             if (!menu) return;
             const cur = currentThemeKey();
-            const row = ([k, n, y]) => '<li role="option" tabindex="0" data-tk="' + k + '" aria-selected="' + (k === cur) + '"><span class="at-check">' + (k === cur ? '✓' : '') + '</span><span class="at-name">' + esc(n) + '</span><span class="at-year">' + esc(y) + '</span></li>';
+            const row = ([k, n, y]) => '<li role="option" tabindex="0" data-tk="' + k + '" aria-selected="' + (k === cur) + '"><span class="at-check">' + (k === cur ? '✓' : '') + '</span><span class="at-name">' + esc(themeNumLabel(k)) + '</span><span class="at-year">' + esc(y) + '</span></li>';
             if (!isAdminNow()) {
                 const un = memberUnlockedThemes();
                 menu.innerHTML = ADMIN_THEMES.filter(e => un.indexOf(e[0]) >= 0 || e[0] === MEMBER_BLISS).map(e => un.indexOf(e[0]) >= 0 ? row(e)
-                    : '<li role="option" class="at-locked" aria-disabled="true" aria-selected="false" title="Opnast við 1. þráð"><span class="at-check">🔒</span><span class="at-name">' + esc(e[1]) + '</span><span class="at-hint">Opnast við 1. þráð</span></li>').join('');
+                    : '<li role="option" class="at-locked" aria-disabled="true" aria-selected="false" title="Opnast við 1. þráð"><span class="at-check">🔒</span><span class="at-name">' + esc(themeNumLabel(e[0])) + '</span><span class="at-hint">Opnast við 1. þráð</span></li>').join('');
                 return;
             }
             menu.innerHTML = ADMIN_THEMES.map(row).join('') + occasionFooterHtml(cur);
@@ -3461,7 +3462,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
         function syncAdminPanelForm(){
             const sel = document.getElementById('apOccasionSelect');
             if (sel && !sel.options.length) {
-                sel.innerHTML = ADMIN_THEMES.map(([k, n, y]) => '<option value="' + esc(k) + '">' + esc(n) + ' (' + esc(y) + ')</option>').join('');
+                sel.innerHTML = ADMIN_THEMES.map(([k, n, y]) => '<option value="' + esc(k) + '">' + esc(themeNumLabel(k)) + ' (' + esc(y) + ')</option>').join('');
             }
             const occOn = Boolean(siteSettingsState.occasion_theme && HUB_THEMES.indexOf(siteSettingsState.occasion_theme) >= 0);
             const occToggle = document.getElementById('apOccasionToggle');
