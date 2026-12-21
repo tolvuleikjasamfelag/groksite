@@ -1226,6 +1226,9 @@ body:not(.is-member) #viewHub{display:none!important}
         .crib-shell{width:min(1120px,96vw);max-height:94vh;display:flex;flex-direction:column;background:#1c1512;color:#f7e8d0;border:2px solid #c69148;border-radius:16px;box-shadow:0 28px 72px rgba(0,0,0,.76),inset 0 1px 0 rgba(255,228,176,.2);overflow:hidden;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
         .crib-bar{display:flex;align-items:center;justify-content:space-between;gap:.65rem;padding:.6rem .95rem;background:linear-gradient(180deg,#332116,#24170f);border-bottom:1px solid rgba(200,150,75,.36);flex-wrap:wrap}
         .crib-bar-left{display:flex;align-items:center;gap:.55rem;min-width:0}
+        .crib-region-pill{font-size:.78rem;font-weight:700;color:#ffe6b5;background:rgba(255,230,181,.1);border:1px solid rgba(255,230,181,.3);border-radius:999px;padding:.28rem .7rem;white-space:nowrap}
+        .crib-status-pill.is-visit{color:#bae6fd;border-color:rgba(125,211,252,.45);background:rgba(14,116,144,.22)}
+        #gamingcribModal.crib-visitor .crib-slot,#gamingcribModal.crib-visitor .crib-slot *,#gamingcribModal.crib-visitor .crib-console-btn{pointer-events:none;cursor:default}
         .crib-bar-title{font-weight:800;font-size:.96rem;color:#ffe6b5;letter-spacing:.01em;white-space:nowrap}
         .crib-bar-owner{font-size:.84rem;color:#d8b78a;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
         .crib-bar-right{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
@@ -1707,6 +1710,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
           </div>
           <div class="crib-bar-right">
             <select id="cribRegionSelect" class="crib-region-select" aria-label="Svæði utan glugga" onchange="setCribRegion(this.value, true)"><option value="reykjavik">📍 Reykjavík</option><option value="akureyri">📍 Akureyri</option><option value="sudurnesjabaer">📍 Suðurnesjabær</option><option value="reykjanesbaer">📍 Reykjanesbær</option><option value="sudurland">📍 Suðurland</option><option value="sudausturland">📍 Suðausturland</option><option value="austfirdir">📍 Austfirðir</option><option value="nordurland">📍 Norðurland</option><option value="vestfirdir">📍 Vestfirðir</option><option value="snaefellsnes">📍 Snæfellsnes</option><option value="vesturland">📍 Vesturland</option><option value="sveit">📍 Sveit</option></select>
+            <span class="crib-region-pill" id="cribRegionPill" hidden></span>
             <span class="crib-status-pill" id="cribStatusPill">Smelltu á tölvuna á kassanum til að tengja 32-Bit BIOS</span>
             <button type="button" class="crib-close" onclick="closeGamingcrib()" aria-label="Loka My Crib">Loka ×</button>
           </div>
@@ -1920,6 +1924,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             first_visit_done: false
         };
         let cribPendingExitTheme = null;
+        let isVisitorMode = false, cribOwnStateBackup = null;
         let cribAnimating = false;
 
         function cribBoxTier1Svg(){
@@ -1947,20 +1952,22 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
         function cribRegionKey(){
             const p = cribStateCache && cribStateCache.placed_items && cribStateCache.placed_items.window_region;
             if (p && CRIB_REGIONS[p]) return p;
+            if (isVisitorMode) return 'reykjavik';
             try { const l = localStorage.getItem('tls_crib_region'); if (l && CRIB_REGIONS[l]) return l; } catch (e) {}
             return 'reykjavik';
         }
         function applyCribRegionVisual(){
             const k = cribRegionKey(), reg = CRIB_REGIONS[k];
             const svg = document.getElementById('cribHorizon'); if (svg) { svg.innerHTML = reg[3]; svg.setAttribute('data-region', k); }
-            const sel = document.getElementById('cribRegionSelect'); if (sel) sel.value = k;
+            const sel = document.getElementById('cribRegionSelect'); if (sel) { sel.value = k; sel.hidden = isVisitorMode; }
+            const rp = document.getElementById('cribRegionPill'); if (rp) { rp.hidden = !isVisitorMode; rp.textContent = '📍 ' + reg[0]; }
             const win = document.getElementById('cribWindow');
             const ph = getReykjavikSolarPhase(new Date(), reg[1], reg[2]);
             if (win) { win.setAttribute('data-phase', ph); win.title = reg[0] + ' í beinni'; }
             return ph;
         }
         function setCribRegion(k, save){
-            if (!CRIB_REGIONS[k]) return;
+            if (!CRIB_REGIONS[k] || isVisitorMode) return;
             cribStateCache.placed_items = Object.assign({}, cribStateCache.placed_items || {}, { window_region: k });
             try { localStorage.setItem('tls_crib_region', k); } catch (e) {}
             applyCribRegionVisual();
@@ -1999,7 +2006,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                 return;
             }
             const rounded = Math.round(tempC);
-            txt.textContent = (rounded > 0 ? '+' : '') + rounded + '°';
+            txt.textContent = rounded + '°';
             const ratio = (Math.max(-15, Math.min(15, tempC)) + 15) / 30;
             bar.style.bottom = (25 + ratio * 67).toFixed(2) + '%';
             bar.classList.toggle('warm', tempC > 0); bar.classList.toggle('cold', tempC < 0);
@@ -2086,11 +2093,12 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             const binChips = document.getElementById('cribBinCollectibles');
             const pill = document.getElementById('cribStatusPill');
             const unlockedSet = new Set(Array.isArray(cribStateCache.unlocked_themes) ? cribStateCache.unlocked_themes : []);
-            if (member32BitUnlocked) unlockedSet.add('retro-32bit');
-            if (memberBlissUnlocked) unlockedSet.add('bliss-xp');
+            const ownBits = !isVisitorMode;
+            if (ownBits && member32BitUnlocked) unlockedSet.add('retro-32bit');
+            if (ownBits && memberBlissUnlocked) unlockedSet.add('bliss-xp');
             const isTier2 = unlockedSet.size >= 2 || (cribStateCache.shelf_tier || 1) >= 2;
             if (boxVis) boxVis.innerHTML = isTier2 ? cribBoxTier2Svg() : cribBoxTier1Svg();
-            const isPlugged = cribStateCache.active_console === 'retro-32bit' || member32BitUnlocked;
+            const isPlugged = cribStateCache.active_console === 'retro-32bit' || (ownBits && member32BitUnlocked);
             if (conBtn) conBtn.hidden = isPlugged;
             if (plugged) plugged.hidden = !isPlugged;
             if (binChips) {
@@ -2104,17 +2112,19 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                     binChips.hidden = true;
                 }
             }
-            if (pill && !cribPendingExitTheme) {
+            if (pill && isVisitorMode) { pill.textContent = 'Heimsókn · Skoðun'; pill.classList.add('is-visit'); }
+            else if (pill && !cribPendingExitTheme) {
+                pill.classList.remove('is-visit');
                 pill.textContent = isPlugged
                     ? (isTier2 ? 'Stig 2 · Blár snúrukassi (2 hólf) · 32-Bit BIOS tengd' : '32-Bit BIOS tölvan er tengd undir sjónvarpsborðinu')
                     : 'Smelltu á tölvuna á kassanum til að láta Pakó tengja 32-Bit BIOS';
             }
         }
         async function loadCribStateForCurrentUser(){
-            if (!sb || !currentUser) return;
+            if (!sb || !currentUser || isVisitorMode) return;
             try {
                 const { data, error } = await sb.from('crib_state').select('unlocked_themes,active_console,shelf_tier,placed_items,first_visit_done').eq('user_id', currentUser.id).maybeSingle();
-                if (error || !data) return;
+                if (error || !data || isVisitorMode) return;
                 cribStateCache = {
                     unlocked_themes: Array.isArray(data.unlocked_themes) ? data.unlocked_themes : [],
                     active_console: data.active_console || null,
@@ -2130,7 +2140,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             } catch (e) {}
         }
         async function onCribConsoleClick(){
-            if (cribAnimating) return;
+            if (cribAnimating || isVisitorMode) return;
             cribAnimating = true;
             const conBtn = document.getElementById('cribConsoleBtn');
             const plugged = document.getElementById('cribPluggedConsole');
@@ -2173,15 +2183,35 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                 cribAnimating = false;
             }, 1220);
         }
-        function openGamingcrib(){
+        function openCribVisitById(id){
+            const t = profilesCache.find(x => x.id === id);
+            if (t) openGamingcrib({ id: t.id, display_name: displayNameOf(t), avatar_url: t.avatar_url || '' });
+        }
+        async function loadVisitedCribState(id){
+            if (!sb) return;
+            try {
+                const { data } = await sb.from('crib_state').select('unlocked_themes,active_console,shelf_tier,placed_items').eq('user_id', id).maybeSingle();
+                if (!data || !isVisitorMode || cribVisitId !== id) return;
+                cribStateCache = { unlocked_themes: Array.isArray(data.unlocked_themes) ? data.unlocked_themes : [], active_console: data.active_console || null, shelf_tier: Number(data.shelf_tier) || 1, placed_items: data.placed_items || {}, first_visit_done: true };
+                applyCribRegionVisual(); loadCribReykjavikWeather(); renderCribBoxAndConsole();
+            } catch (e) {}
+        }
+        let cribVisitId = null;
+        function openGamingcrib(targetProfile){
             const m = document.getElementById('gamingcribModal');
             if (!m) return;
+            const visiting = !!(targetProfile && targetProfile.id && (!currentUser || targetProfile.id !== currentUser.id));
+            if (visiting && !isVisitorMode) cribOwnStateBackup = cribStateCache;
+            if (!visiting && isVisitorMode && cribOwnStateBackup) { cribStateCache = cribOwnStateBackup; cribOwnStateBackup = null; }
+            isVisitorMode = visiting; cribVisitId = visiting ? targetProfile.id : null;
+            if (visiting) cribStateCache = { unlocked_themes: [], active_console: null, shelf_tier: 1, placed_items: {}, first_visit_done: false };
+            m.classList.toggle('crib-visitor', visiting);
             const baseImg = document.getElementById('cribBaseImg');
             if (baseImg && !baseImg.getAttribute('src')) baseImg.setAttribute('src', baseImg.dataset.src || 'crib-base.webp');
             const pakoImg = document.getElementById('cribPakoCarryImg');
             if (pakoImg && !pakoImg.getAttribute('src')) pakoImg.setAttribute('src', pakoImg.dataset.src || 'pako.webp');
 
-            const prof = currentProfile || (currentUser ? {
+            const prof = visiting ? targetProfile : currentProfile || (currentUser ? {
                 display_name: currentUser.user_metadata?.full_name || currentUser.user_metadata?.name || 'Meðlimur',
                 avatar_url: currentUser.user_metadata?.avatar_url || ''
             } : { display_name: 'Meðlimur', avatar_url: '' });
@@ -2203,12 +2233,13 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             rollCribWindowEvent(phase);
             loadCribReykjavikWeather();
             renderCribBoxAndConsole();
-            loadCribStateForCurrentUser();
+            if (visiting) loadVisitedCribState(targetProfile.id); else loadCribStateForCurrentUser();
             m.classList.add('active');
         }
         function closeGamingcrib(){
             const m = document.getElementById('gamingcribModal');
-            if (m) m.classList.remove('active');
+            if (m) m.classList.remove('active', 'crib-visitor');
+            if (isVisitorMode) { isVisitorMode = false; cribVisitId = null; if (cribOwnStateBackup) { cribStateCache = cribOwnStateBackup; cribOwnStateBackup = null; } return; }
             if (cribPendingExitTheme) {
                 const nextT = cribPendingExitTheme;
                 cribPendingExitTheme = null;
@@ -2457,8 +2488,8 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             const showAdminBtn = isMe && isAdminNow();
             let htmlInner = '<div class="modal">'
                 + (showAdminBtn ? '<button type="button" class="admin-panel-icon-btn" id="adminPanelBtn" onclick="closeProfileModal();openAdminPanel()" title="Stjórnborð stjórnanda" aria-label="Stjórnborð stjórnanda"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.5L4.5 5.6V11.3C4.5 16.3 7.7 20.6 12 22C16.3 20.6 19.5 16.3 19.5 11.3V5.6L12 2.5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9.2 12.2L11.1 14.1L15 10.2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' : '')
-                + (isMe ? '<button type="button" class="gamingcrib-btn crib-icon" id="gamingcribBtn" onclick="closeProfileModal();openGamingcrib()" title="Gamingcrib" aria-label="Gamingcrib"><svg class="gamingcrib-stencil" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M4 21 L24 4 L44 21" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M33 11.5 V6 H38 V15.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 17 V39 Q10 40 11 40 H37 Q38 40 38 39 V17" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' : '')
-                + '<div class="member-head' + (isMe ? ' has-crib' : '') + (showAdminBtn ? ' has-admin' : '') + '" style="margin-bottom:.75rem">'
+                + ('<button type="button" class="gamingcrib-btn crib-icon" id="gamingcribBtn" onclick="closeProfileModal();' + (isMe ? 'openGamingcrib()' : 'openCribVisitById(\'' + esc(prof.id) + '\')') + '" title="' + esc(isMe ? 'My Crib' : 'Heimsækja My Crib · ' + name) + '" aria-label="' + esc(isMe ? 'My Crib' : 'Heimsækja My Crib · ' + name) + '"><svg class="gamingcrib-stencil" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M4 21 L24 4 L44 21" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M33 11.5 V6 H38 V15.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 17 V39 Q10 40 11 40 H37 Q38 40 38 39 V17" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>')
+                + '<div class="member-head has-crib' + (showAdminBtn ? ' has-admin' : '') + '" style="margin-bottom:.75rem">'
                 + (av
                     ? '<img class="member-avatar" src="' + esc(av) + '" alt="' + esc(name) + '">'
                     : '<div class="member-avatar-fallback">' + esc(initialOf(prof)) + '</div>')
