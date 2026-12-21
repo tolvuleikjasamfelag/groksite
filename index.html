@@ -1370,27 +1370,21 @@ body:not(.is-member) #viewHub{display:none!important}
         .crib-bin-collectibles[hidden]{display:none}
         .crib-bin-chip{display:inline-flex;align-items:center;justify-content:center;padding:2px 6px;border-radius:6px;background:rgba(15,23,42,.88);border:1.5px solid #fbbf24;color:#fef3c7;font-size:clamp(8px,.8vw,11px);font-weight:800;white-space:nowrap;box-shadow:0 3px 6px rgba(0,0,0,.35)}
 
-        /* TV-table under slot: lower shelf of the rolling TV cart */
-        .crib-tv-under-slot{left:83.4%;top:65.6%;width:10.6%;height:10.4%;z-index:4;pointer-events:none}
-        .crib-tv-console{width:100%;height:100%;display:block;filter:drop-shadow(0 3px 4px rgba(0,0,0,.45))}
+        /* TV-table under slot: lower shelf of the rolling TV cart (behind vertical wood pillar) */
+        .crib-tv-under-slot{left:85.156%;top:67.222%;width:8.594%;height:8.889%;z-index:4;pointer-events:none}
+        .crib-tv-console{width:100%;height:100%;display:block;transform-origin:52% 62%;will-change:transform,opacity}
         .crib-tv-console[hidden]{display:none}
-
-        /* Pakó carrying animation sprite (GPU-composited transform) */
-        .crib-pako-carry{position:absolute;left:64%;top:45%;width:11%;z-index:8;pointer-events:none;opacity:0;transform:translate3d(0,0,0) scale(.92);will-change:transform,opacity}
-        .crib-pako-carry img{width:100%;height:auto;display:block;filter:drop-shadow(0 6px 10px rgba(0,0,0,.42))}
-        .crib-pako-carry-item{position:absolute;left:22%;top:44%;width:64%;display:block}
-        .crib-pako-carry.is-carrying{animation:cribPakoRun 1.25s cubic-bezier(.4,0,.2,1) forwards}
-        @keyframes cribPakoRun{
-          0%{opacity:0;transform:translate3d(-18%,8%,0) scale(.86)}
-          16%{opacity:1;transform:translate3d(0,0,0) scale(1)}
-          42%{opacity:1;transform:translate3d(58%,-8%,0) scale(1.02)}
-          78%{opacity:1;transform:translate3d(156%,18%,0) scale(.96)}
-          100%{opacity:0;transform:translate3d(168%,22%,0) scale(.88)}
+        .crib-tv-console.is-appearing{animation:cribConsoleAppear .4s cubic-bezier(.22,1,.36,1) both}
+        @keyframes cribConsoleAppear{
+          0%{opacity:0;transform:translate3d(0,-6%,0) scale(.92)}
+          100%{opacity:1;transform:translate3d(0,0,0) scale(1)}
         }
+        /* Foreground occlusion mask: exact front vertical wood pillar of TV table from crib-base.webp */
+        .crib-tv-pillar-mask{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:5;pointer-events:none;clip-path:polygon(88.75% 63.056%,90.664% 63.056%,90.664% 78.472%,89.531% 78.889%,88.75% 78.056%)}
 
         @media (prefers-reduced-motion:reduce){
           .crib-flake,.crib-bulb,.crib-yule-shadow,.crib-aurora,.crib-fw-burst{animation:none!important}
-          .crib-pako-carry.is-carrying{animation-duration:.01ms!important}
+          .crib-tv-console.is-appearing{animation-duration:.01ms!important}
         }
         @media (max-width:640px){
           #gamingcribModal{padding:.45rem}
@@ -1863,7 +1857,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
           <!-- Right-of-desk floor slot: Tier 1 Cardboard Moving Box / Tier 2 Blue Storage Bin -->
           <div class="crib-slot crib-box-slot" id="cribBoxSlot" data-slot="right-of-desk">
             <div id="cribBoxVisual"></div>
-            <button type="button" class="crib-console-btn" id="cribConsoleBtn" onclick="onCribConsoleClick()" title="Smelltu til að láta Pakó tengja 32-Bit BIOS tölvuna!" aria-label="Tengja 32-Bit BIOS tölvu">
+            <button type="button" class="crib-console-btn" id="cribConsoleBtn" onclick="onCribConsoleClick()" title="Smelltu til að tengja 32-Bit BIOS tölvuna undir sjónvarpsborðinu!" aria-label="Tengja 32-Bit BIOS tölvu">
               <svg viewBox="0 0 120 62" fill="none" aria-hidden="true">
                 <rect x="8" y="20" width="104" height="32" rx="7" fill="#1e222b" stroke="#0d1017" stroke-width="2.6"/>
                 <rect x="16" y="14" width="88" height="10" rx="4" fill="#2a303d" stroke="#0d1017" stroke-width="2"/>
@@ -1878,27 +1872,37 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             <div class="crib-bin-collectibles" id="cribBinCollectibles" hidden></div>
           </div>
 
-          <!-- TV-table under slot (where Pakó places the plugged-in console) -->
+          <!-- TV-table under slot: 3/4 left-facing 32-Bit BIOS console on lower shelf -->
           <div class="crib-slot crib-tv-under-slot" id="cribTvUnderSlot" data-slot="tv-table-under">
-            <svg class="crib-tv-console" id="cribPluggedConsole" viewBox="0 0 120 62" fill="none" hidden aria-label="32-Bit BIOS tölva tengd">
-              <rect x="8" y="20" width="104" height="32" rx="7" fill="#1e222b" stroke="#0d1017" stroke-width="2.6"/>
-              <rect x="16" y="14" width="88" height="10" rx="4" fill="#2a303d" stroke="#0d1017" stroke-width="2"/>
-              <circle cx="52" cy="34" r="11" fill="#14171f" stroke="#3b4354" stroke-width="2"/>
-              <rect x="74" y="27" width="24" height="5" rx="2" fill="#3b4354"/>
-              <rect x="74" y="36" width="14" height="5" rx="2" fill="#e11d48"/>
-              <circle cx="24" cy="35" r="3.6" fill="#34d399"/>
+            <svg class="crib-tv-console" id="cribPluggedConsole" viewBox="0 0 110 64" fill="none" hidden aria-label="32-Bit BIOS tölva tengd undir sjónvarpsborðinu">
+              <!-- Soft contact shadow on the lower wood shelf -->
+              <polygon points="2,30 58,61 108,52 54,22" fill="rgba(22,11,4,.5)"/>
+              <!-- Top face (3/4 perspective matching shelf plane) -->
+              <polygon points="4,13 58,43 106,35 52,5" fill="#2b3240" stroke="#0c0f16" stroke-width="1.8" stroke-linejoin="round"/>
+              <!-- Front-left face (facing left into the room) -->
+              <polygon points="4,13 58,43 58,59 4,29" fill="#1b2029" stroke="#0c0f16" stroke-width="1.8" stroke-linejoin="round"/>
+              <!-- Right side face (shaded, receding into right bay) -->
+              <polygon points="58,43 106,35 106,51 58,59" fill="#131720" stroke="#0c0f16" stroke-width="1.8" stroke-linejoin="round"/>
+              <!-- Top lid highlight bevel -->
+              <polyline points="52,6.5 6,14 58,42" fill="none" stroke="#475569" stroke-width="1" stroke-linecap="round" opacity=".75"/>
+              <!-- Circular disc tray lid in 3/4 perspective on top -->
+              <ellipse cx="55" cy="24" rx="18" ry="8.2" transform="rotate(14 55 24)" fill="#181d27" stroke="#3b4354" stroke-width="1.4"/>
+              <ellipse cx="55" cy="24" rx="6.2" ry="2.8" transform="rotate(14 55 24)" fill="#262d3b" stroke="#475569" stroke-width=".9"/>
+              <circle cx="27" cy="20.5" r="1.7" fill="#e11d48"/>
+              <!-- Left-facing front panel details: green power LED, crimson accent, 2 controller ports -->
+              <circle cx="12.5" cy="24.2" r="2.2" fill="#34d399"/>
+              <circle cx="12.5" cy="24.2" r="1" fill="#a7f3d0"/>
+              <polygon points="9.2,27.6 15.8,31.3 15.8,33.6 9.2,29.9" fill="#e11d48"/>
+              <polygon points="19.2,26.4 27.8,31.2 27.8,37.2 19.2,32.4" fill="#0d1118" stroke="#3b4354" stroke-width=".9"/>
+              <polygon points="30.6,32.7 39.2,37.5 39.2,43.5 30.6,38.7" fill="#0d1118" stroke="#3b4354" stroke-width=".9"/>
+              <!-- Subtle side cooling vents on visible right bay face -->
+              <line x1="74" y1="44.5" x2="96" y2="41" stroke="#2c3445" stroke-width="1.3" stroke-linecap="round"/>
+              <line x1="74" y1="48.5" x2="96" y2="45" stroke="#2c3445" stroke-width="1.3" stroke-linecap="round"/>
+              <line x1="74" y1="52.5" x2="96" y2="49" stroke="#2c3445" stroke-width="1.3" stroke-linecap="round"/>
             </svg>
           </div>
-
-          <!-- Pakó carrying animation sprite -->
-          <div class="crib-pako-carry" id="cribPakoCarry" aria-hidden="true">
-            <img id="cribPakoCarryImg" data-src="pako.webp" alt="">
-            <svg class="crib-pako-carry-item" viewBox="0 0 120 62" fill="none">
-              <rect x="8" y="20" width="104" height="32" rx="7" fill="#1e222b" stroke="#0d1017" stroke-width="2.6"/>
-              <circle cx="52" cy="34" r="10" fill="#14171f" stroke="#3b4354" stroke-width="2"/>
-              <circle cx="24" cy="35" r="3.2" fill="#34d399"/>
-            </svg>
-          </div>
+          <!-- Foreground occlusion layer: vertical wood pillar of TV table overlaps in front of the console -->
+          <img class="crib-base-img crib-tv-pillar-mask" id="cribTvPillarMask" data-src="crib-base.webp" alt="" aria-hidden="true">
         </div>
       </div>
     </div>
@@ -2228,7 +2232,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             if (boxVis) boxVis.innerHTML = isTier2 ? cribBoxTier2Svg() : cribBoxTier1Svg();
             const isPlugged = cribStateCache.active_console === 'retro-32bit' || (ownBits && member32BitUnlocked);
             if (conBtn) conBtn.hidden = isPlugged;
-            if (plugged) plugged.hidden = !isPlugged;
+            if (plugged) plugged.toggleAttribute('hidden', !isPlugged);
             if (binChips) {
                 if (isTier2 && isPlugged) {
                     const labels = [];
@@ -2245,7 +2249,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                 pill.classList.remove('is-visit');
                 pill.textContent = isPlugged
                     ? (isTier2 ? 'Stig 2 · Blár snúrukassi (2 hólf) · 32-Bit BIOS tengd' : '32-Bit BIOS tölvan er tengd undir sjónvarpsborðinu')
-                    : 'Smelltu á tölvuna á kassanum til að láta Pakó tengja 32-Bit BIOS';
+                    : 'Smelltu á tölvuna á kassanum til að tengja 32-Bit BIOS';
             }
         }
         async function loadCribStateForCurrentUser(){
@@ -2272,15 +2276,8 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             cribAnimating = true;
             const conBtn = document.getElementById('cribConsoleBtn');
             const plugged = document.getElementById('cribPluggedConsole');
-            const pako = document.getElementById('cribPakoCarry');
             const pill = document.getElementById('cribStatusPill');
             if (conBtn) conBtn.hidden = true;
-            if (pill) pill.textContent = 'Pakó sækir 32-Bit BIOS tölvuna…';
-            if (pako) {
-                pako.classList.remove('is-carrying');
-                void pako.offsetWidth;
-                pako.classList.add('is-carrying');
-            }
             const nextUnlocked = Array.from(new Set([...(cribStateCache.unlocked_themes || []), 'retro-32bit']));
             if (memberBlissUnlocked && nextUnlocked.indexOf('bliss-xp') < 0) nextUnlocked.push('bliss-xp');
             const nextTier = nextUnlocked.length >= 2 ? 2 : 1;
@@ -2303,13 +2300,18 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                 }, { onConflict: 'user_id' }).then(() => {}).catch(() => {});
             }
 
+            renderCribBoxAndConsole();
+            if (plugged) {
+                plugged.removeAttribute('hidden');
+                plugged.classList.remove('is-appearing');
+                void plugged.offsetWidth;
+                plugged.classList.add('is-appearing');
+            }
+            if (pill) pill.textContent = '32-Bit BIOS tölvan tengd undir sjónvarpsborðinu! Þemað birtist þegar þú ferð út úr herberginu.';
             setTimeout(() => {
-                if (pako) pako.classList.remove('is-carrying');
-                if (plugged) plugged.hidden = false;
-                renderCribBoxAndConsole();
-                if (pill) pill.textContent = 'Pakó tengdi 32-Bit BIOS tölvuna! Þemað birtist þegar þú ferð út úr herberginu.';
+                if (plugged) plugged.classList.remove('is-appearing');
                 cribAnimating = false;
-            }, 1220);
+            }, 430);
         }
         function openCribVisitById(id){
             const t = profilesCache.find(x => x.id === id);
@@ -2336,8 +2338,8 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             m.classList.toggle('crib-visitor', visiting);
             const baseImg = document.getElementById('cribBaseImg');
             if (baseImg && !baseImg.getAttribute('src')) baseImg.setAttribute('src', baseImg.dataset.src || 'crib-base.webp');
-            const pakoImg = document.getElementById('cribPakoCarryImg');
-            if (pakoImg && !pakoImg.getAttribute('src')) pakoImg.setAttribute('src', pakoImg.dataset.src || 'pako.webp');
+            const pillarMask = document.getElementById('cribTvPillarMask');
+            if (pillarMask && !pillarMask.getAttribute('src')) pillarMask.setAttribute('src', pillarMask.dataset.src || 'crib-base.webp');
 
             const prof = visiting ? targetProfile : currentProfile || (currentUser ? {
                 display_name: currentUser.user_metadata?.full_name || currentUser.user_metadata?.name || 'Meðlimur',
