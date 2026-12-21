@@ -1586,6 +1586,41 @@ body:not(.is-member) #viewHub{display:none!important}
 #adminPanelModal [hidden]{display:none!important}
 .ap-mod-badge{display:inline-flex;align-items:center;margin-left:.45rem;padding:.12rem .55rem;border-radius:999px;font-size:.66rem;font-weight:900;letter-spacing:.05em;vertical-align:middle;color:#eff6ff;background:linear-gradient(90deg,#1d4ed8,#3b82f6,#0ea5e9);box-shadow:0 0 12px rgba(59,130,246,.45)}
 #adminPanelModal.is-mod-view #apPaneRoadmap{grid-template-columns:1fr}
+.duel-confirm-box{margin-top:.55rem;padding:.65rem .75rem;border-radius:10px;border:1px solid rgba(251,191,36,.38);background:rgba(251,191,36,.08);display:flex;flex-direction:column;gap:.45rem}
+.duel-confirm-title{font-size:.84rem;font-weight:700}
+.duel-pending-pill{display:inline-flex;align-items:center;gap:.3rem;font-size:.78rem;font-weight:700;padding:.24rem .62rem;border-radius:999px;background:rgba(56,189,248,.14);color:#7dd3fc;border:1px solid rgba(56,189,248,.32);margin-top:.35rem}
+.duel-disputed-pill{display:inline-flex;align-items:center;gap:.3rem;font-size:.78rem;font-weight:800;padding:.26rem .65rem;border-radius:999px;background:rgba(248,113,113,.16);color:#fca5a5;border:1px solid rgba(248,113,113,.38);margin-top:.35rem}
+.duel-report-hint{font-size:.75rem;color:var(--text-muted);width:100%;margin-bottom:.1rem}
+.duel-game-filters{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 .85rem}
+.duel-game-pill{font:inherit;font-size:.78rem;font-weight:700;padding:.32rem .72rem;border-radius:999px;border:1px solid rgba(148,163,184,.28);background:rgba(148,163,184,.08);color:var(--text-muted);cursor:pointer;display:inline-flex;align-items:center;gap:.32rem;transition:all .15s ease}
+.duel-game-pill:hover{border-color:rgba(56,189,248,.48);color:var(--text-main)}
+.duel-game-pill.active{background:rgba(56,189,248,.18);border-color:rgba(56,189,248,.6);color:var(--text-main)}
+.duel-game-pill .cnt{font-size:.7rem;opacity:.8}
+.duel-reactions{display:flex;flex-wrap:wrap;gap:.38rem;margin-top:.45rem}
+.duel-react-btn{font:inherit;font-size:.75rem;font-weight:700;padding:.24rem .6rem;border-radius:999px;border:1px solid rgba(148,163,184,.26);background:rgba(148,163,184,.07);color:var(--text-muted);cursor:pointer;display:inline-flex;align-items:center;gap:.28rem;transition:all .15s ease}
+.duel-react-btn:hover{border-color:rgba(251,191,36,.5);color:var(--text-main)}
+.duel-react-btn.active{background:rgba(251,191,36,.18);border-color:rgba(251,191,36,.65);color:#fde68a}
+.duel-react-btn .rc{font-size:.72rem;font-weight:800}
+#apDisputesCard{grid-column:1/-1}
+.ap-dispute-list{display:flex;flex-direction:column;gap:.65rem}
+.ap-dispute-empty{font-size:.82rem;color:#94a3b8;padding:.55rem .7rem;border-radius:10px;background:rgba(255,255,255,.03);border:1px dashed rgba(148,163,184,.22)}
+.ap-dispute-item{padding:.75rem .85rem;border-radius:12px;background:rgba(15,23,42,.55);border:1px solid rgba(251,191,36,.28);display:flex;flex-direction:column;gap:.48rem}
+.ap-dispute-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.45rem}
+.ap-dispute-match{font-size:.92rem;font-weight:800;color:#f8fafc}
+.ap-dispute-meta{font-size:.76rem;color:#cbd5e1;display:flex;flex-wrap:wrap;gap:.55rem}
+.ap-dispute-reason{font-size:.8rem;color:#fef3c7;background:rgba(251,191,36,.1);border-left:3px solid #f59e0b;padding:.4rem .6rem;border-radius:6px}
+.ap-beh-row{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.ap-beh-badge{display:inline-flex;align-items:center;gap:.25rem;font-size:.71rem;font-weight:700;padding:.18rem .52rem;border-radius:999px;background:rgba(148,163,184,.14);color:#cbd5e1;border:1px solid rgba(148,163,184,.28)}
+.ap-beh-badge.warn{background:rgba(248,113,113,.18);color:#fecaca;border-color:rgba(248,113,113,.48)}
+.ap-dispute-actions{display:flex;flex-wrap:wrap;gap:.42rem;align-items:center}
+.ap-dispute-btn{font:inherit;font-size:.75rem;font-weight:800;padding:.36rem .72rem;border-radius:8px;cursor:pointer;border:1px solid rgba(56,189,248,.4);background:rgba(56,189,248,.14);color:#e0f2fe}
+.ap-dispute-btn:hover{background:rgba(56,189,248,.26)}
+.ap-dispute-btn.void{border-color:rgba(248,113,113,.45);background:rgba(248,113,113,.12);color:#fecaca}
+.ap-dispute-btn.void:hover{background:rgba(248,113,113,.24)}
+.ap-beh-summary-wrap{border-top:1px solid rgba(148,163,184,.18);padding-top:.55rem;margin-top:.2rem;display:flex;flex-direction:column;gap:.45rem}
+.ap-beh-summary-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.45rem}
+.ap-beh-summary-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.32rem;max-height:210px;overflow:auto}
+.ap-beh-summary-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.45rem;padding:.42rem .6rem;border-radius:9px;background:rgba(255,255,255,.035);font-size:.78rem;color:#e2e8f0}
 #apTabLore:not([hidden]){display:flex;flex-direction:column;gap:.75rem}
 #apRolesCard{align-self:start}
 .ap-role-list{list-style:none;margin:0;padding:0;max-height:230px;overflow:auto;display:flex;flex-direction:column;gap:.3rem}
@@ -1721,7 +1756,7 @@ body:not(.is-member) #viewHub{display:none!important}
     <section id="highlights-samfelag"><div class="container"><div class="hub-duo">
         <div class="hub-family-panel" id="members"><div class="hf-head"><h2>Meðlimir & ELO</h2><span class="hf-tag">ELO</span></div><p class="section-sub">Raunverulegir leikmannaprófílar, ELO-stigatafla og leikir sem samfélagið spilar.</p><div id="membersEmpty" class="card empty-state-card" style="display:none"></div><div class="grid" id="membersList"><div class="card"><p style="color:var(--text-muted)">Hleður meðlimum...</p></div></div></div>
         <div class="hub-right-stack"><div class="hub-family-panel" id="samfelag"><div class="hf-head"><h2>Samfélag</h2><span class="hf-tag">Discord</span></div><p class="section-sub">Hjartað í Tölvuleikjasamfélaginu.</p><div class="card"><h3>Discord samfélagið</h3><p>Spjall, hólmar og leikjakvöld.</p><a href="https://discord.gg/dtYH6SPPTP" target="_blank" rel="noopener noreferrer">Taka þátt →</a></div></div>
-        <div class="hub-family-panel hub-compact" id="holmar"><div class="hf-head"><h2>Hólmar</h2><span class="hf-tag">ELO</span></div><p class="section-sub">Virkar áskoranir, úrslit og ELO-stigagjöf í beinni.</p><div id="duelsList" class="duel-list"><div class="card"><p style="color:var(--text-muted)">Hleður hólmum...</p></div></div><div class="card" style="margin-top:1rem" id="duelFormCard"><h3>Skora á hólm</h3><div id="duelFormBody"><p style="font-size:.9rem;color:var(--text-muted)">Hleður...</p></div></div></div></div>
+        <div class="hub-family-panel hub-compact" id="holmar"><div class="hf-head"><h2>Hólmar</h2><span class="hf-tag">ELO</span></div><p class="section-sub">Virkar áskoranir, úrslit og ELO-stigagjöf í beinni.</p><div id="duelGameFilters" class="duel-game-filters" role="tablist" aria-label="Sía hólma eftir leik"></div><div id="duelsList" class="duel-list"><div class="card"><p style="color:var(--text-muted)">Hleður hólmum...</p></div></div><div class="card" style="margin-top:1rem" id="duelFormCard"><h3>Skora á hólm</h3><div id="duelFormBody"><p style="font-size:.9rem;color:var(--text-muted)">Hleður...</p></div></div></div></div>
     </div></div></section>
     <section id="deals" class="member-only"><div class="container"><h2>Markaður</h2><p class="section-sub" id="dealsSub">Staðfest verð og verðsamanburður hjá íslenskum verslunum.</p><div class="grid grid-3" id="dealsGrid"><div class="card"><p style="color:var(--text-muted);margin:0">Hleður tilboðum...</p></div></div></div></section>
     </div>
@@ -1810,6 +1845,24 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                     <div class="ap-actions">
                         <span class="ap-save-status" id="apThemeSaveStatus"></span>
                         <button type="button" class="ap-save-btn" id="apSaveThemeBtn" onclick="saveAdminThemeSettings()">Vista þemastillingu</button>
+                    </div>
+                </section>
+
+                <!-- Card 2b: Duel Disputes & Private Behavior Review (Master + Moderators) -->
+                <section class="ap-card ap-card-gold" id="apDisputesCard">
+                    <div class="ap-card-head">
+                        <h3 class="ap-card-title">⚔️ Deilur í hólmum</h3>
+                        <span class="ap-card-tag" id="apDisputesCountTag">0 í skoðun</span>
+                    </div>
+                    <div class="ap-dispute-list" id="apDisputesList">
+                        <div class="ap-dispute-empty">Hleður deilum…</div>
+                    </div>
+                    <div class="ap-beh-summary-wrap">
+                        <div class="ap-beh-summary-head">
+                            <span class="ap-save-status" id="apDisputesStatus">Aðeins sýnilegt Master &amp; Moderator</span>
+                            <button type="button" class="ap-quick-btn" id="apBehSummaryToggle" onclick="toggleAdminBehaviorSummary()">📊 Hegðunaryfirlit (leynilegt)</button>
+                        </div>
+                        <ul class="ap-beh-summary-list" id="apBehSummaryList" hidden></ul>
                     </div>
                 </section>
 
@@ -2107,6 +2160,9 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
         let currentIsMod = false;
         let profilesCache = [];
         let duelsCache = [];
+        let duelReactionsCache = [];
+        let duelGameFilter = '';
+        const DUEL_REACTION_TYPES = [['hype','🔥','Hype'],['popcorn','🍿','Spennandi'],['gg','👏','GG']];
         let editGamesDraft = [];
 
         function esc(v){
@@ -2175,9 +2231,12 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             switch (s) {
                 case 'pending': return { label: 'Í bið', icon: '⏳' };
                 case 'accepted': return { label: 'Samþykkt', icon: '⚔️' };
+                case 'pending_confirm': return { label: 'Bíður staðfestingar', icon: '⏳' };
+                case 'disputed': return { label: 'Í skoðun hjá stjórnendum', icon: '🚩' };
                 case 'completed': return { label: 'Lokið', icon: '🏆' };
                 case 'declined': return { label: 'Hafnað', icon: '✖️' };
                 case 'canceled': return { label: 'Hætt við', icon: '🚫' };
+                case 'cancelled': return { label: 'Ógilt', icon: '🚫' };
                 default: return { label: s || 'Óþekkt', icon: '' };
             }
         }
@@ -3041,8 +3100,6 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             const { data, error } = await sb
                 .from('profiles')
                 .select('id,discord_id,username,display_name,display_name_changed_at,is_admin,avatar_url,bio,games,elo,wins,losses,site_role,discord_roles,created_at')
-                .order('elo', { ascending: false })
-                .order('wins', { ascending: false })
                 .order('created_at', { ascending: true });
             if (error) {
                 console.error('loadProfiles error:', error);
@@ -3069,7 +3126,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             if (!sb) return;
             const { data, error } = await sb
                 .from('duels')
-                .select('id,challenger_id,opponent_id,game,note,status,winner_id,elo_delta,created_at,completed_at')
+                .select('id,challenger_id,opponent_id,game,note,status,winner_id,elo_delta,created_at,completed_at,reported_winner_id,reported_by,reported_at,disputed_by,dispute_reason,disputed_at,resolution_note')
                 .order('created_at', { ascending: false })
                 .limit(30);
             if (error) {
@@ -3079,7 +3136,19 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                 return;
             }
             duelsCache = data || [];
+            const duelIds = duelsCache.map(d => d.id);
+            if (duelIds.length) {
+                const { data: rData, error: rErr } = await sb
+                    .from('duel_reactions')
+                    .select('duel_id,user_id,reaction')
+                    .in('duel_id', duelIds);
+                duelReactionsCache = rErr ? [] : (rData || []);
+            } else {
+                duelReactionsCache = [];
+            }
             renderDuels();
+            const ap = document.getElementById('adminPanelModal');
+            if (ap && ap.classList.contains('active') && isStaffNow()) renderAdminDuelDisputes();
         }
 
         function renderMembers(){
@@ -3132,10 +3201,18 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             if (prefillBtn) { prefillDuelOpponent(prefillBtn.getAttribute('data-prefill-opp')); return; }
             const statusBtn = e.target.closest('[data-duel-id][data-duel-status]');
             if (statusBtn) { updateDuelStatus(statusBtn.getAttribute('data-duel-id'), statusBtn.getAttribute('data-duel-status')); return; }
-            const winOpenBtn = e.target.closest('[data-duel-winner-open]');
-            if (winOpenBtn) { openWinnerModal(winOpenBtn.getAttribute('data-duel-winner-open')); return; }
-            const completeBtn = e.target.closest('[data-complete-duel][data-winner-id]');
-            if (completeBtn) { completeDuel(completeBtn.getAttribute('data-complete-duel'), completeBtn.getAttribute('data-winner-id')); return; }
+            const reportBtn = e.target.closest('[data-report-duel][data-winner-id]');
+            if (reportBtn) { reportDuelResult(reportBtn.getAttribute('data-report-duel'), reportBtn.getAttribute('data-winner-id')); return; }
+            const confirmBtn = e.target.closest('[data-confirm-duel]');
+            if (confirmBtn) { confirmDuelResult(confirmBtn.getAttribute('data-confirm-duel')); return; }
+            const disputeBtn = e.target.closest('[data-dispute-duel]');
+            if (disputeBtn) { disputeDuelResult(disputeBtn.getAttribute('data-dispute-duel')); return; }
+            const filterBtn = e.target.closest('[data-duel-filter]');
+            if (filterBtn) { duelGameFilter = filterBtn.getAttribute('data-duel-filter') || ''; renderDuels(); return; }
+            const reactBtn = e.target.closest('[data-duel-react][data-react-type]');
+            if (reactBtn) { toggleDuelReaction(reactBtn.getAttribute('data-duel-react'), reactBtn.getAttribute('data-react-type')); return; }
+            const resolveBtn = e.target.closest('[data-resolve-duel]');
+            if (resolveBtn) { resolveAdminDuelDispute(resolveBtn.getAttribute('data-resolve-duel'), resolveBtn.getAttribute('data-resolve-winner') || null); return; }
             const card = e.target.closest('.member-card[data-profile-id]');
             if (card) openProfileById(card.getAttribute('data-profile-id'));
         });
@@ -3384,16 +3461,52 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             }
         }
 
+        function renderDuelGameFilters(){
+            const box = document.getElementById('duelGameFilters');
+            if (!box) return;
+            if (!duelsCache.length) { box.innerHTML = ''; return; }
+            const counts = new Map();
+            const labels = new Map();
+            for (const d of duelsCache) {
+                const raw = String(d.game || '').trim();
+                if (!raw) continue;
+                const key = raw.toLowerCase();
+                if (!labels.has(key)) labels.set(key, raw);
+                counts.set(key, (counts.get(key) || 0) + 1);
+            }
+            if (duelGameFilter && !counts.has(duelGameFilter)) duelGameFilter = '';
+            const pills = [
+                '<button type="button" class="duel-game-pill' + (!duelGameFilter ? ' active' : '') + '" data-duel-filter="" role="tab" aria-selected="' + (!duelGameFilter) + '">Allir leikir <span class="cnt">· ' + duelsCache.length + '</span></button>'
+            ];
+            for (const [key, cnt] of counts.entries()) {
+                const active = duelGameFilter === key;
+                pills.push('<button type="button" class="duel-game-pill' + (active ? ' active' : '') + '" data-duel-filter="' + esc(key) + '" role="tab" aria-selected="' + active + '">' + esc(labels.get(key)) + ' <span class="cnt">· ' + cnt + '</span></button>');
+            }
+            box.innerHTML = pills.join('');
+        }
+
         function renderDuels(){
             const list = document.getElementById('duelsList');
             if (!list) return;
+            renderDuelGameFilters();
             if (!duelsCache.length) {
                 list.innerHTML = '<div class="card"><p style="color:var(--text-muted);margin:0">Engir hólmar skráðir enn — skoraðu á einhvern hér til hliðar til að hefja ELO-keppnina!</p></div>';
                 return;
             }
+            const visibleDuels = duelGameFilter
+                ? duelsCache.filter(d => String(d.game || '').trim().toLowerCase() === duelGameFilter)
+                : duelsCache;
+            if (!visibleDuels.length) {
+                list.innerHTML = '<div class="card"><p style="color:var(--text-muted);margin:0">Engir hólmar í þessum leik enn.</p></div>';
+                return;
+            }
             const byId = new Map(profilesCache.map(p => [p.id, p]));
-            const isAdmin = currentProfile && currentProfile.site_role === 'admin';
-            list.innerHTML = duelsCache.map(d => {
+            const reactByDuel = new Map();
+            for (const r of duelReactionsCache) {
+                if (!reactByDuel.has(r.duel_id)) reactByDuel.set(r.duel_id, []);
+                reactByDuel.get(r.duel_id).push(r);
+            }
+            list.innerHTML = visibleDuels.map(d => {
                 const ch = byId.get(d.challenger_id);
                 const op = byId.get(d.opponent_id);
                 const chName = displayNameOf(ch);
@@ -3403,6 +3516,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                 const isChallenger = uid && uid === d.challenger_id;
                 const isOpponent = uid && uid === d.opponent_id;
                 const isParticipant = isChallenger || isOpponent;
+                const otherId = isChallenger ? d.opponent_id : d.challenger_id;
 
                 let resultHtml = '';
                 if (d.status === 'completed' && d.winner_id) {
@@ -3411,6 +3525,23 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                         + '<span class="elo-pill">🏆 Sigurvegari: ' + esc(winName) + '</span>'
                         + (d.elo_delta ? '<span class="record-pill">+' + esc(d.elo_delta) + ' ELO</span>' : '')
                         + '</div>';
+                } else if (d.status === 'pending_confirm') {
+                    const repName = displayNameOf(byId.get(d.reported_by));
+                    const propWinName = displayNameOf(byId.get(d.reported_winner_id));
+                    if (uid && uid === d.reported_by) {
+                        resultHtml = '<div class="duel-pending-pill">⏳ Bíður staðfestingar andstæðings · Sigurvegari: ' + esc(propWinName) + '</div>';
+                    } else if (isParticipant) {
+                        resultHtml = '<div class="duel-confirm-box">'
+                            + '<div class="duel-confirm-title">🤝 ' + esc(repName) + ' skráði ' + esc(propWinName) + ' sem sigurvegara</div>'
+                            + '<div class="duel-actions" style="margin-top:0">'
+                            + '<button class="btn btn-primary" data-confirm-duel="' + esc(d.id) + '">✅ Staðfesta úrslit</button>'
+                            + '<button class="btn" data-dispute-duel="' + esc(d.id) + '">🚩 Mótmæla / kalla til stjórnanda</button>'
+                            + '</div></div>';
+                    } else {
+                        resultHtml = '<div class="duel-pending-pill">⏳ Bíður staðfestingar (' + esc(repName) + ' skráði ' + esc(propWinName) + ')</div>';
+                    }
+                } else if (d.status === 'disputed') {
+                    resultHtml = '<div class="duel-disputed-pill">🚩 Í skoðun hjá stjórnendum</div>';
                 }
 
                 let actions = '';
@@ -3418,11 +3549,23 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                     actions += '<button class="btn btn-primary" data-duel-id="' + esc(d.id) + '" data-duel-status="accepted">Samþykkja</button>';
                     actions += '<button class="btn" data-duel-id="' + esc(d.id) + '" data-duel-status="declined">Hafna</button>';
                 }
-                if ((d.status === 'accepted' || d.status === 'pending') && (isParticipant || isAdmin)) {
-                    actions += '<button class="btn btn-primary" data-duel-winner-open="' + esc(d.id) + '">Skrá sigurvegara</button>';
+                if (d.status === 'accepted' && isParticipant) {
+                    actions += '<div class="duel-report-hint">Skrá úrslit (bíður staðfestingar):</div>';
+                    actions += '<button class="btn btn-primary" data-report-duel="' + esc(d.id) + '" data-winner-id="' + esc(uid) + '">🏆 Ég vann</button>';
+                    actions += '<button class="btn" data-report-duel="' + esc(d.id) + '" data-winner-id="' + esc(otherId) + '">Andstæðingur vann</button>';
                 }
                 if ((d.status === 'pending' || d.status === 'accepted') && isParticipant) {
                     actions += '<button class="btn" data-duel-id="' + esc(d.id) + '" data-duel-status="canceled">Hætta við</button>';
+                }
+
+                let reactionsHtml = '';
+                if (d.status === 'accepted' || d.status === 'pending_confirm' || d.status === 'completed') {
+                    const listR = reactByDuel.get(d.id) || [];
+                    reactionsHtml = '<div class="duel-reactions">' + DUEL_REACTION_TYPES.map(([key, icon, lbl]) => {
+                        const cnt = listR.filter(r => r.reaction === key).length;
+                        const mine = Boolean(uid && listR.some(r => r.reaction === key && r.user_id === uid));
+                        return '<button type="button" class="duel-react-btn' + (mine ? ' active' : '') + '" data-duel-react="' + esc(d.id) + '" data-react-type="' + key + '" aria-pressed="' + mine + '">' + icon + ' ' + lbl + (cnt ? ' <span class="rc">' + cnt + '</span>' : '') + '</button>';
+                    }).join('') + '</div>';
                 }
 
                 return '<div class="card duel-card">'
@@ -3433,7 +3576,8 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                     + '<div class="duel-players">' + esc(chName) + ' <span style="color:var(--text-muted);font-weight:400">vs</span> ' + esc(opName) + '</div>'
                     + (d.note ? '<div class="duel-note">' + esc(d.note) + '</div>' : '')
                     + resultHtml
-                    + '<div style="font-size:.75rem;color:var(--text-muted)">' + esc(formatDateIS(d.completed_at || d.created_at)) + '</div>'
+                    + reactionsHtml
+                    + '<div style="font-size:.75rem;color:var(--text-muted)">' + esc(formatDateIS(d.completed_at || d.disputed_at || d.reported_at || d.created_at)) + '</div>'
                     + (actions ? '<div class="duel-actions">' + actions + '</div>' : '')
                     + '</div>';
             }).join('');
@@ -3450,40 +3594,72 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             await loadDuels();
         }
 
-        function openWinnerModal(duelId){
-            const d = duelsCache.find(x => x.id === duelId);
-            const modal = document.getElementById('winnerModal');
-            if (!d || !modal) return;
-            const byId = new Map(profilesCache.map(p => [p.id, p]));
-            const chName = displayNameOf(byId.get(d.challenger_id));
-            const opName = displayNameOf(byId.get(d.opponent_id));
-            modal.innerHTML = '<div class="modal">'
-                + '<h3>Skrá sigurvegara</h3>'
-                + '<p style="font-size:.9rem;color:var(--text-muted);margin:.4rem 0 .9rem">' + esc(d.game) + ': ' + esc(chName) + ' vs ' + esc(opName) + '</p>'
-                + '<div style="display:flex;flex-direction:column;gap:.55rem">'
-                + '<button class="btn btn-primary" data-complete-duel="' + esc(d.id) + '" data-winner-id="' + esc(d.challenger_id) + '">🏆 ' + esc(chName) + ' vann</button>'
-                + '<button class="btn btn-primary" data-complete-duel="' + esc(d.id) + '" data-winner-id="' + esc(d.opponent_id) + '">🏆 ' + esc(opName) + ' vann</button>'
-                + '</div>'
-                + '<div id="winnerStatus" class="status-msg"></div>'
-                + '<button class="btn" style="width:100%;margin-top:.55rem" onclick="closeWinnerModal()">Hætta við</button>'
-                + '</div>';
-            modal.classList.add('active');
-        }
-
-        async function completeDuel(duelId, winnerId){
+        async function reportDuelResult(duelId, winnerId){
             if (!sb || !currentUser) return;
-            const st = document.getElementById('winnerStatus');
-            if (st) st.textContent = 'Reiknar ELO og vistar úrslit...';
             try {
-                const { error } = await sb.rpc('complete_duel', {
+                const { error } = await sb.rpc('report_duel_result', {
                     p_duel_id: duelId,
                     p_winner_id: winnerId
                 });
                 if (error) throw error;
-                closeWinnerModal();
+                await loadDuels();
+            } catch (err) {
+                alert('Ekki tókst að skrá úrslit: ' + (err.message || err));
+            }
+        }
+
+        async function confirmDuelResult(duelId){
+            if (!sb || !currentUser) return;
+            try {
+                const { error } = await sb.rpc('confirm_duel_result', {
+                    p_duel_id: duelId
+                });
+                if (error) throw error;
                 await Promise.all([loadProfiles(), loadDuels()]);
             } catch (err) {
-                if (st) st.textContent = 'Villa: ' + (err.message || err);
+                alert('Ekki tókst að staðfesta úrslit: ' + (err.message || err));
+            }
+        }
+
+        async function toggleDuelReaction(duelId, reaction){
+            if (!sb) return;
+            if (!currentUser) { openModal(); return; }
+            const uid = currentUser.id;
+            const idx = duelReactionsCache.findIndex(r => r.duel_id === duelId && r.user_id === uid && r.reaction === reaction);
+            const removing = idx >= 0;
+            if (removing) {
+                duelReactionsCache.splice(idx, 1);
+            } else {
+                duelReactionsCache.push({ duel_id: duelId, user_id: uid, reaction });
+            }
+            renderDuels();
+            try {
+                if (removing) {
+                    const { error } = await sb.from('duel_reactions').delete().eq('duel_id', duelId).eq('user_id', uid).eq('reaction', reaction);
+                    if (error) throw error;
+                } else {
+                    const { error } = await sb.from('duel_reactions').insert({ duel_id: duelId, user_id: uid, reaction });
+                    if (error) throw error;
+                }
+            } catch (err) {
+                console.error('toggleDuelReaction error:', err);
+                await loadDuels();
+            }
+        }
+
+        async function disputeDuelResult(duelId){
+            if (!sb || !currentUser) return;
+            const reason = prompt('Hvað gerðist? Skrifaðu stutta skýringu fyrir stjórnendur:', '');
+            if (reason === null) return;
+            try {
+                const { error } = await sb.rpc('dispute_duel_result', {
+                    p_duel_id: duelId,
+                    p_reason: reason
+                });
+                if (error) throw error;
+                await loadDuels();
+            } catch (err) {
+                alert('Ekki tókst að senda mótmæli: ' + (err.message || err));
             }
         }
 
@@ -4446,8 +4622,151 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             modal.classList.add('active');
             fetchSiteSettings();
             loadAdminOverviewCounts();
+            loadAdminDuelDisputes();
             loadLoreNotes();
             if (isAdminNow()) loadAdminRoles();
+        }
+
+        let adminDisputedDuels = [];
+        let adminBehaviorSummary = [];
+
+        function isFrequentContester(row){
+            if (!row) return false;
+            const opened = Number(row.disputes_opened || 0);
+            const rejected = Number(row.disputes_rejected || 0);
+            const total = Number(row.total_duels || 0);
+            return opened >= 3 || rejected >= 2 || (total >= 3 && opened / total >= 0.4);
+        }
+
+        function formatStaffBehaviorBadge(name, row){
+            const opened = Number(row && row.disputes_opened || 0);
+            const rejected = Number(row && row.disputes_rejected || 0);
+            const total = Number(row && row.total_duels || 0);
+            const warn = isFrequentContester(row);
+            if (warn) {
+                return '<span class="ap-beh-badge warn">⚠️ Mótmælir oft · ' + esc(name) + ': ' + opened + '/' + Math.max(total, opened) + (rejected ? ' (' + rejected + ' hafnað)' : '') + '</span>';
+            }
+            return '<span class="ap-beh-badge">' + esc(name) + ' · Mótmæli: ' + opened + '/' + Math.max(total, opened) + (rejected ? ' (' + rejected + ' hafnað)' : '') + '</span>';
+        }
+
+        async function loadAdminDuelDisputes(){
+            if (!sb || !isStaffNow()) return;
+            const listEl = document.getElementById('apDisputesList');
+            const stEl = document.getElementById('apDisputesStatus');
+            if (listEl && !adminDisputedDuels.length) listEl.innerHTML = '<div class="ap-dispute-empty">Hleður deilum…</div>';
+            try {
+                const [dRes, bRes] = await Promise.all([
+                    sb.from('duels')
+                        .select('id,challenger_id,opponent_id,game,note,status,reported_winner_id,reported_by,reported_at,disputed_by,dispute_reason,disputed_at')
+                        .eq('status', 'disputed')
+                        .order('disputed_at', { ascending: false }),
+                    sb.rpc('get_duel_behavior_summary')
+                ]);
+                if (!dRes.error) adminDisputedDuels = dRes.data || [];
+                if (!bRes.error) adminBehaviorSummary = bRes.data || [];
+                if (stEl) stEl.textContent = 'Uppfært · Aðeins sýnilegt Master & Moderator';
+            } catch (e) {
+                if (stEl) stEl.textContent = 'Villa við að sækja deilur';
+            }
+            renderAdminDuelDisputes();
+            renderAdminBehaviorSummary();
+        }
+
+        function renderAdminDuelDisputes(){
+            const listEl = document.getElementById('apDisputesList');
+            const tagEl = document.getElementById('apDisputesCountTag');
+            if (!listEl) return;
+            const byId = new Map(profilesCache.map(p => [p.id, p]));
+            const behById = new Map(adminBehaviorSummary.map(r => [r.user_id, r]));
+            if (tagEl) tagEl.textContent = adminDisputedDuels.length + ' í skoðun';
+            if (!adminDisputedDuels.length) {
+                listEl.innerHTML = '<div class="ap-dispute-empty">Engar deilur í bið — allir hólmar í góðu gengi.</div>';
+                return;
+            }
+            listEl.innerHTML = adminDisputedDuels.map(d => {
+                const chName = displayNameOf(byId.get(d.challenger_id));
+                const opName = displayNameOf(byId.get(d.opponent_id));
+                const repName = d.reported_by ? displayNameOf(byId.get(d.reported_by)) : null;
+                const propWinName = d.reported_winner_id ? displayNameOf(byId.get(d.reported_winner_id)) : null;
+                const dispName = d.disputed_by ? displayNameOf(byId.get(d.disputed_by)) : 'Þátttakandi';
+                const chBeh = behById.get(d.challenger_id);
+                const opBeh = behById.get(d.opponent_id);
+                const noteId = 'apDispNote_' + esc(d.id);
+                return '<div class="ap-dispute-item" data-admin-dispute="' + esc(d.id) + '">'
+                    + '<div class="ap-dispute-top">'
+                    + '<span class="ap-dispute-match">' + esc(chName) + ' vs ' + esc(opName) + '</span>'
+                    + '<span class="ap-card-tag">' + esc(d.game) + ' · ' + esc(formatDateIS(d.disputed_at || d.created_at)) + '</span>'
+                    + '</div>'
+                    + '<div class="ap-dispute-meta">'
+                    + (repName && propWinName ? '<span>Skráð: <strong>' + esc(repName) + '</strong> → ' + esc(propWinName) + ' vann</span>' : '<span>Engin úrslit skráð áður</span>')
+                    + '<span>Mótmælti: <strong>' + esc(dispName) + '</strong></span>'
+                    + '</div>'
+                    + '<div class="ap-dispute-reason">„' + esc(d.dispute_reason || 'Engin skýring skráð') + '“</div>'
+                    + '<div class="ap-beh-row">'
+                    + formatStaffBehaviorBadge(chName, chBeh)
+                    + formatStaffBehaviorBadge(opName, opBeh)
+                    + '</div>'
+                    + '<input type="text" class="ap-input" id="' + noteId + '" maxlength="200" placeholder="Stutt athugasemd stjórnanda (valfrjálst)…">'
+                    + '<div class="ap-dispute-actions">'
+                    + '<button type="button" class="ap-dispute-btn" data-resolve-duel="' + esc(d.id) + '" data-resolve-winner="' + esc(d.challenger_id) + '">🏆 ' + esc(chName) + ' vann</button>'
+                    + '<button type="button" class="ap-dispute-btn" data-resolve-duel="' + esc(d.id) + '" data-resolve-winner="' + esc(d.opponent_id) + '">🏆 ' + esc(opName) + ' vann</button>'
+                    + '<button type="button" class="ap-dispute-btn void" data-resolve-duel="' + esc(d.id) + '" data-resolve-winner="">🚫 Ógilda (0 ELO)</button>'
+                    + '</div>'
+                    + '</div>';
+            }).join('');
+        }
+
+        function renderAdminBehaviorSummary(){
+            const ul = document.getElementById('apBehSummaryList');
+            if (!ul) return;
+            const byId = new Map(profilesCache.map(p => [p.id, p]));
+            const rows = adminBehaviorSummary
+                .filter(r => Number(r.disputes_opened || 0) > 0)
+                .sort((a, b) => Number(b.disputes_opened || 0) - Number(a.disputes_opened || 0) || Number(b.disputes_rejected || 0) - Number(a.disputes_rejected || 0));
+            if (!rows.length) {
+                ul.innerHTML = '<li class="ap-dispute-empty">Engin mótmæli skráð í sögunni enn.</li>';
+                return;
+            }
+            ul.innerHTML = rows.map(r => {
+                const name = displayNameOf(byId.get(r.user_id));
+                const opened = Number(r.disputes_opened || 0);
+                const rejected = Number(r.disputes_rejected || 0);
+                const upheld = Number(r.disputes_upheld || 0);
+                const confirmed = Number(r.confirmed_fairly || 0);
+                const total = Number(r.total_duels || 0);
+                const warn = isFrequentContester(r);
+                return '<li class="ap-beh-summary-row">'
+                    + '<span><strong>' + esc(name) + '</strong>' + (warn ? ' <span class="ap-beh-badge warn">⚠️ Mótmælir oft</span>' : '') + '</span>'
+                    + '<span style="color:#94a3b8">Mótmæli: <strong style="color:#f8fafc">' + opened + '/' + Math.max(total, opened) + '</strong> · Hafnað: <strong style="color:#fca5a5">' + rejected + '</strong> · Samþykkt: ' + upheld + ' · Sanngjarnt: ' + confirmed + '</span>'
+                    + '</li>';
+            }).join('');
+        }
+
+        function toggleAdminBehaviorSummary(){
+            const ul = document.getElementById('apBehSummaryList');
+            if (!ul) return;
+            ul.hidden = !ul.hidden;
+            if (!ul.hidden) renderAdminBehaviorSummary();
+        }
+
+        async function resolveAdminDuelDispute(duelId, winnerId){
+            if (!sb || !isStaffNow()) return;
+            const stEl = document.getElementById('apDisputesStatus');
+            const noteInp = document.getElementById('apDispNote_' + duelId);
+            const note = noteInp ? noteInp.value.trim() : '';
+            if (stEl) stEl.textContent = 'Vista úrskurð…';
+            try {
+                const { error } = await sb.rpc('resolve_disputed_duel', {
+                    p_duel_id: duelId,
+                    p_winner_id: winnerId,
+                    p_note: note
+                });
+                if (error) throw error;
+                if (stEl) stEl.textContent = 'Úrskurður vistaður ✓';
+                await Promise.all([loadProfiles(), loadDuels(), loadAdminDuelDisputes()]);
+            } catch (err) {
+                if (stEl) stEl.textContent = 'Villa: ' + (err.message || err);
+            }
         }
         function closeAdminPanel(){
             const modal = document.getElementById('adminPanelModal');
