@@ -6,11 +6,13 @@
   "prompt": "Klukkan er 03:00 á LAN-partýi í bílskúr í Hafnarfirði og öryggið springur. Þrjátíu skjáir slokkna í einu og einhver öskrar „ég var ekki búinn að save-a!“",
   "choiceA": {
    "label": "Finna öryggisboxið með vasaljósi",
-   "outcome": "Þú finnur boxið á bak við gamla frystikistu og verður hetja kvöldsins. Allir klappa þegar viftuniðurinn snýr aftur."
+   "outcome": "Þú finnur boxið á bak við gamla frystikistu og verður hetja kvöldsins. Allir klappa þegar viftuniðurinn snýr aftur.",
+   "alignment": "good"
   },
   "choiceB": {
    "label": "Kveikja á kertum og draga upp borðspil",
-   "outcome": "Myrkrið breytist í besta Catan-mót sem bílskúrinn hefur séð. Enginn man lengur hver var að vinna í leiknum."
+   "outcome": "Myrkrið breytist í besta Catan-mót sem bílskúrinn hefur séð. Enginn man lengur hver var að vinna í leiknum.",
+   "alignment": "evil"
   },
   "destiny": {
    "outcome": "Í ljós kemur að það var kaffivélin sem sló út. Hún fær bann frá öllum LAN-partýum framvegis."
@@ -23,11 +25,13 @@
   "prompt": "Á flóamarkaði í Reykjavík stendur ónotaður túbuskjár í upprunalega kassanum á 2.000 kr. Hann vegur jafn mikið og lítill ísbjörn.",
   "choiceA": {
    "label": "Kaupa hann og bera heim í strætó",
-   "outcome": "Bakið kvartar en skanlínurnar eru dásamlegar. Gamlir leikir hafa aldrei litið jafn vel út."
+   "outcome": "Bakið kvartar en skanlínurnar eru dásamlegar. Gamlir leikir hafa aldrei litið jafn vel út.",
+   "alignment": "good"
   },
   "choiceB": {
    "label": "Taka mynd og senda í Discord",
-   "outcome": "Fimm manns bjóða strax í hann. Þú lærir að CRT-skjáir hverfa hraðar en sólin í desember."
+   "outcome": "Fimm manns bjóða strax í hann. Þú lærir að CRT-skjáir hverfa hraðar en sólin í desember.",
+   "alignment": "evil"
   },
   "destiny": {
    "outcome": "Sölumaðurinn gefur þér hann frítt ef þú lofar að spila Tetris á honum fyrir framan básinn. Þú nærð 40 línum."
@@ -40,11 +44,13 @@
   "prompt": "Það er 02:00 og ranked-hnappurinn glóir. Á sama tíma eru vinirnir í rólegu co-op og bjóða þér inn.",
   "choiceA": {
    "label": "Ýta á ranked",
-   "outcome": "Þú lendir með liðsfélaga sem talar bara í emoji. Þið vinnið samt, einhvern veginn."
+   "outcome": "Þú lendir með liðsfélaga sem talar bara í emoji. Þið vinnið samt, einhvern veginn.",
+   "alignment": "evil"
   },
   "choiceB": {
    "label": "Hoppa í co-op með vinunum",
-   "outcome": "Enginn vinnur neitt en þið hlæjið svo mikið að nágranninn bankar í vegginn."
+   "outcome": "Enginn vinnur neitt en þið hlæjið svo mikið að nágranninn bankar í vegginn.",
+   "alignment": "good"
   },
   "destiny": {
    "outcome": "Netið dettur út í miðri leit. Þú ferð að sofa og vaknar óvenju hress."
@@ -57,11 +63,13 @@
   "prompt": "Á leikjakvöldi í félagsmiðstöð finnur þú merkilausan USB-lykil undir sófanum. Á honum stendur aðeins „EKKI OPNA – Siggi“.",
   "choiceA": {
    "label": "Skila honum til Sigga",
-   "outcome": "Siggi verður svo glaður að hann býður þér í heimagerða pizzu. Á lyklinum var bara gamalt skólaverkefni."
+   "outcome": "Siggi verður svo glaður að hann býður þér í heimagerða pizzu. Á lyklinum var bara gamalt skólaverkefni.",
+   "alignment": "good"
   },
   "choiceB": {
    "label": "Spyrja hópinn hver Siggi sé",
-   "outcome": "Í ljós kemur að það eru fjórir Siggar á staðnum. Kvöldið breytist í leynilögreglusögu."
+   "outcome": "Í ljós kemur að það eru fjórir Siggar á staðnum. Kvöldið breytist í leynilögreglusögu.",
+   "alignment": "evil"
   },
   "destiny": {
    "outcome": "Lykillinn inniheldur ófullgerðan íslenskan indie-leik frá 2009. Þú færð leyfi til að klára hann."
@@ -74,11 +82,13 @@
   "prompt": "Stórhríð skellur á og ljósleiðarinn dettur út í miðju raidi. Liðið þitt er á síðasta boss og bíður eftir healernum, þér.",
   "choiceA": {
    "label": "Tengja símann sem heitan reit",
-   "outcome": "Pingið er 400 ms en þú heldur öllum á lífi. Þetta verður goðsögn í guildinu."
+   "outcome": "Pingið er 400 ms en þú heldur öllum á lífi. Þetta verður goðsögn í guildinu.",
+   "alignment": "good"
   },
   "choiceB": {
    "label": "Sætta sig við örlögin og búa til kakó",
-   "outcome": "Þú horfir á snjóinn falla með heitan bolla. Liðið wipe-ar en fyrirgefur þér þegar þú sendir mynd af kakóinu."
+   "outcome": "Þú horfir á snjóinn falla með heitan bolla. Liðið wipe-ar en fyrirgefur þér þegar þú sendir mynd af kakóinu.",
+   "alignment": "evil"
   },
   "destiny": {
    "outcome": "Rafmagnið kemur aftur nákvæmlega þegar boss-inn deyr. Þú færð lootið án þess að gera neitt."
@@ -91,11 +101,13 @@
   "prompt": "Í miðjum lokabardaga heyrist bank á gluggann. Gluggagægir starir inn og virðist mjög forvitinn um skjáinn.",
   "choiceA": {
    "label": "Gera hlé og veifa honum",
-   "outcome": "Hann veifar til baka og skilur eftir mandarínu í glugganum. Boss-inn bíður kurteislega."
+   "outcome": "Hann veifar til baka og skilur eftir mandarínu í glugganum. Boss-inn bíður kurteislega.",
+   "alignment": "good"
   },
   "choiceB": {
    "label": "Klára bardagann fyrst",
-   "outcome": "Þú vinnur en Gluggagægir hefur skrifað ráð á móðuna í glerinu. Þau eru furðu góð."
+   "outcome": "Þú vinnur en Gluggagægir hefur skrifað ráð á móðuna í glerinu. Þau eru furðu góð.",
+   "alignment": "evil"
   },
   "destiny": {
    "outcome": "Hann reynist vera betri í leiknum en þú. Hann sest niður og tekur yfir fjarstýringuna."
@@ -108,11 +120,13 @@
   "prompt": "Sama helgi: goðsagnakennt indie game jam og næturlangt mót með verðlaunum. Þú hefur orku í aðeins annað.",
   "choiceA": {
    "label": "Fara í game jam",
-   "outcome": "Þið búið til leik um lunda sem rekur sjoppu. Hann vinnur verðlaun fyrir „mest íslenskt“."
+   "outcome": "Þið búið til leik um lunda sem rekur sjoppu. Hann vinnur verðlaun fyrir „mest íslenskt“.",
+   "alignment": "good"
   },
   "choiceB": {
    "label": "Fara á mótið",
-   "outcome": "Þú dettur út í átta liða úrslitum en eignast nýjan duo-félaga fyrir lífstíð."
+   "outcome": "Þú dettur út í átta liða úrslitum en eignast nýjan duo-félaga fyrir lífstíð.",
+   "alignment": "evil"
   },
   "destiny": {
    "outcome": "Bæði eru aflýst vegna veðurs. Þú spilar heima og það er fullkomið."
@@ -125,11 +139,13 @@
   "prompt": "Í geymslunni hjá ömmu finnur þú gamla fjarstýringu með snúru sem er þrír metrar. Það vantar einn takka.",
   "choiceA": {
    "label": "Hreinsa hana og prófa",
-   "outcome": "Hún virkar ennþá, nema vinstri. Þú lærir að spila bara til hægri."
+   "outcome": "Hún virkar ennþá, nema vinstri. Þú lærir að spila bara til hægri.",
+   "alignment": "good"
   },
   "choiceB": {
    "label": "Hengja hana upp á vegg sem minjagrip",
-   "outcome": "Hún verður samræðuefni allra gesta. Amma segir sögur af því þegar hún vann þig í keppni."
+   "outcome": "Hún verður samræðuefni allra gesta. Amma segir sögur af því þegar hún vann þig í keppni.",
+   "alignment": "evil"
   },
   "destiny": {
    "outcome": "Takkinn sem vantar finnst í sykurkarinu. Amma viðurkennir ekkert."
@@ -142,11 +158,13 @@
   "prompt": "Leikurinn þinn er fastur á loading screen og úti dansa norðurljósin. Uppfærslan segir 2% eftir í tuttugu mínútur.",
   "choiceA": {
    "label": "Fara út og horfa á ljósin",
-   "outcome": "Þú tekur bestu mynd ársins. Þegar þú kemur inn er leikurinn tilbúinn."
+   "outcome": "Þú tekur bestu mynd ársins. Þegar þú kemur inn er leikurinn tilbúinn.",
+   "alignment": "good"
   },
   "choiceB": {
    "label": "Stara á prósentuna",
-   "outcome": "Hún fer úr 2% í 1% og svo aftur í 3%. Þú lærir þolinmæði."
+   "outcome": "Hún fer úr 2% í 1% og svo aftur í 3%. Þú lærir þolinmæði.",
+   "alignment": "evil"
   },
   "destiny": {
    "outcome": "Norðurljósin trufla netið og uppfærslan klárast samstundis. Vísindin skilja þetta ekki."
@@ -159,11 +177,13 @@
   "prompt": "Á leikjakvöldi er ein pizzusneið eftir og fjórir horfa á hana. Einhver stingur upp á einvígi í gömlum bardagaleik.",
   "choiceA": {
    "label": "Taka einvíginu",
-   "outcome": "Þú vinnur á síðustu sekúndu með takka sem þú vissir ekki að væri til. Sneiðin bragðast eins og sigur."
+   "outcome": "Þú vinnur á síðustu sekúndu með takka sem þú vissir ekki að væri til. Sneiðin bragðast eins og sigur.",
+   "alignment": "evil"
   },
   "choiceB": {
    "label": "Skipta sneiðinni í fjóra",
-   "outcome": "Allir fá agnarsmáan bita og virðingu þína. Friðurinn ríkir."
+   "outcome": "Allir fá agnarsmáan bita og virðingu þína. Friðurinn ríkir.",
+   "alignment": "good"
   },
   "destiny": {
    "outcome": "Hundurinn á heimilinu var fljótari en allir. Hann vinnur kvöldið."
@@ -176,11 +196,13 @@
   "prompt": "Í horni Kolaportsins stendur gamall spilakassi með handskrifuðum miða: „Topplistinn hefur ekki breyst síðan 1996“. Efsta nafnið er „ÓLI“.",
   "choiceA": {
    "label": "Reyna að slá met Óla",
-   "outcome": "Þú kemst í annað sætið. Óli lifir áfram sem goðsögn."
+   "outcome": "Þú kemst í annað sætið. Óli lifir áfram sem goðsögn.",
+   "alignment": "evil"
   },
   "choiceB": {
    "label": "Leita að Óla",
-   "outcome": "Básakonan segir að Óli komi á laugardögum. Þú ert kominn með verkefni."
+   "outcome": "Básakonan segir að Óli komi á laugardögum. Þú ert kominn með verkefni.",
+   "alignment": "good"
   },
   "destiny": {
    "outcome": "Kassinn bilar og gefur þér 99 líf. Nýja efsta nafnið er þitt."
@@ -193,11 +215,13 @@
   "prompt": "Þú áttar þig á því að hljóðneminn var á í síðasta klukkutíma í Discord. Þar á meðal þegar þú söngst með Eurovision-laginu.",
   "choiceA": {
    "label": "Viðurkenna og syngja aftur",
-   "outcome": "Allir biðja um aukalag. Þú ert kominn með aðdáendur."
+   "outcome": "Allir biðja um aukalag. Þú ert kominn með aðdáendur.",
+   "alignment": "good"
   },
   "choiceB": {
    "label": "Þykjast vera með lélegt net",
-   "outcome": "Enginn trúir þér. Einhver hefur þegar klippt þetta í meme."
+   "outcome": "Enginn trúir þér. Einhver hefur þegar klippt þetta í meme.",
+   "alignment": "evil"
   },
   "destiny": {
    "outcome": "Allir voru á mute og enginn heyrði neitt. Eða það segja þeir."
@@ -210,11 +234,13 @@
   "prompt": "Leikurinn sem þú hefur beðið eftir kemur út í dag en bíllinn er frosinn fastur. Búðin lokar eftir klukkutíma.",
   "choiceA": {
    "label": "Skafa og keyra af stað",
-   "outcome": "Þú nærð rétt fyrir lokun og afgreiðslumaðurinn hefur geymt síðasta eintakið fyrir þig."
+   "outcome": "Þú nærð rétt fyrir lokun og afgreiðslumaðurinn hefur geymt síðasta eintakið fyrir þig.",
+   "alignment": "good"
   },
   "choiceB": {
    "label": "Kaupa stafrænt heima",
-   "outcome": "Niðurhalið tekur sex klukkutíma en þú ert í ullarsokkum. Það er þess virði."
+   "outcome": "Niðurhalið tekur sex klukkutíma en þú ert í ullarsokkum. Það er þess virði.",
+   "alignment": "evil"
   },
   "destiny": {
    "outcome": "Nágranninn átti aukaeintak og skiptir því fyrir kleinur."
@@ -227,11 +253,13 @@
   "prompt": "Í sveitinni um jólin uppgötvar þú að eina innstungan er í fjárhúsinu. Kindurnar virðast spenntar fyrir skjánum.",
   "choiceA": {
    "label": "Spila í fjárhúsinu",
-   "outcome": "Kindurnar fylgjast með af mikilli einbeitingu. Þú hefur aldrei spilað betur fyrir áhorfendur."
+   "outcome": "Kindurnar fylgjast með af mikilli einbeitingu. Þú hefur aldrei spilað betur fyrir áhorfendur.",
+   "alignment": "evil"
   },
   "choiceB": {
    "label": "Lesa bók í staðinn",
-   "outcome": "Þú klárar heila skáldsögu og uppgötvar að hún er um tölvuleiki. Örlögin hlæja."
+   "outcome": "Þú klárar heila skáldsögu og uppgötvar að hún er um tölvuleiki. Örlögin hlæja.",
+   "alignment": "good"
   },
   "destiny": {
    "outcome": "Ein kindin ýtir á takka og vinnur borðið. Hún heitir núna Pro-Gemla."

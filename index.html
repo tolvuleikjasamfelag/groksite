@@ -1303,6 +1303,28 @@ body:not(.is-member) #viewHub{display:none!important}
         .crib-slot.crib-rug{left:32%;top:73.5%;width:36%;height:21.5%;z-index:2;pointer-events:auto;cursor:pointer;transition:opacity .25s ease}
         .crib-rug.is-ro{cursor:default;pointer-events:none}
         .crib-rug svg{width:100%;height:100%;display:block;overflow:visible}
+        .crib-slot.crib-windowsill-shoe{left:33.35%;top:38.9%;width:7.5%;height:7.9%;z-index:16;pointer-events:auto;cursor:pointer;background:transparent;border:none;padding:0;transition:transform .18s ease,filter .25s ease}
+        .crib-windowsill-shoe svg{width:100%;height:100%;display:block;overflow:visible;filter:drop-shadow(0 1px 1.2px rgba(34,20,10,.36))}
+        .crib-windowsill-shoe:hover,.crib-windowsill-shoe:focus-visible{transform:translateY(-1.5px) scale(1.03);outline:none}
+        .crib-windowsill-shoe:focus-visible svg{filter:drop-shadow(0 0 4px rgba(251,191,36,.85))}
+        .crib-stage[data-light-mode="night-off"] .crib-windowsill-shoe{filter:brightness(.76) saturate(.88)}
+        .crib-stage[data-light-mode="day-off"] .crib-windowsill-shoe{filter:brightness(.92)}
+        .crib-shoe-popover{position:absolute;right:3.2%;top:11%;width:min(338px,45%);max-height:80%;overflow:auto;z-index:32;background:linear-gradient(180deg,#251b14,#1a120d);color:#f7ead8;border:1.5px solid rgba(217,164,86,.58);border-radius:14px;padding:.9rem 1rem;box-shadow:0 16px 38px rgba(0,0,0,.62);pointer-events:auto;text-align:left}
+        .crib-shoe-pop-head{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-bottom:.55rem}
+        .crib-shoe-pop-title{font-size:.94rem;font-weight:800;color:#ffe6b5;margin:0;letter-spacing:.01em}
+        .crib-shoe-pop-close{background:rgba(255,255,255,.08);color:#f7ead8;border:1px solid rgba(255,255,255,.16);border-radius:8px;width:26px;height:26px;line-height:1;cursor:pointer;font-size:1rem;font-weight:700}
+        .crib-shoe-pop-close:hover{background:rgba(255,255,255,.18)}
+        .crib-shoe-pop-meta{font-size:.76rem;color:#d6bea0;margin-bottom:.65rem;display:flex;flex-wrap:wrap;gap:.35rem .6rem;align-items:center}
+        .crib-shoe-pop-pill{display:inline-flex;align-items:center;gap:.25rem;padding:.14rem .5rem;border-radius:999px;font-size:.72rem;font-weight:700;background:rgba(217,164,86,.16);border:1px solid rgba(217,164,86,.35);color:#ffd992}
+        .crib-shoe-pop-art{width:136px;height:96px;margin:.15rem auto .5rem;display:block}
+        .crib-shoe-pop-art svg{width:100%;height:100%;display:block;overflow:visible}
+        .crib-shoe-pop-outcome{font-size:.96rem;font-weight:800;color:#fff3dc;margin:0 0 .35rem;text-align:center}
+        .crib-shoe-pop-msg{font-size:.82rem;line-height:1.45;color:#e7d4bc;margin:0 0 .7rem;text-align:center}
+        .crib-shoe-pop-switch{display:flex;flex-wrap:wrap;gap:.35rem;justify-content:center;padding-top:.55rem;border-top:1px solid rgba(255,255,255,.1)}
+        .crib-shoe-pop-switch button{background:rgba(255,255,255,.07);color:#f3e4cf;border:1px solid rgba(255,255,255,.15);border-radius:8px;padding:.28rem .52rem;font-size:.74rem;font-weight:600;cursor:pointer}
+        .crib-shoe-pop-switch button.active{background:rgba(217,164,86,.26);border-color:#e5b25d;color:#fff4dc}
+        .crib-shoe-pop-switch button:hover{background:rgba(255,255,255,.14)}
+        @media(max-width:680px){.crib-shoe-popover{left:50%;right:auto;top:50%;transform:translate(-50%,-50%);width:min(320px,92%)}}
         .crib-stage{position:relative;width:100%;aspect-ratio:16 / 9;background:#1a130e;overflow:hidden;user-select:none}
         .crib-base-img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
         .crib-slot{position:absolute;pointer-events:none}
@@ -1969,6 +1991,8 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                     <div class="ap-dm-2">
                         <div class="ap-field"><label class="ap-label" for="apDmAL">Valkostur A</label><input id="apDmAL" class="ap-input" maxlength="60"></div>
                         <div class="ap-field"><label class="ap-label" for="apDmAO">Niðurstaða A</label><input id="apDmAO" class="ap-input" maxlength="240"></div>
+                        <div class="ap-field"><label class="ap-label" for="apDmAAlign">Stefnulína A (skórinn)</label><select id="apDmAAlign" class="ap-select"><option value="good">😇 Góð (🍊 Mandarína)</option><option value="evil">😈 Ill (🥔 Kartafla)</option></select></div>
+                        <div class="ap-field"><label class="ap-label" for="apDmBAlign">Stefnulína B (skórinn)</label><select id="apDmBAlign" class="ap-select"><option value="evil">😈 Ill (🥔 Kartafla)</option><option value="good">😇 Góð (🍊 Mandarína)</option></select></div>
                         <div class="ap-field"><label class="ap-label" for="apDmBL">Valkostur B</label><input id="apDmBL" class="ap-input" maxlength="60"></div>
                         <div class="ap-field"><label class="ap-label" for="apDmBO">Niðurstaða B</label><input id="apDmBO" class="ap-input" maxlength="240"></div>
                     </div>
@@ -2019,6 +2043,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             <select id="cribRegionSelect" class="crib-region-select" aria-label="Svæði utan glugga" onchange="setCribRegion(this.value, true)"><option value="reykjavik">📍 Höfuðborgarsvæðið</option><option value="akureyri">📍 Akureyri</option><option value="sudurnesjabaer">📍 Suðurnesjabær</option><option value="reykjanesbaer">📍 Reykjanesbær</option><option value="sudurland">📍 Suðurland</option><option value="sudausturland">📍 Suðausturland</option><option value="austfirdir">📍 Austfirðir</option><option value="nordurland">📍 Norðurland</option><option value="vestfirdir">📍 Vestfirðir</option><option value="snaefellsnes">📍 Snæfellsnes</option><option value="vesturland">📍 Vesturland</option><option value="sveit">📍 Sveit</option></select>
             <span class="crib-region-pill" id="cribRegionPill" hidden></span>
             <select id="cribRugSelect" class="crib-region-select" aria-label="Teppi í herbergi" title="Veldu teppi (aðeins útlit)" onchange="setCribRug(this.value, true)"><option value="none">🪵 Ekkert teppi</option><option value="black-square">⬛ Svart teppi</option><option value="white-circle">⚪ Hvítt teppi</option></select>
+            <select id="cribShoeSelect" class="crib-region-select" aria-label="Skór í glugga" title="Setja skó í gluggann" onchange="setCribShoe(this.value, true)"><option value="winter-boot">🥾 Vetrarskór</option><option value="sneaker">👟 Strigaskór</option><option value="wool-slipper">👞 Heimaskór</option><option value="none">🚫 Enginn skór</option></select>
             <span class="crib-status-pill" id="cribStatusPill">Smelltu á tölvuna á kassanum til að tengja 32-Bit BIOS</span>
             <button type="button" class="crib-close" onclick="closeGamingcrib()" aria-label="Loka My Crib">Loka ×</button>
           </div>
@@ -2029,7 +2054,8 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
           <!-- 18-zone semantic slot hooks -->
           <div class="crib-slot" data-slot="extra-left" hidden></div>
           <div class="crib-slot" data-slot="extra-bed" hidden></div>
-          <div class="crib-slot" data-slot="windowsill" hidden></div>
+          <button type="button" class="crib-slot crib-windowsill-shoe" id="cribWindowsillShoe" data-slot="windowsill" data-shoe="none" hidden onclick="openCribShoeReveal()" aria-label="Skór í glugganum · Hvað fékkstu í skóinn?"></button>
+          <div class="crib-shoe-popover" id="cribShoePopover" role="dialog" aria-label="Hvað fékkstu í skóinn?" hidden></div>
           <div class="crib-slot" data-slot="bed-sheet" hidden></div>
           <div class="crib-slot" data-slot="on-bed" hidden></div>
           <div class="crib-slot" data-slot="nightstand" hidden></div>
@@ -2323,6 +2349,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                 ch.classList.toggle('is-on', on);
             }
             applyCribRug();
+            if (typeof applyCribShoe === 'function') applyCribShoe();
             if (typeof EasterEggManager !== 'undefined') EasterEggManager.render();
         }
         const CRIB_RUGS = {
@@ -2389,6 +2416,204 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                 setCribRug(getCribRug() === 'black-square' ? 'white-circle' : 'black-square', true);
             }
         });
+
+        /* 🥾 Að fá í skóinn — 3 side-profile single shoes + 06:00 GMT Yule Lad gift loop */
+        const CRIB_SHOE_GIFTS = {
+            mandarin: '<g class="shoe-gift shoe-gift-mandarin">'
+                + '<ellipse cx="38" cy="23" rx="13.5" ry="11.5" fill="#f97316" stroke="#3a2110" stroke-width="2.1"/>'
+                + '<path d="M29 19 Q34 14 42 15.5" fill="none" stroke="#fdba74" stroke-width="2" stroke-linecap="round" opacity=".85"/>'
+                + '<circle cx="33" cy="24" r=".9" fill="#c2410c" opacity=".6"/><circle cx="43" cy="21" r=".9" fill="#c2410c" opacity=".6"/><circle cx="39" cy="26" r=".9" fill="#c2410c" opacity=".6"/>'
+                + '<path d="M38 12 Q40 8 46 8 Q44 13 38 13 Z" fill="#4d7c0f" stroke="#263b08" stroke-width="1.4" stroke-linejoin="round"/>'
+                + '<path d="M38 12 L37 9" stroke="#5c3a1e" stroke-width="1.7" stroke-linecap="round"/>'
+                + '</g>',
+            potato: '<g class="shoe-gift shoe-gift-potato">'
+                + '<path d="M25 25 C24 16 32 10 41 12 C49 13 53 19 51 26 C49 32 39 34 31 32 C26 31 25 28 25 25 Z" fill="#b08956" stroke="#3a2513" stroke-width="2.1" stroke-linejoin="round"/>'
+                + '<path d="M31 15 Q37 13.5 43 15.5" fill="none" stroke="#d4b483" stroke-width="1.8" stroke-linecap="round" opacity=".75"/>'
+                + '<ellipse cx="33" cy="22" rx="1.6" ry="1.1" fill="#6b4c28"/><ellipse cx="43" cy="19" rx="1.4" ry="1" fill="#6b4c28"/><circle cx="38" cy="26" r="1.2" fill="#6b4c28"/>'
+                + '<path d="M46 15 C49 12 52 14 50 18" fill="none" stroke="#7c5a32" stroke-width="1.3" stroke-linecap="round" opacity=".65"/>'
+                + '</g>'
+        };
+        const CRIB_SHOES = {
+            'winter-boot': {
+                label: 'Vetrarskór',
+                icon: '🥾',
+                backSvg: '<ellipse cx="60" cy="76" rx="48" ry="5.5" fill="rgba(38,22,10,.30)"/>'
+                    + '<path d="M18 30 Q36 23 54 30 L52 44 L19 44 Z" fill="#5e3a20" stroke="#2c190c" stroke-width="2"/>',
+                frontSvg: '<path d="M19 32 L18 65 Q18 71 27 72 L96 72 Q105 72 106 65 C106 55 95 49 77 47 L58 43 L54 31 C42 35 29 35 19 32 Z" fill="#8b552b" stroke="#2c190c" stroke-width="2.4" stroke-linejoin="round"/>'
+                    + '<path d="M19 56 Q34 55 44 65 L20 65 Z" fill="#73421e" opacity=".75"/>'
+                    + '<path d="M78 48 C93 50 103 55 104 64 L76 64 C78 57 78 52 78 48 Z" fill="#73421e" opacity=".55"/>'
+                    + '<path d="M17 65 L106 65 L105 73 Q104 75 99 75 L22 75 Q17 75 17 71 Z" fill="#2c1d14" stroke="#180e08" stroke-width="2" stroke-linejoin="round"/>'
+                    + '<path d="M24 75 L24 71 M36 75 L36 71 M48 75 L48 71 M60 75 L60 71 M72 75 L72 71 M84 75 L84 71 M95 75 L95 71" stroke="#473326" stroke-width="1.6"/>'
+                    + '<path d="M16 31 C16 25 24 24 36 25 C48 26 56 26 56 32 C55 37 46 38 36 37 C24 37 16 36 16 31 Z" fill="#f3e6d0" stroke="#2c190c" stroke-width="2.1" stroke-linejoin="round"/>'
+                    + '<path d="M23 30 Q27 33 32 30 M36 31 Q41 34 46 31" fill="none" stroke="#cdb695" stroke-width="1.5" stroke-linecap="round"/>'
+                    + '<path d="M55 40 L63 43 M58 46 L67 49 M63 52 L72 54" stroke="#f5e6cc" stroke-width="2.1" stroke-linecap="round"/>'
+                    + '<circle cx="55" cy="40" r="1.6" fill="#d9a441"/><circle cx="58" cy="46" r="1.6" fill="#d9a441"/><circle cx="63" cy="52" r="1.6" fill="#d9a441"/>'
+            },
+            'sneaker': {
+                label: 'Strigaskór',
+                icon: '👟',
+                backSvg: '<ellipse cx="60" cy="76" rx="49" ry="5.2" fill="rgba(38,22,10,.28)"/>'
+                    + '<path d="M19 36 Q36 29 53 36 L51 48 L20 48 Z" fill="#1e293b" stroke="#141b26" stroke-width="2"/>',
+                frontSvg: '<path d="M19 38 L17 65 Q17 70 25 71 L98 71 Q108 71 108 64 C107 54 96 49 78 48 L56 39 C44 43 29 43 19 38 Z" fill="#2f5678" stroke="#141b26" stroke-width="2.4" stroke-linejoin="round"/>'
+                    + '<path d="M84 50 C96 51 106 55 107 64 L84 64 C83 58 83 53 84 50 Z" fill="#f3efe6" stroke="#141b26" stroke-width="2" stroke-linejoin="round"/>'
+                    + '<path d="M16 64 L108 64 L107 72 Q106 75 99 75 L22 75 Q16 75 16 70 Z" fill="#f5f1e8" stroke="#141b26" stroke-width="2.1" stroke-linejoin="round"/>'
+                    + '<path d="M18 69 L106 69" stroke="#1e293b" stroke-width="1.8"/>'
+                    + '<path d="M23 58 Q40 53 56 60" fill="none" stroke="#9ec5e6" stroke-width="2" stroke-linecap="round" opacity=".7"/>'
+                    + '<path d="M54 43 L62 45 M59 48 L68 50 M65 53 L74 55" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round"/>'
+                    + '<path d="M19 38 C28 43 44 43 56 39" fill="none" stroke="#dbeafe" stroke-width="2.2" stroke-linecap="round"/>'
+            },
+            'wool-slipper': {
+                label: 'Heimaskór',
+                icon: '👞',
+                backSvg: '<ellipse cx="60" cy="76" rx="47" ry="5" fill="rgba(38,22,10,.28)"/>'
+                    + '<path d="M20 39 Q38 32 56 39 L54 50 L21 50 Z" fill="#44332a" stroke="#221712" stroke-width="2"/>',
+                frontSvg: '<path d="M20 41 L18 66 Q18 72 28 72 L96 72 Q107 72 106 63 C105 53 93 48 73 48 L56 41 C44 46 30 46 20 41 Z" fill="#5b4338" stroke="#221712" stroke-width="2.4" stroke-linejoin="round"/>'
+                    + '<path d="M18 67 L105 67 L104 73 Q103 75 97 75 L23 75 Q18 75 18 71 Z" fill="#2e211b" stroke="#18100c" stroke-width="1.9" stroke-linejoin="round"/>'
+                    + '<path d="M19 41 C29 46 45 46 56 41 C57 44 55 48 50 49 C39 51 26 50 19 45 Z" fill="#efe3ce" stroke="#221712" stroke-width="1.9" stroke-linejoin="round"/>'
+                    + '<path d="M62 52 Q82 52 96 58" fill="none" stroke="#c7ae8e" stroke-width="1.7" stroke-dasharray="3.5 3" stroke-linecap="round"/>'
+                    + '<path d="M24 58 Q38 56 48 63" fill="none" stroke="#7d6153" stroke-width="1.6" stroke-linecap="round" opacity=".7"/>'
+            }
+        };
+        const YULE_LAD_SPOOK = {
+            12: { mood: 'skelkaður', line: 'Stekkjastaur varð skelkaður þegar þú sást hann í glugganum og stökk burt án þess að setja neitt í skóinn!' },
+            13: { mood: 'feiminn', line: 'Giljagaur varð svo feiminn þegar þú náðir augnsambandi við hann í glugganum að hann hvarf tómhentur!' },
+            14: { mood: 'hræddur', line: 'Stúfur varð hræddur þegar hann sá þig kíkja út um gluggann og hljóp í felur með gjöfina!' },
+            15: { mood: 'lævís', line: 'Þvörusleikir glotti lævíslega þegar þú komst upp um hann í glugganum og tók gjöfina aftur með sér!' },
+            16: { mood: 'reiður', line: 'Pottaskefill varð reiður yfir því að vera truflaður við gluggann og skildi skóinn eftir galopinn og tóman!' },
+            17: { mood: 'hræddur', line: 'Askasleikir varð hræddur þegar þú sást skuggann hans í glugganum og laumaðist burt án þess að skilja neitt eftir!' },
+            18: { mood: 'reiður', line: 'Hurðaskellir varð reiður þegar þú náðir honum á glugganum, skellti útidyrunum og skildi ekkert eftir í skónum!' },
+            19: { mood: 'lævís', line: 'Skyrgámur varð lævís þegar þú sást hann í glugganum — hann nartaði í gjöfina sjálfur og lét sig hverfa!' },
+            20: { mood: 'feiminn', line: 'Bjúgnakrækir varð feiminn þegar þú sást hann í glugganum og hvarf tómhentur út í nóttina!' },
+            21: { mood: 'skelkaður', line: 'Gluggagægir varð alveg skelkaður þegar þú náðir honum við gluggann og þaut í burtu án þess að gefa neitt!' },
+            22: { mood: 'lævís', line: 'Gáttaþefur þefaði uppi að þú værir vakandi við gluggann, glotti lævíslega og hélt áfram tómhentur!' },
+            23: { mood: 'reiður', line: 'Ketkrókur varð reiður þegar hann sá þig horfa á sig í glugganum og hirti gjöfina strax aftur!' },
+            24: { mood: 'feiminn', line: 'Kertasníkir varð feiminn þegar þú sást ljósið hans í glugganum og laumaðist burt án þess að setja neitt í skóinn!' }
+        };
+        function getShoeDayInfo(now = new Date()){
+            const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Atlantic/Reykjavik', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', hour12: false }).formatToParts(now);
+            let y = 2026, m = 12, d = 21, h = 12;
+            parts.forEach(x => {
+                if (x.type === 'year') y = +x.value;
+                if (x.type === 'month') m = +x.value;
+                if (x.type === 'day') d = +x.value;
+                if (x.type === 'hour') h = +x.value % 24;
+            });
+            let dt = new Date(Date.UTC(y, m - 1, d));
+            if (h < 6) dt = new Date(dt.getTime() - 86400000);
+            const sy = dt.getUTCFullYear(), sm = dt.getUTCMonth() + 1, sd = dt.getUTCDate();
+            const key = sy + '-' + String(sm).padStart(2, '0') + '-' + String(sd).padStart(2, '0');
+            const isYuleSeason = sm === 12 && sd >= 12 && sd <= 24;
+            const lad = (typeof YULE_LADS_IS !== 'undefined' && YULE_LADS_IS.find(x => x[0] === sd)) || [21, 'Gluggagægir'];
+            return { year: sy, month: sm, day: sd, hour: h, key, isYuleSeason, lad };
+        }
+        function getCribShoe(){
+            const p = cribStateCache && cribStateCache.placed_items;
+            if (p && typeof p.shoe === 'string' && (p.shoe === 'none' || CRIB_SHOES[p.shoe])) return p.shoe;
+            if (!isVisitorMode) {
+                try { const ls = localStorage.getItem('tls_crib_shoe'); if (ls === 'none' || CRIB_SHOES[ls]) return ls; } catch (e) {}
+            }
+            return getShoeDayInfo().isYuleSeason ? 'winter-boot' : 'none';
+        }
+        function getShoeGiftState(){
+            const info = getShoeDayInfo();
+            if (!info.isYuleSeason) return { status: 'offseason', gift: null, lad: null, info };
+            const p = cribStateCache && cribStateCache.placed_items;
+            let spooked = p && typeof p.shoe_yule_spooked_day === 'string' ? p.shoe_yule_spooked_day : null;
+            if (!spooked && !isVisitorMode) { try { spooked = localStorage.getItem('tls_shoe_spooked_day'); } catch (e) {} }
+            if (spooked === info.key) return { status: 'spooked', gift: 'empty', lad: info.lad, info };
+            let align = p && (p.dm_last_alignment === 'evil' || p.dm_last_alignment === 'good') ? p.dm_last_alignment : null;
+            if (!align && !isVisitorMode) { try { const ls = localStorage.getItem('tls_dm_last_alignment'); if (ls === 'evil' || ls === 'good') align = ls; } catch (e) {} }
+            return { status: 'gift', gift: align === 'evil' ? 'potato' : 'mandarin', lad: info.lad, info };
+        }
+        function renderCribShoeSvg(shoeKey, gift){
+            const s = CRIB_SHOES[shoeKey]; if (!s) return '';
+            const giftSvg = (gift && CRIB_SHOE_GIFTS[gift]) ? CRIB_SHOE_GIFTS[gift] : '';
+            return '<svg viewBox="0 0 120 84" aria-hidden="true">' + s.backSvg + giftSvg + s.frontSvg + '</svg>';
+        }
+        function applyCribShoe(){
+            const el = document.getElementById('cribWindowsillShoe');
+            const sel = document.getElementById('cribShoeSelect');
+            const k = getCribShoe();
+            if (sel) { sel.value = k; sel.hidden = Boolean(isVisitorMode); }
+            if (!el) return;
+            if (k === 'none' || !CRIB_SHOES[k]) {
+                el.hidden = true;
+                el.innerHTML = '';
+                el.setAttribute('data-shoe', 'none');
+                el.removeAttribute('data-gift');
+                closeCribShoeReveal();
+                return;
+            }
+            const gs = getShoeGiftState();
+            const gKey = gs.gift || 'none';
+            el.innerHTML = renderCribShoeSvg(k, gs.gift === 'mandarin' || gs.gift === 'potato' ? gs.gift : null);
+            el.setAttribute('data-shoe', k);
+            el.setAttribute('data-gift', gKey);
+            el.title = CRIB_SHOES[k].icon + ' ' + CRIB_SHOES[k].label + ' í glugganum · smelltu til að kíkja í skóinn!';
+            el.hidden = false;
+            const pop = document.getElementById('cribShoePopover');
+            if (pop && !pop.hidden) openCribShoeReveal();
+        }
+        function setCribShoe(val, persist){
+            if (isVisitorMode) return;
+            const k = (val === 'none' || CRIB_SHOES[val]) ? val : 'none';
+            cribStateCache.placed_items = Object.assign({}, cribStateCache.placed_items || {}, { shoe: k });
+            try { localStorage.setItem('tls_crib_shoe', k); } catch (e) {}
+            applyCribShoe();
+            if (persist) saveCribState();
+        }
+        function recordYuleLadWindowSighting(){
+            if (isVisitorMode) return;
+            const info = getShoeDayInfo();
+            if (!info.isYuleSeason) return;
+            const pi = Object.assign({}, cribStateCache.placed_items || {}, { shoe_yule_spooked_day: info.key });
+            cribStateCache.placed_items = pi;
+            try { localStorage.setItem('tls_shoe_spooked_day', info.key); } catch (e) {}
+            saveCribState();
+            applyCribShoe();
+        }
+        function openCribShoeReveal(){
+            const pop = document.getElementById('cribShoePopover');
+            if (!pop) return;
+            const k = getCribShoe();
+            if (k === 'none' || !CRIB_SHOES[k]) { pop.hidden = true; return; }
+            const gs = getShoeGiftState();
+            const ladName = gs.lad ? gs.lad[1] : 'Jólasveinn';
+            const ladDay = gs.lad ? gs.lad[0] : 21;
+            let outcome = '', msg = '', pill = '';
+            if (gs.status === 'offseason') {
+                pill = '📅 12.–24. des · 06:00 GMT';
+                outcome = 'Skórinn bíður jólanna';
+                msg = 'Jólasveinarnir koma til byggða 12.–24. desember og lauma gjöf í skóinn á gluggasyllunni kl. 06:00 GMT á hverjum morgni.';
+            } else if (gs.status === 'spooked') {
+                const sp = YULE_LAD_SPOOK[ladDay] || YULE_LAD_SPOOK[21];
+                pill = '🎅 ' + esc(ladName) + ' · ' + ladDay + '. des · 06:00 GMT';
+                outcome = '💨 Tómur skór!';
+                msg = sp.line;
+            } else if (gs.gift === 'potato') {
+                pill = '🎅 ' + esc(ladName) + ' · ' + ladDay + '. des · 06:00 GMT';
+                outcome = '🥔 Kartafla í skónum!';
+                msg = ladName + ' laumaði íslenskri kartöflu í skóinn kl. 06:00 GMT. Óþekktarvalið í Spili dagsins fór ekki framhjá honum!';
+            } else {
+                pill = '🎅 ' + esc(ladName) + ' · ' + ladDay + '. des · 06:00 GMT';
+                outcome = '🍊 Mandarína í skónum!';
+                msg = ladName + ' setti ferska mandarínu í skóinn kl. 06:00 GMT. Góð ákvörðun í Spili dagsins borgaði sig!';
+            }
+            const switcher = isVisitorMode ? '' : '<div class="crib-shoe-pop-switch" aria-label="Veldu skó">'
+                + Object.keys(CRIB_SHOES).map(id => '<button type="button" class="' + (id === k ? 'active' : '') + '" onclick="setCribShoe(\'' + id + '\', true)">' + CRIB_SHOES[id].icon + ' ' + esc(CRIB_SHOES[id].label) + '</button>').join('')
+                + '</div>';
+            pop.innerHTML = '<div class="crib-shoe-pop-head"><h4 class="crib-shoe-pop-title">🥾 Hvað fékkstu í skóinn?</h4><button type="button" class="crib-shoe-pop-close" onclick="closeCribShoeReveal()" aria-label="Loka">×</button></div>'
+                + '<div class="crib-shoe-pop-meta"><span class="crib-shoe-pop-pill">' + pill + '</span></div>'
+                + '<div class="crib-shoe-pop-art">' + renderCribShoeSvg(k, gs.gift === 'mandarin' || gs.gift === 'potato' ? gs.gift : null) + '</div>'
+                + '<p class="crib-shoe-pop-outcome">' + outcome + '</p>'
+                + '<p class="crib-shoe-pop-msg">' + esc(msg) + '</p>'
+                + switcher;
+            pop.hidden = false;
+        }
+        function closeCribShoeReveal(){
+            const pop = document.getElementById('cribShoePopover');
+            if (pop) pop.hidden = true;
+        }
 
         function toggleCribLights(){
             if (isVisitorMode) return;
@@ -2482,13 +2707,14 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
         function dmChoose(k, btn){
             const c = dmQueue[dmIdx]; if (!c) return;
             let ans;
-            if (k === 'A') ans = { k, label: c.choiceA.label, outcome: c.choiceA.outcome || '' };
-            else if (k === 'B') ans = { k, label: c.choiceB.label, outcome: c.choiceB.outcome || '' };
+            if (k === 'A') ans = { k, label: c.choiceA.label, outcome: c.choiceA.outcome || '', alignment: c.choiceA.alignment === 'evil' ? 'evil' : 'good' };
+            else if (k === 'B') ans = { k, label: c.choiceB.label, outcome: c.choiceB.outcome || '', alignment: c.choiceB.alignment === 'evil' ? 'evil' : 'good' };
             else {
                 let out = c.destiny && String(c.destiny.outcome || '').trim();
                 const pool = (dmDeck || []).map(x => x.destiny && x.destiny.outcome).filter(Boolean);
                 if (!out || Math.random() < .25) out = out || (pool.length ? pool[Math.floor(Math.random() * pool.length)] : (Math.random() < .5 ? c.choiceA.outcome : c.choiceB.outcome));
-                ans = { k: 'D', label: '🎲 Örlögin réðu', outcome: out };
+                const dAlign = (c.destiny && (c.destiny.alignment === 'evil' || c.destiny.alignment === 'good')) ? c.destiny.alignment : (Math.random() < .5 ? 'good' : 'evil');
+                ans = { k: 'D', label: '🎲 Örlögin réðu', outcome: out, alignment: dAlign };
             }
             const finish = () => {
                 dmBusy = false;
@@ -2501,17 +2727,20 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
         }
         function dmSave(id, ans){
             const st = dmLocal();
-            st.answers[id] = { k: ans.k, label: ans.label, outcome: ans.outcome };
-            try { localStorage.setItem(DM_LS, JSON.stringify(st)); } catch (e) {}
+            const align = ans.alignment === 'evil' ? 'evil' : 'good';
+            st.answers[id] = { k: ans.k, label: ans.label, outcome: ans.outcome, alignment: align };
+            try { localStorage.setItem(DM_LS, JSON.stringify(st)); localStorage.setItem('tls_dm_last_alignment', align); } catch (e) {}
             if (sb && currentUser && !isVisitorMode) {
                 const pi = Object.assign({}, cribStateCache.placed_items || {});
                 const hist = Array.isArray(pi.dm_history) ? pi.dm_history.slice() : [];
-                hist.push({ d: dmToday(), id, c: ans.k });
+                hist.push({ d: dmToday(), id, c: ans.k, a: align });
                 const cutoff = Math.floor(Date.parse(dmToday() + 'T00:00:00Z') / 864e5) - 13;
                 pi.dm_history = hist.filter(h => Math.floor(Date.parse(h.d + 'T00:00:00Z') / 864e5) >= cutoff).slice(-42);
+                pi.dm_last_alignment = align;
                 cribStateCache.placed_items = pi;
                 saveCribState();
             }
+            if (typeof applyCribShoe === 'function') applyCribShoe();
         }
         (function(){
             const HOLD = 750; let press = null;
@@ -2540,7 +2769,9 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
         /* Admin DM card writer */
         function dmFormCard(){
             const v = id => String(document.getElementById(id)?.value || '').trim();
-            const card = { icon: v('apDmIcon') || '🎲', title: v('apDmTitle'), prompt: v('apDmPrompt'), choiceA: { label: v('apDmAL'), outcome: v('apDmAO') }, choiceB: { label: v('apDmBL'), outcome: v('apDmBO') } };
+            const aAlign = v('apDmAAlign') === 'evil' ? 'evil' : 'good';
+            const bAlign = v('apDmBAlign') === 'good' ? 'good' : 'evil';
+            const card = { icon: v('apDmIcon') || '🎲', title: v('apDmTitle'), prompt: v('apDmPrompt'), choiceA: { label: v('apDmAL'), outcome: v('apDmAO'), alignment: aAlign }, choiceB: { label: v('apDmBL'), outcome: v('apDmBO'), alignment: bAlign } };
             if (v('apDmDest')) card.destiny = { outcome: v('apDmDest') };
             return card;
         }
@@ -2551,7 +2782,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             const sel = document.getElementById('apDmPerDay'); if (sel) sel.value = String(Math.min(3, Number(siteSettingsState.dm_cards_per_day) || 1));
             const set = (id, val) => { const el = document.getElementById(id); if (el && document.activeElement !== el) el.value = val || ''; };
             dmLoadDeck().then(dmRenderHistory);
-            if (on) { set('apDmIcon', cc.icon || '🎲'); set('apDmTitle', cc.title); set('apDmPrompt', cc.prompt); set('apDmAL', cc.choiceA.label); set('apDmAO', cc.choiceA.outcome); set('apDmBL', cc.choiceB.label); set('apDmBO', cc.choiceB.outcome); set('apDmDest', cc.destiny && cc.destiny.outcome); }
+            if (on) { set('apDmIcon', cc.icon || '🎲'); set('apDmTitle', cc.title); set('apDmPrompt', cc.prompt); set('apDmAL', cc.choiceA.label); set('apDmAO', cc.choiceA.outcome); set('apDmAAlign', cc.choiceA.alignment || 'good'); set('apDmBL', cc.choiceB.label); set('apDmBO', cc.choiceB.outcome); set('apDmBAlign', cc.choiceB.alignment || 'evil'); set('apDmDest', cc.destiny && cc.destiny.outcome); }
         }
         async function dmUpdateSettings(patch, st){
             if (!sb || !isAdminNow()) return false;
@@ -2585,7 +2816,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
         function dmLoadHistory(i){
             const c = dmHistCache[i]; if (!c) return;
             const set = (id, v) => { const el = document.getElementById(id); if (el) el.value = v || ''; };
-            set('apDmIcon', c.icon || '🎲'); set('apDmTitle', c.title); set('apDmPrompt', c.prompt); set('apDmAL', c.choiceA && c.choiceA.label); set('apDmAO', c.choiceA && c.choiceA.outcome); set('apDmBL', c.choiceB && c.choiceB.label); set('apDmBO', c.choiceB && c.choiceB.outcome); set('apDmDest', c.destiny && c.destiny.outcome);
+            set('apDmIcon', c.icon || '🎲'); set('apDmTitle', c.title); set('apDmPrompt', c.prompt); set('apDmAL', c.choiceA && c.choiceA.label); set('apDmAO', c.choiceA && c.choiceA.outcome); set('apDmAAlign', (c.choiceA && c.choiceA.alignment) || 'good'); set('apDmBL', c.choiceB && c.choiceB.label); set('apDmBO', c.choiceB && c.choiceB.outcome); set('apDmBAlign', (c.choiceB && c.choiceB.alignment) || 'evil'); set('apDmDest', c.destiny && c.destiny.outcome);
             const st = document.getElementById('apDmStatus'); if (st) st.textContent = 'Hlaðið: ' + dmShortDate(c.date);
             document.getElementById('apDmTitle')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
         }
@@ -2810,6 +3041,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                 const day = (m === 12 && d >= 12 && d <= 24) ? d : 21;
                 evEl.innerHTML = yuleLadCameoSvg(day);
                 evEl.hidden = false;
+                if (!force && typeof recordYuleLadWindowSighting === 'function') recordYuleLadWindowSighting();
                 const el = evEl.firstElementChild;
                 if (el) el.addEventListener('animationend', ev => { if (ev.target === el) { evEl.hidden = true; evEl.innerHTML = ''; } });
             } else if (kind === 'aurora') {
@@ -2974,6 +3206,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             m.classList.add('active');
         }
         function closeGamingcrib(){
+            if (typeof closeCribShoeReveal === 'function') closeCribShoeReveal();
             const m = document.getElementById('gamingcribModal');
             if (m) m.classList.remove('active', 'crib-visitor');
             if (isVisitorMode) { isVisitorMode = false; cribVisitId = null; if (cribOwnStateBackup) { cribStateCache = cribOwnStateBackup; cribOwnStateBackup = null; } return; }
