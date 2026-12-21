@@ -1577,6 +1577,17 @@ body:not(.is-member) #viewHub{display:none!important}
 .ap-dm-row button.x{border-color:transparent;color:#f87171;padding:.2rem .35rem}
 .ap-master{display:inline-flex;align-items:center;margin-left:.45rem;padding:.12rem .55rem;border-radius:999px;font-size:.66rem;font-weight:900;letter-spacing:.05em;vertical-align:middle;color:#1f1300;background:linear-gradient(90deg,#f59e0b,#fde68a,#f59e0b);box-shadow:0 0 12px rgba(251,191,36,.35)}
 #apTabLore:not([hidden]){display:flex;flex-direction:column;gap:.75rem}
+#apRolesCard{align-self:start}
+.ap-role-list{list-style:none;margin:0;padding:0;max-height:230px;overflow:auto;display:flex;flex-direction:column;gap:.3rem}
+.ap-role-row{display:flex;align-items:center;gap:.5rem;padding:.4rem .55rem;border-radius:9px;background:rgba(255,255,255,.035);font-size:.8rem;color:#e2e8f0}
+.ap-role-row .n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ap-role-row .n small{color:#94a3b8;margin-left:.3rem}
+.ap-role-b{font-size:.64rem;font-weight:800;padding:.12rem .5rem;border-radius:999px;white-space:nowrap}
+.ap-role-b.m{color:#1f1300;background:linear-gradient(90deg,#f59e0b,#fde68a)}
+.ap-role-b.d{color:#5eead4;background:rgba(20,184,166,.16);border:1px solid rgba(45,212,191,.35)}
+.ap-role-b.u{color:#94a3b8;background:rgba(148,163,184,.12)}
+.ap-role-row button{font:inherit;font-size:.7rem;font-weight:800;border-radius:7px;padding:.22rem .55rem;cursor:pointer;border:1px solid rgba(45,212,191,.4);background:transparent;color:#5eead4;white-space:nowrap}
+.ap-role-row button.off{border-color:rgba(248,113,113,.4);color:#fca5a5}
 .ap-lore-banner{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-bottom:.2rem}
 .ap-lore-priv{font-size:.68rem;font-weight:800;padding:.18rem .55rem;border-radius:999px;background:rgba(52,211,153,.14);color:#6ee7b7;border:1px solid rgba(52,211,153,.35)}
 .ap-lore-filters{display:flex;flex-wrap:wrap;gap:.3rem;width:100%}
@@ -1853,6 +1864,15 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                         <span class="ap-save-status" id="apNoticeSaveStatus"></span>
                         <button type="button" class="ap-save-btn" id="apSaveNoticeBtn" onclick="saveAdminNoticeSettings()">Vista tilkynningu</button>
                     </div>
+                </section>
+                <!-- Card: private roles (Master only) -->
+                <section class="ap-card ap-card-teal" id="apRolesCard">
+                    <div class="ap-card-head">
+                        <h3 class="ap-card-title">🛡️ Hlutverk &amp; Stjórnendur</h3>
+                        <span class="ap-lore-priv">🔒 Aðeins Master sér</span>
+                    </div>
+                    <ul class="ap-role-list" id="apRoleList"><li class="ap-lore-empty">Hleð meðlimum…</li></ul>
+                    <span class="ap-save-status" id="apRoleSt"></span>
                 </section>
                 <!-- Card 5: DM daily card writer -->
                 <section class="ap-card ap-card-violet" id="apDmCard">
@@ -4174,6 +4194,33 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             Object.keys(panes).forEach(k => { const on = k === t; const p = document.getElementById(panes[k][0]), b = document.getElementById(panes[k][1]); if (p) p.hidden = !on; if (b) { b.classList.toggle('active', on); b.setAttribute('aria-selected', String(on)); } });
             if (t === 'lore') loadLoreNotes();
         }
+        /* 🛡️ Private roles — public.admin_roles is readable only by Master (RLS); never rendered publicly */
+        let roleMembers = [], roleMods = new Set();
+        async function loadAdminRoles(){
+            const ul = document.getElementById('apRoleList'); if (!ul) return;
+            if (!sb || !isAdminNow()) { ul.innerHTML = '<li class="ap-lore-empty">Aðeins Master.</li>'; return; }
+            const [p, r] = await Promise.all([sb.from('profiles').select('id,display_name,username,is_admin').order('display_name'), sb.from('admin_roles').select('user_id,role')]);
+            if (p.error || r.error) { ul.innerHTML = '<li class="ap-lore-empty">Villa við að sækja hlutverk.</li>'; return; }
+            roleMembers = p.data || []; roleMods = new Set((r.data || []).map(x => x.user_id)); renderAdminRoles();
+        }
+        function renderAdminRoles(){
+            const ul = document.getElementById('apRoleList'); if (!ul) return;
+            const rank = m => m.is_admin ? 0 : roleMods.has(m.id) ? 1 : 2;
+            const rows = roleMembers.slice().sort((a, b) => rank(a) - rank(b) || String(a.display_name || '').localeCompare(String(b.display_name || ''), 'is'));
+            ul.innerHTML = rows.length ? rows.map(m => {
+                const nm = '<span class="n">' + esc(m.display_name || m.username || 'Meðlimur') + (m.username && m.username !== m.display_name ? '<small>@' + esc(m.username) + '</small>' : '') + '</span>';
+                if (m.is_admin) return '<li class="ap-role-row">' + nm + '<span class="ap-role-b m">👑 Master</span></li>';
+                if (roleMods.has(m.id)) return '<li class="ap-role-row">' + nm + '<span class="ap-role-b d">🛡️ Stjórnandi (Mod)</span><button type="button" class="off" onclick="setModRole(\'' + esc(m.id) + '\',false)">Taka af Mod</button></li>';
+                return '<li class="ap-role-row">' + nm + '<span class="ap-role-b u">Meðlimur</span><button type="button" onclick="setModRole(\'' + esc(m.id) + '\',true)">Gera að Mod</button></li>';
+            }).join('') : '<li class="ap-lore-empty">Engir meðlimir.</li>';
+        }
+        async function setModRole(id, on){
+            if (!sb || !isAdminNow()) return;
+            const st = document.getElementById('apRoleSt'); if (st) st.textContent = 'Vista…';
+            const { error } = on ? await sb.from('admin_roles').insert({ user_id: id, role: 'moderator', granted_by: currentUser.id }) : await sb.from('admin_roles').delete().eq('user_id', id);
+            if (st) st.textContent = error ? 'Villa við vistun' : 'Vistað ✓';
+            loadAdminRoles();
+        }
         /* 📖 Saga & Lore — admin-only, rows come from public.admin_lore_notes (RLS), never hardcoded */
         const LORE_COLORS = { 'Persónur': '#f472b6', 'Heimur': '#38bdf8', 'Leyndarmál': '#fbbf24', 'Atburðir': '#34d399' };
         const LORE_STATUS = ['Í mótun', 'Virkt í heiminum', 'Langtímaleindarmál'];
@@ -4225,6 +4272,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             fetchSiteSettings();
             loadAdminOverviewCounts();
             loadLoreNotes();
+            loadAdminRoles();
         }
         function closeAdminPanel(){
             const modal = document.getElementById('adminPanelModal');
