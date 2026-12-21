@@ -1277,6 +1277,14 @@ body:not(.is-member) #viewHub{display:none!important}
         .crib-switch{position:absolute;left:25.6%;top:33.5%;width:1.75%;aspect-ratio:3/4;z-index:6;padding:0;border:0;background:none;cursor:pointer}
         .crib-switch svg{width:100%;height:100%;display:block;filter:drop-shadow(1px 1.5px 1px rgba(60,40,20,.35))}
         .crib-switch .sw-down{display:none}
+        .crib-switch .sw-screw2{display:none;transform-box:fill-box;transform-origin:center}
+        .crib-switch.screw-done .sw-screw2,.crib-switch.screw-anim .sw-screw2{display:inline}
+        .crib-switch.screw-done .sw-hole{display:none}
+        .crib-switch.screw-anim .sw-screw2{animation:cribScrewIn .65s cubic-bezier(.3,.7,.2,1) both}
+        @keyframes cribScrewIn{0%{opacity:0;transform:rotate(-540deg) scale(1.35)}35%{opacity:1}100%{opacity:1;transform:rotate(0) scale(1)}}
+        @media (prefers-reduced-motion:reduce){.crib-switch.screw-anim .sw-screw2{animation:none}}
+        .crib-egg-toast{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);z-index:20;background:rgba(40,26,16,.88);color:#ffe6b5;border:1px solid #c69148;border-radius:999px;padding:.35rem .9rem;font-size:.82rem;font-weight:700;pointer-events:none;opacity:0;transition:opacity .3s ease;white-space:nowrap}
+        .crib-egg-toast.show{opacity:1}
         .crib-switch[aria-pressed="false"] .sw-up{display:none}
         .crib-switch[aria-pressed="false"] .sw-down{display:inline}
         .crib-switch:hover svg,.crib-switch:focus-visible svg{filter:drop-shadow(1px 1.5px 1px rgba(60,40,20,.35)) brightness(1.04)}
@@ -1824,7 +1832,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
           <div class="crib-slot crib-outlet" id="cribOutletDesk" data-slot="outlet-desk" data-powers="desk-slot1" style="left:37.031%"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.2" y="1.2" width="21.6" height="21.6" rx="4.2" fill="#f4eee0" stroke="#5a4a3a" stroke-width="1.3"/><rect x="2.6" y="2.6" width="18.8" height="18.8" rx="3.2" fill="none" stroke="#fffaf0" stroke-width=".8" opacity=".8"/><circle cx="12" cy="12" r="7" fill="#e2d9c6" stroke="#6b5a48" stroke-width="1"/><path d="M5.6 10.6a7 7 0 0 1 12.8 0" fill="none" stroke="#b9ab94" stroke-width="1.4" opacity=".8"/><circle cx="8.9" cy="12.3" r="1.35" fill="#2a2119"/><circle cx="15.1" cy="12.3" r="1.35" fill="#2a2119"/><rect x="10.6" y="4.6" width="2.8" height="1.9" rx=".5" fill="#c9ced6" stroke="#7d848f" stroke-width=".5"/><rect x="10.6" y="17.5" width="2.8" height="1.9" rx=".5" fill="#c9ced6" stroke="#7d848f" stroke-width=".5"/></svg></div>
           <div class="crib-lightfx" id="cribLightFx" aria-hidden="true"><i class="lf-dark"></i><i class="lf-glow"></i><i class="lf-win"></i></div>
           <div class="crib-slot crib-chandelier" id="cribChandelier" data-slot="ceiling-chandelier" data-chandelier="classic-dome" aria-hidden="true"></div>
-          <button type="button" class="crib-switch" id="cribLightSwitch" aria-pressed="true" title="Ljósrofi" aria-label="Ljósrofi"><svg viewBox="0 0 24 32" aria-hidden="true"><rect x="1" y="1" width="22" height="30" rx="3.2" fill="#f4eee0" stroke="#3b2b1e" stroke-width="1.2"/><rect x="2.4" y="2.4" width="19.2" height="27.2" rx="2.4" fill="none" stroke="#fffaf0" stroke-width=".8" opacity=".85"/><rect x="4" y="4" width="16" height="24" rx="1.4" fill="#ede5d3" stroke="#a8977e" stroke-width=".6"/><rect x="4.7" y="4.7" width="14.6" height="22.6" rx="1" fill="none" stroke="#fffaf0" stroke-width=".4" opacity=".7"/><g transform="rotate(35 7.2 7.4)"><circle cx="7.2" cy="7.4" r="1.55" fill="#efe7d6" stroke="#6b5a48" stroke-width=".55"/><path d="M6.15 7.4h2.1" stroke="#5a4a3a" stroke-width=".55" stroke-linecap="round"/></g><g transform="rotate(-20 16.8 24.6)"><circle cx="16.8" cy="24.6" r="1.55" fill="#efe7d6" stroke="#6b5a48" stroke-width=".55"/><path d="M15.75 24.6h2.1" stroke="#5a4a3a" stroke-width=".55" stroke-linecap="round"/></g><rect x="9.6" y="10.6" width="4.8" height="10.8" rx=".7" fill="#4a3a2c" stroke="#3b2b1e" stroke-width=".6"/><rect x="10.2" y="11.2" width="3.6" height="9.6" rx=".4" fill="#d9cfbb"/><g class="sw-up"><path d="M10.3 16.4 L13.7 16.4 L13.3 9.2 Q12 8.4 10.7 9.2 Z" fill="#fffdf6" stroke="#3b2b1e" stroke-width=".6" stroke-linejoin="round"/><path d="M10.6 15.6 L13.4 15.6 L13.3 13 L10.7 13 Z" fill="#cfc3ab" opacity=".9"/><ellipse cx="12" cy="17.6" rx="1.8" ry=".7" fill="rgba(59,43,30,.35)"/></g><g class="sw-down"><path d="M10.3 15.6 L13.7 15.6 L13.3 22.8 Q12 23.6 10.7 22.8 Z" fill="#e2d7c2" stroke="#3b2b1e" stroke-width=".6" stroke-linejoin="round"/><path d="M10.6 16.4 L13.4 16.4 L13.3 18.6 L10.7 18.6 Z" fill="#b9ab94" opacity=".9"/><path d="M11 22.6 Q12 23.1 13 22.6" stroke="#fffdf6" stroke-width=".5" fill="none"/><ellipse cx="13.4" cy="24.2" rx="1.9" ry=".7" fill="rgba(59,43,30,.38)"/></g></svg></button>
+          <button type="button" class="crib-switch" id="cribLightSwitch" aria-pressed="true" title="Ljósrofi" aria-label="Ljósrofi"><svg viewBox="0 0 24 32" aria-hidden="true"><rect x="1" y="1" width="22" height="30" rx="3.2" fill="#f4eee0" stroke="#3b2b1e" stroke-width="1.2"/><rect x="2.4" y="2.4" width="19.2" height="27.2" rx="2.4" fill="none" stroke="#fffaf0" stroke-width=".8" opacity=".85"/><rect x="4" y="4" width="16" height="24" rx="1.4" fill="#ede5d3" stroke="#a8977e" stroke-width=".6"/><rect x="4.7" y="4.7" width="14.6" height="22.6" rx="1" fill="none" stroke="#fffaf0" stroke-width=".4" opacity=".7"/><g transform="rotate(35 7.2 7.4)"><circle cx="7.2" cy="7.4" r="1.55" fill="#efe7d6" stroke="#6b5a48" stroke-width=".55"/><path d="M6.15 7.4h2.1" stroke="#5a4a3a" stroke-width=".55" stroke-linecap="round"/></g><g class="sw-hole"><circle cx="16.8" cy="24.6" r="1.7" fill="#fbf6ea" stroke="#a8977e" stroke-width=".45"/><circle cx="16.8" cy="24.6" r="1.15" fill="#2a2119"/><path d="M15.85 24.2a1.05 1.05 0 0 1 1.9 0" stroke="#000" stroke-width=".45" fill="none" opacity=".55"/><path d="M16 25.3a1.05 1.05 0 0 0 1.6 0" stroke="#6b5a48" stroke-width=".3" fill="none" opacity=".6"/></g><g class="sw-screw2"><g transform="rotate(-20 16.8 24.6)"><circle cx="16.8" cy="24.6" r="1.55" fill="#efe7d6" stroke="#6b5a48" stroke-width=".55"/><path d="M15.75 24.6h2.1" stroke="#5a4a3a" stroke-width=".55" stroke-linecap="round"/></g></g><rect x="9.6" y="10.6" width="4.8" height="10.8" rx=".7" fill="#4a3a2c" stroke="#3b2b1e" stroke-width=".6"/><rect x="10.2" y="11.2" width="3.6" height="9.6" rx=".4" fill="#d9cfbb"/><g class="sw-up"><path d="M10.3 16.4 L13.7 16.4 L13.3 9.2 Q12 8.4 10.7 9.2 Z" fill="#fffdf6" stroke="#3b2b1e" stroke-width=".6" stroke-linejoin="round"/><path d="M10.6 15.6 L13.4 15.6 L13.3 13 L10.7 13 Z" fill="#cfc3ab" opacity=".9"/><ellipse cx="12" cy="17.6" rx="1.8" ry=".7" fill="rgba(59,43,30,.35)"/></g><g class="sw-down"><path d="M10.3 15.6 L13.7 15.6 L13.3 22.8 Q12 23.6 10.7 22.8 Z" fill="#e2d7c2" stroke="#3b2b1e" stroke-width=".6" stroke-linejoin="round"/><path d="M10.6 16.4 L13.4 16.4 L13.3 18.6 L10.7 18.6 Z" fill="#b9ab94" opacity=".9"/><path d="M11 22.6 Q12 23.1 13 22.6" stroke="#fffdf6" stroke-width=".5" fill="none"/><ellipse cx="13.4" cy="24.2" rx="1.9" ry=".7" fill="rgba(59,43,30,.38)"/></g></svg></button>
 
           <!-- Live Icelandic Window (exact pixel-matched black pane) -->
           <div class="crib-slot crib-window" id="cribWindow" data-slot="window" data-phase="night" title="Reykjavík í beinni">
@@ -2096,6 +2104,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                 if (ch.getAttribute('data-chandelier') !== k || !ch.firstChild) { ch.innerHTML = CRIB_CHANDELIERS[k].svg; ch.setAttribute('data-chandelier', k); }
                 ch.classList.toggle('is-on', on);
             }
+            if (typeof EasterEggManager !== 'undefined') EasterEggManager.render();
         }
         function toggleCribLights(){
             if (isVisitorMode) return;
@@ -2107,7 +2116,79 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                 sb.from('crib_state').upsert({ user_id: currentUser.id, unlocked_themes: cribStateCache.unlocked_themes || [], active_console: cribStateCache.active_console || null, shelf_tier: cribStateCache.shelf_tier || 1, placed_items: cribStateCache.placed_items, first_visit_done: Boolean(cribStateCache.first_visit_done), updated_at: new Date().toISOString() }, { onConflict: 'user_id' }).then(() => {}, () => {});
             }
         }
-        document.addEventListener('click', e => { if (e.target.closest && e.target.closest('#cribLightSwitch')) toggleCribLights(); });
+        document.addEventListener('click', e => { if (e.target.closest && e.target.closest('#cribLightSwitch')) { if (EasterEggManager.handleSwitchClick()) return; toggleCribLights(); } });
+        function saveCribState(){
+            if (!sb || !currentUser || isVisitorMode) return;
+            sb.from('crib_state').upsert({ user_id: currentUser.id, unlocked_themes: cribStateCache.unlocked_themes || [], active_console: cribStateCache.active_console || null, shelf_tier: cribStateCache.shelf_tier || 1, placed_items: cribStateCache.placed_items || {}, first_visit_done: Boolean(cribStateCache.first_visit_done), updated_at: new Date().toISOString() }, { onConflict: 'user_id' }).then(() => {}, () => {});
+        }
+        /* Easter eggs: central registry + tiny runner (state lives in crib_state.placed_items.easter_eggs) */
+        const EASTER_EGGS = {
+            light_switch_screw: { id: 'light_switch_screw', title: 'Týnda skrúfan í ljósarofanum', permanent: true, cooldownMs: 800, enabled: true, states: ['hidden', 'found', 'completed'] }
+        };
+        var EasterEggManager = (() => {
+            const LS = 'tg_easter_eggs_v1';
+            const CHEAT = ['Up','Up','Down','Down','Left','Right','Left','Right','B','A','Start'];
+            const last = {};
+            const reduced = () => { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } };
+            const local = () => { try { return JSON.parse(localStorage.getItem(LS) || '{}') || {}; } catch (e) { return {}; } };
+            function all(){
+                const p = (cribStateCache && cribStateCache.placed_items && cribStateCache.placed_items.easter_eggs) || {};
+                return isVisitorMode ? p : Object.assign({}, local(), p);
+            }
+            function get(id){ const s = all()[id]; return EASTER_EGGS[id] && EASTER_EGGS[id].states.indexOf(s) >= 0 ? s : 'hidden'; }
+            function set(id, state){
+                const egg = EASTER_EGGS[id];
+                if (!egg || !egg.enabled || isVisitorMode || egg.states.indexOf(state) < 0) return false;
+                if (egg.permanent && get(id) === 'completed') return false;
+                const eggs = Object.assign({}, all(), { [id]: state });
+                cribStateCache.placed_items = Object.assign({}, cribStateCache.placed_items || {}, { easter_eggs: eggs });
+                try { localStorage.setItem(LS, JSON.stringify(eggs)); } catch (e) {}
+                saveCribState();
+                render();
+                return true;
+            }
+            function render(){
+                const sw = document.getElementById('cribLightSwitch');
+                if (sw) sw.classList.toggle('screw-done', get('light_switch_screw') === 'completed');
+            }
+            function toast(msg){
+                const st = document.getElementById('cribStage'); if (!st) return;
+                let t = document.getElementById('cribEggToast');
+                if (!t) { t = document.createElement('div'); t.id = 'cribEggToast'; t.className = 'crib-egg-toast'; st.appendChild(t); }
+                t.textContent = msg; t.classList.add('show');
+                clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2600);
+            }
+            const api = {
+                _animating: false,
+                get, set, render, toast,
+                handleSwitchClick(){
+                    const id = 'light_switch_screw', egg = EASTER_EGGS[id];
+                    if (!egg.enabled || isVisitorMode || get(id) !== 'found') return false;
+                    const now = Date.now();
+                    if (api._animating || now - (last[id] || 0) < egg.cooldownMs) return true;
+                    last[id] = now; api._animating = true;
+                    const sw = document.getElementById('cribLightSwitch');
+                    if (sw && !reduced()) { sw.classList.remove('screw-anim'); void sw.getBoundingClientRect(); sw.classList.add('screw-anim'); }
+                    setTimeout(() => {
+                        set(id, 'completed');
+                        if (sw) sw.classList.remove('screw-anim');
+                        api._animating = false;
+                        toast('🔩 Skrúfan komin á sinn stað.');
+                    }, reduced() ? 0 : 650);
+                    return true;
+                },
+                /* Hook for the future retro controller item: only the exact sequence resets an egg */
+                _secretResetByCheatCode(eggId, sequence){
+                    if (!EASTER_EGGS[eggId] || isVisitorMode || !Array.isArray(sequence) || sequence.length !== CHEAT.length || !sequence.every((k, i) => k === CHEAT[i])) return false;
+                    const eggs = Object.assign({}, all(), { [eggId]: 'hidden' });
+                    cribStateCache.placed_items = Object.assign({}, cribStateCache.placed_items || {}, { easter_eggs: eggs });
+                    try { localStorage.setItem(LS, JSON.stringify(eggs)); } catch (e) {}
+                    saveCribState(); render();
+                    return true;
+                }
+            };
+            return api;
+        })();
         function applyCribRegionVisual(){
             const k = cribRegionKey(), reg = CRIB_REGIONS[k];
             const svg = document.getElementById('cribHorizon'); if (svg) { svg.innerHTML = reg[3]; svg.setAttribute('data-region', k); }
