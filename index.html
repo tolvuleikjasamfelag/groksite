@@ -1564,6 +1564,17 @@ body:not(.is-member) #viewHub{display:none!important}
 .ap-dm-2{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
 #adminPanelModal textarea.ap-input{resize:vertical;min-height:58px}
 .ap-dm-btns{display:flex;flex-wrap:wrap;gap:.45rem;justify-content:flex-end;align-items:center}
+.ap-dm-hist{border-top:1px solid rgba(148,163,184,.18);padding-top:.6rem}
+.ap-dm-hist summary{cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-size:.84rem;font-weight:800;color:#f8fafc;list-style:none}
+.ap-dm-hist summary::-webkit-details-marker{display:none}
+.ap-dm-list{max-height:210px;overflow:auto;scroll-behavior:smooth;margin:.5rem 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:.3rem}
+.ap-dm-row{display:grid;grid-template-columns:48px 1fr auto auto;gap:.45rem;align-items:center;padding:.38rem .5rem;border-radius:9px;background:rgba(255,255,255,.035);font-size:.78rem;color:#e2e8f0}
+.ap-dm-row .d{color:#94a3b8;font-weight:700;font-size:.72rem}
+.ap-dm-row .t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ap-dm-src{font-size:.62rem;font-weight:800;padding:.08rem .4rem;border-radius:999px;margin-left:.3rem;background:rgba(56,189,248,.14);color:#7dd3fc}
+.ap-dm-src.c{background:rgba(251,191,36,.16);color:#fcd34d}
+.ap-dm-row button{font:inherit;font-size:.7rem;font-weight:800;border-radius:7px;padding:.2rem .5rem;cursor:pointer;border:1px solid rgba(148,163,184,.35);background:transparent;color:#cbd5e1}
+.ap-dm-row button.x{border-color:transparent;color:#f87171;padding:.2rem .35rem}
 .ap-dm-btns .ap-save-btn.ap-ghost{background:transparent;border:1px solid rgba(148,163,184,.4);color:#cbd5e1}
 @media (max-width:600px){.ap-dm-2{grid-template-columns:1fr}.dm-btn{font-size:.74rem;padding:.28rem .55rem}}
 
@@ -1853,6 +1864,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                         <button type="button" class="ap-save-btn ap-ghost" onclick="previewDmCustomCard()">👁️ Forskoða</button>
                         <button type="button" class="ap-save-btn" id="apDmSaveBtn" onclick="saveDmCustomCard()">✨ Vista &amp; Birta strax</button>
                     </div>
+                    <details class="ap-dm-hist" id="apDmHist" open><summary>📜 Fyrri spil <span class="ap-card-tag" id="apDmHistCount">0 spil í sögu</span></summary><ul class="ap-dm-list" id="apDmHistList"></ul></details>
                 </section>
             </div>
             <div class="ap-body" id="apPaneRoadmap" role="tabpanel" aria-labelledby="apTabRoadmap" hidden>
@@ -2341,22 +2353,58 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             const badge = document.getElementById('apDmBadge'); if (badge) badge.textContent = on ? 'Sérsniðið spil í loftinu' : 'Sjálfvirkur stokkur virkur';
             const sel = document.getElementById('apDmPerDay'); if (sel) sel.value = String(Math.min(3, Number(siteSettingsState.dm_cards_per_day) || 1));
             const set = (id, val) => { const el = document.getElementById(id); if (el && document.activeElement !== el) el.value = val || ''; };
+            dmLoadDeck().then(dmRenderHistory);
             if (on) { set('apDmIcon', cc.icon || '🎲'); set('apDmTitle', cc.title); set('apDmPrompt', cc.prompt); set('apDmAL', cc.choiceA.label); set('apDmAO', cc.choiceA.outcome); set('apDmBL', cc.choiceB.label); set('apDmBO', cc.choiceB.outcome); set('apDmDest', cc.destiny && cc.destiny.outcome); }
         }
         async function dmUpdateSettings(patch, st){
             if (!sb || !isAdminNow()) return false;
             if (st) st.textContent = 'Vista…';
-            const { data, error } = await sb.from('site_settings').update(Object.assign({ updated_at: new Date().toISOString(), updated_by: currentUser.id }, patch)).eq('id', 1).select('dm_custom_card,dm_cards_per_day');
+            const { data, error } = await sb.from('site_settings').update(Object.assign({ updated_at: new Date().toISOString(), updated_by: currentUser.id }, patch)).eq('id', 1).select('dm_custom_card,dm_cards_per_day,dm_card_history');
             if (error || !data || !data.length) { if (st) st.textContent = 'Villa við vistun'; return false; }
             applySiteSettingsRow(data[0]); dmSyncAdmin(); dmUpdateDot();
             if (st) st.textContent = 'Vistað ✓';
             return true;
         }
+        function dmDayStr(off){ const d = dmToday().split('-').map(Number); const t = new Date(Date.UTC(d[0], d[1] - 1, d[2] - off)); return t.toISOString().slice(0, 10); }
+        function dmShortDate(iso){ const d = iso.split('-').map(Number); return d[2] + '. ' + ['jan','feb','mar','apr','maí','jún','júl','ágú','sep','okt','nóv','des'][d[1] - 1]; }
+        function dmHistoryRows(){
+            const hist = Array.isArray(siteSettingsState.dm_card_history) ? siteSettingsState.dm_card_history.filter(x => x && x.date && x.title) : [];
+            const rows = hist.map((c, i) => Object.assign({}, c, { source: 'custom', hi: i }));
+            const deck = dmDeck || []; const n = Math.max(1, Number(siteSettingsState.dm_cards_per_day) || 1);
+            if (deck.length) for (let off = 0; off < 14; off++) {
+                const iso = dmDayStr(off); if (rows.some(r => r.date === iso)) continue;
+                const day = Math.floor(Date.parse(iso + 'T00:00:00Z') / 864e5);
+                const c = deck[(day * n) % deck.length]; rows.push(Object.assign({}, c, { date: iso, source: 'deck' }));
+            }
+            return rows.sort((a, b) => b.date < a.date ? -1 : b.date > a.date ? 1 : 0);
+        }
+        let dmHistCache = [];
+        function dmRenderHistory(){
+            const list = document.getElementById('apDmHistList'); if (!list) return;
+            dmHistCache = dmHistoryRows();
+            document.getElementById('apDmHistCount').textContent = dmHistCache.length + ' spil í sögu';
+            list.innerHTML = dmHistCache.map((r, i) => '<li class="ap-dm-row"><span class="d">' + esc(dmShortDate(r.date)) + '</span><span class="t">' + esc(r.icon || '🎲') + ' ' + esc(r.title) + '<span class="ap-dm-src' + (r.source === 'custom' ? ' c">⭐ Sérsniðið' : '">🎲 Stokkur') + '</span></span><button type="button" onclick="dmLoadHistory(' + i + ')">Hlaða</button>' + (r.source === 'custom' ? '<button type="button" class="x" aria-label="Fjarlægja" onclick="dmRemoveHistory(' + i + ')">×</button>' : '<span></span>') + '</li>').join('');
+        }
+        function dmLoadHistory(i){
+            const c = dmHistCache[i]; if (!c) return;
+            const set = (id, v) => { const el = document.getElementById(id); if (el) el.value = v || ''; };
+            set('apDmIcon', c.icon || '🎲'); set('apDmTitle', c.title); set('apDmPrompt', c.prompt); set('apDmAL', c.choiceA && c.choiceA.label); set('apDmAO', c.choiceA && c.choiceA.outcome); set('apDmBL', c.choiceB && c.choiceB.label); set('apDmBO', c.choiceB && c.choiceB.outcome); set('apDmDest', c.destiny && c.destiny.outcome);
+            const st = document.getElementById('apDmStatus'); if (st) st.textContent = 'Hlaðið: ' + dmShortDate(c.date);
+            document.getElementById('apDmTitle')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        function dmRemoveHistory(i){
+            const c = dmHistCache[i]; if (!c || c.source !== 'custom') return;
+            const hist = (siteSettingsState.dm_card_history || []).filter((x, j) => j !== c.hi);
+            dmUpdateSettings({ dm_card_history: hist }, document.getElementById('apDmStatus'));
+        }
         function saveDmPerDay(){ const n = Number(document.getElementById('apDmPerDay')?.value) || 1; dmUpdateSettings({ dm_cards_per_day: n }, document.getElementById('apDmPerDayStatus')); }
         async function saveDmCustomCard(){
             const card = dmFormCard(); const st = document.getElementById('apDmStatus');
             if (!dmValid(card)) { if (st) st.textContent = 'Fylltu út titil, atburð og báða valkosti'; return; }
-            if (await dmUpdateSettings({ dm_custom_card: card }, st)) openDmPreview(card);
+            const date = dmToday();
+            const entry = Object.assign({ id: 'custom-' + dmHash(date + card.title), date, source: 'custom' }, card);
+            const hist = [entry].concat((siteSettingsState.dm_card_history || []).filter(x => !(x && x.date === date && x.title === card.title))).slice(0, 60);
+            if (await dmUpdateSettings({ dm_custom_card: card, dm_card_history: hist }, st)) openDmPreview(card);
         }
         function previewDmCustomCard(){
             const card = dmFormCard(); const st = document.getElementById('apDmStatus');
@@ -3929,6 +3977,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             if (row.window_event_chance_pct != null && !isNaN(Number(row.window_event_chance_pct))) siteSettingsState.window_event_chance_pct = Number(row.window_event_chance_pct);
             if (typeof row.notice_enabled === 'boolean') siteSettingsState.notice_enabled = row.notice_enabled;
             if (typeof row.notice_text === 'string') siteSettingsState.notice_text = row.notice_text;
+            if (Array.isArray(row.dm_card_history)) siteSettingsState.dm_card_history = row.dm_card_history;
             if ('dm_custom_card' in row) siteSettingsState.dm_custom_card = row.dm_custom_card || null;
             if (row.dm_cards_per_day != null && !isNaN(Number(row.dm_cards_per_day))) siteSettingsState.dm_cards_per_day = Number(row.dm_cards_per_day);
             if (typeof dmUpdateDot === 'function') dmUpdateDot();
@@ -3956,7 +4005,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
         }
         async function fetchSiteSettings(){
             try {
-                const r = await fetch(SUPABASE_URL + '/rest/v1/site_settings?id=eq.1&select=occasion_theme,window_events_enabled,window_event_mode,window_event_chance_pct,notice_enabled,notice_text,dm_custom_card,dm_cards_per_day', { headers: { apikey: SUPABASE_KEY } });
+                const r = await fetch(SUPABASE_URL + '/rest/v1/site_settings?id=eq.1&select=occasion_theme,window_events_enabled,window_event_mode,window_event_chance_pct,notice_enabled,notice_text,dm_custom_card,dm_cards_per_day,dm_card_history', { headers: { apikey: SUPABASE_KEY } });
                 if (!r.ok) return;
                 const rows = await r.json();
                 if (rows && rows[0]) applySiteSettingsRow(rows[0]);
