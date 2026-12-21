@@ -1237,6 +1237,30 @@ body:not(.is-member) #viewHub{display:none!important}
         .crib-close:hover{background:#643d25}
         .crib-close:active{transform:scale(.97)}
 
+        /* My Crib lighting: switch, chandelier, 4 modes */
+        .crib-lightfx{position:absolute;inset:0;pointer-events:none}
+        .crib-lightfx i{position:absolute;inset:0;z-index:2;transition:opacity .35s ease}
+        .crib-lightfx .lf-dark{mix-blend-mode:multiply;opacity:0}
+        .crib-lightfx .lf-glow{mix-blend-mode:screen;opacity:0}
+        .crib-lightfx .lf-win{mix-blend-mode:screen;opacity:0;background:radial-gradient(ellipse 30% 42% at 37% 30%,rgba(190,214,255,.55),rgba(190,214,255,.12) 55%,transparent 75%)}
+        .crib-stage[data-light-mode="day-on"] .lf-glow{opacity:.55;background:radial-gradient(ellipse 34% 38% at 50% 12%,rgba(255,214,140,.45),transparent 70%)}
+        .crib-stage[data-light-mode="day-off"] .lf-dark{opacity:1;background:radial-gradient(ellipse 70% 90% at 37% 30%,rgba(235,240,250,1) 0%,rgba(200,210,228,1) 60%,rgba(165,176,198,1) 100%)}
+        .crib-stage[data-light-mode="day-off"] .lf-win{opacity:.55}
+        .crib-stage[data-light-mode="night-on"] .lf-dark{opacity:1;background:radial-gradient(ellipse 60% 85% at 50% 18%,rgba(255,226,180,1) 0%,rgba(222,170,118,1) 45%,rgba(120,82,62,1) 100%)}
+        .crib-stage[data-light-mode="night-on"] .lf-glow{opacity:.7;background:radial-gradient(ellipse 30% 46% at 50% 14%,rgba(255,196,110,.5),transparent 72%)}
+        .crib-stage[data-light-mode="night-off"] .lf-dark{opacity:1;background:radial-gradient(ellipse 45% 60% at 37% 30%,rgba(120,138,190,1) 0%,rgba(52,64,108,1) 45%,rgba(22,28,56,1) 100%)}
+        .crib-stage[data-light-mode="night-off"] .lf-win{opacity:.6}
+        .crib-switch{position:absolute;left:25.6%;top:33.5%;width:1.75%;aspect-ratio:3/4;z-index:1;padding:0;border:0;background:none;cursor:pointer}
+        .crib-switch svg{width:100%;height:100%;display:block;filter:drop-shadow(1px 1.5px 1px rgba(60,40,20,.35))}
+        .crib-switch .sw-rock{transition:transform .35s ease,fill .35s ease;transform-origin:12px 16px}
+        .crib-switch[aria-pressed="false"] .sw-rock{transform:scaleY(-1)}
+        .crib-switch.is-ro{cursor:default}
+        .crib-chandelier{position:absolute;top:0;left:50%;transform:translateX(-50%);width:6.2%;height:13.5%;z-index:1;pointer-events:none}
+        .crib-chandelier svg{width:100%;height:100%;display:block;overflow:visible}
+        .crib-chandelier .cd-shade{transition:fill .35s ease}
+        .crib-chandelier .cd-glow{transition:opacity .35s ease;opacity:0}
+        .crib-chandelier.is-on .cd-glow{opacity:1}
+        .crib-chandelier.is-on .cd-shade{fill:url(#cdLit)}
         .crib-stage{position:relative;width:100%;aspect-ratio:16 / 9;background:#1a130e;overflow:hidden;user-select:none}
         .crib-base-img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
         .crib-slot{position:absolute;pointer-events:none}
@@ -1733,6 +1757,10 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
           <div class="crib-slot" data-slot="floor-misc" hidden></div>
           <div class="crib-slot" data-slot="tv-table-top" hidden></div>
 
+          <div class="crib-lightfx" id="cribLightFx" aria-hidden="true"><i class="lf-dark"></i><i class="lf-glow"></i><i class="lf-win"></i></div>
+          <div class="crib-slot crib-chandelier" id="cribChandelier" data-slot="ceiling-chandelier" data-chandelier="classic-dome" aria-hidden="true"></div>
+          <button type="button" class="crib-switch" id="cribLightSwitch" aria-pressed="true" title="Ljósrofi" aria-label="Ljósrofi"><svg viewBox="0 0 24 32"><rect x="1" y="1" width="22" height="30" rx="3" fill="#f6f1e6" stroke="#8a7a66" stroke-width="1.2"/><rect x="7" y="7" width="10" height="18" rx="2" fill="#e4dccd" stroke="#9a8a74" stroke-width=".8"/><path class="sw-rock" d="M8 8h8v8H8z" fill="#fffdf7" stroke="#8a7a66" stroke-width=".7"/><circle cx="12" cy="4" r=".8" fill="#b3a58f"/><circle cx="12" cy="28" r=".8" fill="#b3a58f"/></svg></button>
+
           <!-- Live Icelandic Window (exact pixel-matched black pane) -->
           <div class="crib-slot crib-window" id="cribWindow" data-slot="window" data-phase="night" title="Reykjavík í beinni">
             <div class="crib-sky-stars" aria-hidden="true"></div>
@@ -1956,6 +1984,43 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             try { const l = localStorage.getItem('tls_crib_region'); if (l && CRIB_REGIONS[l]) return l; } catch (e) {}
             return 'reykjavik';
         }
+        const CRIB_CHANDELIERS = {
+            'classic-dome': { name: 'Klassísk kúpla', svg: '<svg viewBox="0 0 60 80"><defs><radialGradient id="cdLit" cx="50%" cy="85%" r="70%"><stop offset="0" stop-color="#fff6d8"/><stop offset=".6" stop-color="#ffd98a"/><stop offset="1" stop-color="#e9a94e"/></radialGradient><radialGradient id="cdHalo"><stop offset="0" stop-color="rgba(255,214,130,.75)"/><stop offset="1" stop-color="rgba(255,214,130,0)"/></radialGradient></defs><ellipse class="cd-glow" cx="30" cy="70" rx="30" ry="16" fill="url(#cdHalo)"/><rect x="22" y="0" width="16" height="4" rx="1.5" fill="#8a6a44" stroke="#3d2c1c" stroke-width=".8"/><rect x="29.2" y="4" width="1.6" height="38" fill="#2b2119"/><rect x="25" y="41" width="10" height="5" rx="1.5" fill="#b88a4a" stroke="#5a3e22" stroke-width=".8"/><path class="cd-shade" d="M10 66C10 52 19 45 30 45S50 52 50 66Z" fill="#d6dbe0" stroke="#4a3a2a" stroke-width="1.1"/><rect x="8.5" y="65" width="43" height="3" rx="1.5" fill="#a8783e" stroke="#4a3a2a" stroke-width=".8"/><path d="M17 58Q21 50 28 48" stroke="rgba(255,255,255,.7)" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>' }
+        };
+        function cribLightsOn(){
+            const p = cribStateCache && cribStateCache.placed_items;
+            if (p && typeof p.lights_on === 'boolean') return p.lights_on;
+            if (isVisitorMode) return true;
+            try { const l = localStorage.getItem('tls_crib_lights_on'); if (l === 'false') return false; } catch (e) {}
+            return true;
+        }
+        function applyCribLighting(){
+            const stage = document.getElementById('cribStage'); if (!stage) return;
+            const on = cribLightsOn();
+            const ph = document.getElementById('cribWindow')?.getAttribute('data-phase') || 'night';
+            const bucket = (ph === 'day' || ph === 'morning') ? 'day' : 'night';
+            stage.setAttribute('data-light-mode', bucket + '-' + (on ? 'on' : 'off'));
+            const sw = document.getElementById('cribLightSwitch');
+            if (sw) { sw.setAttribute('aria-pressed', String(on)); sw.classList.toggle('is-ro', isVisitorMode); sw.title = (on ? 'Ljós KVEIKT' : 'Ljós SLÖKKT') + (isVisitorMode ? '' : ' · smelltu til að breyta'); }
+            const ch = document.getElementById('cribChandelier');
+            if (ch) {
+                const p = cribStateCache && cribStateCache.placed_items;
+                const k = (p && CRIB_CHANDELIERS[p.chandelier]) ? p.chandelier : 'classic-dome';
+                if (ch.getAttribute('data-chandelier') !== k || !ch.firstChild) { ch.innerHTML = CRIB_CHANDELIERS[k].svg; ch.setAttribute('data-chandelier', k); }
+                ch.classList.toggle('is-on', on);
+            }
+        }
+        function toggleCribLights(){
+            if (isVisitorMode) return;
+            const on = !cribLightsOn();
+            cribStateCache.placed_items = Object.assign({}, cribStateCache.placed_items || {}, { lights_on: on });
+            try { localStorage.setItem('tls_crib_lights_on', String(on)); } catch (e) {}
+            applyCribLighting();
+            if (sb && currentUser) {
+                sb.from('crib_state').upsert({ user_id: currentUser.id, unlocked_themes: cribStateCache.unlocked_themes || [], active_console: cribStateCache.active_console || null, shelf_tier: cribStateCache.shelf_tier || 1, placed_items: cribStateCache.placed_items, first_visit_done: Boolean(cribStateCache.first_visit_done), updated_at: new Date().toISOString() }, { onConflict: 'user_id' }).then(() => {}, () => {});
+            }
+        }
+        document.addEventListener('click', e => { if (e.target.closest && e.target.closest('#cribLightSwitch')) toggleCribLights(); });
         function applyCribRegionVisual(){
             const k = cribRegionKey(), reg = CRIB_REGIONS[k];
             const svg = document.getElementById('cribHorizon'); if (svg) { svg.innerHTML = reg[3]; svg.setAttribute('data-region', k); }
@@ -1964,6 +2029,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             const win = document.getElementById('cribWindow');
             const ph = getReykjavikSolarPhase(new Date(), reg[1], reg[2]);
             if (win) { win.setAttribute('data-phase', ph); win.title = reg[0] + ' í beinni'; }
+            applyCribLighting();
             return ph;
         }
         function setCribRegion(k, save){
@@ -2087,6 +2153,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             }
         }
         function renderCribBoxAndConsole(){
+            applyCribLighting();
             const boxVis = document.getElementById('cribBoxVisual');
             const conBtn = document.getElementById('cribConsoleBtn');
             const plugged = document.getElementById('cribPluggedConsole');
