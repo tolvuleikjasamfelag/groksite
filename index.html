@@ -4002,7 +4002,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             const menu = document.getElementById('adminThemeMenu');
             if (!menu) return;
             const cur = currentThemeKey();
-            const row = ([k, n, y]) => '<li role="option" tabindex="0" data-tk="' + k + '" aria-selected="' + (k === cur) + '"><span class="at-check">' + (k === cur ? '✓' : '') + '</span><span class="at-name">' + esc(themeNumLabel(k)) + '</span><span class="at-year">' + esc(y) + '</span></li>';
+            const row = ([k, n, y]) => (k === 'augnhvild' && !isAugnhvildHours()) ? '<li role="option" class="at-locked" aria-disabled="true" aria-selected="false" data-augn-locked="1" title="Augnhvíld er aðeins í boði kl. 19:00–06:00"><span class="at-check">🔒</span><span class="at-name">' + esc(themeNumLabel(k)) + '</span><span class="at-hint">Aðeins 19:00–06:00</span></li>' : '<li role="option" tabindex="0" data-tk="' + k + '" aria-selected="' + (k === cur) + '"><span class="at-check">' + (k === cur ? '✓' : '') + '</span><span class="at-name">' + esc(themeNumLabel(k)) + '</span><span class="at-year">' + esc(y) + '</span></li>';
             if (!isAdminNow()) {
                 const un = memberUnlockedThemes();
                 const items = ADMIN_THEMES.filter(e => un.indexOf(e[0]) >= 0 || e[0] === 'augnhvild' || e[0] === MEMBER_32BIT || e[0] === MEMBER_BLISS).map(e => (un.indexOf(e[0]) >= 0 || e[0] === 'augnhvild') ? row(e)
@@ -4053,8 +4053,9 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             });
             const pick = li => {
                 if (!li || !currentUser) return;
+                if (li.classList.contains('at-locked') || li.getAttribute('aria-disabled') === 'true') return;
                 const k = li.getAttribute('data-tk');
-                if (k === 'augnhvild') { try { localStorage.setItem('tls_augn_manual', '1'); sessionStorage.removeItem('tls_augn_skip'); } catch (e) {} applyTheme(k); closeAdminThemeMenu(); return; }
+                if (k === 'augnhvild') { if (!isAugnhvildHours()) return; try { localStorage.setItem('tls_augn_manual', '1'); sessionStorage.removeItem('tls_augn_skip'); } catch (e) {} applyTheme(k); closeAdminThemeMenu(); return; }
                 try { localStorage.removeItem('tls_augn_manual'); sessionStorage.setItem('tls_augn_skip', '1'); } catch (e) {}
                 if (isAdminNow()) { applyTheme(k); try { localStorage.setItem('tls_admin_theme', k); } catch (e) {} }
                 else { if (memberUnlockedThemes().indexOf(k) < 0) return; applyTheme(k); try { localStorage.setItem('tls_member_theme', k); } catch (e) {} }
@@ -4134,8 +4135,8 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
         function isAugnhvildHours(d = new Date()){ try { const h = Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'Atlantic/Reykjavik', hour: '2-digit', hour12: false }).format(d)) % 24; return h >= 19 || h < 6; } catch (e) { return false; } }
         function augnhvildManual(){ try { return localStorage.getItem('tls_augn_manual') === '1'; } catch (e) { return false; } }
         function augnhvildActive(){
+            if (!isAugnhvildHours()) { try { localStorage.removeItem('tls_augn_manual'); } catch (e) {} return false; }
             if (augnhvildManual()) return true;
-            if (!isAugnhvildHours()) return false;
             try { if (sessionStorage.getItem('tls_augn_skip') === '1') return false; } catch (e) {}
             let off = false;
             const own = (typeof isVisitorMode !== 'undefined' && isVisitorMode && typeof cribOwnStateBackup !== 'undefined') ? cribOwnStateBackup : (typeof cribStateCache !== 'undefined' ? cribStateCache : null);
@@ -4565,7 +4566,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                 }
             });
         })();
-        function applyTheme(t){if(t==='augnhvild'){document.documentElement.setAttribute('data-theme',t);return}if(HUB_THEMES.indexOf(t)<0)t='puffin-viking';document.documentElement.setAttribute('data-theme',t);const sel=document.getElementById('themeSelect');if(sel)sel.value=t;try{localStorage.setItem('hub_theme',t)}catch(e){}}
+        function applyTheme(t){if(t==='augnhvild'&&!isAugnhvildHours()){let d='puffin-viking';try{d=(typeof getSiteDefaultTheme==='function'&&getSiteDefaultTheme())||localStorage.getItem('hub_theme')||d}catch(e){}t=(d==='augnhvild')?'puffin-viking':d}if(t==='augnhvild'){document.documentElement.setAttribute('data-theme',t);return}if(HUB_THEMES.indexOf(t)<0)t='puffin-viking';document.documentElement.setAttribute('data-theme',t);const sel=document.getElementById('themeSelect');if(sel)sel.value=t;try{localStorage.setItem('hub_theme',t)}catch(e){}}
         applyDefaultThemeForViewer();
         fetchSiteSettings();
         (function(){const ts=document.getElementById('themeSelect');if(ts)ts.addEventListener('change',e=>{applyTheme(e.target.value)})})();
