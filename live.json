@@ -1,4 +1,17 @@
 {
-  "updated_at": "2026-12-19T04:14:00Z",
-  "live": []
+  "updated_at": "2026-12-21T09:47:34Z",
+  "live": [
+    {
+      "name": "GameTíví",
+      "platform": "twitch",
+      "handle": "gametiviis",
+      "url": "https://www.twitch.tv/gametiviis",
+      "title": "Stjórinn S6E4 | Hjammi klókur með nýja taktík á meðan Óli berst við risana",
+      "game": "Football Manager 27",
+      "viewers": 16,
+      "video_id": null,
+      "thumbnail": "https://static-cdn.jtvnw.net/previews-ttv/live_user_gametiviis-1280x720.jpg",
+      "confirmed_at": "2026-12-21T09:47:34Z"
+    }
+  ]
 }
