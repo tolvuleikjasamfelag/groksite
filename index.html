@@ -826,6 +826,10 @@
         .forum-cat-badge[data-cat="Mót & Úrslit"]{color:#e0a030!important;border-color:rgba(224,160,48,.55)!important;background:rgba(224,160,48,.12)!important}
         .forum-cat-badge[data-cat="Leita að spilara"]{color:#3ba55d!important;border-color:rgba(59,165,93,.55)!important;background:rgba(59,165,93,.12)!important}
         .forum-cat-badge[data-cat="Vélbúnaður"]{color:#e06b6b!important;border-color:rgba(224,107,107,.55)!important;background:rgba(224,107,107,.12)!important}
+        .forum-cat-badge[data-cat="Ábendingar"]{color:#2bb5a8!important;border-color:rgba(43,181,168,.55)!important;background:rgba(43,181,168,.12)!important}
+        .forum-fb-intro{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;margin:0 0 .7rem;padding:.65rem .9rem;border-radius:10px;border:1px solid rgba(43,181,168,.45);background:rgba(43,181,168,.09)}
+        .forum-fb-intro[hidden]{display:none}
+        .forum-fb-intro p{margin:0;flex:1 1 260px;font-size:.9rem;line-height:1.45}
         .forum-cat-badge[data-cat="Almennt"]{color:#9aa4b2!important;border-color:rgba(154,164,178,.5)!important;background:rgba(154,164,178,.1)!important}
         .forum-cat-badge{display:inline-flex;align-items:center;background:var(--bg-elevated);color:var(--accent-soft);border:1px solid var(--border);font-size:.72rem;font-weight:700;padding:.12rem .48rem;border-radius:var(--radius-pill)}
         .forum-author{display:inline-flex;align-items:center;gap:.32rem;color:var(--text);font-weight:700}
@@ -1688,6 +1692,7 @@ body:not(.is-member) #viewHub{display:none!important}
                     <option value="Mót & Úrslit">Mót &amp; Úrslit</option>
                     <option value="Leita að spilara">Leita að spilara</option>
                     <option value="Vélbúnaður">Vélbúnaður</option>
+                    <option value="Ábendingar">Ábendingar</option>
                 </select>
                 <span id="forumLiveBadge" class="forum-live-badge" hidden><span class="forum-live-dot" aria-hidden="true"></span>Í Beinni beiðni · Aðeins fyrir stjórnanda</span>
                 <input type="text" id="forumTitleInput" class="hub-input" style="margin:0" maxlength="140" placeholder="Titill þráðar (3–140 stafir)">
@@ -1703,6 +1708,7 @@ body:not(.is-member) #viewHub{display:none!important}
             <div class="forum-cats" id="forumCatFilters" role="tablist" aria-label="Flokkar þráða"></div>
             <div class="forum-search-sort"><input type="search" id="forumSearchInput" class="hub-input forum-search" placeholder="Leita í þráðum..." aria-label="Leita í þráðum" maxlength="80"><div class="forum-sort" id="forumSortControls" role="group" aria-label="Röðun"></div></div>
         </div>
+        <div id="forumFeedbackIntro" class="forum-fb-intro" hidden><p><strong>Segðu okkur hreint út.</strong> Hér má gagnrýna síðuna, benda á villur, viðra áhyggjur eða stinga upp á því sem mætti betur fara. Hreinskilni er vel þegin — höldum þessu sanngjörnu og málefnalegu.</p><button type="button" class="btn btn-primary" onclick="openFeedbackComposer()">+ Senda ábendingu</button></div>
         <div id="forumList" class="forum-list"><div class="card"><p style="color:var(--text-muted);margin:0">Hleður þráðum...</p></div></div>
     </div></section>
     <section id="highlights-samfelag"><div class="container"><div class="hub-duo">
@@ -2143,9 +2149,6 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             return n ? n.charAt(0).toUpperCase() : '?';
         }
         function roleLabel(r){
-            if (r === 'admin') return 'Admin';
-            if (r === 'mod') return 'Mod';
-            if (r === 'vip') return 'VIP';
             return '';
         }
         function statusInfo(s){
@@ -3012,7 +3015,6 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                     + '<div class="member-stats">'
                     + '<span class="elo-pill">' + esc(m.elo ?? 1000) + ' ELO</span>'
                     + '<span class="record-pill">' + esc(m.wins ?? 0) + 'S – ' + esc(m.losses ?? 0) + 'T</span>'
-                    + (role ? '<span class="role-pill">' + esc(role) + '</span>' : '')
                     + '</div>'
                     + (m.bio ? '<p style="font-size:.84rem;color:var(--text-muted);margin:0">' + esc(m.bio.length > 90 ? m.bio.slice(0, 87) + '...' : m.bio) + '</p>' : '')
                     + '<div class="game-tags">'
@@ -3080,7 +3082,6 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                 + '<div class="member-stats" style="margin-bottom:.85rem">'
                 + '<span class="elo-pill">' + esc(prof.elo ?? 1000) + ' ELO</span>'
                 + '<span class="record-pill">' + esc(prof.wins ?? 0) + 'S – ' + esc(prof.losses ?? 0) + 'T</span>'
-                + (role ? '<span class="role-pill">' + esc(role) + '</span>' : '')
                 + '</div>';
 
             if (isMe) {
@@ -3369,7 +3370,26 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             }
         }
 
-        const FORUM_CATEGORIES = ['Allt', 'Leiðbeiningar', 'Gagnrýni', 'Mót & Úrslit', 'Leita að spilara', 'Vélbúnaður', 'Almennt'];
+        const FORUM_CATEGORIES = ['Allt', 'Leiðbeiningar', 'Gagnrýni', 'Mót & Úrslit', 'Leita að spilara', 'Vélbúnaður', 'Ábendingar', 'Almennt'];
+        const FORUM_FEEDBACK_CAT = 'Ábendingar';
+        const FORUM_FEEDBACK_HINT = 'Hvað mætti betur fara? Gagnrýni, villa sem þú rakst á, áhyggjur eða hugmynd — allt velkomið.';
+        function syncForumBodyHint(){
+            const b = document.getElementById('forumBodyInput');
+            const sel = document.getElementById('forumCatInput');
+            if (!b || forumLiveRequestMode) return;
+            b.placeholder = sel && sel.value === FORUM_FEEDBACK_CAT ? FORUM_FEEDBACK_HINT : 'Skrifaðu þráðinn þinn hér...';
+        }
+        function openFeedbackComposer(){
+            if (!currentUser) { signInWithDiscord(); return; }
+            if (getNameGraceRemainingMs(currentProfile) > 0) { renderForums(); return; }
+            setForumComposerMode(false);
+            const sel = document.getElementById('forumCatInput');
+            if (sel) sel.value = FORUM_FEEDBACK_CAT;
+            syncForumBodyHint();
+            const box = document.getElementById('forumComposer');
+            if (box) box.hidden = false;
+            document.getElementById('forumTitleInput')?.focus({ preventScroll: true });
+        }
         let forumSearch = '';
         let forumThreadsCache = [];
         let forumRepliesCache = [];
@@ -3388,13 +3408,14 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             const b = document.getElementById('forumBodyInput');
             const btn = document.getElementById('forumSubmitBtn');
             const h = document.getElementById('forumComposeTitle');
-            if (sel) { sel.hidden = forumLiveRequestMode; if (!forumLiveRequestMode) sel.value = 'Almennt'; }
+            if (sel) { sel.hidden = forumLiveRequestMode; if (!forumLiveRequestMode) { sel.value = forumActiveCategory === 'Ábendingar' ? 'Ábendingar' : 'Almennt'; sel.onchange = syncForumBodyHint; } }
             if (badge) badge.hidden = !forumLiveRequestMode;
             const grid = document.querySelector('#forumComposer .forum-composer-grid');
             if (grid) grid.style.gridTemplateColumns = forumLiveRequestMode ? 'max-content 1fr' : '';
             if (t) t.placeholder = forumLiveRequestMode ? 'Nafn á rás (t.d. Lellzario)' : 'Titill þráðar (3–140 stafir)';
             if (b) b.placeholder = forumLiveRequestMode ? 'Hlekkur á Twitch, YouTube eða aðra streymisrás + stutt kynning...' : 'Skrifaðu þráðinn þinn hér...';
             if (btn) btn.textContent = forumLiveRequestMode ? 'Senda beiðni' : 'Birta þráð';
+            if (!forumLiveRequestMode && sel && sel.value === 'Ábendingar' && b) b.placeholder = FORUM_FEEDBACK_HINT;
             if (h) h.textContent = forumLiveRequestMode ? 'Beiðni um rás í Í Beinni' : 'Nýr þráður';
         }
         function showForumNotice(msg){
@@ -3510,6 +3531,8 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             if (graceMs > 0) { const cb = document.getElementById('forumComposer'); if (cb) cb.hidden = true; }
             const forumAdmin = forumIsAdmin();
             if (forumActiveCategory === FORUM_LIVE_CAT && !forumAdmin) forumActiveCategory = 'Allt';
+            const fbIntro = document.getElementById('forumFeedbackIntro');
+            if (fbIntro) fbIntro.hidden = forumActiveCategory !== FORUM_FEEDBACK_CAT;
             if (catsEl) {
                 catsEl.innerHTML = FORUM_CATEGORIES.map(c =>
                     '<button type="button" role="tab" aria-selected="' + (forumActiveCategory === c ? 'true' : 'false') + '" class="forum-pill' + (forumActiveCategory === c ? ' active' : '') + '" data-forum-cat="' + esc(c) + '">' + esc(c) + '</button>'
