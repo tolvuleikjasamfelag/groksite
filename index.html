@@ -237,6 +237,28 @@
             --card-shadow:inset 0 3px 0 rgba(255,255,255,.85), inset 0 6px 8px -4px rgba(255,255,255,.35), 0 4px 14px rgba(0,0,0,.45); --scheme:dark;
         }
 
+        [data-theme="augnhvild"] {
+            --bg:radial-gradient(ellipse at 50% 0%,#2b1f16 0%,transparent 62%),linear-gradient(180deg,#110c09 0%,#18120d 100%) fixed;
+            --bg-deep:#110c09; --bg-card:#211811; --bg-elevated:#2b1f16; --input-bg:#18120d;
+            --accent:#d4833b; --accent-soft:#e8a85e; --text:#e6d4bc; --text-muted:#b59b7d;
+            --border:rgba(212,131,59,.22);
+            --header-bg:linear-gradient(180deg,#211811 0%,#18120d 100%); --header-text:#e6d4bc; --header-border:1px solid rgba(212,131,59,.22);
+            --nav-bg:#18120d; --nav-text:#e6d4bc;
+            --pill-bg:#211811; --pill-text:#e6d4bc; --pill-border:rgba(212,131,59,.22); --pill-hover-bg:#b36426; --pill-hover-text:#110c09;
+            --btn-bg:linear-gradient(180deg,#2b1f16 0%,#211811 100%); --btn-text:#e6d4bc; --btn-border:1px solid rgba(212,131,59,.22);
+            --primary-bg:linear-gradient(180deg,#d4833b 0%,#b36426 100%); --primary-text:#110c09; --primary-border:1px solid #8a4a1c;
+            --badge-bg:#b36426; --badge-text:#110c09;
+            --link:#e8a85e; --heading-line:#b36426;
+            --radius:10px; --radius-sm:6px; --radius-pill:999px;
+            --card-shadow:0 4px 14px rgba(0,0,0,.55); --scheme:dark;
+        }
+        [data-theme="augnhvild"] .facebook-btn,[data-theme="augnhvild"] .fb-header-btn{background:#2b1f16!important;color:#e8a85e!important;border:1px solid rgba(212,131,59,.22)!important;box-shadow:none!important}
+        [data-theme="augnhvild"] .muted,[data-theme="augnhvild"] small{color:#856e55}
+        [data-theme="augnhvild"] img:not(.crib-base){filter:sepia(.25) saturate(.85)}
+        [data-theme="augnhvild"] .btn-discord-glow,[data-theme="augnhvild"] .discord-btn{background:linear-gradient(180deg,#d4833b 0%,#b36426 100%)!important;color:#110c09!important;border:1px solid #8a4a1c!important;box-shadow:0 0 8px rgba(212,131,59,.25)!important;animation:none!important}
+        .crib-augn-hint{display:none;font-size:.72rem;color:#e8a85e;margin-left:.6rem;white-space:nowrap}
+        .crib-augn-hint.show{display:inline}
+
         *{box-sizing:border-box;margin:0;padding:0}
         html{color-scheme:var(--scheme)}
         body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.5;display:flex;flex-direction:column;align-items:center}
@@ -1479,7 +1501,7 @@ body:not(.is-member) #viewHub{display:none!important}
 }
 
 </style>
-    <script>(function(){var V=['puffin-viking','retro-98','bliss-xp','retro-8bit','holiday-1989','retro-16bit','retro-64','retro-ps1','retro-32bit','retro-dc','linux-term','ps2-menu','xbox-og','wow-forever','cs-16','cs-source'],t='puffin-viking';try{var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Atlantic/Reykjavik',month:'numeric',day:'numeric'}).formatToParts(new Date()),m=0,d=0;p.forEach(function(x){if(x.type==='month')m=+x.value;if(x.type==='day')d=+x.value});var md=m*100+d;if(md>=1201||md<=106)t='holiday-1989'}catch(e){}try{var o=localStorage.getItem('tls_occasion_theme');if(o&&V.indexOf(o)>=0)t=o;var a=localStorage.getItem('tls_admin_theme');if(localStorage.getItem('tls_is_admin')==='1'&&a&&V.indexOf(a)>=0)t=a;else if(localStorage.getItem('tls_is_member')==='1'){var mt=localStorage.getItem('tls_member_theme');if(mt==='puffin-viking'||(mt==='retro-32bit'&&localStorage.getItem('tls_32bit_unlocked')==='1')||(mt==='bliss-xp'&&localStorage.getItem('tls_bliss_unlocked')==='1'))t=mt}}catch(e){}document.documentElement.setAttribute('data-theme',t)})();</script>
+    <script>(function(){var V=['puffin-viking','retro-98','bliss-xp','retro-8bit','holiday-1989','retro-16bit','retro-64','retro-ps1','retro-32bit','retro-dc','linux-term','ps2-menu','xbox-og','wow-forever','cs-16','cs-source'],t='puffin-viking';try{var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Atlantic/Reykjavik',month:'numeric',day:'numeric'}).formatToParts(new Date()),m=0,d=0;p.forEach(function(x){if(x.type==='month')m=+x.value;if(x.type==='day')d=+x.value});var md=m*100+d;if(md>=1201||md<=106)t='holiday-1989'}catch(e){}try{var o=localStorage.getItem('tls_occasion_theme');if(o&&V.indexOf(o)>=0)t=o;var a=localStorage.getItem('tls_admin_theme');if(localStorage.getItem('tls_is_admin')==='1'&&a&&V.indexOf(a)>=0)t=a;else if(localStorage.getItem('tls_is_member')==='1'){var mt=localStorage.getItem('tls_member_theme');if(mt==='puffin-viking'||(mt==='retro-32bit'&&localStorage.getItem('tls_32bit_unlocked')==='1')||(mt==='bliss-xp'&&localStorage.getItem('tls_bliss_unlocked')==='1'))t=mt}}catch(e){}try{if(localStorage.getItem('tls_crib_lights_on')==='false'&&sessionStorage.getItem('tls_augn_skip')!=='1'){var hh=+new Intl.DateTimeFormat('en-GB',{timeZone:'Atlantic/Reykjavik',hour:'2-digit',hour12:false}).format(new Date())%24;if(hh>=19||hh<6)t='augnhvild'}}catch(e){}document.documentElement.setAttribute('data-theme',t)})();</script>
 </head>
 <body>
     <header><div class="container" style="display:flex;align-items:center;justify-content:space-between;width:100%;">
@@ -1730,7 +1752,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
       <div class="crib-shell">
         <div class="crib-bar">
           <div class="crib-bar-left">
-            <span class="crib-bar-title" id="cribTitle">🏠 My Crib</span>
+            <span class="crib-bar-title" id="cribTitle">🏠 My Crib</span><span class="crib-augn-hint" id="cribAugnHint">🌙 Augnhvíld virkjast þegar þú ferð úr herberginu</span>
             <span class="crib-bar-owner" id="cribOwner"></span>
           </div>
           <div class="crib-bar-right">
@@ -2006,6 +2028,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             stage.setAttribute('data-light-mode', bucket + '-' + (on ? 'on' : 'off'));
             const sw = document.getElementById('cribLightSwitch');
             if (sw) { sw.setAttribute('aria-pressed', String(on)); sw.classList.toggle('is-ro', isVisitorMode); sw.title = (on ? 'Ljós KVEIKT' : 'Ljós SLÖKKT') + (isVisitorMode ? '' : ' · smelltu til að breyta'); }
+            const ah = document.getElementById('cribAugnHint'); if (ah) ah.classList.toggle('show', !isVisitorMode && !on && isAugnhvildHours());
             const ch = document.getElementById('cribChandelier');
             if (ch) {
                 const p = cribStateCache && cribStateCache.placed_items;
@@ -2018,7 +2041,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             if (isVisitorMode) return;
             const on = !cribLightsOn();
             cribStateCache.placed_items = Object.assign({}, cribStateCache.placed_items || {}, { lights_on: on });
-            try { localStorage.setItem('tls_crib_lights_on', String(on)); } catch (e) {}
+            try { localStorage.setItem('tls_crib_lights_on', String(on)); sessionStorage.removeItem('tls_augn_skip'); } catch (e) {}
             applyCribLighting();
             if (sb && currentUser) {
                 sb.from('crib_state').upsert({ user_id: currentUser.id, unlocked_themes: cribStateCache.unlocked_themes || [], active_console: cribStateCache.active_console || null, shelf_tier: cribStateCache.shelf_tier || 1, placed_items: cribStateCache.placed_items, first_visit_done: Boolean(cribStateCache.first_visit_done), updated_at: new Date().toISOString() }, { onConflict: 'user_id' }).then(() => {}, () => {});
@@ -2311,6 +2334,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             const m = document.getElementById('gamingcribModal');
             if (m) m.classList.remove('active', 'crib-visitor');
             if (isVisitorMode) { isVisitorMode = false; cribVisitId = null; if (cribOwnStateBackup) { cribStateCache = cribOwnStateBackup; cribOwnStateBackup = null; } return; }
+            setTimeout(applyDefaultThemeForViewer, 0);
             if (cribPendingExitTheme) {
                 const nextT = cribPendingExitTheme;
                 cribPendingExitTheme = null;
@@ -3267,6 +3291,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
         }, 30000);
         const ADMIN_THEMES = [
             ['puffin-viking', 'Pakó', 'Sjálfgefið'],
+            ['augnhvild', '🌙 Augnhvíld', '19–06'],
             ['holiday-1989', 'Jólafrí 1989', '1989', 'breaker-1989'],
             ['retro-32bit', '32-Bit BIOS', '1994'],
             ['bliss-xp', 'Bliss 2001', '2001'],
@@ -3283,7 +3308,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             ['cs-source', 'Canner Source', '2004'],
             ['wow-forever', 'MMO Classic Gold', '2004']
         ];
-        function themeNumLabel(k){ const i = ADMIN_THEMES.findIndex(x => x[0] === k); const n = i >= 0 ? ADMIN_THEMES[i][1] : k; return i === 0 ? '(Default) ' + n : (i > 0 ? (i - 1) + ' · ' + n : n); }
+        function themeNumLabel(k){ const i = ADMIN_THEMES.findIndex(x => x[0] === k); const n = i >= 0 ? ADMIN_THEMES[i][1] : k; return i === 0 ? '(Default) ' + n : (k === 'augnhvild' ? n : (i > 1 ? (i - 2) + ' · ' + n : n)); }
         (function(){
             const sync = () => { const b = document.getElementById('adminThemeBtn'); if (b) { const t = document.documentElement.getAttribute('data' + '-theme') || 'puffin-viking'; const e = ADMIN_THEMES.find(x => x[0] === t); b.setAttribute('data-ctrl', (e && e[3]) || t); } };
             sync();
@@ -3346,7 +3371,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             const row = ([k, n, y]) => '<li role="option" tabindex="0" data-tk="' + k + '" aria-selected="' + (k === cur) + '"><span class="at-check">' + (k === cur ? '✓' : '') + '</span><span class="at-name">' + esc(themeNumLabel(k)) + '</span><span class="at-year">' + esc(y) + '</span></li>';
             if (!isAdminNow()) {
                 const un = memberUnlockedThemes();
-                menu.innerHTML = ADMIN_THEMES.filter(e => un.indexOf(e[0]) >= 0 || e[0] === MEMBER_32BIT || e[0] === MEMBER_BLISS).map(e => un.indexOf(e[0]) >= 0 ? row(e)
+                menu.innerHTML = ADMIN_THEMES.filter(e => un.indexOf(e[0]) >= 0 || e[0] === 'augnhvild' || e[0] === MEMBER_32BIT || e[0] === MEMBER_BLISS).map(e => (un.indexOf(e[0]) >= 0 || e[0] === 'augnhvild') ? row(e)
                     : '<li role="option" class="at-locked" aria-disabled="true" aria-selected="false" title="' + (e[0] === MEMBER_32BIT ? 'Opnast í My Crib' : 'Opnast við 1. þráð') + '"><span class="at-check">🔒</span><span class="at-name">' + esc(themeNumLabel(e[0])) + '</span><span class="at-hint">' + (e[0] === MEMBER_32BIT ? 'Opnast í My Crib' : 'Opnast við 1. þráð') + '</span></li>').join('');
                 return;
             }
@@ -3394,6 +3419,8 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             const pick = li => {
                 if (!li || !currentUser) return;
                 const k = li.getAttribute('data-tk');
+                if (k === 'augnhvild') { applyTheme(k); closeAdminThemeMenu(); return; }
+                try { sessionStorage.setItem('tls_augn_skip', '1'); } catch (e) {}
                 if (isAdminNow()) { applyTheme(k); try { localStorage.setItem('tls_admin_theme', k); } catch (e) {} }
                 else { if (memberUnlockedThemes().indexOf(k) < 0) return; applyTheme(k); try { localStorage.setItem('tls_member_theme', k); } catch (e) {} }
                 closeAdminThemeMenu();
@@ -3466,8 +3493,21 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             let t = getSiteDefaultTheme();
             if (typeof isAdminNow === 'function' && isAdminNow()) { try { const a = localStorage.getItem('tls_admin_theme'); if (a && HUB_THEMES.indexOf(a) >= 0) t = a; } catch (e) {} }
             else if (typeof currentUser !== 'undefined' && currentUser && typeof memberUnlockedThemes === 'function') { try { const m = localStorage.getItem('tls_member_theme'); if (m && memberUnlockedThemes().indexOf(m) >= 0) t = m; } catch (e) {} }
+            if (augnhvildActive()) t = 'augnhvild';
             if (t !== document.documentElement.getAttribute('data-theme')) applyTheme(t);
         }
+        function isAugnhvildHours(d = new Date()){ try { const h = Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'Atlantic/Reykjavik', hour: '2-digit', hour12: false }).format(d)) % 24; return h >= 19 || h < 6; } catch (e) { return false; } }
+        function augnhvildActive(){
+            if (!isAugnhvildHours()) return false;
+            try { if (sessionStorage.getItem('tls_augn_skip') === '1') return false; } catch (e) {}
+            let off = false;
+            const own = (typeof isVisitorMode !== 'undefined' && isVisitorMode && typeof cribOwnStateBackup !== 'undefined') ? cribOwnStateBackup : (typeof cribStateCache !== 'undefined' ? cribStateCache : null);
+            const p = own && own.placed_items;
+            if (p && typeof p.lights_on === 'boolean') off = p.lights_on === false;
+            else { try { off = localStorage.getItem('tls_crib_lights_on') === 'false'; } catch (e) {} }
+            return off;
+        }
+        document.addEventListener('visibilitychange', () => { if (document.visibilityState !== 'visible') return; const m = document.getElementById('gamingcribModal'); if (m && m.classList.contains('active')) { applyCribLighting(); return; } applyDefaultThemeForViewer(); });
         const siteSettingsState = {
             occasion_theme: siteOccasionTheme,
             window_events_enabled: true,
@@ -3786,7 +3826,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                 }
             });
         })();
-        function applyTheme(t){if(HUB_THEMES.indexOf(t)<0)t='puffin-viking';document.documentElement.setAttribute('data-theme',t);const sel=document.getElementById('themeSelect');if(sel)sel.value=t;try{localStorage.setItem('hub_theme',t)}catch(e){}}
+        function applyTheme(t){if(t==='augnhvild'){document.documentElement.setAttribute('data-theme',t);return}if(HUB_THEMES.indexOf(t)<0)t='puffin-viking';document.documentElement.setAttribute('data-theme',t);const sel=document.getElementById('themeSelect');if(sel)sel.value=t;try{localStorage.setItem('hub_theme',t)}catch(e){}}
         applyDefaultThemeForViewer();
         fetchSiteSettings();
         (function(){const ts=document.getElementById('themeSelect');if(ts)ts.addEventListener('change',e=>{applyTheme(e.target.value)})})();
