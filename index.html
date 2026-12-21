@@ -1491,6 +1491,29 @@ body:not(.is-member) #viewHub{display:none!important}
 .site-notice-dismiss{flex-shrink:0;width:24px;height:24px;border-radius:50%;border:1px solid rgba(148,163,184,.3);background:rgba(255,255,255,.06);color:#cbd5e1;font-size:.78rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:background .14s,color .14s}
 .site-notice-dismiss:hover,.site-notice-dismiss:focus-visible{background:rgba(255,255,255,.16);color:#fff;outline:none}
 
+
+.ap-tabs{display:flex;gap:.5rem;padding:.7rem 1.2rem 0;flex-wrap:wrap}
+.ap-tab{padding:.42rem .95rem;border-radius:999px;border:1px solid rgba(148,163,184,.3);background:rgba(255,255,255,.05);color:#cbd5e1;font-family:inherit;font-size:.82rem;font-weight:700;cursor:pointer}
+.ap-tab:hover,.ap-tab:focus-visible{border-color:#38bdf8;color:#fff;outline:none}
+.ap-tab.active{background:rgba(56,189,248,.18);border-color:rgba(56,189,248,.6);color:#e0f2fe}
+.ap-body[hidden]{display:none!important}
+.ap-rm-progress{grid-column:1/-1;background:rgba(8,15,27,.68);border:1px solid rgba(148,163,184,.18);border-radius:14px;padding:.85rem 1rem;display:flex;flex-direction:column;gap:.6rem}
+.ap-rm-bar{display:flex;height:12px;border-radius:999px;overflow:hidden;gap:3px}
+.ap-rm-bar span{display:block;height:100%}
+.ap-rm-legend{display:flex;flex-wrap:wrap;gap:.45rem .9rem;font-size:.78rem;color:#cbd5e1}
+.ap-rm-legend b{color:#f8fafc;font-variant-numeric:tabular-nums}
+.ap-rm-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:.35rem;vertical-align:middle}
+.ap-rm-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.42rem}
+.ap-rm-list li{display:flex;gap:.5rem;align-items:flex-start;font-size:.8rem;line-height:1.35;color:#e2e8f0;background:rgba(8,15,27,.56);border:1px solid rgba(148,163,184,.14);border-radius:9px;padding:.45rem .6rem}
+.ap-rm-list code{font-size:.74rem;background:rgba(148,163,184,.14);padding:0 .28rem;border-radius:4px;color:#f8fafc}
+.ap-rm-pill{flex-shrink:0;font-size:.64rem;font-weight:800;letter-spacing:.03em;text-transform:uppercase;padding:.12rem .45rem;border-radius:999px;margin-top:.08rem}
+.ap-rm-live{background:rgba(16,185,129,.14);color:#6ee7b7;border:1px solid rgba(52,211,153,.4)}
+.ap-rm-todo{background:rgba(251,191,36,.14);color:#fcd34d;border:1px solid rgba(251,191,36,.4)}
+.ap-rm-next{background:rgba(56,189,248,.14);color:#7dd3fc;border:1px solid rgba(56,189,248,.4)}
+.ap-rm-idea{background:rgba(192,132,252,.14);color:#d8b4fe;border:1px solid rgba(192,132,252,.4)}
+.ap-card.ap-card-violet{border-color:rgba(192,132,252,.32)}
+.ap-card-violet .ap-card-tag{background:rgba(192,132,252,.14);color:#d8b4fe;border-color:rgba(192,132,252,.34)}
+
 @media (max-width: 760px){
   #adminPanelModal{padding:.55rem}
   .ap-body{grid-template-columns:1fr;padding:.85rem}
@@ -1617,7 +1640,11 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                     <button type="button" class="ap-close" onclick="closeAdminPanel()" aria-label="Loka stjórnborði" title="Loka (ESC)">✕</button>
                 </div>
             </div>
-            <div class="ap-body">
+            <div class="ap-tabs" role="tablist">
+                <button type="button" class="ap-tab active" id="apTabControl" role="tab" aria-selected="true" onclick="switchAdminTab('control')">🎛️ Stjórnborð</button>
+                <button type="button" class="ap-tab" id="apTabRoadmap" role="tab" aria-selected="false" onclick="switchAdminTab('roadmap')">🗺️ Staða &amp; Vegvísir</button>
+            </div>
+            <div class="ap-body" id="apPaneControl" role="tabpanel">
                 <!-- Card 1: Live Hub Overview -->
                 <section class="ap-card">
                     <div class="ap-card-head">
@@ -1739,6 +1766,13 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                         <button type="button" class="ap-save-btn" id="apSaveNoticeBtn" onclick="saveAdminNoticeSettings()">Vista tilkynningu</button>
                     </div>
                 </section>
+            </div>
+            <div class="ap-body" id="apPaneRoadmap" role="tabpanel" aria-labelledby="apTabRoadmap" hidden>
+                <div class="ap-rm-progress"><div class="ap-card-head"><h3 class="ap-card-title">📍 Staða verkefnisins</h3><span class="ap-card-tag">6 / 17 komið í loftið</span></div><div class="ap-rm-bar" aria-hidden="true"><span style="flex:6;background:#34d399"></span><span style="flex:5;background:#fbbf24"></span><span style="flex:4;background:#38bdf8"></span><span style="flex:2;background:#c084fc"></span></div><div class="ap-rm-legend"><span><span class="ap-rm-dot" style="background:#34d399"></span>Komið í loftið <b>6</b></span><span><span class="ap-rm-dot" style="background:#fbbf24"></span>Fyrir opnun <b>5</b></span><span><span class="ap-rm-dot" style="background:#38bdf8"></span>Næstu skref <b>4</b></span><span><span class="ap-rm-dot" style="background:#c084fc"></span>Strategize pokinn <b>2</b></span></div></div>
+                <section class="ap-card ap-card-teal"><div class="ap-card-head"><h3 class="ap-card-title">✅ Komið í loftið</h3><span class="ap-card-tag">Live</span></div><ul class="ap-rm-list"><li><span class="ap-rm-pill ap-rm-live">Live</span><span>Raunheimar (<code>0px</code> PC scroll) &amp; HUB + <code>skilmalar.html</code></span></li><li><span class="ap-rm-pill ap-rm-live">Live</span><span>1-click Discord OAuth, prófílar &amp; <code>Þræðir</code> spjallborð</span></li><li><span class="ap-rm-pill ap-rm-live">Live</span><span><code>Í Beinni</code> live-only GitHub Actions skanni (30 mín)</span></li><li><span class="ap-rm-pill ap-rm-live">Live</span><span>16 þemu + <code>🌙 Augnhvíld</code> (19:00–06:00 ljósarofi)</span></li><li><span class="ap-rm-pill ap-rm-live">Live</span><span><code>My Crib</code> (12 landshlutar, veður, jólasveinar, 4 ljósahamir, heimsóknir)</span></li><li><span class="ap-rm-pill ap-rm-live">Live</span><span>Admin <code>Stjórnborð</code> &amp; tilkynningaborði</span></li></ul></section>
+                <section class="ap-card ap-card-gold"><div class="ap-card-head"><h3 class="ap-card-title">🔧 Fyrir opnun</h3><span class="ap-card-tag">Gátlisti</span></div><ul class="ap-rm-list"><li><span class="ap-rm-pill ap-rm-todo">Fyrir opnun</span><span>Herða <code>complete_duel</code> réttindi í Supabase (<code>SECURITY DEFINER</code>)</span></li><li><span class="ap-rm-pill ap-rm-todo">Fyrir opnun</span><span>Skipta út 2 placeholder kortum í <code>Highlights</code></span></li><li><span class="ap-rm-pill ap-rm-todo">Fyrir opnun</span><span>Staðfesta netfang (<code>tolvuleikjasamfelagid@gmail.com</code>)</span></li><li><span class="ap-rm-pill ap-rm-todo">Fyrir opnun</span><span>Klára Discord uppsetningar-yfirferð</span></li><li><span class="ap-rm-pill ap-rm-todo">Fyrir opnun</span><span>Yfirfara 7. janúar sjálfvirka skiptingu úr <code>Jólafrí 1989</code></span></li></ul></section>
+                <section class="ap-card "><div class="ap-card-head"><h3 class="ap-card-title">🚀 Næstu skref</h3><span class="ap-card-tag">Vegvísir</span></div><ul class="ap-rm-list"><li><span class="ap-rm-pill ap-rm-next">Næst</span><span>Stærri hillur í <code>My Crib</code> + snyrtisýningar-hólf (hlutir snúa fram)</span></li><li><span class="ap-rm-pill ap-rm-next">Næst</span><span>Skiptanlegar loftljósakrónur &amp; fleiri herbergishlutir</span></li><li><span class="ap-rm-pill ap-rm-next">Næst</span><span>Miðalda-RTS 1999 heiðursþema (<code>#17</code> veggspjald)</span></li><li><span class="ap-rm-pill ap-rm-next">Næst</span><span>Lýsa fjallabrúnir aðeins í næturgluggum</span></li></ul></section>
+                <section class="ap-card ap-card-violet"><div class="ap-card-head"><h3 class="ap-card-title">💡 Strategize pokinn</h3><span class="ap-card-tag">Framtíðarsýn</span></div><ul class="ap-rm-list"><li><span class="ap-rm-pill ap-rm-idea">Hugmynd</span><span><strong>„Steam Íslands“</strong> — samfélagslag, prófílar &amp; uppgötvun íslenskra leikja (aldrei keppa við Steam um niðurhal/DRM)</span></li><li><span class="ap-rm-pill ap-rm-idea">Hugmynd</span><span><strong>Samstarf við íslensk leikjafyrirtæki</strong> — playtest, AMA &amp; sérstakir leikjahlutir (leikmenn fyrst, óháður vettvangur)</span></li></ul></section>
             </div>
         </div>
     </div>
@@ -3695,6 +3729,14 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             } catch (e) {
                 if (stEl) stEl.textContent = 'Sýni skyndiminni';
             }
+        }
+        function switchAdminTab(t){
+            const ro = t === 'roadmap';
+            document.getElementById('apPaneControl').hidden = ro;
+            document.getElementById('apPaneRoadmap').hidden = !ro;
+            const a = document.getElementById('apTabControl'), b = document.getElementById('apTabRoadmap');
+            a.classList.toggle('active', !ro); b.classList.toggle('active', ro);
+            a.setAttribute('aria-selected', String(!ro)); b.setAttribute('aria-selected', String(ro));
         }
         function openAdminPanel(){
             if (!isAdminNow()) return;
