@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-21T20:29:02Z",
+  "updated_at": "2026-12-21T21:14:36Z",
   "live": [
     {
       "name": "GameTíví",
@@ -8,10 +8,10 @@
       "url": "https://www.twitch.tv/gametiviis",
       "title": "GameTíví | Mjáwndagur",
       "game": "Gang of Frogs",
-      "viewers": 57,
+      "viewers": 56,
       "video_id": null,
       "thumbnail": "https://static-cdn.jtvnw.net/previews-ttv/live_user_gametiviis-1280x720.jpg",
-      "confirmed_at": "2026-12-21T20:29:02Z"
+      "confirmed_at": "2026-12-21T21:14:36Z"
     }
   ]
 }
