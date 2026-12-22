@@ -14,7 +14,7 @@ This file is a permanent, git-timestamped record of the legal, IP, privacy and c
 ## Nýjar varnir (2026-12-21)
 4. ✅ **Fréttir & heimildir:** news cards show only a headline, a short original summary and a link back to the source (e.g. Vísir/Leikjavísir). No full articles are copied and no press photos are re-hosted. *Audit 2026-12-21: news.json has 10 items, each short (max ~540 chars including the link).*
 5. ✅ **Vörumerki, þemu & páskaegg:** retro easter eggs, including the arrow/controller sequence, are unbranded. The sequence is never called the "Konami Code" publicly and uses no Konami branding. *Audit 2026-12-21: 0 matches for "Konami" in index.html and news.json.*
-6. ✅ **GDPR eyðing:** members can delete their own account from their profile with `🗑️ Eyða aðganginum mínum`, or by emailing tolvuleikjasamfelagid@gmail.com. Email requests are completed within 30 days.
+6. ✅ **GDPR eyðing:** members can delete their own account from their profile with `🗑️ Eyða aðganginum mínum`, or by emailing tolvuleikjasamfelag@gmail.com. Email requests are completed within 30 days.
 7. ✅ **Samstarf & kynningar (Neytendastofa):** any paid sponsorship, ad or gifted-key promo is always labeled `Samstarf` or `Kynning` and is never disguised as news.
 8. ✅ **Málfrelsi & takedowns:** open discussion and honest criticism (including in `Ábendingar`) are welcome. Doxxing, real threats, piracy links and other people's private info are removed once reported.
 
