@@ -4377,15 +4377,22 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
         })();
         let previewAsMember = (function(){ try { return sessionStorage.getItem('tls_preview_as_member') === '1'; } catch (e) { return false; } })();
         function isRealAdminNow(){ return Boolean(currentUser && currentProfile && currentProfile.is_admin === true); }
+        function isRealModNow(){ return Boolean(currentUser && currentIsMod && !isRealAdminNow()); }
+        function isRealStaffNow(){ return isRealAdminNow() || isRealModNow(); }
         function isAdminNow(){ return isRealAdminNow() && !previewAsMember; }
-        function isModNow(){ return Boolean(currentUser && currentIsMod && !isRealAdminNow()); }
+        function isModNow(){ return isRealModNow() && !previewAsMember; }
         function updateMemberPreviewUI(){
-            const on = isRealAdminNow() && previewAsMember;
-            const bar = document.getElementById('memberPreviewBar'); if (bar) bar.hidden = !on;
-            const hb = document.getElementById('apPreviewBtn'); if (hb) hb.hidden = !(isRealAdminNow() && !previewAsMember);
+            const on = isRealStaffNow() && previewAsMember;
+            const bar = document.getElementById('memberPreviewBar');
+            if (bar) {
+                bar.hidden = !on;
+                const btn = bar.querySelector('button');
+                if (btn) btn.textContent = isRealAdminNow() ? 'Til baka í Master ↩' : 'Til baka í Moderator ↩';
+            }
+            const hb = document.getElementById('apPreviewBtn'); if (hb) hb.hidden = !(isRealStaffNow() && !previewAsMember);
         }
         function setPreviewAsMember(on){
-            if (on && !isRealAdminNow()) return;
+            if (on && !isRealStaffNow()) return;
             previewAsMember = Boolean(on);
             try { if (previewAsMember) sessionStorage.setItem('tls_preview_as_member', '1'); else sessionStorage.removeItem('tls_preview_as_member'); } catch (e) {}
             if (previewAsMember) { try { closeAdminPanel(); } catch (e) {} }
@@ -4395,7 +4402,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
         }
         function isStaffNow(){ return isAdminNow() || isModNow(); }
         async function refreshModStatus(){
-            if (!sb || !currentUser || isAdminNow()) { currentIsMod = false; return; }
+            if (!sb || !currentUser || isRealAdminNow()) { currentIsMod = false; return; }
             try {
                 const { data, error } = await sb.rpc('is_moderator');
                 currentIsMod = !error && data === true;
@@ -4459,7 +4466,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                 const un = memberUnlockedThemes();
                 const items = ADMIN_THEMES.filter(e => un.indexOf(e[0]) >= 0 || e[0] === 'augnhvild' || e[0] === MEMBER_32BIT || e[0] === MEMBER_BLISS).map(e => (un.indexOf(e[0]) >= 0 || e[0] === 'augnhvild') ? row(e)
                     : '<li role="option" class="at-locked" aria-disabled="true" aria-selected="false" title="' + (e[0] === MEMBER_32BIT ? 'Opnast í My Crib' : 'Opnast við 1. þráð') + '"><span class="at-check">🔒</span><span class="at-name">' + esc(themeNumLabel(e[0])) + '</span><span class="at-hint">' + (e[0] === MEMBER_32BIT ? 'Opnast í My Crib' : 'Opnast við 1. þráð') + '</span></li>').join('');
-                menu.innerHTML = items + (isModNow() ? '<li class="at-occ" role="presentation"><button type="button" class="at-admin-open" data-admin-panel="open">🛡️ Stjórnborð</button></li>' : '') + (isRealAdminNow() && previewAsMember ? '<li class="at-occ" role="presentation"><button type="button" class="at-admin-open" onclick="event.stopPropagation();setPreviewAsMember(false)">👑 Til baka í Master ↩</button></li>' : '');
+                menu.innerHTML = items + (isModNow() ? '<li class="at-occ" role="presentation"><button type="button" class="at-admin-open" data-admin-panel="open">🛡️ Stjórnborð</button><button type="button" class="at-admin-open" onclick="event.stopPropagation();setPreviewAsMember(true)">👁️ Sjá sem meðlimur</button></li>' : '') + (isRealStaffNow() && previewAsMember ? '<li class="at-occ" role="presentation"><button type="button" class="at-admin-open" onclick="event.stopPropagation();setPreviewAsMember(false)">' + (isRealAdminNow() ? '👑 Til baka í Master ↩' : '🛡️ Til baka í Moderator ↩') + '</button></li>' : '');
                 return;
             }
             menu.innerHTML = ADMIN_THEMES.map(row).join('') + occasionFooterHtml(cur);
