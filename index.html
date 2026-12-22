@@ -1982,7 +1982,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                     </ul>
                     <a href="skilmalar.html" target="_blank" rel="noopener" style="font-size:.8rem;color:#38bdf8;font-weight:700">Opna Skilmála ↗</a>
                 </section>
-                <section class="ap-card ap-card-violet" id="apDmCard" data-master-only>
+                <section class="ap-card ap-card-violet" id="apDmCard">
                     <div class="ap-card-head">
                         <h3 class="ap-card-title">🎲 Leikjastjórnandi · Spil dagsins</h3>
                         <span class="ap-card-tag" id="apDmBadge">Sjálfvirkur stokkur virkur</span>
@@ -2793,9 +2793,13 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             if (on) { set('apDmIcon', cc.icon || '🎲'); set('apDmTitle', cc.title); set('apDmPrompt', cc.prompt); set('apDmAL', cc.choiceA.label); set('apDmAO', cc.choiceA.outcome); set('apDmAAlign', cc.choiceA.alignment || 'good'); set('apDmBL', cc.choiceB.label); set('apDmBO', cc.choiceB.outcome); set('apDmBAlign', cc.choiceB.alignment || 'evil'); set('apDmDest', cc.destiny && cc.destiny.outcome); }
         }
         async function dmUpdateSettings(patch, st){
-            if (!sb || !isAdminNow()) return false;
+            if (!sb || !isStaffNow()) return false;
             if (st) st.textContent = 'Vista…';
-            const { data, error } = await sb.from('site_settings').update(Object.assign({ updated_at: new Date().toISOString(), updated_by: currentUser.id }, patch)).eq('id', 1).select('dm_custom_card,dm_cards_per_day,dm_card_history');
+            const args = { p_set_custom_card: Object.prototype.hasOwnProperty.call(patch, 'dm_custom_card') };
+            if (args.p_set_custom_card) args.p_dm_custom_card = patch.dm_custom_card;
+            if (patch.dm_cards_per_day != null) args.p_dm_cards_per_day = Number(patch.dm_cards_per_day);
+            if (patch.dm_card_history != null) args.p_dm_card_history = patch.dm_card_history;
+            const { data, error } = await sb.rpc('mod_update_dm_settings', args);
             if (error || !data || !data.length) { if (st) st.textContent = 'Villa við vistun'; return false; }
             applySiteSettingsRow(data[0]); dmSyncAdmin(); dmUpdateDot();
             if (st) st.textContent = 'Vistað ✓';
