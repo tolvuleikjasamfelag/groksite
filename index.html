@@ -1343,8 +1343,13 @@ body:not(.is-member) #viewHub{display:none!important}
         .crib-esja{fill:#16223b}.crib-esja-snow{stroke:rgba(226,236,255,.6);stroke-width:1;fill:none;vector-effect:non-scaling-stroke}
         .crib-city{fill:#0a0f1c}.crib-city-glow{fill:#fcd34d;opacity:.9;animation:cribTwinkle 3s ease-in-out infinite alternate}
         .crib-window[data-phase="day"] .crib-esja{fill:#7f98b6}.crib-window[data-phase="day"] .crib-city{fill:#465a74}.crib-window[data-phase="day"] .crib-city-glow{opacity:0}
-        .yl{position:absolute;bottom:1%;left:0;width:22%;opacity:0;pointer-events:none;animation:ylTravel 3s cubic-bezier(.4,0,.3,1) .7s forwards}
-        .yl svg{width:100%;height:auto;display:block;transform-origin:50% 100%;animation:var(--b) 3s ease-in-out .7s forwards;overflow:visible}
+        .yl{position:absolute;bottom:1%;left:0;width:22%;opacity:1;pointer-events:none;transform:translateX(150%);animation:ylArrive .18s ease-out both}
+        .yl.yl-bolt{animation:ylBolt .5s cubic-bezier(.55,0,.85,.35) forwards}
+        .yl.yl-gone,.yl-near.yl-gone{opacity:0!important;visibility:hidden}
+        .yl svg{width:100%;height:auto;display:block;transform-origin:50% 100%;animation:var(--b) 1.75s ease-in-out forwards;overflow:visible}
+        .yl.yl-bolt svg{animation:none}
+        @keyframes ylArrive{0%{transform:translateX(150%) translateY(6%)}100%{transform:translateX(150%)}}
+        @keyframes ylBolt{0%{transform:translateX(150%);opacity:1}16%{transform:translateX(140%) translateY(-14%) rotate(-6deg);opacity:1}30%{transform:translateX(165%) translateY(0) rotate(8deg);opacity:1}100%{transform:translateX(560%) translateY(45%) rotate(14deg);opacity:0}}
         .yl path,.yl rect,.yl circle,.yl ellipse{fill:#070d18;stroke:rgba(190,215,255,.5);stroke-width:1.1}
         .yl .ylg{fill:#fbbf24;stroke:none}.yl .ylw{fill:#fef3c7;stroke:none;opacity:.85}.yl .ylc{fill:#e5e7eb}
         @keyframes ylTravel{0%{transform:translateX(-120%);opacity:0}12%{transform:translateX(90%);opacity:1}62%{transform:translateX(160%);opacity:1}100%{transform:translateX(520%);opacity:0}}
@@ -1354,10 +1359,13 @@ body:not(.is-member) #viewHub{display:none!important}
         @keyframes ylLick{0%,28%,64%,100%{transform:none}36%,52%{transform:rotate(-7deg) translateY(-3%)}44%,60%{transform:rotate(3deg)}}
         @keyframes ylSlam{0%,30%,64%,100%{transform:none}38%{transform:translateX(-12%)}42%{transform:translateX(6%)}46%{transform:translateX(-4%)}}
         @keyframes ylSniff{0%,28%,64%,100%{transform:none}34%,46%,58%{transform:rotate(-6deg) translateY(-6%)}40%,52%{transform:rotate(-2deg)}}
-        .yl-near{left:2%;bottom:0;width:56%;opacity:1;transform:translateY(105%);animation:ylNear 2.8s cubic-bezier(.4,0,.3,1) .7s forwards}
+        .yl-near{left:2%;bottom:0;width:56%;opacity:1;transform:translateY(6%);animation:ylNearArrive .18s ease-out both}
+        .yl-near.yl-bolt{animation:ylNearBolt .5s cubic-bezier(.55,0,.85,.35) forwards}
+        @keyframes ylNearArrive{0%{transform:translateY(14%)}100%{transform:translateY(6%)}}
+        @keyframes ylNearBolt{0%{transform:translateY(6%);opacity:1}18%{transform:translateY(-4%) translateX(-3%);opacity:1}100%{transform:translateY(115%) translateX(40%);opacity:0}}
         .yl-near svg{animation:none}
         @keyframes ylNear{0%{transform:translateY(105%)}28%{transform:translateY(6%)}62%{transform:translateY(3%)}72%{transform:translateY(12%)}100%{transform:translateY(110%);opacity:0}}
-        @media (prefers-reduced-motion:reduce){.yl,.yl svg,.yl-near{animation-duration:.01ms!important;animation-delay:0s!important}}
+        @media (prefers-reduced-motion:reduce){.yl,.yl svg,.yl-near{animation-duration:.01ms!important;animation-delay:0s!important}.yl.yl-bolt,.yl-near.yl-bolt{animation-duration:.2s!important}}
         .crib-water{fill:#0b1730}.crib-ice{fill:#c4d2e6}.crib-fence{stroke:#0a0f1c;stroke-width:.8;fill:none;vector-effect:non-scaling-stroke}
         .crib-window[data-phase="day"] .crib-water{fill:#5b7da3}.crib-window[data-phase="day"] .crib-ice{fill:#f1f5fb}.crib-window[data-phase="day"] .crib-fence{stroke:#465a74}
         .crib-region-select{max-width:170px;background:#3a2416;color:#ffe6b5;border:1px solid #c69148;border-radius:999px;padding:.24rem .55rem;font-family:inherit;font-size:.78rem;font-weight:700;cursor:pointer}
@@ -3020,9 +3028,17 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             if (!Number.isFinite(v)) v = siteSettingsState.window_event_chance_pct != null ? Number(siteSettingsState.window_event_chance_pct) : (t ? t.def : 5);
             return Math.max(0, Math.min(100, Number.isFinite(v) ? v : 5));
         }
+        const YULE_LAD_PEEK_MS = 1750, YULE_LAD_BOLT_MS = 520;
+        let cribYuleLadTimers = [];
+        function clearCribYuleLadTimers(){ cribYuleLadTimers.forEach(t => clearTimeout(t)); cribYuleLadTimers = []; }
+        function isYuleLadWorkingHour(date){
+            const h = +new Intl.DateTimeFormat('en-GB', { timeZone: 'Atlantic/Reykjavik', hour: 'numeric', hourCycle: 'h23' }).format(date || new Date());
+            return h >= 22 || h < 6;
+        }
         function rollCribWindowEvent(phase, force){
             const evEl = document.getElementById('cribWinEvent');
             if (!evEl) return;
+            clearCribYuleLadTimers();
             evEl.hidden = true;
             evEl.innerHTML = '';
             if (!force && (!siteSettingsState.window_events_enabled || siteSettingsState.window_event_mode === 'off')) return;
@@ -3031,7 +3047,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             let m = 0, d = 0; parts.forEach(x => { if (x.type === 'month') m = +x.value; if (x.type === 'day') d = +x.value; });
             let kind = force ? 'yule_lads' : (siteSettingsState.window_event_mode || 'auto');
             if (kind === 'auto') {
-                if (m === 12 && d >= 12 && d <= 24) kind = 'yule_lads';
+                if (m === 12 && d >= 12 && d <= 24) { if (!isYuleLadWorkingHour(now)) return; kind = 'yule_lads'; }
                 else if (m === 12 && d === 31) kind = 'fireworks';
                 else if ((m >= 10 || m <= 3) && phase === 'night') kind = 'aurora';
                 else return;
@@ -3043,7 +3059,12 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                 evEl.hidden = false;
                 if (!force && typeof recordYuleLadWindowSighting === 'function') recordYuleLadWindowSighting();
                 const el = evEl.firstElementChild;
-                if (el) el.addEventListener('animationend', ev => { if (ev.target === el) { evEl.hidden = true; evEl.innerHTML = ''; } });
+                if (el) {
+                    cribYuleLadTimers.push(setTimeout(() => {
+                        el.classList.add('yl-bolt');
+                        cribYuleLadTimers.push(setTimeout(() => { el.classList.add('yl-gone'); evEl.hidden = true; evEl.innerHTML = ''; }, YULE_LAD_BOLT_MS));
+                    }, YULE_LAD_PEEK_MS));
+                }
             } else if (kind === 'aurora') {
                 evEl.innerHTML = '<div class="crib-aurora" title="Norðurljós yfir Reykjavík"></div>';
                 evEl.hidden = false;
@@ -3206,6 +3227,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             m.classList.add('active');
         }
         function closeGamingcrib(){
+            if (typeof clearCribYuleLadTimers === 'function') { clearCribYuleLadTimers(); const ev = document.getElementById('cribWinEvent'); if (ev && ev.querySelector('.yl')) { ev.hidden = true; ev.innerHTML = ''; } }
             if (typeof closeCribShoeReveal === 'function') closeCribShoeReveal();
             const m = document.getElementById('gamingcribModal');
             if (m) m.classList.remove('active', 'crib-visitor');
