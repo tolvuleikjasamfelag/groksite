@@ -803,7 +803,19 @@
         .forum-pill{background:var(--bg-elevated);color:var(--text-muted);border:1px solid var(--border);border-radius:var(--radius-pill);padding:.3rem .72rem;font-size:.8rem;font-weight:600;cursor:pointer;font-family:inherit;transition:background .15s,color .15s,border-color .15s}
         .forum-pill:hover{color:var(--text);border-color:var(--accent-soft)}
         .forum-pill.active{background:var(--badge-bg);color:var(--badge-text);border-color:var(--accent)}
-        .forum-composer{margin-bottom:1rem}
+        .forum-spoiler-badge{display:inline-flex;align-items:center;gap:.25rem;padding:.12rem .5rem;border-radius:999px;font-size:.72rem;font-weight:700;background:rgba(245,180,40,.16);color:#f5b428;border:1px solid rgba(245,180,40,.55)}
+.forum-spoiler-toggle{display:flex;align-items:flex-start;gap:.55rem;margin:.5rem 0;padding:.6rem .75rem;border-radius:10px;border:1px dashed rgba(245,180,40,.55);background:rgba(245,180,40,.07);cursor:pointer}
+.forum-spoiler-toggle input{margin-top:.2rem;accent-color:#f5b428;width:1.05rem;height:1.05rem}
+.forum-spoiler-toggle strong{display:block}.forum-spoiler-toggle small{color:var(--text-muted);font-size:.8rem}
+.spoiler-wrap{position:relative;border-radius:10px;overflow:hidden;margin:.4rem 0}
+.spoiler-wrap .spoiler-inner{filter:blur(8px);user-select:none;pointer-events:none;transition:filter .45s ease;min-height:7.6rem;padding:.5rem .7rem}
+.spoiler-wrap.revealed .spoiler-inner{filter:none;user-select:auto;pointer-events:auto}
+.spoiler-cover{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.3rem;text-align:center;padding:.6rem;background:rgba(10,10,14,.38);color:#fff;transition:opacity .35s ease}
+.spoiler-wrap.revealed .spoiler-cover{opacity:0;pointer-events:none}
+.spoiler-cover b{font-size:.92rem;color:#f5c04a;text-shadow:0 1px 3px #000}.spoiler-cover span{font-size:.78rem;text-shadow:0 1px 3px #000}
+.spoiler-cover button{margin-top:.2rem;padding:.35rem .9rem;border-radius:999px;border:1px solid #f5b428;background:rgba(20,16,6,.85);color:#f5c04a;font-weight:700;cursor:pointer}
+.spoiler-cover button:hover{background:#f5b428;color:#111}
+.forum-composer{margin-bottom:1rem}
         .forum-composer[hidden]{display:none}
         .forum-composer-grid{display:grid;grid-template-columns:200px 1fr;gap:.55rem;align-items:center}
         @media (max-width:640px){.forum-composer-grid{grid-template-columns:1fr}}
@@ -1884,6 +1896,7 @@ body:not(.is-member) #viewHub{display:none!important}
                 <input type="text" id="forumTitleInput" class="hub-input" style="margin:0" maxlength="140" placeholder="Titill þráðar (3–140 stafir)">
             </div>
             <textarea id="forumBodyInput" class="hub-input" maxlength="4000" placeholder="Skrifaðu þráðinn þinn hér..."></textarea>
+            <label class="forum-spoiler-toggle" id="forumSpoilerLabel"><input type="checkbox" id="forumSpoilerInput"><span><strong>⚠️ Inniheldur spilliefni (Spoiler)</strong><small>T.d. fyrir tölvuleik, bíómynd eða þátt — efnið verður falið þar til lesandi smellir</small></span></label>
             <div style="display:flex;align-items:center;gap:.5rem;flex-wrap:wrap">
                 <button type="button" class="btn btn-primary" id="forumSubmitBtn" onclick="submitForumThread()">Birta þráð</button>
                 <button type="button" class="btn" onclick="toggleForumComposer(false)">Hætta við</button>
@@ -5825,6 +5838,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             const h = document.getElementById('forumComposeTitle');
             if (sel) { sel.hidden = forumLiveRequestMode; if (!forumLiveRequestMode) { sel.value = forumActiveCategory === 'Ábendingar' ? 'Ábendingar' : 'Almennt'; sel.onchange = syncForumBodyHint; } }
             if (badge) badge.hidden = !forumLiveRequestMode;
+            { const sp = document.getElementById('forumSpoilerInput'); if (sp) sp.checked = false; const sl = document.getElementById('forumSpoilerLabel'); if (sl) sl.hidden = forumLiveRequestMode; }
             const grid = document.querySelector('#forumComposer .forum-composer-grid');
             if (grid) grid.style.gridTemplateColumns = forumLiveRequestMode ? 'max-content 1fr' : '';
             if (t) t.placeholder = forumLiveRequestMode ? 'Nafn á rás (t.d. Lellzario)' : 'Titill þráðar (3–140 stafir)';
@@ -5914,7 +5928,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                 return;
             }
             const [tRes, rRes, vRes] = await Promise.all([
-                sb.from('forum_threads').select('id,author_id,category,title,body,pinned,created_at,updated_at').order('pinned', { ascending: false }).order('created_at', { ascending: false }),
+                sb.from('forum_threads').select('id,author_id,category,title,body,pinned,is_spoiler,created_at,updated_at').order('pinned', { ascending: false }).order('created_at', { ascending: false }),
                 sb.from('forum_replies').select('id,thread_id,author_id,body,created_at').order('created_at', { ascending: true }),
                 sb.from('forum_votes').select('thread_id,user_id,value')
             ]);
@@ -6005,7 +6019,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                         }).join('')
                         : '<p style="font-size:.84rem;color:var(--text-muted);margin:0 0 .5rem">Engin svör enn — vertu fyrst(ur) til að svara!</p>';
                     drawerHtml = '<div class="forum-drawer">'
-                        + '<p class="forum-body-full">' + esc(t.body) + '</p>'
+                        + (t.is_spoiler ? forumSpoilerWrap(t.id, '<p class="forum-body-full">' + esc(t.body) + '</p>') : '<p class="forum-body-full">' + esc(t.body) + '</p>')
                         + '<div class="forum-replies">' + repliesHtml + '</div>'
                         + '<div class="forum-reply-form">'
                         + '<textarea class="hub-input" id="forumReplyInput-' + esc(t.id) + '" maxlength="2000" placeholder="Skrifaðu svar..."' + lockAttr + '></textarea>'
@@ -6024,20 +6038,39 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                     + '<div class="forum-meta">'
                     + (t.pinned ? '<span class="forum-pin-badge">📌 Fest</span>' : '')
                     + '<span class="forum-cat-badge" data-cat="' + esc(t.category) + '">' + esc(t.category) + '</span>'
+                    + (t.is_spoiler ? '<span class="forum-spoiler-badge">⚠️ Spoiler</span>' : '')
                     + (t.author_id ? '<button type="button" class="forum-author forum-author-btn" title="Skoða prófíl" onclick="event.stopPropagation();openProfileById(\'' + esc(t.author_id) + '\')">' + forumAuthorAvatarHtml(t.author_id) + esc(authorName) + '</button>' : '<span class="forum-author">' + forumAuthorAvatarHtml(t.author_id) + esc(authorName) + '</span>')
                     + '<span>· ' + esc(forumFmtTime(t.created_at)) + '</span>'
                     + '<span>· 💬 ' + replies.length + (replies.length === 1 ? ' svar' : ' svör') + '</span>'
                     + '</div>'
                     + '<div class="forum-title-row"><h3 class="forum-title" data-forum-open="' + esc(t.id) + '" role="button" tabindex="0">' + esc(t.title) + '</h3></div>'
-                    + (isOpen ? '' : '<p class="forum-snippet">' + esc(snippet) + '</p>')
+                    + (isOpen ? '' : (t.is_spoiler ? forumSpoilerWrap(t.id, '<p class="forum-snippet">' + esc(snippet) + '</p>') : '<p class="forum-snippet">' + esc(snippet) + '</p>'))
                     + '<div class="forum-actions">'
                     + '<button type="button" class="forum-act-btn" data-forum-open="' + esc(t.id) + '">' + (isOpen ? 'Fela þráð' : 'Opna &amp; svara (' + replies.length + ')') + '</button>'
                     + (isAdmin ? '<button type="button" class="forum-act-btn" data-forum-pin="' + esc(t.id) + '">' + (t.pinned ? 'Losa' : '📌 Festa') + '</button>' : '')
+                    + (canDel ? '<button type="button" class="forum-act-btn" onclick="event.stopPropagation();toggleForumSpoiler(\'' + esc(t.id) + '\')">' + (t.is_spoiler ? '✓ Ekki spoiler' : '⚠️ Spoiler') + '</button>' : '')
                     + (canDel ? '<button type="button" class="forum-act-btn danger" data-forum-del-thread="' + esc(t.id) + '">Eyða</button>' : '')
                     + '</div>'
                     + drawerHtml
                     + '</div></article>';
             }).join('');
+        }
+        const forumSpoilerRevealed = new Set();
+        function forumSpoilerWrap(id, innerHtml){
+            const open = forumSpoilerRevealed.has(String(id));
+            return '<div class="spoiler-wrap' + (open ? ' revealed' : '') + '" data-spoiler-for="' + esc(id) + '"><div class="spoiler-inner"' + (open ? '' : ' aria-hidden="true"') + '>' + innerHtml + '</div>'
+                + '<div class="spoiler-cover"><b>⚠️ Þessi þráður inniheldur spilliefni</b><span>Tölvuleikur, bíómynd, þáttur eða annað — smelltu til að sýna efnið</span><button type="button" onclick="event.stopPropagation();revealForumSpoiler(\'' + esc(id) + '\')">👁️ Sýna efni</button></div></div>';
+        }
+        function revealForumSpoiler(id){
+            forumSpoilerRevealed.add(String(id));
+            document.querySelectorAll('.spoiler-wrap[data-spoiler-for="' + String(id).replace(/"/g,'') + '"]').forEach(w => { w.classList.add('revealed'); const i = w.querySelector('.spoiler-inner'); if (i) i.removeAttribute('aria-hidden'); });
+        }
+        async function toggleForumSpoiler(id){
+            const t = forumThreadsCache.find(x => x.id === id); if (!t || !sb) return;
+            const next = !t.is_spoiler;
+            const { error } = await sb.from('forum_threads').update({ is_spoiler: next }).eq('id', id);
+            if (error) { showForumNotice('Tókst ekki að breyta spoiler-merkingu.'); return; }
+            t.is_spoiler = next; renderForums();
         }
         async function submitForumThread(){
             if (!sb || !currentUser) return;
@@ -6058,12 +6091,13 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             try {
                 const { data, error } = await sb
                     .from('forum_threads')
-                    .insert({ author_id: currentUser.id, category: cat, title, body })
-                    .select('id,author_id,category,title,body,pinned,created_at,updated_at')
+                    .insert({ author_id: currentUser.id, category: cat, title, body, is_spoiler: Boolean(document.getElementById('forumSpoilerInput')?.checked) })
+                    .select('id,author_id,category,title,body,pinned,is_spoiler,created_at,updated_at')
                     .single();
                 if (error) throw error;
                 if (titleEl) titleEl.value = '';
                 if (bodyEl) bodyEl.value = '';
+                { const sp = document.getElementById('forumSpoilerInput'); if (sp) sp.checked = false; }
                 if (st) st.textContent = '';
                 if (liveReq) {
                     if (st) st.textContent = 'Beiðni send til stjórnanda!';
