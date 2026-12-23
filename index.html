@@ -832,7 +832,7 @@
         .forum-fb-intro p{margin:0;flex:1 1 260px;font-size:.9rem;line-height:1.45}
         .forum-cat-badge[data-cat="Almennt"]{color:#9aa4b2!important;border-color:rgba(154,164,178,.5)!important;background:rgba(154,164,178,.1)!important}
         .forum-cat-badge{display:inline-flex;align-items:center;background:var(--bg-elevated);color:var(--accent-soft);border:1px solid var(--border);font-size:.72rem;font-weight:700;padding:.12rem .48rem;border-radius:var(--radius-pill)}
-        .forum-author{display:inline-flex;align-items:center;gap:.32rem;color:var(--text);font-weight:700}
+        .forum-author{display:inline-flex;align-items:center;gap:.32rem;color:var(--text);font-weight:700}.forum-author-btn{background:none;border:0;padding:0;font:inherit;cursor:pointer;border-radius:6px;transition:opacity .15s}.forum-author-btn:hover,.forum-author-btn:focus-visible{text-decoration:underline;text-underline-offset:2px;opacity:.9}
         .forum-avatar{width:20px;height:20px;border-radius:50%;object-fit:cover;border:1px solid var(--border);flex-shrink:0}
         .forum-avatar-fb{width:20px;height:20px;border-radius:50%;background:var(--bg-elevated);border:1px solid var(--border);color:var(--text);display:inline-flex;align-items:center;justify-content:center;font-size:.66rem;font-weight:800;flex-shrink:0}
         .forum-title-row{display:flex;align-items:flex-start;justify-content:space-between;gap:.6rem}
@@ -4164,7 +4164,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                             const rCanDel = Boolean(currentUser && (currentUser.id === r.author_id || isAdmin));
                             return '<div class="forum-reply">'
                                 + '<div class="forum-reply-head">'
-                                + '<span class="forum-author">' + forumAuthorAvatarHtml(r.author_id) + esc(forumAuthorName(r.author_id)) + '</span>'
+                                + (r.author_id ? '<button type="button" class="forum-author forum-author-btn" title="Skoða prófíl" onclick="event.stopPropagation();openProfileById(\'' + esc(r.author_id) + '\')">' + forumAuthorAvatarHtml(r.author_id) + esc(forumAuthorName(r.author_id)) + '</button>' : '<span class="forum-author">' + forumAuthorAvatarHtml(r.author_id) + esc(forumAuthorName(r.author_id)) + '</span>')
                                 + '<span style="display:inline-flex;align-items:center;gap:.45rem">' + esc(forumFmtTime(r.created_at))
                                 + (rCanDel ? ' <button type="button" class="forum-act-btn danger" data-forum-del-reply="' + esc(r.id) + '">Eyða</button>' : '')
                                 + '</span></div>'
@@ -4191,7 +4191,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                     + '<div class="forum-meta">'
                     + (t.pinned ? '<span class="forum-pin-badge">📌 Fest</span>' : '')
                     + '<span class="forum-cat-badge" data-cat="' + esc(t.category) + '">' + esc(t.category) + '</span>'
-                    + '<span class="forum-author">' + forumAuthorAvatarHtml(t.author_id) + esc(authorName) + '</span>'
+                    + (t.author_id ? '<button type="button" class="forum-author forum-author-btn" title="Skoða prófíl" onclick="event.stopPropagation();openProfileById(\'' + esc(t.author_id) + '\')">' + forumAuthorAvatarHtml(t.author_id) + esc(authorName) + '</button>' : '<span class="forum-author">' + forumAuthorAvatarHtml(t.author_id) + esc(authorName) + '</span>')
                     + '<span>· ' + esc(forumFmtTime(t.created_at)) + '</span>'
                     + '<span>· 💬 ' + replies.length + (replies.length === 1 ? ' svar' : ' svör') + '</span>'
                     + '</div>'
