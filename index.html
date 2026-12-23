@@ -3468,11 +3468,11 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                 pill.classList.remove('is-visit');
                 const st = (typeof window.getCribBoxStage === 'function') ? window.getCribBoxStage() : (isPlugged ? 'plugged' : 'sealed');
                 if (st === 'plugged') {
-                    pill.textContent = isTier2 ? 'Stig 2 · 32-Bit BIOS tölvan er tengd undir sjónvarpsborðinu' : '32-Bit BIOS tölvan er tengd undir sjónvarpsborðinu';
+                    pill.textContent = isTier2 ? 'Stig 2 · 32-Bit BIOS tengd' : '32-Bit BIOS tengd — þemað er virkt!';
                 } else if (st === 'unpacked') {
-                    pill.textContent = 'Smelltu á 32-Bit BIOS tölvuna til að tengja hana við sjónvarpsborðið';
+                    pill.textContent = 'Smelltu á 32-Bit BIOS tölvuna til að tengja';
                 } else {
-                    pill.textContent = 'Smelltu á flutningakassann til að opna hann';
+                    pill.textContent = 'Smelltu á flutningakassann til að opna';
                 }
             }
         }
@@ -3532,7 +3532,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                 plugged.classList.add('is-appearing');
             }
             document.querySelectorAll('.crib-console-cables').forEach(c => { c.removeAttribute('hidden'); c.classList.remove('is-appearing'); void c.getBoundingClientRect(); c.classList.add('is-appearing'); });
-            if (pill) pill.textContent = '32-Bit BIOS tölvan tengd undir sjónvarpsborðinu! Þemað birtist þegar þú ferð út úr herberginu.';
+            if (pill) pill.textContent = '32-Bit BIOS tengd — þemað er virkt!';
             setTimeout(() => {
                 if (plugged) plugged.classList.remove('is-appearing');
                 cribAnimating = false;
@@ -4139,10 +4139,11 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
       top: "url(#oakTop)", front: "url(#oakFront)", left: "url(#oakSideLight)", right: "url(#oakSideDark)", strokeWidth: 1.4
     });
     drawWoodGrain(g, c0 + 0.16, c1 - 0.16, r0 + 0.16, r1 - 0.16, shelfH1, 2);
-    drawSlot(g, c0 + 0.40, c1 - 0.40, r0 + 0.28, r1 - 0.26, shelfH1 + 0.01, "tv-under", "#ffd166");
+    drawSlot(g, centerC - 0.78, centerC + 0.78, r0 + 0.34, r1 - 0.34, shelfH1 + 0.01, "tv-under", "#ffd166");
     if (getCribBoxStage() === 'plugged') {
+      const cw2 = CONSOLE_DIM.w / 2, cd2 = CONSOLE_DIM.d / 2, midR = (r0 + r1) / 2;
       drawConsolePowerCable(g, c0, c1, r0, shelfH1);
-      drawBiosConsole(g, c0 + 0.34, c1 - 0.34, r0 + 0.22, r1 - 0.20, shelfH1, shelfH1 + 0.46, true);
+      drawBiosConsole(g, centerC - cw2, centerC + cw2, midR - cd2, midR + cd2, shelfH1, shelfH1 + CONSOLE_DIM.h, true);
     }
 
     const flWheel = () => drawWheel(g, c0 + 0.24, r1 - 0.24);
@@ -4175,6 +4176,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
 
 
             // === 2.5D Moving Box (flutningabox) & Multi-Angle 32-Bit BIOS Console ===
+            const CONSOLE_DIM = { w: 1.44, d: 1.18, h: 0.42 };
             function getCribBoxStage(){
                 const p = cribStateCache && cribStateCache.placed_items;
                 if (p && (p.box_stage === 'sealed' || p.box_stage === 'unpacked' || p.box_stage === 'plugged')) return p.box_stage;
@@ -4415,7 +4417,8 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
 
                 // Stage 2 ('unpacked'): 32-Bit BIOS console sits right on top of the closed moving box!
                 if (stage === 'unpacked') {
-                    drawBiosConsole(g, c0 + 0.14, c1 - 0.14, r0 + 0.24, r1 - 0.20, h1, h1 + 0.46, false);
+                    const cw2 = CONSOLE_DIM.w / 2, cd2 = CONSOLE_DIM.d / 2, midR = (r0 + r1) / 2;
+                    drawBiosConsole(g, midC - cw2, midC + cw2, midR - cd2, midR + cd2, h1, h1 + CONSOLE_DIM.h, false);
                 }
             }
 
@@ -4463,7 +4466,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                 if (isVisitorMode || editMode) return;
                 cribPendingExitTheme = 'retro-32bit';
                 const pill = document.getElementById('cribStatusPill');
-                if (pill) pill.textContent = '🎮 32-Bit BIOS virkt! Þemað birtist þegar þú ferð út úr herberginu.';
+                if (pill) pill.textContent = '🎮 32-Bit BIOS tengd — þemað er virkt!';
                 const layout = getRoomLayout();
                 setGeometry(layout);
                 const pos = getFurniturePositions(layout);
