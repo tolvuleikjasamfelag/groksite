@@ -1959,6 +1959,36 @@ body:not(.is-member) #viewHub{display:none!important}
 .duel-ad-mine .btn{font-size:.68rem;padding:.12rem .5rem}
 #holmar .duel-game-filters{margin-bottom:.4rem}
 </style>
+<style id="duel-form-compact">
+.duel-form-pair{display:block}
+@media (min-width:961px){
+#viewHub #duelFormCard{padding:.45rem .65rem!important}
+#viewHub #duelFormCard .duel-form-label{display:none!important}
+#viewHub #duelFormCard .duel-form-tabs{margin-bottom:.3rem}
+#viewHub #duelFormCard .hub-input{padding:.3rem .55rem;font-size:.8rem;min-height:0;margin-top:.25rem}
+#viewHub #duelFormCard .duel-form-pair{display:grid;grid-template-columns:1fr 1fr;gap:.35rem}
+#viewHub #duelFormCard .btn{padding:.34rem .6rem;font-size:.82rem;margin-top:.35rem!important}
+#viewHub #duelFormCard .duel-ad-mine{margin-top:.2rem;font-size:.68rem}
+#viewHub #duelFormCard .status-msg:empty{display:none}
+#viewHub #holmar.hub-compact #duelFormCard{margin-top:.25rem!important}
+#viewHub #holmar.hub-compact .section-sub{margin:.1rem 0 .3rem}
+#viewHub #holmar #duelsList .card{padding:.4rem .6rem}
+#viewHub #holmar.hub-compact{padding-top:.4rem;padding-bottom:.4rem}
+#viewHub #holmar #duelFormCard .btn{padding-top:.22rem;padding-bottom:.22rem}
+#viewHub #holmar .duel-form-tab{padding-top:.1rem;padding-bottom:.1rem}
+#viewHub #members .member-row{padding-top:.15rem;padding-bottom:.15rem}
+#viewHub #holmar #duelFormCard .hub-input{margin-top:.15rem}
+#viewHub #forums{padding-top:.2rem;padding-bottom:.2rem}
+#viewHub #forums .forum-head{margin-bottom:0}
+#viewHub .forum-toolbar{margin:.2rem 0 .2rem}
+.contact-bar{padding-top:.25rem!important;padding-bottom:.25rem!important}
+#viewHub #holmar .duel-game-presets{margin-top:.2rem}
+#viewHub #highlights-samfelag{padding-top:.15rem;padding-bottom:.15rem}
+#viewHub #hub-market{padding-top:.15rem;padding-bottom:.15rem}
+#viewHub #deals .deal-card{padding:.25rem .5rem}
+footer{padding-top:.35rem!important;padding-bottom:.35rem!important}
+}
+</style>
 <style id="mobile-trim">@media(max-width:720px){.modal-overlay,#gamingcribModal{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(10,14,22,.92)}#gamingcribModal{overflow-y:auto;padding:.5rem}.crib-bar{padding:.5rem .65rem;gap:.45rem}.crib-bar-left{width:100%}.crib-bar-right{width:100%;gap:.4rem;justify-content:space-between;flex-wrap:nowrap}.crib-bar-right .crib-region-select{flex:1 1 auto;min-width:0;max-width:none;min-height:36px;font-size:.78rem}.crib-bar button,.crib-edit-bar button,.crib-edit-bar select{min-height:36px;touch-action:manipulation}.crib-shell:has(.crib-starter-picker:not([hidden])){max-height:92dvh;overflow-y:auto}.crib-stage:has(> .crib-starter-picker:not([hidden])){aspect-ratio:auto;overflow:visible}.crib-stage:has(> .crib-starter-picker:not([hidden])) > :not(.crib-starter-picker){display:none!important}.crib-starter-picker{position:relative;inset:auto;overflow:visible;justify-content:flex-start;padding:.85rem .8rem 1rem;gap:.75rem;backdrop-filter:none;background:#16100c}.crib-starter-head h3{font-size:1.12rem}.crib-starter-head p{font-size:.8rem;line-height:1.35}.crib-starter-grid{grid-template-columns:1fr;gap:.75rem;width:100%}.crib-starter-card{padding:.55rem;gap:.5rem}.crib-starter-meta{flex-wrap:nowrap;gap:.5rem}.crib-starter-name{font-size:1rem}.crib-starter-sub{display:block;font-size:.76rem}.crib-starter-cta{font-size:.8rem;padding:.34rem .82rem}.crib-shell:has(.crib-stage.is-edit-mode){overflow:visible;border-bottom:none;border-bottom-left-radius:0;border-bottom-right-radius:0;margin-bottom:245px}.crib-stage.is-edit-mode{overflow:visible}.crib-stage.is-edit-mode .crib-edit-svg{overflow:hidden}.crib-stage.is-edit-mode .crib-edit-bar{position:absolute;top:100%;left:-2px;right:-2px;bottom:auto;transform:none;width:calc(100% + 4px);border-radius:0 0 16px 16px;border:2px solid #c69148;border-top:1px solid rgba(217,164,86,.45);background:#1c1512;backdrop-filter:none;padding:.65rem .75rem .75rem;gap:.55rem;box-shadow:0 18px 36px rgba(0,0,0,.65)}.crib-edit-top{gap:.45rem;padding-bottom:.45rem}.crib-edit-head{gap:.4rem;width:100%}.crib-edit-hint{white-space:normal;line-height:1.25;font-size:.74rem}.crib-edit-actions{width:100%;justify-content:flex-end;margin-left:0}.crib-edit-cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem .65rem}.crib-edit-cats .crib-edit-sec:last-child{grid-column:1 / -1}.crib-edit-divider{display:none}.crib-edit-asset-lbl{width:100%;flex-direction:column;align-items:flex-start;gap:.25rem}.crib-edit-bar .crib-region-select{max-width:100%;width:100%;font-size:.78rem}.crib-edit-pill{width:100%;justify-content:center}.spoiler-wrap .spoiler-inner{min-height:8.6rem}.spoiler-cover{padding:.75rem .65rem;gap:.35rem}.spoiler-cover button{min-height:36px;padding:.4rem 1rem;touch-action:manipulation}}@media(max-width:720px),(prefers-reduced-motion:reduce){.st-track{will-change:auto}}</style>
 </head>
 <body>
@@ -5756,11 +5786,11 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             const mine = myActiveDuelAd();
             const prevGame = document.getElementById('duelAdGame')?.value ?? (mine ? mine.game : '');
             const prevNote = document.getElementById('duelAdNote')?.value ?? (mine && mine.note ? mine.note : '');
-            let html = '<label style="display:block;font-size:.82rem;color:var(--text-muted)">Leikur</label>'
-                + '<input type="text" id="duelAdGame" class="hub-input" maxlength="60" placeholder="t.d. CS2, Rocket League, Tekken 8" value="' + esc(prevGame) + '">'
+            let html = '<div class="duel-form-pair"><div><label class="duel-form-label" style="display:block;font-size:.82rem;color:var(--text-muted)">Leikur</label>'
+                + '<input type="text" id="duelAdGame" class="hub-input" maxlength="60" placeholder="Leikur: t.d. CS2, Rocket League" aria-label="Leikur" value="' + esc(prevGame) + '"></div>'
+                + '<div><label class="duel-form-label" style="display:block;font-size:.82rem;color:var(--text-muted)">Athugasemd (valfrjálst)</label>'
+                + '<input type="text" id="duelAdNote" class="hub-input" maxlength="120" placeholder="Athugasemd (valfrjálst)" aria-label="Athugasemd (valfrjálst)" value="' + esc(prevNote) + '"></div></div>'
                 + duelGamePresetsHtml('duelAdGame', prevGame)
-                + '<label style="display:block;font-size:.82rem;color:var(--text-muted);margin-top:.3rem">Athugasemd (valfrjálst)</label>'
-                + '<input type="text" id="duelAdNote" class="hub-input" maxlength="120" placeholder="t.d. Til í kvöld eftir kl. 20" value="' + esc(prevNote) + '">'
                 + '<button type="button" class="btn btn-primary" id="postDuelAdBtn" style="width:100%;margin-top:.45rem">' + (mine ? '📣 Uppfæra auglýsingu' : '📣 Auglýsa hólm') + '</button>'
                 + '<div id="duelAdFormStatus" class="status-msg"></div>';
             if (mine) {
@@ -5791,16 +5821,16 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             const prevOpp = document.getElementById('duelOpponent')?.value || '';
             const prevGame = document.getElementById('duelGame')?.value || '';
             const prevNote = document.getElementById('duelNote')?.value || '';
-            body.innerHTML = '<label style="display:block;font-size:.82rem;color:var(--text-muted)">Andstæðingur</label>'
+            body.innerHTML = '<label class="duel-form-label" style="display:block;font-size:.82rem;color:var(--text-muted)">Andstæðingur</label>'
                 + '<select id="duelOpponent" class="hub-input">'
                 + '<option value="">Veldu meðlim...</option>'
                 + others.map(p => '<option value="' + esc(p.id) + '"' + (p.id === prevOpp ? ' selected' : '') + '>' + esc(displayNameOf(p)) + ' (' + esc(p.elo ?? 1000) + ' ELO)</option>').join('')
                 + '</select>'
-                + '<label style="display:block;font-size:.82rem;color:var(--text-muted);margin-top:.3rem">Leikur</label>'
-                + '<input type="text" id="duelGame" class="hub-input" maxlength="60" placeholder="t.d. Rocket League, CS2, Tekken" value="' + esc(prevGame) + '">'
+                + '<div class="duel-form-pair"><div><label class="duel-form-label" style="display:block;font-size:.82rem;color:var(--text-muted);margin-top:.3rem">Leikur</label>'
+                + '<input type="text" id="duelGame" class="hub-input" maxlength="60" placeholder="Leikur: t.d. CS2, Rocket League" aria-label="Leikur" value="' + esc(prevGame) + '"></div>'
+                + '<div><label class="duel-form-label" style="display:block;font-size:.82rem;color:var(--text-muted);margin-top:.3rem">Athugasemd (valfrjálst)</label>'
+                + '<input type="text" id="duelNote" class="hub-input" maxlength="160" placeholder="Athugasemd (valfrjálst)" aria-label="Athugasemd (valfrjálst)" value="' + esc(prevNote) + '"></div></div>'
                 + duelGamePresetsHtml('duelGame', prevGame)
-                + '<label style="display:block;font-size:.82rem;color:var(--text-muted);margin-top:.3rem">Athugasemd (valfrjálst)</label>'
-                + '<input type="text" id="duelNote" class="hub-input" maxlength="160" placeholder="t.d. Bo3 í kvöld kl. 21, streymt á Twitch" value="' + esc(prevNote) + '">'
                 + '<button class="btn btn-primary" id="createDuelBtn" style="width:100%;margin-top:.45rem" onclick="createDuel()">Skora á hólm</button>'
                 + '<div id="duelFormStatus" class="status-msg"></div>';
         }
