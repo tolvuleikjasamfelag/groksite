@@ -1,5 +1,12 @@
 [
   {
+    "date": "22. desember 2026",
+    "badge": "Vísir Leikjavísir",
+    "title": "Fyrsta stikla Legend of Zelda lítur dagsins ljós",
+    "description": "Nintendo hefur birt fyrstu stikluna fyrir nýja kvikmynd um Link og Zeldu prinsessu og ævintýri þeirra í Hyrule, sem er fyrsta kvikmyndin í söguheimi leikjanna.",
+    "link": "https://www.visir.is/g/20262981468d/fyrsta-stikla-legend-of-zelda-litur-dagsins-ljos"
+  },
+  {
     "date": "20. desember 2026",
     "badge": "esports.is",
     "title": "Flott barátta hjá íslensku liðunum á alþjóðlegu móti",
@@ -61,12 +68,5 @@
     "title": "Stiklusúpa: Allt það helsta sem kynnt var á Game Awards",
     "description": "Samantekt á helstu stiklum, kitlum og nýjum tölvuleikjum sem kynntir voru á verðlaunahátíðinni The Game Awards.",
     "link": "https://www.visir.is/g/20262976158d/stiklusupa-allt-thad-helsta-sem-kynnt-var-a-game-awards"
-  },
-  {
-    "date": "5. desember 2026",
-    "badge": "Vísir Leikjavísir",
-    "title": "Stofnuðu íslenskan leikjavef og til mikils að vinna",
-    "description": "Arnar Þór og Aron Már Ólafssynir (Ólafssynir í Undralandi) opnuðu nýja íslenska leikjasíðu, Undra.land, með veglegum vinningum í desember.",
-    "link": "https://www.visir.is/g/20262972727d/stofnudu-islenskan-leikjavef-og-til-mikils-ad-vinna"
   }
 ]
