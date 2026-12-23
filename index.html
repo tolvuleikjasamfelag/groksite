@@ -1807,7 +1807,7 @@ body:not(.is-member) #viewHub{display:none!important}
 
 .ap-chance-list{display:flex;flex-direction:column;gap:6px;margin:6px 0 10px}.ap-chance-row{display:grid;grid-template-columns:28px minmax(150px,1.2fr) 1.6fr 92px;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;background:rgba(127,127,127,.08)}.ap-chance-ico{font-size:1.25rem;text-align:center}.ap-chance-name{display:flex;flex-direction:column;line-height:1.15;min-width:0}.ap-chance-name strong{font-size:.92rem}.ap-chance-name small{opacity:.7;font-size:.72rem}.ap-chance-row input[type=range]{width:100%;accent-color:#14b8a6}.ap-chance-badge{font-weight:700;font-size:.78rem;text-align:center;padding:3px 6px;border-radius:999px;background:rgba(20,184,166,.18)}
 </style>
-    <script>(function(){var V=['puffin-viking','retro-98','bliss-xp','retro-8bit','holiday-1989','retro-16bit','retro-64','retro-ps1','retro-32bit','retro-dc','linux-term','ps2-menu','xbox-og','wow-forever','cs-16','cs-source'],t='puffin-viking';try{var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Atlantic/Reykjavik',month:'numeric',day:'numeric'}).formatToParts(new Date()),m=0,d=0;p.forEach(function(x){if(x.type==='month')m=+x.value;if(x.type==='day')d=+x.value});var md=m*100+d;if(md>=1201||md<=106)t='holiday-1989'}catch(e){}try{var o=localStorage.getItem('tls_occasion_theme');if(o&&V.indexOf(o)>=0)t=o;var a=localStorage.getItem('tls_admin_theme');if(localStorage.getItem('tls_is_admin')==='1'&&a&&V.indexOf(a)>=0)t=a;else if(localStorage.getItem('tls_is_member')==='1'){var mt=localStorage.getItem('tls_member_theme');if(mt==='puffin-viking'||(mt==='retro-32bit'&&localStorage.getItem('tls_32bit_unlocked')==='1')||(mt==='bliss-xp'&&localStorage.getItem('tls_bliss_unlocked')==='1'))t=mt}}catch(e){}try{if(localStorage.getItem('tls_crib_lights_on')==='false'&&sessionStorage.getItem('tls_augn_skip')!=='1'){var hh=+new Intl.DateTimeFormat('en-GB',{timeZone:'Atlantic/Reykjavik',hour:'2-digit',hour12:false}).format(new Date())%24;if(hh>=19||hh<6)t='augnhvild'}if(localStorage.getItem('tls_augn_manual')==='1')t='augnhvild'}catch(e){}document.documentElement.setAttribute('data-theme',t)})();</script>
+    <script>(function(){var V=['puffin-viking','retro-98','bliss-xp','retro-8bit','holiday-1989','retro-16bit','retro-64','retro-ps1','retro-32bit','retro-dc','linux-term','ps2-menu','xbox-og','wow-forever','cs-16','cs-source'],t='puffin-viking';try{var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Atlantic/Reykjavik',month:'numeric',day:'numeric'}).formatToParts(new Date()),m=0,d=0;p.forEach(function(x){if(x.type==='month')m=+x.value;if(x.type==='day')d=+x.value});var md=m*100+d;if(md>=1201||md<=106)t='holiday-1989'}catch(e){}try{var o=localStorage.getItem('tls_occasion_theme');if(o&&V.indexOf(o)>=0)t=o;var a=localStorage.getItem('tls_admin_theme');if(localStorage.getItem('tls_is_admin')==='1'&&a&&V.indexOf(a)>=0)t=a;else if(localStorage.getItem('tls_is_member')==='1'){var mt=localStorage.getItem('tls_member_theme');if(mt==='puffin-viking'||(mt==='retro-32bit'&&localStorage.getItem('tls_32bit_unlocked')==='1'&&localStorage.getItem('tls_crib_v2_box_stage')!=='sealed')||(mt==='bliss-xp'&&localStorage.getItem('tls_bliss_unlocked')==='1'))t=mt}}catch(e){}try{if(localStorage.getItem('tls_crib_lights_on')==='false'&&sessionStorage.getItem('tls_augn_skip')!=='1'){var hh=+new Intl.DateTimeFormat('en-GB',{timeZone:'Atlantic/Reykjavik',hour:'2-digit',hour12:false}).format(new Date())%24;if(hh>=19||hh<6)t='augnhvild'}if(localStorage.getItem('tls_augn_manual')==='1')t='augnhvild'}catch(e){}document.documentElement.setAttribute('data-theme',t)})();</script>
 </head>
 <body>
     <header><div class="container" style="display:flex;align-items:center;justify-content:space-between;width:100%;">
@@ -3457,7 +3457,8 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             if (ownBits && memberBlissUnlocked) unlockedSet.add('bliss-xp');
             const isTier2 = unlockedSet.size >= 2 || (cribStateCache.shelf_tier || 1) >= 2;
             if (boxVis) boxVis.innerHTML = isTier2 ? cribBoxTier2Svg() : cribBoxTier1Svg();
-            const isPlugged = cribStateCache.active_console === 'retro-32bit' || (ownBits && member32BitUnlocked);
+            const boxStageNow = (typeof window.getCribBoxStage === 'function') ? window.getCribBoxStage() : null;
+            const isPlugged = boxStageNow ? (boxStageNow === 'plugged') : (cribStateCache.active_console === 'retro-32bit');
             if (conBtn) conBtn.hidden = isPlugged;
             if (plugged) plugged.toggleAttribute('hidden', !isPlugged);
             document.querySelectorAll('.crib-console-cables').forEach(c => c.toggleAttribute('hidden', !isPlugged));
@@ -3489,7 +3490,13 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             if (!sb || !currentUser || isVisitorMode) return;
             try {
                 const { data, error } = await sb.from('crib_state').select('unlocked_themes,active_console,shelf_tier,placed_items,first_visit_done').eq('user_id', currentUser.id).maybeSingle();
-                if (error || !data || isVisitorMode) return;
+                if (error || isVisitorMode) return;
+                if (!data) {
+                    set32BitUnlocked(false);
+                    if (typeof renderAdminThemeMenu === 'function') { const m = document.getElementById('adminThemeMenu'); if (m && !m.hidden) renderAdminThemeMenu(); }
+                    renderCribBoxAndConsole();
+                    return;
+                }
                 cribStateCache = {
                     unlocked_themes: Array.isArray(data.unlocked_themes) ? data.unlocked_themes : [],
                     active_console: data.active_console || null,
@@ -3498,9 +3505,8 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                     first_visit_done: Boolean(data.first_visit_done)
                 };
                 if (document.getElementById('gamingcribModal')?.classList.contains('active')) { applyCribRegionVisual(); if (typeof window.syncCribV2OnOpen === 'function') window.syncCribV2OnOpen(); }
-                if (cribStateCache.unlocked_themes.indexOf('retro-32bit') >= 0 || cribStateCache.active_console === 'retro-32bit') {
-                    set32BitUnlocked(true);
-                }
+                set32BitUnlocked(typeof isCrib32BitUnlocked === 'function' ? isCrib32BitUnlocked(cribStateCache) : (cribStateCache.unlocked_themes.indexOf('retro-32bit') >= 0 || cribStateCache.active_console === 'retro-32bit'));
+                if (typeof renderAdminThemeMenu === 'function') { const m = document.getElementById('adminThemeMenu'); if (m && !m.hidden) renderAdminThemeMenu(); }
                 renderCribBoxAndConsole();
             } catch (e) {}
         }
@@ -4480,9 +4486,19 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                 if (isVisitorMode || editMode) return;
                 if (getCribBoxStage() !== 'sealed') return;
                 pendingBoxPop = true;
-                setCribBoxStage('unpacked', true);
+                const wasUnlocked = (typeof member32BitUnlocked !== 'undefined' && member32BitUnlocked);
+                const nextUnlocked = Array.from(new Set([...(cribStateCache.unlocked_themes || []), 'retro-32bit']));
+                if (typeof memberBlissUnlocked !== 'undefined' && memberBlissUnlocked && nextUnlocked.indexOf('bliss-xp') < 0) nextUnlocked.push('bliss-xp');
+                cribStateCache.unlocked_themes = nextUnlocked;
+                cribStateCache.first_visit_done = true;
+                cribStateCache.shelf_tier = nextUnlocked.length >= 2 ? 2 : 1;
+                setCribBoxStage('unpacked', false);
+                if (typeof set32BitUnlocked === 'function') set32BitUnlocked(true);
+                if (typeof saveCribState === 'function') saveCribState();
                 renderCribV2();
                 if (typeof renderCribBoxAndConsole === 'function') renderCribBoxAndConsole();
+                if (typeof renderAdminThemeMenu === 'function') renderAdminThemeMenu();
+                if (!wasUnlocked && typeof showThemeUnlockToast === 'function') showThemeUnlockToast('🎉 Nýtt þema opnað: 32-Bit BIOS!');
             }
 
             async function onCribConsolePoof(){
@@ -6260,7 +6276,18 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
         const MEMBER_BLISS = 'bliss-xp';
         let member32BitUnlocked = false;
         let memberBlissUnlocked = false;
-        try { member32BitUnlocked = localStorage.getItem('tls_32bit_unlocked') === '1'; memberBlissUnlocked = localStorage.getItem('tls_bliss_unlocked') === '1'; } catch (e) {}
+        try {
+            const bsLs = localStorage.getItem('tls_crib_v2_box_stage');
+            member32BitUnlocked = (bsLs === 'unpacked' || bsLs === 'plugged') || (localStorage.getItem('tls_32bit_unlocked') === '1' && bsLs !== 'sealed');
+            memberBlissUnlocked = localStorage.getItem('tls_bliss_unlocked') === '1';
+        } catch (e) {}
+        function isCrib32BitUnlocked(st){
+            if (!st || typeof st !== 'object') return false;
+            const ut = Array.isArray(st.unlocked_themes) ? st.unlocked_themes : [];
+            if (ut.indexOf(MEMBER_32BIT) >= 0 || st.active_console === MEMBER_32BIT) return true;
+            const bs = st.placed_items && st.placed_items.box_stage;
+            return bs === 'unpacked' || bs === 'plugged';
+        }
         function isMemberNow(){ return Boolean(currentUser) && !isAdminNow(); }
         function memberUnlockedThemes(){
             const set = ['puffin-viking', getSiteDefaultTheme()].concat(MEMBER_BASE_THEMES);
@@ -6278,16 +6305,20 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                     sb.from('crib_state').select('unlocked_themes,active_console,shelf_tier,placed_items,first_visit_done').eq('user_id', currentUser.id).maybeSingle()
                 ]);
                 if (!fRes.error) setBlissUnlocked((fRes.count || 0) >= 1);
-                if (!cRes.error && cRes.data) {
-                    const ut = Array.isArray(cRes.data.unlocked_themes) ? cRes.data.unlocked_themes : [];
-                    cribStateCache = {
-                        unlocked_themes: ut,
-                        active_console: cRes.data.active_console || null,
-                        shelf_tier: Number(cRes.data.shelf_tier) || 1,
-                        placed_items: cRes.data.placed_items || {},
-                        first_visit_done: Boolean(cRes.data.first_visit_done)
-                    };
-                    set32BitUnlocked(ut.indexOf(MEMBER_32BIT) >= 0 || cRes.data.active_console === MEMBER_32BIT);
+                if (!cRes.error) {
+                    if (cRes.data) {
+                        const ut = Array.isArray(cRes.data.unlocked_themes) ? cRes.data.unlocked_themes : [];
+                        cribStateCache = {
+                            unlocked_themes: ut,
+                            active_console: cRes.data.active_console || null,
+                            shelf_tier: Number(cRes.data.shelf_tier) || 1,
+                            placed_items: cRes.data.placed_items || {},
+                            first_visit_done: Boolean(cRes.data.first_visit_done)
+                        };
+                        set32BitUnlocked(isCrib32BitUnlocked(cRes.data));
+                    } else {
+                        set32BitUnlocked(false);
+                    }
                 }
                 applyDefaultThemeForViewer();
                 const menu = document.getElementById('adminThemeMenu'); if (menu && !menu.hidden) renderAdminThemeMenu();
@@ -6310,8 +6341,8 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             const row = ([k, n, y]) => (k === 'augnhvild' && !isAugnhvildHours()) ? '<li role="option" class="at-locked" aria-disabled="true" aria-selected="false" data-augn-locked="1" title="Augnhvíld er aðeins í boði kl. 19:00–06:00"><span class="at-check">🔒</span><span class="at-name">' + esc(themeNumLabel(k)) + '</span><span class="at-hint">Aðeins 19:00–06:00</span></li>' : '<li role="option" tabindex="0" data-tk="' + k + '" aria-selected="' + (k === cur) + '"><span class="at-check">' + (k === cur ? '✓' : '') + '</span><span class="at-name">' + esc(themeNumLabel(k)) + '</span><span class="at-year">' + esc(y) + '</span></li>';
             if (!isAdminNow()) {
                 const un = memberUnlockedThemes();
-                const items = ADMIN_THEMES.filter(e => un.indexOf(e[0]) >= 0 || e[0] === 'augnhvild' || e[0] === MEMBER_32BIT || e[0] === MEMBER_BLISS).map(e => (un.indexOf(e[0]) >= 0 || e[0] === 'augnhvild') ? row(e)
-                    : '<li role="option" class="at-locked" aria-disabled="true" aria-selected="false" title="' + (e[0] === MEMBER_32BIT ? 'Opnast í My Crib' : 'Opnast við 1. þráð') + '"><span class="at-check">🔒</span><span class="at-name">' + esc(themeNumLabel(e[0])) + '</span><span class="at-hint">' + (e[0] === MEMBER_32BIT ? 'Opnast í My Crib' : 'Opnast við 1. þráð') + '</span></li>').join('');
+                const items = ADMIN_THEMES.filter(e => un.indexOf(e[0]) >= 0 || e[0] === 'augnhvild' || e[0] === MEMBER_BLISS).map(e => (un.indexOf(e[0]) >= 0 || e[0] === 'augnhvild') ? row(e)
+                    : '<li role="option" class="at-locked" aria-disabled="true" aria-selected="false" title="Opnast við 1. þráð"><span class="at-check">🔒</span><span class="at-name">' + esc(themeNumLabel(e[0])) + '</span><span class="at-hint">Opnast við 1. þráð</span></li>').join('');
                 menu.innerHTML = items + (isModNow() ? '<li class="at-occ" role="presentation"><button type="button" class="at-admin-open" data-admin-panel="open">🛡️ Stjórnborð</button><button type="button" class="at-admin-open" onclick="event.stopPropagation();setPreviewAsMember(true)">👁️ Sjá sem meðlimur</button></li>' : '') + (isRealStaffNow() && previewAsMember ? '<li class="at-occ" role="presentation"><button type="button" class="at-admin-open" onclick="event.stopPropagation();setPreviewAsMember(false)">' + (isRealAdminNow() ? '👑 Til baka í Master ↩' : '🛡️ Til baka í Moderator ↩') + '</button></li>' : '');
                 return;
             }
@@ -7033,7 +7064,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                 }
             });
         })();
-        function applyTheme(t){if(t==='augnhvild'&&!isAugnhvildHours()){let d='puffin-viking';try{d=(typeof getSiteDefaultTheme==='function'&&getSiteDefaultTheme())||localStorage.getItem('hub_theme')||d}catch(e){}t=(d==='augnhvild')?'puffin-viking':d}if(t==='augnhvild'){document.documentElement.setAttribute('data-theme',t);return}if(HUB_THEMES.indexOf(t)<0)t='puffin-viking';document.documentElement.setAttribute('data-theme',t);const sel=document.getElementById('themeSelect');if(sel)sel.value=t;try{localStorage.setItem('hub_theme',t)}catch(e){}}
+        function applyTheme(t){if(t==='augnhvild'&&!isAugnhvildHours()){let d='puffin-viking';try{d=(typeof getSiteDefaultTheme==='function'&&getSiteDefaultTheme())||localStorage.getItem('hub_theme')||d}catch(e){}t=(d==='augnhvild')?'puffin-viking':d}if(t==='augnhvild'){document.documentElement.setAttribute('data-theme',t);return}if(t==='retro-32bit'&&!(typeof isAdminNow==='function'&&isAdminNow())&&!(typeof member32BitUnlocked!=='undefined'&&member32BitUnlocked)&&!(typeof siteOccasionTheme!=='undefined'&&siteOccasionTheme==='retro-32bit')){let d='puffin-viking';try{d=(typeof getSiteDefaultTheme==='function'&&getSiteDefaultTheme())||d}catch(e){}t=(d==='retro-32bit')?'puffin-viking':d}if(HUB_THEMES.indexOf(t)<0)t='puffin-viking';document.documentElement.setAttribute('data-theme',t);const sel=document.getElementById('themeSelect');if(sel)sel.value=t;try{localStorage.setItem('hub_theme',t)}catch(e){}}
         applyDefaultThemeForViewer();
         fetchSiteSettings();
         (function(){const ts=document.getElementById('themeSelect');if(ts)ts.addEventListener('change',e=>{applyTheme(e.target.value)})})();
