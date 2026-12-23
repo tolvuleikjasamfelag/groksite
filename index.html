@@ -1437,6 +1437,85 @@ body:not(.is-member) #viewHub{display:none!important}
         .crib-tv-leg-mask{clip-path:polygon(96.797% 62.5%,98.906% 62.5%,98.906% 80%,96.797% 80%)!important}
         /* Foreground occlusion mask: exact front vertical wood pillar of TV table from crib-base.webp */
         .crib-tv-pillar-mask{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:5;pointer-events:none;clip-path:polygon(88.75% 63.056%,90.664% 63.056%,90.664% 78.472%,89.531% 78.889%,88.75% 78.056%)}
+        /* === My Crib v2: Empty Cutout Base, Layout 1/2, Live SVG Window Frame, 2.5D Movable Furniture & 2x2 Wall Frame === */
+        .crib-tv-pillar-mask,.crib-tv-leg-mask{display:none!important}
+        .crib-stage[data-room-layout="layout2"] .crib-base-img{transform:scaleX(-1)}
+        .crib-window{left:31.641%;top:13.333%;width:10.703%;height:30.278%}
+        .crib-lights,.crib-thermo-layer{left:31.641%;top:13.333%;width:10.703%;height:30.278%}
+        .crib-thermo-layer{z-index:13}
+        .crib-lights{z-index:12}
+        .crib-window-frame-svg{position:absolute;left:27.8125%;top:8.3333%;width:18.125%;height:41.1111%;z-index:11;pointer-events:none;display:block;overflow:visible;transition:filter .35s ease}
+        .crib-stage[data-light-mode="day-off"] .crib-window-frame-svg{filter:brightness(.88) saturate(.92)}
+        .crib-stage[data-light-mode="night-on"] .crib-window-frame-svg{filter:sepia(.12) brightness(.94)}
+        .crib-stage[data-light-mode="night-off"] .crib-window-frame-svg{filter:brightness(.52) saturate(.72) hue-rotate(8deg)}
+        #cribOutletBed{left:29.453%}
+        #cribOutletDesk{left:37.031%}
+        /* Layout 2 (Slope Left · Window Right — mirrored room, UN-MIRRORED window handle on LEFT!) */
+        .crib-stage[data-room-layout="layout2"] .crib-window,
+        .crib-stage[data-room-layout="layout2"] .crib-lights,
+        .crib-stage[data-room-layout="layout2"] .crib-thermo-layer{left:57.656%}
+        .crib-stage[data-room-layout="layout2"] .crib-window-frame-svg{left:53.828125%}
+        .crib-stage[data-room-layout="layout2"] .crib-windowsill-shoe{left:59.366%}
+        .crib-stage[data-room-layout="layout2"] .crib-switch{left:72.65%}
+        .crib-stage[data-room-layout="layout2"] #cribOutletDesk{left:61.719%}
+        .crib-stage[data-room-layout="layout2"] #cribOutletBed{left:69.297%}
+        .crib-stage[data-room-layout="layout2"] .crib-box-slot{left:24%}
+        .crib-stage[data-room-layout="layout2"] .lf-win{background:radial-gradient(ellipse 30% 42% at 63% 30%,rgba(190,214,255,.55),rgba(190,214,255,.12) 55%,transparent 75%)}
+        .crib-stage[data-room-layout="layout2"][data-light-mode="day-off"] .lf-dark{background:radial-gradient(ellipse 70% 90% at 63% 30%,rgba(235,240,250,1) 0%,rgba(200,210,228,1) 60%,rgba(165,176,198,1) 100%)}
+        .crib-stage[data-room-layout="layout2"][data-light-mode="night-off"] .lf-dark{background:linear-gradient(180deg,transparent 50%,rgba(96,110,156,.42) 100%),radial-gradient(ellipse 45% 60% at 63% 30%,rgba(120,138,190,1) 0%,rgba(52,64,108,1) 45%,rgba(22,28,56,1) 100%)}
+
+        /* Unified 2.5D Room SVG (rugs under furniture, movable bed/desk/tv-table) */
+        .crib-room-svg{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;display:block}
+        .crib-room-svg .crib-rug-hit{pointer-events:auto;cursor:pointer}
+        #gamingcribModal.crib-visitor .crib-room-svg .crib-rug-hit{pointer-events:none;cursor:default}
+        .crib-stage.is-edit-mode .crib-furn-piece{pointer-events:auto;cursor:pointer;transition:filter .16s ease}
+        .crib-stage.is-edit-mode .crib-furn-piece:hover{filter:drop-shadow(0 0 6px rgba(251,191,36,.75))}
+        .crib-stage.is-edit-mode .crib-furn-piece.is-selected{filter:drop-shadow(0 0 10px rgba(251,191,36,.95))}
+        .crib-rug{display:none!important}
+
+        /* Movable 2x2 Wall-Only Framed Profile Picture (homography projected onto BW / LW / RW) */
+        .crib-wall-frame{position:absolute;left:0;top:0;width:100px;height:100px;transform-origin:0 0;z-index:2;pointer-events:none;box-sizing:border-box}
+        .crib-wall-frame .crib-frame{width:100%;height:100%;padding:6.5%;box-sizing:border-box;background:linear-gradient(145deg,#8c572b,#5c3518 60%,#7a4a23);border:2px solid #44240d;border-radius:4px;box-shadow:0 4px 10px rgba(28,14,4,.38),inset 0 1px 0 rgba(255,224,176,.28)}
+        .crib-wall-frame .crib-frame-mat{width:100%;height:100%;background:#f7efe0;padding:5%;box-sizing:border-box;border-radius:2px;box-shadow:inset 0 1px 2px rgba(0,0,0,.28);overflow:hidden}
+        .crib-wall-frame .crib-avatar-img{width:100%;height:100%;object-fit:cover;display:block;border-radius:1px}
+        .crib-stage.is-edit-mode .crib-wall-frame{pointer-events:auto;cursor:pointer}
+        .crib-stage.is-edit-mode .crib-wall-frame.is-selected .crib-frame{box-shadow:0 0 0 3px #fbbf24,0 0 14px rgba(251,191,36,.9)}
+
+        /* Sims-Style Edit Mode Overlay & Floating Toolbar */
+        .crib-edit-btn{background:linear-gradient(180deg,#5a3820,#3f2514);color:#ffe6b5;border:1px solid #d49b4b;border-radius:999px;padding:.26rem .72rem;font-size:.78rem;font-weight:800;cursor:pointer;font-family:inherit;transition:background .15s,transform .12s,box-shadow .15s;white-space:nowrap}
+        .crib-edit-btn:hover{background:#6d4528;box-shadow:0 0 10px rgba(212,155,75,.35)}
+        .crib-edit-btn.active{background:linear-gradient(180deg,#e09f45,#b87926);color:#1d1208;border-color:#fde68a;box-shadow:0 0 12px rgba(251,191,36,.5)}
+        .crib-edit-svg{position:absolute;inset:0;width:100%;height:100%;z-index:18;pointer-events:none;display:none}
+        .crib-stage.is-edit-mode .crib-edit-svg{display:block}
+        .crib-edit-svg .grid-hit{pointer-events:auto;cursor:pointer}
+        .crib-edit-bar{position:absolute;left:50%;bottom:2.2%;transform:translateX(-50%);z-index:22;display:none;align-items:center;gap:.4rem;flex-wrap:wrap;justify-content:center;max-width:94%;padding:.42rem .7rem;border-radius:999px;background:rgba(28,18,11,.92);border:1.5px solid rgba(217,164,86,.62);box-shadow:0 10px 28px rgba(0,0,0,.62);backdrop-filter:blur(8px);pointer-events:auto}
+        .crib-stage.is-edit-mode .crib-edit-bar{display:flex}
+        .crib-edit-pill{background:rgba(255,236,204,.09);color:#f7e8d0;border:1px solid rgba(217,164,86,.35);border-radius:999px;padding:.24rem .62rem;font-size:.76rem;font-weight:700;cursor:pointer;font-family:inherit;transition:background .14s,border-color .14s,transform .1s;white-space:nowrap}
+        .crib-edit-pill:hover{background:rgba(255,236,204,.18)}
+        .crib-edit-pill.active{background:#e09f45;color:#1d1208;border-color:#fde68a}
+        .crib-edit-pill[hidden]{display:none}
+        .crib-edit-hint{font-size:.72rem;color:#9beeff;font-weight:600;padding:0 .25rem;white-space:nowrap}
+        .crib-edit-act{background:rgba(255,255,255,.08);color:#ffe6b5;border:1px solid rgba(255,230,181,.32);border-radius:999px;padding:.24rem .62rem;font-size:.74rem;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap}
+        .crib-edit-act:hover{background:rgba(255,255,255,.16)}
+        .crib-edit-act.save{background:#16a34a;color:#fff;border-color:#4ade80}
+        .crib-edit-act.save:hover{background:#15803d}
+
+        /* Fresh Starter Room Picker Overlay */
+        .crib-starter-picker{position:absolute;inset:0;z-index:35;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.1rem;padding:1.4rem;background:rgba(16,11,8,.84);backdrop-filter:blur(7px);text-align:center;pointer-events:auto}
+        .crib-starter-picker[hidden]{display:none}
+        .crib-starter-head h3{margin:0 0 .25rem;font-size:clamp(1.15rem,2.2vw,1.6rem);font-weight:800;color:#ffe6b5;letter-spacing:.01em}
+        .crib-starter-head p{margin:0;font-size:clamp(.78rem,1.2vw,.92rem);color:#dec5a2;max-width:560px}
+        .crib-starter-grid{display:grid;grid-template-columns:repeat(2,minmax(220px,360px));gap:1rem;width:min(760px,92%)}
+        .crib-starter-card{display:flex;flex-direction:column;gap:.55rem;padding:.7rem;border-radius:14px;background:linear-gradient(180deg,#2c1d13,#1f140d);border:2px solid rgba(212,155,75,.45);color:#f7e8d0;cursor:pointer;text-align:left;font-family:inherit;transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease}
+        .crib-starter-card:hover,.crib-starter-card:focus-visible{transform:translateY(-3px);border-color:#fbbf24;box-shadow:0 12px 30px rgba(0,0,0,.55),0 0 0 2px rgba(251,191,36,.35);outline:none}
+        .crib-starter-thumb{position:relative;width:100%;aspect-ratio:16/9;border-radius:9px;overflow:hidden;border:1px solid rgba(255,228,176,.22);background:#1a130e}
+        .crib-starter-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+        .crib-starter-card[data-pick="layout2"] .crib-starter-thumb img{transform:scaleX(-1)}
+        .crib-starter-meta{display:flex;align-items:center;justify-content:space-between;gap:.4rem;padding:0 .15rem}
+        .crib-starter-name{font-size:.96rem;font-weight:800;color:#ffe6b5}
+        .crib-starter-sub{font-size:.76rem;color:#d6b892}
+        .crib-starter-cta{display:inline-flex;align-items:center;justify-content:center;padding:.24rem .68rem;border-radius:999px;background:linear-gradient(180deg,#e09f45,#b87926);color:#1d1208;font-size:.75rem;font-weight:800;white-space:nowrap}
+        @media(max-width:640px){.crib-starter-grid{grid-template-columns:1fr}.crib-edit-bar{border-radius:14px;padding:.4rem .5rem}}
 
         @media (prefers-reduced-motion:reduce){
           .crib-flake,.crib-bulb,.crib-yule-shadow,.crib-aurora,.crib-fw-burst{animation:none!important}
@@ -2059,6 +2138,8 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             <span class="crib-bar-owner" id="cribOwner"></span>
           </div>
           <div class="crib-bar-right">
+            <select id="cribLayoutSelect" class="crib-region-select" aria-label="Herbergisuppsetning" title="Veldu herbergisuppsetningu" onchange="setCribRoomLayout(this.value, true)"><option value="layout1">🏠 Herbergi 1 (Súð hægri)</option><option value="layout2">🏠 Herbergi 2 (Súð vinstri)</option></select>
+            <button type="button" id="cribEditToggleBtn" class="crib-edit-btn" onclick="toggleCribEditMode()" title="Raða húsgögnum og mynd">🛠️ Raða</button>
             <select id="cribRegionSelect" class="crib-region-select" aria-label="Svæði utan glugga" onchange="setCribRegion(this.value, true)"><option value="reykjavik">📍 Höfuðborgarsvæðið</option><option value="akureyri">📍 Akureyri</option><option value="sudurnesjabaer">📍 Suðurnesjabær</option><option value="reykjanesbaer">📍 Reykjanesbær</option><option value="sudurland">📍 Suðurland</option><option value="sudausturland">📍 Suðausturland</option><option value="austfirdir">📍 Austfirðir</option><option value="nordurland">📍 Norðurland</option><option value="vestfirdir">📍 Vestfirðir</option><option value="snaefellsnes">📍 Snæfellsnes</option><option value="vesturland">📍 Vesturland</option><option value="sveit">📍 Sveit</option></select>
             <span class="crib-region-pill" id="cribRegionPill" hidden></span>
             <select id="cribRugSelect" class="crib-region-select" aria-label="Teppi í herbergi" title="Veldu teppi (aðeins útlit)" onchange="setCribRug(this.value, true)"><option value="none">🪵 Ekkert teppi</option><option value="black-square">⬛ Svart teppi</option><option value="white-circle">⚪ Hvítt teppi</option></select>
@@ -2067,8 +2148,8 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             <button type="button" class="crib-close" onclick="closeGamingcrib()" aria-label="Loka My Crib">Loka ×</button>
           </div>
         </div>
-        <div class="crib-stage" id="cribStage">
-          <img class="crib-base-img" id="cribBaseImg" data-src="crib-base.webp" alt="My Crib herbergi" decoding="async">
+        <div class="crib-stage" id="cribStage" data-room-layout="layout1">
+          <img class="crib-base-img" id="cribBaseImg" data-src="crib-empty-base.webp" alt="My Crib herbergi" decoding="async">
 
           <!-- 18-zone semantic slot hooks -->
           <div class="crib-slot" data-slot="extra-left" hidden></div>
@@ -2087,8 +2168,8 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
           <div class="crib-slot" data-slot="tv-table-top" hidden></div>
 
           <!-- Icelandic Type F (Schuko) wall outlets between bed and desk, just above the baseboard -->
-          <div class="crib-slot crib-outlet" id="cribOutletBed" data-slot="outlet-bed" data-powers="nightstand" style="left:29.453%"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.2" y="1.2" width="21.6" height="21.6" rx="4.2" fill="#f4eee0" stroke="#5a4a3a" stroke-width="1.3"/><rect x="2.6" y="2.6" width="18.8" height="18.8" rx="3.2" fill="none" stroke="#fffaf0" stroke-width=".8" opacity=".8"/><circle cx="12" cy="12" r="7" fill="#e2d9c6" stroke="#6b5a48" stroke-width="1"/><path d="M5.6 10.6a7 7 0 0 1 12.8 0" fill="none" stroke="#b9ab94" stroke-width="1.4" opacity=".8"/><circle cx="8.9" cy="12.3" r="1.35" fill="#2a2119"/><circle cx="15.1" cy="12.3" r="1.35" fill="#2a2119"/><rect x="10.6" y="4.6" width="2.8" height="1.9" rx=".5" fill="#c9ced6" stroke="#7d848f" stroke-width=".5"/><rect x="10.6" y="17.5" width="2.8" height="1.9" rx=".5" fill="#c9ced6" stroke="#7d848f" stroke-width=".5"/></svg></div>
-          <div class="crib-slot crib-outlet" id="cribOutletDesk" data-slot="outlet-desk" data-powers="desk-slot1" style="left:37.031%"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.2" y="1.2" width="21.6" height="21.6" rx="4.2" fill="#f4eee0" stroke="#5a4a3a" stroke-width="1.3"/><rect x="2.6" y="2.6" width="18.8" height="18.8" rx="3.2" fill="none" stroke="#fffaf0" stroke-width=".8" opacity=".8"/><circle cx="12" cy="12" r="7" fill="#e2d9c6" stroke="#6b5a48" stroke-width="1"/><path d="M5.6 10.6a7 7 0 0 1 12.8 0" fill="none" stroke="#b9ab94" stroke-width="1.4" opacity=".8"/><circle cx="8.9" cy="12.3" r="1.35" fill="#2a2119"/><circle cx="15.1" cy="12.3" r="1.35" fill="#2a2119"/><rect x="10.6" y="4.6" width="2.8" height="1.9" rx=".5" fill="#c9ced6" stroke="#7d848f" stroke-width=".5"/><rect x="10.6" y="17.5" width="2.8" height="1.9" rx=".5" fill="#c9ced6" stroke="#7d848f" stroke-width=".5"/></svg></div>
+          <div class="crib-slot crib-outlet" id="cribOutletBed" data-slot="outlet-bed" data-powers="nightstand"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.2" y="1.2" width="21.6" height="21.6" rx="4.2" fill="#f4eee0" stroke="#5a4a3a" stroke-width="1.3"/><rect x="2.6" y="2.6" width="18.8" height="18.8" rx="3.2" fill="none" stroke="#fffaf0" stroke-width=".8" opacity=".8"/><circle cx="12" cy="12" r="7" fill="#e2d9c6" stroke="#6b5a48" stroke-width="1"/><path d="M5.6 10.6a7 7 0 0 1 12.8 0" fill="none" stroke="#b9ab94" stroke-width="1.4" opacity=".8"/><circle cx="8.9" cy="12.3" r="1.35" fill="#2a2119"/><circle cx="15.1" cy="12.3" r="1.35" fill="#2a2119"/><rect x="10.6" y="4.6" width="2.8" height="1.9" rx=".5" fill="#c9ced6" stroke="#7d848f" stroke-width=".5"/><rect x="10.6" y="17.5" width="2.8" height="1.9" rx=".5" fill="#c9ced6" stroke="#7d848f" stroke-width=".5"/></svg></div>
+          <div class="crib-slot crib-outlet" id="cribOutletDesk" data-slot="outlet-desk" data-powers="desk-slot1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.2" y="1.2" width="21.6" height="21.6" rx="4.2" fill="#f4eee0" stroke="#5a4a3a" stroke-width="1.3"/><rect x="2.6" y="2.6" width="18.8" height="18.8" rx="3.2" fill="none" stroke="#fffaf0" stroke-width=".8" opacity=".8"/><circle cx="12" cy="12" r="7" fill="#e2d9c6" stroke="#6b5a48" stroke-width="1"/><path d="M5.6 10.6a7 7 0 0 1 12.8 0" fill="none" stroke="#b9ab94" stroke-width="1.4" opacity=".8"/><circle cx="8.9" cy="12.3" r="1.35" fill="#2a2119"/><circle cx="15.1" cy="12.3" r="1.35" fill="#2a2119"/><rect x="10.6" y="4.6" width="2.8" height="1.9" rx=".5" fill="#c9ced6" stroke="#7d848f" stroke-width=".5"/><rect x="10.6" y="17.5" width="2.8" height="1.9" rx=".5" fill="#c9ced6" stroke="#7d848f" stroke-width=".5"/></svg></div>
           <div class="crib-lightfx" id="cribLightFx" aria-hidden="true"><i class="lf-dark"></i><i class="lf-glow"></i><i class="lf-win"></i></div>
           <div class="crib-slot crib-chandelier" id="cribChandelier" data-slot="ceiling-chandelier" data-chandelier="classic-dome" aria-hidden="true"></div>
           <button type="button" class="crib-switch" id="cribLightSwitch" aria-pressed="true" title="Ljósrofi" aria-label="Ljósrofi"><svg viewBox="0 0 24 32" aria-hidden="true"><rect x="1" y="1" width="22" height="30" rx="3.2" fill="#f4eee0" stroke="#3b2b1e" stroke-width="1.2"/><rect x="2.4" y="2.4" width="19.2" height="27.2" rx="2.4" fill="none" stroke="#fffaf0" stroke-width=".8" opacity=".85"/><rect x="4" y="4" width="16" height="24" rx="1.4" fill="#ede5d3" stroke="#a8977e" stroke-width=".6"/><rect x="4.7" y="4.7" width="14.6" height="22.6" rx="1" fill="none" stroke="#fffaf0" stroke-width=".4" opacity=".7"/><g transform="rotate(35 7.2 7.4)"><circle cx="7.2" cy="7.4" r="1.55" fill="#efe7d6" stroke="#6b5a48" stroke-width=".55"/><path d="M6.15 7.4h2.1" stroke="#5a4a3a" stroke-width=".55" stroke-linecap="round"/></g><g class="sw-hole"><circle cx="16.8" cy="24.6" r="1.7" fill="#fbf6ea" stroke="#a8977e" stroke-width=".45"/><circle cx="16.8" cy="24.6" r="1.15" fill="#2a2119"/><path d="M15.85 24.2a1.05 1.05 0 0 1 1.9 0" stroke="#000" stroke-width=".45" fill="none" opacity=".55"/><path d="M16 25.3a1.05 1.05 0 0 0 1.6 0" stroke="#6b5a48" stroke-width=".3" fill="none" opacity=".6"/></g><g class="sw-screw2"><g transform="rotate(-20 16.8 24.6)"><circle cx="16.8" cy="24.6" r="1.55" fill="#efe7d6" stroke="#6b5a48" stroke-width=".55"/><path d="M15.75 24.6h2.1" stroke="#5a4a3a" stroke-width=".55" stroke-linecap="round"/></g></g><rect x="9.6" y="10.6" width="4.8" height="10.8" rx=".7" fill="#4a3a2c" stroke="#3b2b1e" stroke-width=".6"/><rect x="10.2" y="11.2" width="3.6" height="9.6" rx=".4" fill="#d9cfbb"/><g class="sw-up"><path d="M10.3 16.4 L13.7 16.4 L13.3 9.2 Q12 8.4 10.7 9.2 Z" fill="#fffdf6" stroke="#3b2b1e" stroke-width=".6" stroke-linejoin="round"/><path d="M10.6 15.6 L13.4 15.6 L13.3 13 L10.7 13 Z" fill="#cfc3ab" opacity=".9"/><ellipse cx="12" cy="17.6" rx="1.8" ry=".7" fill="rgba(59,43,30,.35)"/></g><g class="sw-down"><path d="M10.3 15.6 L13.7 15.6 L13.3 22.8 Q12 23.6 10.7 22.8 Z" fill="#e2d7c2" stroke="#3b2b1e" stroke-width=".6" stroke-linejoin="round"/><path d="M10.6 16.4 L13.4 16.4 L13.3 18.6 L10.7 18.6 Z" fill="#b9ab94" opacity=".9"/><path d="M11 22.6 Q12 23.1 13 22.6" stroke="#fffdf6" stroke-width=".5" fill="none"/><ellipse cx="13.4" cy="24.2" rx="1.9" ry=".7" fill="rgba(59,43,30,.38)"/></g></svg></button>
@@ -2124,16 +2205,151 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             </div>
           </div>
 
-          <!-- Hanging picture frame (member avatar) -->
-          <div class="crib-slot crib-picture-slot" data-slot="hanging-picture">
-            <div class="crib-nail"></div>
-            <div class="crib-cord"></div>
+          <!-- Movable 2x2 Wall-Only Framed Profile Picture (BW / LW / RW in 1-point perspective) -->
+          <div class="crib-slot crib-wall-frame" id="cribWallFrame" data-slot="hanging-picture" title="Prófílmynd (2×2 á vegg)">
             <div class="crib-frame">
               <div class="crib-frame-mat">
                 <img class="crib-avatar-img" id="cribAvatarImg" alt="Prófílmynd meðlims" decoding="async">
               </div>
             </div>
           </div>
+
+          <!-- Unified 2.5D Perspective Room SVG (floor-grid rugs under movable Bed, Desk & TV-Table) -->
+          <svg class="crib-room-svg" id="cribRoomSvg" viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+      <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+        <feGaussianBlur stdDeviation="4.5" />
+      </filter>
+      <filter id="sillShadow" x="-10%" y="-20%" width="120%" height="200%">
+        <feGaussianBlur stdDeviation="2.6" />
+      </filter>
+      <!-- Warm honey-oak wood gradients -->
+      <linearGradient id="oakTop" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#dd9e58" />
+        <stop offset="55%" stop-color="#cc8a44" />
+        <stop offset="100%" stop-color="#bc7a36" />
+      </linearGradient>
+      <linearGradient id="oakFront" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#b77535" />
+        <stop offset="100%" stop-color="#965a24" />
+      </linearGradient>
+      <linearGradient id="oakSideLight" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#ab6b2f" />
+        <stop offset="100%" stop-color="#874e1e" />
+      </linearGradient>
+      <linearGradient id="oakSideDark" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#935925" />
+        <stop offset="100%" stop-color="#734218" />
+      </linearGradient>
+      <linearGradient id="oakDeep" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#7d4a1e" />
+        <stop offset="100%" stop-color="#5d3514" />
+      </linearGradient>
+      <linearGradient id="headboardGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#c98541" />
+        <stop offset="50%" stop-color="#b27031" />
+        <stop offset="100%" stop-color="#8f5522" />
+      </linearGradient>
+      <!-- Cozy cream/beige bedding gradients -->
+      <linearGradient id="duvetTop" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#f7efe0" />
+        <stop offset="55%" stop-color="#ece0cb" />
+        <stop offset="100%" stop-color="#dfd0b7" />
+      </linearGradient>
+      <linearGradient id="duvetCuff" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#fcf6ea" />
+        <stop offset="100%" stop-color="#e9dbc3" />
+      </linearGradient>
+      <linearGradient id="duvetSide" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#e0d0b8" />
+        <stop offset="100%" stop-color="#c8b397" />
+      </linearGradient>
+      <linearGradient id="duvetFront" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#e6d7bf" />
+        <stop offset="100%" stop-color="#cdb99e" />
+      </linearGradient>
+      <radialGradient id="duvetPuff" cx="46%" cy="38%" r="68%">
+        <stop offset="0%" stop-color="#fdf7eb" />
+        <stop offset="48%" stop-color="#f1e4cf" />
+        <stop offset="82%" stop-color="#e3d2b8" />
+        <stop offset="100%" stop-color="#d2bda0" />
+      </radialGradient>
+      <linearGradient id="duvetFoldShade" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="rgba(165,134,102,0.0)" />
+        <stop offset="55%" stop-color="rgba(145,114,84,0.22)" />
+        <stop offset="100%" stop-color="rgba(118,88,60,0.34)" />
+      </linearGradient>
+      <radialGradient id="pillowGrad" cx="45%" cy="32%" r="72%">
+        <stop offset="0%" stop-color="#fffcf5" />
+        <stop offset="55%" stop-color="#f4ead8" />
+        <stop offset="88%" stop-color="#e2d2ba" />
+        <stop offset="100%" stop-color="#cdb89b" />
+      </radialGradient>
+      <!-- Window trim gradients -->
+      <linearGradient id="winOuter" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#f7f2e7" />
+        <stop offset="100%" stop-color="#dfd6c5" />
+      </linearGradient>
+      <linearGradient id="winSashGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#fbf7ee" />
+        <stop offset="100%" stop-color="#e5dccb" />
+      </linearGradient>
+      <linearGradient id="handleMetal" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#ffffff" />
+        <stop offset="50%" stop-color="#d8d4cc" />
+        <stop offset="100%" stop-color="#a8a298" />
+      </linearGradient>
+    </defs>
+            <g id="cribRugLayer"></g>
+            <g id="cribFurnitureLayer"></g>
+            <g id="cribSlotsLayer"></g>
+          </svg>
+
+          <!-- Live Interactive SVG Window Frame (sits over black cutout; handle stays on LEFT on both layouts) -->
+          <svg class="crib-window-frame-svg" id="cribWindowFrameSvg" viewBox="356 60 232 296" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <g id="windowFrameOverlay" data-slot="window-frame">
+      <rect x="372" y="68" width="206" height="274" rx="2" fill="rgba(75,48,24,0.16)" filter="url(#sillShadow)" />
+      <rect x="364" y="344" width="220" height="11" rx="2" fill="rgba(68,42,20,0.28)" filter="url(#sillShadow)" />
+
+      <!-- Outer casing frame -->
+      <path fill="url(#winOuter)" stroke="#5c4736" stroke-width="1.6" stroke-linejoin="round" fill-rule="evenodd"
+            d="M369 64 H575 V338 H369 Z M386 80 V326 H558 V80 Z" />
+      <path d="M372 67 H572 V335" fill="none" stroke="#fffdf7" stroke-width="1.1" opacity="0.75" />
+      <path d="M369 64 L386 80 M575 64 L558 80 M369 338 L386 326 M575 338 L558 326"
+            stroke="#9a8874" stroke-width="1" opacity="0.65" />
+      <path fill="#c8bca9" stroke="#6c5745" stroke-width="1.1" fill-rule="evenodd"
+            d="M386 80 H558 V326 H386 Z M392 86 V320 H552 V86 Z" />
+
+      <!-- Interactive Window Sash (grouped so it can tilt/swing open later!) -->
+      <g id="windowSash" data-interactive="window-sash">
+        <path fill="url(#winSashGrad)" stroke="#5c4736" stroke-width="1.4" stroke-linejoin="round" fill-rule="evenodd"
+              d="M392 86 H552 V320 H392 Z M405 96 V314 H542 V96 Z" />
+        <path d="M394 88 H550 M394 88 V318" fill="none" stroke="#fffef9" stroke-width="1" opacity="0.85" />
+        <rect x="404.5" y="95.5" width="138" height="219" fill="none" stroke="#423326" stroke-width="1.3" />
+        <path d="M392 86 L405 96 M552 86 L542 96 M392 320 L405 314 M552 320 L542 314"
+              stroke="#b0a18d" stroke-width="0.85" opacity="0.7" />
+
+        <!-- Realistic Scandinavian Window Handle on the LEFT side -->
+        <g id="windowHandle">
+          <rect x="394" y="198" width="9" height="36" rx="4" fill="rgba(55,36,20,0.22)" />
+          <path d="M401 212 H419 C421 212 421 218 419 218 H401 Z" fill="rgba(55,36,20,0.22)" />
+          <rect x="393.5" y="196" width="8.5" height="34" rx="4.2" fill="url(#handleMetal)" stroke="#5a4b3d" stroke-width="1.1" />
+          <circle cx="397.7" cy="201" r="1.1" fill="#7c7369" />
+          <circle cx="397.7" cy="225" r="1.1" fill="#7c7369" />
+          <circle cx="398.2" cy="213" r="4.1" fill="#e8e4dc" stroke="#5a4b3d" stroke-width="1" />
+          <path d="M398 210.4 H417.5 C419.6 210.4 420 215.6 417.5 215.6 H398 Z"
+                fill="url(#handleMetal)" stroke="#524336" stroke-width="1.1" stroke-linejoin="round" />
+          <line x1="402" y1="211.7" x2="416.5" y2="211.7" stroke="#ffffff" stroke-width="0.9" opacity="0.85" />
+        </g>
+      </g>
+
+      <!-- Protruding White Wooden Windowsill -->
+      <polygon points="362,336 582,336 584,341 360,341" fill="#fcf8ef" stroke="#5c4736" stroke-width="1.3" stroke-linejoin="round" />
+      <rect x="360" y="341" width="224" height="8" rx="1.5" fill="#e5dccb" stroke="#5c4736" stroke-width="1.4" />
+      <line x1="362" y1="342.5" x2="582" y2="342.5" stroke="#fffdf8" stroke-width="1" opacity="0.8" />
+    </g>
+
+          </svg>
 
           <!-- Right-of-desk floor slot: Tier 1 Cardboard Moving Box / Tier 2 Blue Storage Bin -->
           <div class="crib-slot crib-box-slot" id="cribBoxSlot" data-slot="right-of-desk">
@@ -2189,9 +2405,44 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             <path d="M1195 514 C1210 520 1224 526 1244 525 S1270 523 1284 527" stroke="#24272f" stroke-width="2.2" fill="none" stroke-linecap="round"/>
             <rect x="1195" y="511" width="4" height="3" rx="1" fill="#facc15"/><rect x="1199" y="513" width="4" height="3" rx="1" fill="#e5e7eb"/><rect x="1203" y="515" width="4" height="3" rx="1" fill="#dc2626"/>
           </svg>
-          <img class="crib-base-img crib-tv-pillar-mask crib-tv-leg-mask" id="cribTvLegMask" data-src="crib-base.webp" alt="" aria-hidden="true">
-          <!-- Foreground occlusion layer: vertical wood pillar of TV table overlaps in front of the console -->
-          <img class="crib-base-img crib-tv-pillar-mask" id="cribTvPillarMask" data-src="crib-base.webp" alt="" aria-hidden="true">
+          <!-- Sims-Style Edit Mode Clickable Grid & Preview Overlay -->
+          <svg class="crib-edit-svg" id="cribEditOverlaySvg" viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" aria-label="Herbergisnet til að raða"></svg>
+
+          <!-- Floating Edit Mode Toolbar -->
+          <div class="crib-edit-bar" id="cribEditBar" role="toolbar" aria-label="Raða herbergi">
+            <button type="button" class="crib-edit-pill active" data-piece="bed" onclick="selectCribEditPiece('bed')">🛏️ Rúm</button>
+            <button type="button" class="crib-edit-pill" data-piece="desk" onclick="selectCribEditPiece('desk')">🪑 Skrifborð</button>
+            <button type="button" class="crib-edit-pill" data-piece="tvTable" onclick="selectCribEditPiece('tvTable')">📺 Sjónvarpsborð</button>
+            <button type="button" class="crib-edit-pill" data-piece="profileFrame" onclick="selectCribEditPiece('profileFrame')">🖼️ Prófílmynd</button>
+            <button type="button" class="crib-edit-pill" id="cribEditRugPill" data-piece="rug" onclick="selectCribEditPiece('rug')" hidden>🧶 Teppi</button>
+            <span class="crib-edit-hint" id="cribEditHint">Smelltu á gólfreit til að færa</span>
+            <button type="button" class="crib-edit-act" onclick="resetCribFurniture()">↺ Endurstilla</button>
+            <button type="button" class="crib-edit-act save" onclick="toggleCribEditMode(false)">✓ Vista</button>
+          </div>
+
+          <!-- Fresh Starter Room Picker Overlay (shown once until owner picks v2 layout) -->
+          <div class="crib-starter-picker" id="cribStarterPicker" role="dialog" aria-label="Veldu herbergið þitt" hidden>
+            <div class="crib-starter-head">
+              <h3>🏠 Veldu herbergið þitt</h3>
+              <p>Byrjaðu á að velja uppsetningu — þú getur alltaf raðað rúmi, skrifborði, sjónvarpsborði, teppi og prófílmynd síðar.</p>
+            </div>
+            <div class="crib-starter-grid">
+              <button type="button" class="crib-starter-card" data-pick="layout1" onclick="chooseCribStarterRoom('layout1')">
+                <div class="crib-starter-thumb"><img src="crib-empty-base.webp" alt="Herbergi 1 — Gluggi vinstri, súð hægri" loading="lazy"></div>
+                <div class="crib-starter-meta">
+                  <div><div class="crib-starter-name">Herbergi 1</div><div class="crib-starter-sub">Gluggi vinstri · Súð hægri</div></div>
+                  <span class="crib-starter-cta">Velja →</span>
+                </div>
+              </button>
+              <button type="button" class="crib-starter-card" data-pick="layout2" onclick="chooseCribStarterRoom('layout2')">
+                <div class="crib-starter-thumb"><img src="crib-empty-base.webp" alt="Herbergi 2 — Súð vinstri, gluggi hægri" loading="lazy"></div>
+                <div class="crib-starter-meta">
+                  <div><div class="crib-starter-name">Herbergi 2</div><div class="crib-starter-sub">Súð vinstri · Gluggi hægri</div></div>
+                  <span class="crib-starter-cta">Velja →</span>
+                </div>
+              </button>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -2413,6 +2664,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                 el.hidden = true;
                 el.innerHTML = '';
                 el.setAttribute('data-rug', 'none');
+                if (typeof window.renderCribV2 === 'function') window.renderCribV2();
                 return;
             }
             if (el.getAttribute('data-rug') !== k || !el.firstChild) {
@@ -2420,7 +2672,8 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                 el.setAttribute('data-rug', k);
             }
             el.title = CRIB_RUGS[k].label + (isVisitorMode ? '' : ' · smelltu til að skipta');
-            el.hidden = false;
+            el.hidden = true;
+            if (typeof window.renderCribV2 === 'function') window.renderCribV2();
         }
         function setCribRug(val, persist){
             if (isVisitorMode) return;
@@ -3161,7 +3414,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                     placed_items: data.placed_items || {},
                     first_visit_done: Boolean(data.first_visit_done)
                 };
-                if (document.getElementById('gamingcribModal')?.classList.contains('active')) applyCribRegionVisual();
+                if (document.getElementById('gamingcribModal')?.classList.contains('active')) { applyCribRegionVisual(); if (typeof window.syncCribV2OnOpen === 'function') window.syncCribV2OnOpen(); }
                 if (cribStateCache.unlocked_themes.indexOf('retro-32bit') >= 0 || cribStateCache.active_console === 'retro-32bit') {
                     set32BitUnlocked(true);
                 }
@@ -3221,7 +3474,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                 const { data } = await sb.from('crib_state').select('unlocked_themes,active_console,shelf_tier,placed_items').eq('user_id', id).maybeSingle();
                 if (!data || !isVisitorMode || cribVisitId !== id) return;
                 cribStateCache = { unlocked_themes: Array.isArray(data.unlocked_themes) ? data.unlocked_themes : [], active_console: data.active_console || null, shelf_tier: Number(data.shelf_tier) || 1, placed_items: data.placed_items || {}, first_visit_done: true };
-                applyCribRegionVisual(); loadCribReykjavikWeather(); renderCribBoxAndConsole();
+                applyCribRegionVisual(); loadCribReykjavikWeather(); renderCribBoxAndConsole(); if (typeof window.syncCribV2OnOpen === 'function') window.syncCribV2OnOpen();
             } catch (e) {}
         }
         let cribVisitId = null;
@@ -3235,11 +3488,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             if (visiting) cribStateCache = { unlocked_themes: [], active_console: null, shelf_tier: 1, placed_items: {}, first_visit_done: false };
             m.classList.toggle('crib-visitor', visiting);
             const baseImg = document.getElementById('cribBaseImg');
-            if (baseImg && !baseImg.getAttribute('src')) baseImg.setAttribute('src', baseImg.dataset.src || 'crib-base.webp');
-            const pillarMask = document.getElementById('cribTvPillarMask');
-            const legMask = document.getElementById('cribTvLegMask');
-            if (legMask && !legMask.getAttribute('src')) legMask.setAttribute('src', legMask.dataset.src || 'crib-base.webp');
-            if (pillarMask && !pillarMask.getAttribute('src')) pillarMask.setAttribute('src', pillarMask.dataset.src || 'crib-base.webp');
+            if (baseImg && !baseImg.getAttribute('src')) baseImg.setAttribute('src', baseImg.dataset.src || 'crib-empty-base.webp');
 
             const prof = visiting ? targetProfile : currentProfile || (currentUser ? {
                 display_name: currentUser.user_metadata?.full_name || currentUser.user_metadata?.name || 'Meðlimur',
@@ -3263,10 +3512,13 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             rollCribWindowEvent(phase);
             loadCribReykjavikWeather();
             renderCribBoxAndConsole();
+            if (typeof window.syncCribV2OnOpen === 'function') window.syncCribV2OnOpen();
             if (visiting) loadVisitedCribState(targetProfile.id); else loadCribStateForCurrentUser();
             m.classList.add('active');
+            requestAnimationFrame(() => { if (typeof window.renderCribV2 === 'function') window.renderCribV2(); });
         }
         function closeGamingcrib(){
+            if (typeof window.toggleCribEditMode === 'function') window.toggleCribEditMode(false, true);
             if (typeof clearCribYuleLadTimers === 'function') { clearCribYuleLadTimers(); const ev = document.getElementById('cribWinEvent'); if (ev && ev.querySelector('.yl')) { ev.hidden = true; ev.innerHTML = ''; } }
             if (typeof closeCribShoeReveal === 'function') closeCribShoeReveal();
             const m = document.getElementById('gamingcribModal');
@@ -3290,6 +3542,1097 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
         document.addEventListener('keydown', e => {
             if (e.key === 'Escape') { closeModal(); closeProfileModal(); closeWinnerModal(); closeGamingcrib(); }
         });
+        /* === My Crib v2 Engine: Layout 1/2, 2.5D Movable Furniture, 2x2 Wall-Only Profile Picture, 1-Point Perspective Floor Rugs & Starter Picker === */
+        (function initCribV2Engine(){
+            const NS = 'http://www.w3.org/2000/svg';
+            const LAYOUT_CFG = {
+                layout1: { WALL_L: 166, WALL_R: 1170, WALL_T: 36, FLOOR_T: 487, BW_COLS: 20, BW_ROWS: 9, FL_ROWS: 7, X_VP: 650, Y_VP: 260, D_CELLS: 13.6 },
+                layout2: { WALL_L: 110, WALL_R: 1114, WALL_T: 36, FLOOR_T: 487, BW_COLS: 20, BW_ROWS: 9, FL_ROWS: 7, X_VP: 630, Y_VP: 260, D_CELLS: 13.6 }
+            };
+            const FLOOR_SIZES = { bed: { w: 4, d: 6 }, desk: { w: 4, d: 2 }, tvTable: { w: 3, d: 2 }, rug: { w: 4, d: 3 } };
+            const LETTERS = 'ABCDEFGHIJKLMNOPQRST';
+
+            function defaultPositionsFor(layout){
+                if (layout === 'layout2') {
+                    return {
+                        bed: { col: 16, row: 0 },
+                        desk: { col: 9, row: 0 },
+                        tvTable: { col: 0, row: 0 },
+                        rug: { col: 8, row: 3 },
+                        profileFrame: { wall: 'BW', col: 8, row: 1 }
+                    };
+                }
+                return {
+                    bed: { col: 0, row: 0 },
+                    desk: { col: 7, row: 0 },
+                    tvTable: { col: 17, row: 0 },
+                    rug: { col: 8, row: 3 },
+                    profileFrame: { wall: 'BW', col: 10, row: 1 }
+                };
+            }
+
+            // Dynamic projection state updated per layout before each render
+            let curLayout = 'layout1';
+            let WALL_L = 166, WALL_R = 1170, WALL_T = 36, FLOOR_T = 487, BW_COLS = 20, BW_ROWS = 9, FL_ROWS = 7;
+            let cw = (WALL_R - WALL_L) / BW_COLS, ch = (FLOOR_T - WALL_T) / BW_ROWS;
+            let X_VP = 650, Y_VP = 260, D_CELLS = 13.6, COL_VP = (X_VP - WALL_L) / cw, H_VP = (FLOOR_T - Y_VP) / ch;
+
+            function setGeometry(layout){
+                curLayout = (layout === 'layout2') ? 'layout2' : 'layout1';
+                const c = LAYOUT_CFG[curLayout];
+                WALL_L = c.WALL_L; WALL_R = c.WALL_R; WALL_T = c.WALL_T; FLOOR_T = c.FLOOR_T;
+                BW_COLS = c.BW_COLS; BW_ROWS = c.BW_ROWS; FL_ROWS = c.FL_ROWS;
+                X_VP = c.X_VP; Y_VP = c.Y_VP; D_CELLS = c.D_CELLS;
+                cw = (WALL_R - WALL_L) / BW_COLS;
+                ch = (FLOOR_T - WALL_T) / BW_ROWS;
+                COL_VP = (X_VP - WALL_L) / cw;
+                H_VP = (FLOOR_T - Y_VP) / ch;
+            }
+
+            function proj(col, row, h = 0){
+                const xBack = WALL_L + col * cw;
+                const yBack = FLOOR_T - h * ch;
+                const s = D_CELLS / (D_CELLS - row);
+                return [X_VP + (xBack - X_VP) * s, Y_VP + (yBack - Y_VP) * s];
+            }
+            function pt(p){ return p[0].toFixed(1) + ' ' + p[1].toFixed(1); }
+            function pts(arr){ return arr.map(([x, y]) => x.toFixed(1) + ',' + y.toFixed(1)).join(' '); }
+            function el(tag, attrs = {}, parent = null){
+                const node = document.createElementNS(NS, tag);
+                for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, String(v));
+                if (parent) parent.appendChild(node);
+                return node;
+            }
+            function poly(parent, coords, attrs = {}){
+                return el('polygon', Object.assign({ points: pts(coords) }, attrs), parent);
+            }
+            function drawBox(parent, c0, c1, r0, r1, h0, h1, style = {}){
+                const stroke = style.stroke ?? '#4a301a';
+                const sw = style.strokeWidth ?? 1.45;
+                const topFill = style.top ?? 'url(#oakTop)';
+                const frontFill = style.front ?? 'url(#oakFront)';
+                const leftFill = style.left ?? 'url(#oakSideLight)';
+                const rightFill = style.right ?? 'url(#oakSideDark)';
+                const baseAttrs = { stroke, 'stroke-width': sw, 'stroke-linejoin': 'round' };
+                if (c0 > COL_VP && !style.hideLeft) poly(parent, [proj(c0, r0, h0), proj(c0, r1, h0), proj(c0, r1, h1), proj(c0, r0, h1)], Object.assign({ fill: leftFill }, baseAttrs));
+                if (c1 < COL_VP && !style.hideRight) poly(parent, [proj(c1, r0, h0), proj(c1, r1, h0), proj(c1, r1, h1), proj(c1, r0, h1)], Object.assign({ fill: rightFill }, baseAttrs));
+                if (h1 < H_VP && !style.hideTop) poly(parent, [proj(c0, r0, h1), proj(c1, r0, h1), proj(c1, r1, h1), proj(c0, r1, h1)], Object.assign({ fill: topFill }, baseAttrs));
+                if (!style.hideFront) poly(parent, [proj(c0, r1, h0), proj(c1, r1, h0), proj(c1, r1, h1), proj(c0, r1, h1)], Object.assign({ fill: frontFill }, baseAttrs));
+            }
+            function drawWoodGrain(parent, c0, c1, r0, r1, h, count = 4){
+                for (let i = 1; i <= count; i++) {
+                    const r = r0 + (r1 - r0) * (i / (count + 1));
+                    const p1 = proj(c0 + 0.08, r, h);
+                    const p2 = proj(c1 - 0.08, r, h);
+                    el('line', { x1: p1[0].toFixed(1), y1: p1[1].toFixed(1), x2: p2[0].toFixed(1), y2: p2[1].toFixed(1), stroke: 'rgba(95,52,18,0.22)', 'stroke-width': '0.9' }, parent);
+                }
+            }
+
+            let editMode = false;
+            let selectedPiece = 'bed';
+
+            function drawSlot(parent, c0, c1, r0, r1, h, label, accent = '#29d3f2'){
+                if (!editMode) return;
+                const slotParent = document.getElementById('cribSlotsLayer') || parent;
+                const g = el('g', { class: 'slot-box' }, slotParent);
+                const p00 = proj(c0, r0, h), p10 = proj(c1, r0, h), p11 = proj(c1, r1, h), p01 = proj(c0, r1, h);
+                poly(g, [p00, p10, p11, p01], {
+                    fill: accent === '#ffd166' ? 'rgba(255, 209, 102, 0.16)' : 'rgba(41, 211, 242, 0.15)',
+                    stroke: accent, 'stroke-width': '1.6', 'stroke-dasharray': '5 3.5', 'stroke-linejoin': 'round'
+                });
+                const cx = (p00[0] + p10[0] + p11[0] + p01[0]) / 4;
+                const cy = (p00[1] + p10[1] + p11[1] + p01[1]) / 4;
+                const tw = Math.max(26, label.length * 6.8 + 12), th = 16;
+                el('rect', { x: (cx - tw / 2).toFixed(1), y: (cy - th / 2).toFixed(1), width: tw.toFixed(1), height: th, rx: 4, fill: 'rgba(24,16,10,0.84)', stroke: accent, 'stroke-width': '1' }, g);
+                const txt = el('text', { x: cx.toFixed(1), y: (cy + 3.8).toFixed(1), 'text-anchor': 'middle', fill: '#fff8ec', 'font-size': '10.2', 'font-weight': '700', 'font-family': 'ui-monospace, SFMono-Regular, Menlo, monospace' }, g);
+                txt.textContent = label;
+            }
+
+            // Verified softened 2.5D furniture renderers
+            function drawBed(parent, c0, r0) {
+    const c1 = c0 + 4;
+    const r1 = r0 + 6;
+    const onLeft = (c0 + 2) < COL_VP; // true when bed is on left side (right side faces room)
+    const out = onLeft ? 1 : -1;
+    const g = el("g", { class: "furn-bed" }, parent);
+
+    // Soft organic floor shadow
+    poly(g, [
+      proj(c0 - 0.22, r0, 0),
+      proj(c1 + 0.24, r0, 0),
+      proj(c1 + 0.30, r1 + 0.25, 0),
+      proj(c0 - 0.26, r1 + 0.25, 0)
+    ], { fill: "rgba(52, 28, 10, 0.26)", filter: "url(#softShadow)" });
+
+    // --- Headboard (arched warm oak, max peak h = 2.92 fits cleanly under sloped ceiling!) ---
+    const hbR0 = r0 + 0.02;
+    const hbR1 = r0 + 0.26;
+    const postW = 0.27;
+
+    const archPanel = () => {
+      const steps = 14;
+      const topFront = [];
+      const topBack = [];
+      for (let i = 0; i <= steps; i++) {
+        const t = i / steps;
+        const c = (c0 + postW) + (c1 - c0 - 2 * postW) * t;
+        const archH = 2.46 + Math.sin(t * Math.PI) * 0.45;
+        topFront.push(proj(c, hbR1, archH));
+        topBack.push(proj(c, hbR0, archH));
+      }
+      poly(g, [...topBack, ...topFront.slice().reverse()], {
+        fill: "url(#oakTop)", stroke: "#4a301a", "stroke-width": "1.3", "stroke-linejoin": "round"
+      });
+      const botR = proj(c1 - postW, hbR1, 0.72);
+      const botL = proj(c0 + postW, hbR1, 0.72);
+      poly(g, [...topFront, botR, botL], {
+        fill: "url(#headboardGrad)", stroke: "#4a301a", "stroke-width": "1.45", "stroke-linejoin": "round"
+      });
+      const insetPts = [];
+      for (let i = 1; i < steps; i++) {
+        const t = i / steps;
+        const c = (c0 + postW + 0.16) + (c1 - c0 - 2 * postW - 0.32) * t;
+        const archH = 2.28 + Math.sin(t * Math.PI) * 0.38;
+        insetPts.push(proj(c, hbR1, archH));
+      }
+      el("polyline", {
+        points: pts(insetPts),
+        fill: "none", stroke: "rgba(255,224,180,0.34)", "stroke-width": "1.3"
+      }, g);
+    };
+
+    const drawPost = (pc0, pc1) => {
+      drawBox(g, pc0, pc1, hbR0, hbR1, 0, 2.70, { strokeWidth: 1.4 });
+      const pL = proj(pc0, hbR1, 2.70);
+      const pM = proj((pc0 + pc1) / 2, (hbR0 + hbR1) / 2, 2.79);
+      const pR = proj(pc1, hbR1, 2.70);
+      el("path", {
+        d: "M " + pt(pL) + " Q " + pt(pM) + " " + pt(pR) + " Z",
+        fill: "url(#oakTop)", stroke: "#4a301a", "stroke-width": "1.2", "stroke-linejoin": "round"
+      }, g);
+    };
+
+    if (onLeft) { drawPost(c0, c0 + postW); archPanel(); drawPost(c1 - postW, c1); }
+    else { drawPost(c1 - postW, c1); archPanel(); drawPost(c0, c0 + postW); }
+
+    // --- Wooden Bed Frame Base & Front Corner Legs ---
+    const legW = 0.24;
+    const legD = 0.26;
+    drawBox(g, c0 + 0.04, c1 - 0.04, hbR1, r1 - legD, 0.28, 0.80, {
+      top: "#a76930", front: "url(#oakFront)", left: "url(#oakSideLight)", right: "url(#oakSideDark)", strokeWidth: 1.4
+    });
+    const flLeg = () => drawBox(g, c0 + 0.04, c0 + legW + 0.04, r1 - legD, r1, 0, 0.82, { strokeWidth: 1.35 });
+    const frLeg = () => drawBox(g, c1 - legW - 0.04, c1 - 0.04, r1 - legD, r1, 0, 0.82, { strokeWidth: 1.35 });
+    const frontRail = () => drawBox(g, c0 + legW, c1 - legW, r1 - legD + 0.04, r1 - 0.02, 0.28, 0.80, { strokeWidth: 1.35 });
+
+    if (onLeft) { flLeg(); frontRail(); frLeg(); }
+    else { frLeg(); frontRail(); flLeg(); }
+
+    // --- Soft Cushioned Mattress peeking out near the headboard ---
+    const mC0 = c0 + 0.12, mC1 = c1 - 0.12;
+    const mR0 = hbR1, mR1 = hbR1 + 1.45;
+    const visSideC = onLeft ? mC1 : mC0;
+    el("path", {
+      d: "M " + pt(proj(visSideC, mR0, 0.80)) +
+         " L " + pt(proj(visSideC, mR1, 0.80)) +
+         " Q " + pt(proj(visSideC + out * 0.09, mR1, 1.15)) + " " + pt(proj(visSideC, mR1, 1.42)) +
+         " Q " + pt(proj(visSideC + out * 0.07, (mR0 + mR1) / 2, 1.48)) + " " + pt(proj(visSideC, mR0, 1.40)) + " Z",
+      fill: "#dfd2bc", stroke: "#634e3b", "stroke-width": "1.35", "stroke-linejoin": "round"
+    }, g);
+    poly(g, [
+      proj(mC0, mR0, 1.40),
+      proj(mC1, mR0, 1.40),
+      proj(mC1, mR1, 1.44),
+      proj(mC0, mR1, 1.44)
+    ], { fill: "#f4ecdd", stroke: "#634e3b", "stroke-width": "1.2", "stroke-linejoin": "round" });
+
+    // --- Plump, Slightly Slouched Cozy Pillow ---
+    const pilC0 = c0 + 0.22, pilC1 = c1 - 0.22;
+    const pilR0 = hbR1 + 0.04, pilR1 = hbR1 + 1.42;
+    // Soft cast shadow under pillow
+    el("path", {
+      d: "M " + pt(proj(pilC0 - 0.05, pilR1 - 0.10, 1.42)) +
+         " Q " + pt(proj((pilC0 + pilC1) / 2, pilR1 + 0.28, 1.40)) + " " + pt(proj(pilC1 + 0.05, pilR1 - 0.10, 1.42)) +
+         " L " + pt(proj(pilC1, pilR0 + 0.2, 1.42)) + " L " + pt(proj(pilC0, pilR0 + 0.2, 1.42)) + " Z",
+      fill: "rgba(92, 66, 42, 0.24)", filter: "url(#sillShadow)"
+    }, g);
+
+    // Slightly organic asymmetric pillow silhouette
+    const pBL = proj(pilC0 - 0.04, pilR0 + 0.26, 1.46);
+    const pUL = proj(pilC0 + 0.14, pilR0 + 0.06, 2.28);
+    const pTopMid = proj((pilC0 + pilC1) / 2 - 0.08, pilR0 + 0.16, 2.20);
+    const pUR = proj(pilC1 - 0.12, pilR0 + 0.08, 2.32);
+    const pBR = proj(pilC1 + 0.04, pilR0 + 0.28, 1.48);
+    const pFR = proj(pilC1 + 0.08, pilR1 + 0.02, 1.46);
+    const pFrontMid = proj((pilC0 + pilC1) / 2 + 0.10, pilR1 + 0.18, 1.56);
+    const pFL = proj(pilC0 - 0.08, pilR1 + 0.04, 1.48);
+
+    el("path", {
+      d: "M " + pt(pBL) +
+         " C " + pt(proj(pilC0 - 0.10, pilR0 + 0.12, 1.92)) + " " + pt(pUL) + " " + pt(pTopMid) +
+         " C " + pt(pUR) + " " + pt(proj(pilC1 + 0.10, pilR0 + 0.12, 1.94)) + " " + pt(pBR) +
+         " Q " + pt(proj(pilC1 + 0.16, pilR1 - 0.22, 1.54)) + " " + pt(pFR) +
+         " Q " + pt(pFrontMid) + " " + pt(pFL) +
+         " Q " + pt(proj(pilC0 - 0.16, pilR1 - 0.22, 1.54)) + " " + pt(pBL) + " Z",
+      fill: "url(#pillowGrad)",
+      stroke: "#5c4734",
+      "stroke-width": "1.5",
+      "stroke-linejoin": "round"
+    }, g);
+
+    // Soft pillow dimple shading & delicate creases
+    el("path", {
+      d: "M " + pt(proj(pilC0 + 0.25, pilR1 - 0.10, 1.50)) +
+         " Q " + pt(proj((pilC0 + pilC1) / 2, pilR1 + 0.06, 1.54)) + " " + pt(proj(pilC1 - 0.25, pilR1 - 0.12, 1.49)) +
+         " Q " + pt(proj((pilC0 + pilC1) / 2, pilR1 - 0.34, 1.66)) + " " + pt(proj(pilC0 + 0.25, pilR1 - 0.10, 1.50)) + " Z",
+      fill: "rgba(148, 118, 86, 0.18)"
+    }, g);
+    el("path", {
+      d: "M " + pt(proj(pilC0 + 0.38, pilR0 + 0.72, 1.84)) +
+         " Q " + pt(proj((pilC0 + pilC1) / 2 - 0.08, pilR0 + 0.96, 1.68)) + " " + pt(proj(pilC1 - 0.48, pilR0 + 0.78, 1.76)),
+      fill: "none", stroke: "rgba(132,104,76,0.42)", "stroke-width": "1.2", "stroke-linecap": "round"
+    }, g);
+
+    // --- Soft, Puffy Icelandic Down Duvet (SINGLE continuous outer silhouette — zero boxy inner seams!) ---
+    // Coordinate helper in bed-local space:
+    // u = 0 is the WALL-side edge of the bed, u = 1 is the ROOM-side (visible) edge of the bed!
+    // That way the exact same organic curve math mirrors 100% naturally for left (A1–D6) AND right (Q1–T6)!
+    function bp(u, rOff, h) {
+      const col = onLeft ? (c0 + u * 4) : (c1 - u * 4);
+      return proj(col, r0 + rOff, h);
+    }
+
+    const dR0 = 1.24;     // where duvet starts near pillow
+    const cuffR = 2.02;   // where folded cuff ends
+    const dR1 = 6.14;     // slightly loose past grid front (row 6)
+
+    // 1) Continuous outer silhouette of the entire puffy duvet (top + front drape + room-side drape!)
+    // Start at wall-side back of duvet -> go forward along wall-side -> droop down front wall-side ->
+    // wavy front hem -> deep cozy teardrop corner drape on the room-side front corner ->
+    // wavy billowing room-side hem going back -> curve up to room-side back!
+    const silPath =
+      "M " + pt(bp(-0.04, cuffR - 0.14, 1.56)) +
+      // Wall-side edge going forward (softly puffed out past grid)
+      " C " + pt(bp(-0.10, 3.2, 1.64)) + " " + pt(bp(-0.10, 4.9, 1.58)) + " " + pt(bp(-0.08, dR1 - 0.10, 1.38)) +
+      // Round down into front wall-side drape
+      " Q " + pt(bp(-0.14, dR1 + 0.06, 0.92)) + " " + pt(bp(-0.10, dR1 + 0.06, 0.50)) +
+      // Wavy cozy front hemline flowing toward the deep drooping room-side corner!
+      " C " + pt(bp(0.24, dR1 + 0.12, 0.58)) + " " + pt(bp(0.56, dR1 + 0.10, 0.42)) + " " + pt(bp(0.78, dR1 + 0.14, 0.46)) +
+      // Soft drooping corner teardrop right beside the front-inner bed foot!
+      " C " + pt(bp(0.92, dR1 + 0.16, 0.30)) + " " + pt(bp(1.04, dR1 + 0.12, 0.08)) + " " + pt(bp(1.10, dR1 - 0.08, 0.24)) +
+      // Wavy billowing room-side hemline going back toward headboard
+      " C " + pt(bp(1.14, 5.10, 0.52)) + " " + pt(bp(1.10, 4.30, 0.64)) + " " + pt(bp(1.12, 3.60, 0.56)) +
+      " C " + pt(bp(1.13, 2.90, 0.48)) + " " + pt(bp(1.08, 2.35, 0.68)) + " " + pt(bp(1.06, cuffR - 0.10, 0.80)) +
+      // Curve smoothly up the back side of the duvet
+      " Q " + pt(bp(1.06, cuffR - 0.12, 1.24)) + " " + pt(bp(1.02, cuffR - 0.14, 1.54)) +
+      // Puffy curved top ridge under the cuff
+      " Q " + pt(bp(0.50, cuffR - 0.08, 1.80)) + " " + pt(bp(-0.04, cuffR - 0.14, 1.56)) + " Z";
+
+    el("path", {
+      d: silPath,
+      fill: "url(#duvetPuff)",
+      stroke: "none"
+    }, g);
+
+    // 2) Soft shaded room-side drape zone (NO hard outline! Pure soft volumetric shading!)
+    el("path", {
+      d: "M " + pt(bp(0.96, cuffR - 0.10, 1.54)) +
+         " C " + pt(bp(1.04, 3.20, 1.62)) + " " + pt(bp(1.05, 4.70, 1.54)) + " " + pt(bp(0.98, dR1 - 0.16, 1.32)) +
+         " Q " + pt(bp(1.06, dR1 + 0.02, 0.72)) + " " + pt(bp(1.08, dR1 - 0.08, 0.24)) +
+         " C " + pt(bp(1.14, 5.10, 0.52)) + " " + pt(bp(1.10, 4.30, 0.64)) + " " + pt(bp(1.12, 3.60, 0.56)) +
+         " C " + pt(bp(1.13, 2.90, 0.48)) + " " + pt(bp(1.08, 2.35, 0.68)) + " " + pt(bp(1.06, cuffR - 0.10, 0.80)) +
+         " Q " + pt(bp(1.06, cuffR - 0.12, 1.24)) + " " + pt(bp(0.96, cuffR - 0.10, 1.54)) + " Z",
+      fill: "rgba(150, 118, 86, 0.24)"
+    }, g);
+
+    // 3) Soft shaded front drape zone (smooth curved transition — NO ruler line!)
+    el("path", {
+      d: "M " + pt(bp(-0.08, dR1 - 0.14, 1.38)) +
+         " Q " + pt(bp(0.46, dR1 - 0.02, 1.56)) + " " + pt(bp(0.98, dR1 - 0.16, 1.32)) +
+         " Q " + pt(bp(1.04, dR1 + 0.06, 0.68)) + " " + pt(bp(1.04, dR1 + 0.10, 0.16)) +
+         " C " + pt(bp(0.92, dR1 + 0.16, 0.30)) + " " + pt(bp(0.56, dR1 + 0.10, 0.42)) + " " + pt(bp(0.24, dR1 + 0.12, 0.58)) +
+         " L " + pt(bp(-0.10, dR1 + 0.06, 0.50)) +
+         " Q " + pt(bp(-0.14, dR1 + 0.06, 0.92)) + " " + pt(bp(-0.08, dR1 - 0.14, 1.38)) + " Z",
+      fill: "rgba(140, 108, 78, 0.20)"
+    }, g);
+
+    // 4) Soft pillowy cream highlights across the billowing top of the duvet
+    el("path", {
+      d: "M " + pt(bp(0.14, 2.45, 1.68)) +
+         " Q " + pt(bp(0.52, 2.75, 1.82)) + " " + pt(bp(0.86, 2.55, 1.66)) +
+         " Q " + pt(bp(0.92, 4.30, 1.66)) + " " + pt(bp(0.82, 5.55, 1.52)) +
+         " Q " + pt(bp(0.48, 5.75, 1.64)) + " " + pt(bp(0.12, 5.50, 1.52)) +
+         " Q " + pt(bp(0.06, 3.90, 1.68)) + " " + pt(bp(0.14, 2.45, 1.68)) + " Z",
+      fill: "rgba(255, 251, 242, 0.32)",
+      filter: "url(#sillShadow)"
+    }, g);
+
+    // 5) Hand-painted organic fabric creases & soft fold shadows (like crib-base.png!)
+    // Gentle billowing folds on top surface
+    const topCreases = [
+      [[0.12, 2.65, 1.66], [0.46, 2.92, 1.78], [0.84, 2.72, 1.64]],
+      [[0.18, 3.65, 1.66], [0.58, 3.45, 1.77], [0.92, 3.82, 1.60]],
+      [[0.08, 4.60, 1.62], [0.42, 4.92, 1.72], [0.82, 4.70, 1.58]],
+      [[0.22, 5.45, 1.54], [0.56, 5.65, 1.62], [0.94, 5.52, 1.44]]
+    ];
+    for (const [a, m, b] of topCreases) {
+      const pa = bp(a[0], a[1], a[2]);
+      const pm = bp(m[0], m[1], m[2]);
+      const pb = bp(b[0], b[1], b[2]);
+      // Soft wide valley shadow
+      el("path", {
+        d: "M " + pt(pa) + " Q " + pt(pm) + " " + pt(pb),
+        fill: "none", stroke: "rgba(145, 114, 84, 0.24)", "stroke-width": "5.5", "stroke-linecap": "round"
+      }, g);
+      // Crisp delicate hand-drawn ink crease
+      el("path", {
+        d: "M " + pt(pa) + " Q " + pt(pm) + " " + pt(pb),
+        fill: "none", stroke: "rgba(116, 88, 62, 0.42)", "stroke-width": "1.2", "stroke-linecap": "round"
+      }, g);
+    }
+
+    // Soft curved pleat folds draping down the room-side overhang & into the drooping corner!
+    const sideFolds = [
+      [[0.96, 2.55, 1.48], [1.05, 2.72, 1.06], [1.09, 2.86, 0.62]],
+      [[0.98, 3.55, 1.46], [1.07, 3.72, 1.02], [1.11, 3.84, 0.60]],
+      [[0.97, 4.55, 1.44], [1.06, 4.76, 0.96], [1.10, 4.94, 0.52]],
+      // Diagonal fold sweeping into the cozy drooping corner!
+      [[0.84, 5.55, 1.44], [0.98, 5.88, 0.96], [1.03, 6.14, 0.26]],
+      [[0.62, 5.78, 1.44], [0.76, 6.06, 0.98], [0.84, 6.20, 0.44]],
+      [[0.30, 5.82, 1.42], [0.34, 6.10, 0.96], [0.38, 6.22, 0.54]]
+    ];
+    for (const [a, m, b] of sideFolds) {
+      const pa = bp(a[0], a[1], a[2]);
+      const pm = bp(m[0], m[1], m[2]);
+      const pb = bp(b[0], b[1], b[2]);
+      el("path", {
+        d: "M " + pt(pa) + " Q " + pt(pm) + " " + pt(pb),
+        fill: "none", stroke: "rgba(135, 104, 76, 0.22)", "stroke-width": "5", "stroke-linecap": "round"
+      }, g);
+      el("path", {
+        d: "M " + pt(pa) + " Q " + pt(pm) + " " + pt(pb),
+        fill: "none", stroke: "rgba(106, 78, 54, 0.46)", "stroke-width": "1.25", "stroke-linecap": "round"
+      }, g);
+    }
+
+    // 6) Crisp cozy outer ink outline ONLY on the continuous outer silhouette!
+    el("path", {
+      d: silPath,
+      fill: "none",
+      stroke: "#5c4634",
+      "stroke-width": "1.6",
+      "stroke-linejoin": "round"
+    }, g);
+
+    // 7) Plump, Rolled Turned-Down Top Duvet Cuff (continuous soft wave curving over the room side!)
+    const cuffShadowPath =
+      "M " + pt(bp(-0.04, cuffR + 0.06, 1.54)) +
+      " Q " + pt(bp(0.50, cuffR + 0.26, 1.76)) + " " + pt(bp(1.02, cuffR + 0.04, 1.50)) +
+      " Q " + pt(bp(1.10, cuffR + 0.14, 1.24)) + " " + pt(bp(1.10, cuffR + 0.14, 0.94));
+    el("path", {
+      d: cuffShadowPath,
+      fill: "none", stroke: "rgba(106, 78, 52, 0.28)", "stroke-width": "5", "stroke-linecap": "round"
+    }, g);
+
+    const cuffPath =
+      "M " + pt(bp(0.00, dR0, 1.56)) +
+      " Q " + pt(bp(0.48, dR0 - 0.10, 1.84)) + " " + pt(bp(1.00, dR0 + 0.02, 1.56)) +
+      // Roll softly over the room-facing side edge
+      " Q " + pt(bp(1.08, dR0 + 0.12, 1.32)) + " " + pt(bp(1.08, dR0 + 0.14, 1.00)) +
+      " Q " + pt(bp(1.12, (dR0 + cuffR) / 2, 0.92)) + " " + pt(bp(1.10, cuffR + 0.06, 0.92)) +
+      " Q " + pt(bp(1.10, cuffR + 0.06, 1.28)) + " " + pt(bp(1.02, cuffR + 0.02, 1.52)) +
+      // Soft wavy turned-down front edge across the bed
+      " C " + pt(bp(0.74, cuffR + 0.16, 1.74)) + " " + pt(bp(0.32, cuffR + 0.10, 1.78)) + " " + pt(bp(-0.04, cuffR + 0.02, 1.54)) +
+      " Q " + pt(bp(-0.08, (dR0 + cuffR) / 2, 1.62)) + " " + pt(bp(0.00, dR0, 1.56)) + " Z";
+
+    el("path", {
+      d: cuffPath,
+      fill: "url(#duvetCuff)",
+      stroke: "#5c4634",
+      "stroke-width": "1.5",
+      "stroke-linejoin": "round"
+    }, g);
+
+    // Subtle shaded fold on the side of the rolled cuff
+    el("path", {
+      d: "M " + pt(bp(0.98, dR0 + 0.08, 1.54)) +
+         " Q " + pt(bp(1.06, (dR0 + cuffR) / 2, 1.28)) + " " + pt(bp(1.06, cuffR + 0.02, 0.96)),
+      fill: "none", stroke: "rgba(128, 98, 70, 0.34)", "stroke-width": "1.2", "stroke-linecap": "round"
+    }, g);
+
+    // Subtle on-bed slot highlight resting on the puffy duvet top
+    drawSlot(g, c0 + 0.72, c1 - 0.72, r0 + 2.55, r0 + 4.75, 1.72, "on-bed", "#ffd166");
+  }
+
+            function drawDesk(parent, c0, r0) {
+    const c1 = c0 + 4;
+    const r1 = r0 + 2;
+    const g = el("g", { class: "furn-desk" }, parent);
+
+    poly(g, [
+      proj(c0 - 0.14, r0, 0),
+      proj(c1 + 0.18, r0, 0),
+      proj(c1 + 0.24, r1 + 0.18, 0),
+      proj(c0 - 0.14, r1 + 0.18, 0)
+    ], { fill: "rgba(52, 28, 10, 0.26)", filter: "url(#softShadow)" });
+
+    const legW = 0.26;
+    const legTop = 2.08;
+    const leftPanel = () => drawBox(g, c0 + 0.14, c0 + 0.14 + legW, r0 + 0.14, r1 - 0.14, 0, legTop, {
+      front: "url(#oakFront)", left: "url(#oakSideLight)", right: "url(#oakDeep)", strokeWidth: 1.4
+    });
+    const rightPanel = () => drawBox(g, c1 - 0.14 - legW, c1 - 0.14, r0 + 0.14, r1 - 0.14, 0, legTop, {
+      front: "url(#oakFront)", left: "url(#oakDeep)", right: "url(#oakSideDark)", strokeWidth: 1.4
+    });
+    const backApron = () => drawBox(g, c0 + 0.14 + legW, c1 - 0.14 - legW, r0 + 0.16, r0 + 0.28, 1.50, legTop, {
+      front: "url(#oakDeep)", strokeWidth: 1.2
+    });
+    const frontApron = () => drawBox(g, c0 + 0.14 + legW, c1 - 0.14 - legW, r1 - 0.28, r1 - 0.16, 1.72, legTop, {
+      front: "url(#oakFront)", strokeWidth: 1.35
+    });
+
+    const centerC = (c0 + c1) / 2;
+    if (centerC < COL_VP) {
+      leftPanel(); backApron(); frontApron(); rightPanel();
+    } else {
+      rightPanel(); backApron(); frontApron(); leftPanel();
+    }
+
+    drawBox(g, c0 - 0.06, c1 + 0.06, r0 - 0.03, r1 + 0.06, legTop, 2.26, {
+      top: "url(#oakTop)", front: "url(#oakFront)", left: "url(#oakSideLight)", right: "url(#oakSideDark)", strokeWidth: 1.5
+    });
+    drawWoodGrain(g, c0, c1, r0, r1, 2.26, 4);
+
+    const eL = proj(c0 + 0.04, r1, 2.255);
+    const eR = proj(c1 - 0.04, r1, 2.255);
+    el("line", { x1: eL[0], y1: eL[1], x2: eR[0], y2: eR[1], stroke: "rgba(255,236,204,0.52)", "stroke-width": "1.2" }, g);
+
+    drawSlot(g, c0 + 0.18, c0 + 1.90, r0 + 0.18, r1 - 0.18, 2.265, "desk-1", "#29d3f2");
+    drawSlot(g, c0 + 2.10, c1 - 0.18, r0 + 0.18, r1 - 0.18, 2.265, "desk-2", "#29d3f2");
+  }
+
+            function drawWheel(parent, c, r) {
+    const pBot = proj(c, r, 0.02);
+    const pMid = proj(c, r, 0.13);
+    const s = D_CELLS / (D_CELLS - r);
+    const rx = 7.2 * s;
+    const ry = 8.4 * s;
+    el("ellipse", {
+      cx: pBot[0].toFixed(1), cy: (pBot[1] + 1).toFixed(1),
+      rx: (rx * 1.15).toFixed(1), ry: (ry * 0.42).toFixed(1),
+      fill: "rgba(30,16,6,0.38)"
+    }, parent);
+    el("ellipse", {
+      cx: pMid[0].toFixed(1), cy: pMid[1].toFixed(1),
+      rx: rx.toFixed(1), ry: ry.toFixed(1),
+      fill: "#36312e", stroke: "#1c1816", "stroke-width": "1.35"
+    }, parent);
+    el("ellipse", {
+      cx: (pMid[0] - 1.5).toFixed(1), cy: (pMid[1] - 1.5).toFixed(1),
+      rx: (rx * 0.36).toFixed(1), ry: (ry * 0.36).toFixed(1),
+      fill: "#645c56"
+    }, parent);
+  }
+
+  function drawTvTable(parent, c0, r0) {
+    const c1 = c0 + 3;
+    const r1 = r0 + 2;
+    const g = el("g", { class: "furn-tvtable" }, parent);
+
+    poly(g, [
+      proj(c0 - 0.12, r0, 0),
+      proj(c1 + 0.16, r0, 0),
+      proj(c1 + 0.22, r1 + 0.16, 0),
+      proj(c0 - 0.12, r1 + 0.16, 0)
+    ], { fill: "rgba(52, 28, 10, 0.26)", filter: "url(#softShadow)" });
+
+    const legW = 0.24;
+    const legD = 0.24;
+    const wheelH = 0.23;
+    const shelfH0 = 0.44, shelfH1 = 0.58;
+    const topH0 = 1.62, topH1 = 1.78;
+    const centerC = (c0 + c1) / 2;
+
+    const blWheel = () => drawWheel(g, c0 + 0.24, r0 + 0.24);
+    const brWheel = () => drawWheel(g, c1 - 0.24, r0 + 0.24);
+    const blLeg = () => drawBox(g, c0 + 0.12, c0 + 0.12 + legW, r0 + 0.12, r0 + 0.12 + legD, wheelH, topH0, { strokeWidth: 1.35 });
+    const brLeg = () => drawBox(g, c1 - 0.12 - legW, c1 - 0.12, r0 + 0.12, r0 + 0.12 + legD, wheelH, topH0, { strokeWidth: 1.35 });
+
+    if (centerC < COL_VP) { blWheel(); blLeg(); brWheel(); brLeg(); }
+    else { brWheel(); brLeg(); blWheel(); blLeg(); }
+
+    drawBox(g, c0 + 0.14, c1 - 0.14, r0 + 0.14, r1 - 0.14, shelfH0, shelfH1, {
+      top: "url(#oakTop)", front: "url(#oakFront)", left: "url(#oakSideLight)", right: "url(#oakSideDark)", strokeWidth: 1.4
+    });
+    drawWoodGrain(g, c0 + 0.16, c1 - 0.16, r0 + 0.16, r1 - 0.16, shelfH1, 2);
+    drawSlot(g, c0 + 0.40, c1 - 0.40, r0 + 0.28, r1 - 0.26, shelfH1 + 0.01, "tv-under", "#ffd166");
+
+    const flWheel = () => drawWheel(g, c0 + 0.24, r1 - 0.24);
+    const frWheel = () => drawWheel(g, c1 - 0.24, r1 - 0.24);
+    const flLeg = () => drawBox(g, c0 + 0.12, c0 + 0.12 + legW, r1 - 0.12 - legD, r1 - 0.12, wheelH, topH0, { strokeWidth: 1.4 });
+    const frLeg = () => drawBox(g, c1 - 0.12 - legW, c1 - 0.12, r1 - 0.12 - legD, r1 - 0.12, wheelH, topH0, { strokeWidth: 1.4 });
+    const frontApron = () => drawBox(g, c0 + 0.12 + legW, c1 - 0.12 - legW, r1 - 0.28, r1 - 0.14, 1.38, topH0, {
+      front: "url(#oakFront)", strokeWidth: 1.3
+    });
+
+    if (centerC < COL_VP) { flWheel(); flLeg(); frontApron(); frWheel(); frLeg(); }
+    else { frWheel(); frLeg(); frontApron(); flWheel(); flLeg(); }
+
+    drawBox(g, c0 - 0.06, c1 + 0.06, r0 - 0.03, r1 + 0.06, topH0, topH1, {
+      top: "url(#oakTop)", front: "url(#oakFront)", left: "url(#oakSideLight)", right: "url(#oakSideDark)", strokeWidth: 1.5
+    });
+    drawWoodGrain(g, c0, c1, r0, r1, topH1, 3);
+    const eL = proj(c0 + 0.04, r1, topH1 - 0.005);
+    const eR = proj(c1 - 0.04, r1, topH1 - 0.005);
+    el("line", { x1: eL[0], y1: eL[1], x2: eR[0], y2: eR[1], stroke: "rgba(255,236,204,0.52)", "stroke-width": "1.15" }, g);
+
+    const midC = (c0 + c1) / 2;
+    const midR = (r0 + r1) / 2;
+    drawSlot(g, c0 + 0.14, midC - 0.07, r0 + 0.14, midR - 0.07, topH1 + 0.01, "T1", "#29d3f2");
+    drawSlot(g, midC + 0.07, c1 - 0.14, r0 + 0.14, midR - 0.07, topH1 + 0.01, "T2", "#29d3f2");
+    drawSlot(g, c0 + 0.14, midC - 0.07, midR + 0.07, r1 - 0.14, topH1 + 0.01, "T3", "#29d3f2");
+    drawSlot(g, midC + 0.07, c1 - 0.14, midR + 0.07, r1 - 0.14, topH1 + 0.01, "T4", "#29d3f2");
+  }
+
+
+            // 1-Point Perspective Floor-Grid Rug Renderer (always underneath furniture!)
+            function drawFloorRug(parent, rugType, c0, r0){
+                if (!rugType || rugType === 'none') return;
+                const c1 = c0 + FLOOR_SIZES.rug.w;
+                const r1 = r0 + FLOOR_SIZES.rug.d;
+                const g = el('g', {
+                    class: 'crib-rug-hit crib-furn-piece' + (editMode && selectedPiece === 'rug' ? ' is-selected' : ''),
+                    'data-piece': 'rug'
+                }, parent);
+                const p00 = proj(c0, r0, 0), p10 = proj(c1, r0, 0), p11 = proj(c1, r1, 0), p01 = proj(c0, r1, 0);
+
+                if (rugType === 'black-square') {
+                    // Subtle contact shadow
+                    poly(g, [proj(c0 - 0.06, r0 - 0.04, 0), proj(c1 + 0.06, r0 - 0.04, 0), proj(c1 + 0.09, r1 + 0.07, 0), proj(c0 - 0.09, r1 + 0.07, 0)], {
+                        fill: 'rgba(18,10,4,0.28)', filter: 'url(#softShadow)'
+                    });
+                    // Main woven charcoal rug quad
+                    poly(g, [p00, p10, p11, p01], {
+                        fill: '#23252a', stroke: '#121317', 'stroke-width': '2', 'stroke-linejoin': 'round'
+                    });
+                    // Inner stitched trim border
+                    poly(g, [proj(c0 + 0.22, r0 + 0.18, 0), proj(c1 - 0.22, r0 + 0.18, 0), proj(c1 - 0.22, r1 - 0.18, 0), proj(c0 + 0.22, r1 - 0.18, 0)], {
+                        fill: 'none', stroke: 'rgba(218,224,235,0.22)', 'stroke-width': '1.3', 'stroke-dasharray': '5 4'
+                    });
+                    // Subtle woven horizontal texture lines
+                    for (let i = 1; i <= 5; i++) {
+                        const rr = r0 + (r1 - r0) * (i / 6);
+                        const a = proj(c0 + 0.12, rr, 0), b = proj(c1 - 0.12, rr, 0);
+                        el('line', { x1: a[0].toFixed(1), y1: a[1].toFixed(1), x2: b[0].toFixed(1), y2: b[1].toFixed(1), stroke: 'rgba(255,255,255,0.05)', 'stroke-width': '1' }, g);
+                    }
+                    // Perspective fringes along left & right edges
+                    for (let i = 0; i <= 10; i++) {
+                        const rr = r0 + (r1 - r0) * (i / 10);
+                        const l1 = proj(c0, rr, 0), l2 = proj(c0 - 0.16, rr, 0);
+                        const rA = proj(c1, rr, 0), rB = proj(c1 + 0.16, rr, 0);
+                        el('line', { x1: l1[0].toFixed(1), y1: l1[1].toFixed(1), x2: l2[0].toFixed(1), y2: l2[1].toFixed(1), stroke: '#525660', 'stroke-width': '1.4', 'stroke-linecap': 'round' }, g);
+                        el('line', { x1: rA[0].toFixed(1), y1: rA[1].toFixed(1), x2: rB[0].toFixed(1), y2: rB[1].toFixed(1), stroke: '#525660', 'stroke-width': '1.4', 'stroke-linecap': 'round' }, g);
+                    }
+                } else if (rugType === 'white-circle') {
+                    // True 1-point perspective projected circle on the floor grid!
+                    const cx = (c0 + c1) / 2, cy = (r0 + r1) / 2;
+                    const rx = (c1 - c0) * 0.49, ry = (r1 - r0) * 0.49;
+                    const outerPts = [], innerPts = [], shadowPts = [];
+                    for (let i = 0; i < 36; i++) {
+                        const a = (i / 36) * Math.PI * 2;
+                        const ca = Math.cos(a), sa = Math.sin(a);
+                        outerPts.push(proj(cx + rx * ca, cy + ry * sa, 0));
+                        innerPts.push(proj(cx + rx * 0.84 * ca, cy + ry * 0.84 * sa, 0));
+                        shadowPts.push(proj(cx + rx * 1.03 * ca, cy + ry * 1.04 * sa + 0.05, 0));
+                    }
+                    poly(g, shadowPts, { fill: 'rgba(32,18,8,0.22)', filter: 'url(#softShadow)' });
+                    poly(g, outerPts, { fill: '#f4eee2', stroke: '#cbbca6', 'stroke-width': '2', 'stroke-linejoin': 'round' });
+                    poly(g, innerPts, { fill: '#fbf7ee', stroke: 'rgba(182,165,140,0.45)', 'stroke-width': '1.2', 'stroke-dasharray': '4 3.5' });
+                }
+            }
+
+            // 2D-to-2D Projective Homography matrix3d solver for 2x2 Wall-Only Profile Picture
+            function solveHomography3d(srcW, srcH, dst){
+                const src = [[0, 0], [srcW, 0], [srcW, srcH], [0, srcH]];
+                const A = [], B = [];
+                for (let i = 0; i < 4; i++) {
+                    const [x, y] = src[i], [u, v] = dst[i];
+                    A.push([x, y, 1, 0, 0, 0, -u * x, -u * y]); B.push(u);
+                    A.push([0, 0, 0, x, y, 1, -v * x, -v * y]); B.push(v);
+                }
+                // Gaussian elimination (8x8)
+                const n = 8;
+                for (let i = 0; i < n; i++) {
+                    let maxR = i;
+                    for (let r = i + 1; r < n; r++) if (Math.abs(A[r][i]) > Math.abs(A[maxR][i])) maxR = r;
+                    [A[i], A[maxR]] = [A[maxR], A[i]];
+                    [B[i], B[maxR]] = [B[maxR], B[i]];
+                    const piv = A[i][i] || 1e-12;
+                    for (let c = i; c < n; c++) A[i][c] /= piv;
+                    B[i] /= piv;
+                    for (let r = 0; r < n; r++) {
+                        if (r === i) continue;
+                        const f = A[r][i];
+                        for (let c = i; c < n; c++) A[r][c] -= f * A[i][c];
+                        B[r] -= f * B[i];
+                    }
+                }
+                const [a, b, c, d, e, f, g, h] = B;
+                // CSS matrix3d is column-major
+                return 'matrix3d(' + [
+                    a, d, 0, g,
+                    b, e, 0, h,
+                    0, 0, 1, 0,
+                    c, f, 0, 1
+                ].map(v => Number(v).toFixed(6)).join(',') + ')';
+            }
+
+            // Wall Grid Helpers (BW, LW, RW)
+            function isBackWallCellValid(layout, col, row){
+                if (col < 0 || col >= 20 || row < 0 || row >= 9) return false;
+                if (layout === 'layout1') {
+                    if (col >= 4 && col <= 7 && row >= 0 && row <= 5) return false; // window cutout
+                    if (row <= 4 && (col - row) >= 14) return false; // 5 diagonal slope squares + above slope
+                } else {
+                    if (col >= 12 && col <= 15 && row >= 0 && row <= 5) return false; // mirrored window cutout
+                    if (row <= 4 && (col + row) <= 5) return false; // mirrored 5 diagonal slope squares + above slope
+                }
+                return true;
+            }
+
+            function getWallQuad(wall, col, row, spanC = 1, spanR = 1){
+                const hTop = BW_ROWS - row;
+                const hBot = BW_ROWS - (row + spanR);
+                if (wall === 'BW') {
+                    return [
+                        proj(col, 0, hTop),
+                        proj(col + spanC, 0, hTop),
+                        proj(col + spanC, 0, hBot),
+                        proj(col, 0, hBot)
+                    ];
+                }
+                if (wall === 'LW') {
+                    // col = depth from back wall (0..3)
+                    return [
+                        proj(0, col + spanC, hTop),
+                        proj(0, col, hTop),
+                        proj(0, col, hBot),
+                        proj(0, col + spanC, hBot)
+                    ];
+                }
+                // RW: col = depth from back wall (0..3)
+                return [
+                    proj(BW_COLS, col, hTop),
+                    proj(BW_COLS, col + spanC, hTop),
+                    proj(BW_COLS, col + spanC, hBot),
+                    proj(BW_COLS, col, hBot)
+                ];
+            }
+
+            function isSideWallCellValid(layout, wall, col, row){
+                const isKnee = (layout === 'layout1' && wall === 'RW') || (layout === 'layout2' && wall === 'LW');
+                const maxD = isKnee ? 3 : 4;
+                const minR = isKnee ? 5 : 0;
+                if (col < 0 || col >= maxD || row < minR || row >= 9) return false;
+                const q = getWallQuad(wall, col, row, 1, 1);
+                return q.every(([x, y]) => x >= 0 && x <= 1280 && y >= 0 && y <= 720);
+            }
+
+            function isWallPatchValid(layout, wall, col, row){
+                for (let dc = 0; dc < 2; dc++) {
+                    for (let dr = 0; dr < 2; dr++) {
+                        if (wall === 'BW') {
+                            if (!isBackWallCellValid(layout, col + dc, row + dr)) return false;
+                        } else {
+                            if (!isSideWallCellValid(layout, wall, col + dc, row + dr)) return false;
+                        }
+                    }
+                }
+                const q = getWallQuad(wall, col, row, 2, 2);
+                return q.every(([x, y]) => x >= 2 && x <= 1278 && y >= 2 && y <= 718);
+            }
+
+            function isFloorPatchValid(piece, col, row, pos){
+                const sz = FLOOR_SIZES[piece];
+                if (!sz) return false;
+                if (col < 0 || col > BW_COLS - sz.w || row < 0 || row > FL_ROWS - sz.d) return false;
+                if (piece === 'rug') return true; // rugs sit under furniture without blocking
+                for (const other of ['bed', 'desk', 'tvTable']) {
+                    if (other === piece) continue;
+                    const oPos = pos[other];
+                    const oSz = FLOOR_SIZES[other];
+                    if (!oPos || !oSz) continue;
+                    const overlap = col < oPos.col + oSz.w && col + sz.w > oPos.col && row < oPos.row + oSz.d && row + sz.d > oPos.row;
+                    if (overlap) return false;
+                }
+                return true;
+            }
+
+            // State Helpers (Supabase placed_items + fresh v2 localStorage keys)
+            function hasChosenV2Room(){
+                if (isVisitorMode) return true;
+                const p = cribStateCache && cribStateCache.placed_items;
+                if (p && p.room_v === 2 && (p.room_layout === 'layout1' || p.room_layout === 'layout2')) return true;
+                try {
+                    const ls = localStorage.getItem('tls_crib_v2_layout');
+                    if (ls === 'layout1' || ls === 'layout2') return true;
+                } catch (e) {}
+                return false;
+            }
+
+            function getRoomLayout(){
+                const p = cribStateCache && cribStateCache.placed_items;
+                if (p && (p.room_layout === 'layout1' || p.room_layout === 'layout2')) return p.room_layout;
+                if (!isVisitorMode) {
+                    try {
+                        const ls = localStorage.getItem('tls_crib_v2_layout');
+                        if (ls === 'layout1' || ls === 'layout2') return ls;
+                    } catch (e) {}
+                }
+                return 'layout1';
+            }
+
+            function getFurniturePositions(layout){
+                const defs = defaultPositionsFor(layout);
+                const p = cribStateCache && cribStateCache.placed_items;
+                let saved = p && p.furniture_pos && typeof p.furniture_pos === 'object' ? p.furniture_pos : null;
+                if (!saved && !isVisitorMode) {
+                    try {
+                        const raw = localStorage.getItem('tls_crib_v2_furniture');
+                        if (raw) saved = JSON.parse(raw);
+                    } catch (e) {}
+                }
+                // Support per-layout or flat object cleanly
+                const src = (saved && saved[layout] && typeof saved[layout] === 'object') ? saved[layout] : (saved && saved.bed ? saved : null);
+                const out = {
+                    bed: src && src.bed ? { col: Number(src.bed.col) || 0, row: Number(src.bed.row) || 0 } : Object.assign({}, defs.bed),
+                    desk: src && src.desk ? { col: Number(src.desk.col) || 0, row: Number(src.desk.row) || 0 } : Object.assign({}, defs.desk),
+                    tvTable: src && src.tvTable ? { col: Number(src.tvTable.col) || 0, row: Number(src.tvTable.row) || 0 } : Object.assign({}, defs.tvTable),
+                    rug: src && src.rug ? { col: Number(src.rug.col) || 0, row: Number(src.rug.row) || 0 } : Object.assign({}, defs.rug),
+                    profileFrame: src && src.profileFrame && src.profileFrame.wall
+                        ? { wall: src.profileFrame.wall, col: Number(src.profileFrame.col) || 0, row: Number(src.profileFrame.row) || 0 }
+                        : Object.assign({}, defs.profileFrame)
+                };
+                // Validate wall frame for current layout
+                setGeometry(layout);
+                if (!isWallPatchValid(layout, out.profileFrame.wall, out.profileFrame.col, out.profileFrame.row)) {
+                    out.profileFrame = Object.assign({}, defs.profileFrame);
+                }
+                return out;
+            }
+
+            function persistFurniturePositions(layout, pos, persistRemote){
+                if (isVisitorMode) return;
+                const p = Object.assign({}, cribStateCache.placed_items || {});
+                const allPos = Object.assign({}, (p.furniture_pos && typeof p.furniture_pos === 'object') ? p.furniture_pos : {});
+                allPos[layout] = pos;
+                p.room_v = 2;
+                p.room_layout = layout;
+                p.furniture_pos = allPos;
+                cribStateCache.placed_items = p;
+                try {
+                    localStorage.setItem('tls_crib_v2_layout', layout);
+                    localStorage.setItem('tls_crib_v2_furniture', JSON.stringify(allPos));
+                } catch (e) {}
+                if (persistRemote && typeof saveCribState === 'function') saveCribState();
+            }
+
+            function positionWallFrame(layout, pf){
+                const frameEl = document.getElementById('cribWallFrame');
+                const stageEl = document.getElementById('cribStage');
+                if (!frameEl || !stageEl) return;
+                const sw = stageEl.clientWidth || 1280;
+                const sh = stageEl.clientHeight || 720;
+                const sx = sw / 1280, sy = sh / 720;
+                const q = getWallQuad(pf.wall, pf.col, pf.row, 2, 2);
+                const scaled = q.map(([x, y]) => [x * sx, y * sy]);
+                frameEl.style.transform = solveHomography3d(100, 100, scaled);
+                frameEl.classList.toggle('is-selected', editMode && selectedPiece === 'profileFrame');
+            }
+
+            function positionTvUnderConsole(tvPos){
+                const slot = document.getElementById('cribTvUnderSlot');
+                const cables = document.getElementById('cribTvCables');
+                if (!slot) return;
+                const c0 = tvPos.col, r0 = tvPos.row;
+                const c1 = c0 + 3, r1 = r0 + 2;
+                // Project lower shelf area (h = 0.58)
+                const pTL = proj(c0 + 0.32, r0 + 0.25, 1.32);
+                const pBR = proj(c1 - 0.32, r1 - 0.18, 0.56);
+                const minX = Math.min(pTL[0], pBR[0]), maxX = Math.max(pTL[0], pBR[0]);
+                const minY = Math.min(pTL[1], pBR[1]), maxY = Math.max(pTL[1], pBR[1]);
+                slot.style.left = (minX / 1280 * 100).toFixed(3) + '%';
+                slot.style.top = (minY / 720 * 100).toFixed(3) + '%';
+                slot.style.width = ((maxX - minX) / 1280 * 100).toFixed(3) + '%';
+                slot.style.height = ((maxY - minY) / 720 * 100).toFixed(3) + '%';
+                if (cables) {
+                    const pBack = proj((c0 + c1) / 2, r0 + 0.1, 0.72);
+                    const pWall = proj((c0 + c1) / 2 + (c0 > 10 ? 0.8 : -0.8), 0, 0.55);
+                    const paths = cables.querySelectorAll('path');
+                    const d = 'M' + pBack[0].toFixed(1) + ' ' + pBack[1].toFixed(1) + ' Q' + ((pBack[0] + pWall[0]) / 2).toFixed(1) + ' ' + (pBack[1] + 10).toFixed(1) + ' ' + pWall[0].toFixed(1) + ' ' + pWall[1].toFixed(1);
+                    paths.forEach(pp => pp.setAttribute('d', d));
+                    cables.querySelectorAll('rect').forEach((rc, i) => {
+                        rc.setAttribute('x', (pBack[0] - 4 + i * 4).toFixed(1));
+                        rc.setAttribute('y', (pBack[1] - 3).toFixed(1));
+                    });
+                }
+            }
+
+            // Render Edit Mode Interactive Grid (Floor OR Walls depending on selectedPiece)
+            function renderEditGrid(layout, pos){
+                const svg = document.getElementById('cribEditOverlaySvg');
+                if (!svg) return;
+                svg.innerHTML = '';
+                if (!editMode) return;
+
+                const previewGroup = el('g', { id: 'cribHoverPreview', 'pointer-events': 'none' }, svg);
+                const hintEl = document.getElementById('cribEditHint');
+
+                if (selectedPiece === 'profileFrame') {
+                    if (hintEl) hintEl.textContent = 'Smelltu á veggreit (2×2 á bak-, vinstri- eða hægrivegg)';
+                    // Draw valid clickable cells on BW, LW, RW
+                    const addWallCell = (wall, col, row, strokeColor) => {
+                        const q = getWallQuad(wall, col, row, 1, 1);
+                        const cellPoly = poly(svg, q, {
+                            class: 'grid-hit',
+                            fill: 'rgba(130, 235, 190, 0.06)',
+                            stroke: strokeColor,
+                            'stroke-width': '1',
+                            'stroke-opacity': '0.55'
+                        });
+                        cellPoly.addEventListener('mouseenter', () => {
+                            previewGroup.innerHTML = '';
+                            const valid = isWallPatchValid(layout, wall, col, row);
+                            const pq = getWallQuad(wall, col, row, 2, 2);
+                            poly(previewGroup, pq, {
+                                fill: valid ? 'rgba(34, 197, 94, 0.34)' : 'rgba(239, 68, 68, 0.36)',
+                                stroke: valid ? '#4ade80' : '#f87171',
+                                'stroke-width': '2.4'
+                            });
+                        });
+                        cellPoly.addEventListener('mouseleave', () => { previewGroup.innerHTML = ''; });
+                        cellPoly.addEventListener('click', (e) => {
+                            e.stopPropagation();
+                            if (!isWallPatchValid(layout, wall, col, row)) return;
+                            const nextPos = getFurniturePositions(layout);
+                            nextPos.profileFrame = { wall, col, row };
+                            persistFurniturePositions(layout, nextPos, true);
+                            renderCribV2();
+                        });
+                    };
+
+                    for (let r = 0; r < 9; r++) {
+                        for (let c = 0; c < 20; c++) {
+                            if (isBackWallCellValid(layout, c, r)) addWallCell('BW', c, r, '#4ade80');
+                        }
+                    }
+                    for (const wall of ['LW', 'RW']) {
+                        const colColor = wall === 'LW' ? '#60a5fa' : '#c084fc';
+                        for (let r = 0; r < 9; r++) {
+                            for (let c = 0; c < 4; c++) {
+                                if (isSideWallCellValid(layout, wall, c, r)) addWallCell(wall, c, r, colColor);
+                            }
+                        }
+                    }
+                    // Highlight current 2x2 frame spot
+                    const curQ = getWallQuad(pos.profileFrame.wall, pos.profileFrame.col, pos.profileFrame.row, 2, 2);
+                    poly(svg, curQ, { fill: 'rgba(251,191,36,0.16)', stroke: '#fbbf24', 'stroke-width': '2.2', 'pointer-events': 'none' });
+                } else {
+                    if (hintEl) hintEl.textContent = selectedPiece === 'rug' ? 'Smelltu á gólfreit fyrir teppi (má vera undir húsgögnum)' : 'Smelltu á gólfreit til að færa';
+                    const sz = FLOOR_SIZES[selectedPiece];
+                    for (let r = 0; r < FL_ROWS; r++) {
+                        for (let c = 0; c < BW_COLS; c++) {
+                            const q = [proj(c, r, 0), proj(c + 1, r, 0), proj(c + 1, r + 1, 0), proj(c, r + 1, 0)];
+                            const cellPoly = poly(svg, q, {
+                                class: 'grid-hit',
+                                fill: 'rgba(65, 224, 245, 0.05)',
+                                stroke: 'rgba(65, 224, 245, 0.42)',
+                                'stroke-width': '1'
+                            });
+                            cellPoly.addEventListener('mouseenter', () => {
+                                previewGroup.innerHTML = '';
+                                const valid = isFloorPatchValid(selectedPiece, c, r, pos);
+                                const cEnd = Math.min(BW_COLS, c + sz.w), rEnd = Math.min(FL_ROWS, r + sz.d);
+                                poly(previewGroup, [proj(c, r, 0), proj(cEnd, r, 0), proj(cEnd, rEnd, 0), proj(c, rEnd, 0)], {
+                                    fill: valid ? 'rgba(34, 197, 94, 0.32)' : 'rgba(239, 68, 68, 0.36)',
+                                    stroke: valid ? '#4ade80' : '#f87171',
+                                    'stroke-width': '2.4'
+                                });
+                            });
+                            cellPoly.addEventListener('mouseleave', () => { previewGroup.innerHTML = ''; });
+                            cellPoly.addEventListener('click', (e) => {
+                                e.stopPropagation();
+                                if (!isFloorPatchValid(selectedPiece, c, r, pos)) return;
+                                const nextPos = getFurniturePositions(layout);
+                                nextPos[selectedPiece] = { col: c, row: r };
+                                persistFurniturePositions(layout, nextPos, true);
+                                renderCribV2();
+                            });
+                        }
+                    }
+                    // Subtle column letters along baseboard
+                    for (let c = 0; c < BW_COLS; c++) {
+                        const mid = proj(c + 0.5, 0.25, 0);
+                        const lbl = el('text', { x: mid[0].toFixed(1), y: mid[1].toFixed(1), 'text-anchor': 'middle', fill: 'rgba(155,238,255,0.75)', 'font-size': '10.5', 'font-weight': '700', 'font-family': 'ui-monospace, monospace', 'pointer-events': 'none' }, svg);
+                        lbl.textContent = LETTERS[c];
+                    }
+                }
+                svg.appendChild(previewGroup);
+            }
+
+            function renderCribV2(){
+                const stage = document.getElementById('cribStage');
+                const rugLayer = document.getElementById('cribRugLayer');
+                const furnLayer = document.getElementById('cribFurnitureLayer');
+                const slotsLayer = document.getElementById('cribSlotsLayer');
+                if (!stage || !rugLayer || !furnLayer) return;
+
+                const layout = getRoomLayout();
+                setGeometry(layout);
+                stage.setAttribute('data-room-layout', layout);
+                stage.classList.toggle('is-edit-mode', editMode && !isVisitorMode);
+
+                const sel = document.getElementById('cribLayoutSelect');
+                if (sel) { sel.value = layout; sel.hidden = Boolean(isVisitorMode); }
+                const editBtn = document.getElementById('cribEditToggleBtn');
+                if (editBtn) {
+                    editBtn.hidden = Boolean(isVisitorMode);
+                    editBtn.classList.toggle('active', editMode && !isVisitorMode);
+                }
+
+                const pos = getFurniturePositions(layout);
+                rugLayer.innerHTML = '';
+                furnLayer.innerHTML = '';
+                if (slotsLayer) slotsLayer.innerHTML = '';
+
+                // 1. Perspective Floor Rug (underneath all furniture)
+                const rugType = typeof getCribRug === 'function' ? getCribRug() : 'none';
+                const rugPill = document.getElementById('cribEditRugPill');
+                if (rugPill) rugPill.hidden = (rugType === 'none');
+                if (selectedPiece === 'rug' && rugType === 'none') selectedPiece = 'bed';
+                if (rugType !== 'none') drawFloorRug(rugLayer, rugType, pos.rug.col, pos.rug.row);
+
+                // 2. Depth-sorted 2.5D Furniture (Bed, Desk, TV-Table)
+                const items = [
+                    { type: 'bed', c0: pos.bed.col, r0: pos.bed.row, w: 4 },
+                    { type: 'desk', c0: pos.desk.col, r0: pos.desk.row, w: 4 },
+                    { type: 'tvTable', c0: pos.tvTable.col, r0: pos.tvTable.row, w: 3 }
+                ].sort((a, b) => {
+                    if (a.r0 !== b.r0) return a.r0 - b.r0;
+                    return Math.abs((b.c0 + b.w / 2) - COL_VP) - Math.abs((a.c0 + a.w / 2) - COL_VP);
+                });
+
+                for (const item of items) {
+                    const wrap = el('g', {
+                        class: 'crib-furn-piece' + (editMode && selectedPiece === item.type ? ' is-selected' : ''),
+                        'data-piece': item.type
+                    }, furnLayer);
+                    if (item.type === 'bed') drawBed(wrap, item.c0, item.r0);
+                    else if (item.type === 'desk') drawDesk(wrap, item.c0, item.r0);
+                    else if (item.type === 'tvTable') drawTvTable(wrap, item.c0, item.r0);
+                }
+
+                // 3. Movable 2x2 Wall Profile Picture
+                positionWallFrame(layout, pos.profileFrame);
+
+                // 4. Dynamic TV-Under Console + Cables
+                positionTvUnderConsole(pos.tvTable);
+
+                // 5. Update Edit Bar Pills & Clickable Grid
+                document.querySelectorAll('#cribEditBar .crib-edit-pill').forEach(btn => {
+                    btn.classList.toggle('active', btn.getAttribute('data-piece') === selectedPiece);
+                });
+                renderEditGrid(layout, pos);
+            }
+
+            function syncCribV2OnOpen(){
+                const picker = document.getElementById('cribStarterPicker');
+                if (picker) picker.hidden = isVisitorMode || hasChosenV2Room();
+                renderCribV2();
+            }
+
+            function chooseCribStarterRoom(layout){
+                if (isVisitorMode) return;
+                const l = (layout === 'layout2') ? 'layout2' : 'layout1';
+                const defs = defaultPositionsFor(l);
+                persistFurniturePositions(l, defs, true);
+                const picker = document.getElementById('cribStarterPicker');
+                if (picker) picker.hidden = true;
+                renderCribV2();
+            }
+
+            function setCribRoomLayout(layout, persist){
+                if (isVisitorMode) return;
+                const l = (layout === 'layout2') ? 'layout2' : 'layout1';
+                const pos = getFurniturePositions(l);
+                persistFurniturePositions(l, pos, Boolean(persist));
+                const picker = document.getElementById('cribStarterPicker');
+                if (picker) picker.hidden = true;
+                renderCribV2();
+            }
+
+            function toggleCribEditMode(forceState, silent){
+                if (isVisitorMode && forceState !== false) return;
+                editMode = (typeof forceState === 'boolean') ? forceState : !editMode;
+                if (!silent) renderCribV2();
+            }
+
+            function selectCribEditPiece(piece){
+                if (!['bed', 'desk', 'tvTable', 'profileFrame', 'rug'].includes(piece)) return;
+                selectedPiece = piece;
+                renderCribV2();
+            }
+
+            function resetCribFurniture(){
+                if (isVisitorMode) return;
+                const l = getRoomLayout();
+                persistFurniturePositions(l, defaultPositionsFor(l), true);
+                renderCribV2();
+            }
+
+            // Click handlers for selecting furniture / wall frame in Edit Mode, and toggling rug outside Edit Mode
+            document.addEventListener('click', e => {
+                const furn = e.target.closest && e.target.closest('.crib-furn-piece');
+                if (furn) {
+                    const piece = furn.getAttribute('data-piece');
+                    if (editMode && !isVisitorMode && piece) {
+                        e.stopPropagation();
+                        selectCribEditPiece(piece);
+                        return;
+                    }
+                    if (!editMode && !isVisitorMode && piece === 'rug' && typeof setCribRug === 'function' && typeof getCribRug === 'function') {
+                        setCribRug(getCribRug() === 'black-square' ? 'white-circle' : 'black-square', true);
+                        return;
+                    }
+                }
+                if (editMode && !isVisitorMode && e.target.closest && e.target.closest('#cribWallFrame')) {
+                    e.stopPropagation();
+                    selectCribEditPiece('profileFrame');
+                }
+            });
+
+            // Keep 2x2 Wall Frame homography razor-sharp on resize
+            if (typeof ResizeObserver !== 'undefined') {
+                const stageEl = document.getElementById('cribStage');
+                if (stageEl) {
+                    new ResizeObserver(() => {
+                        if (document.getElementById('gamingcribModal')?.classList.contains('active')) {
+                            const l = getRoomLayout();
+                            setGeometry(l);
+                            positionWallFrame(l, getFurniturePositions(l).profileFrame);
+                        }
+                    }).observe(stageEl);
+                }
+            }
+
+            window.renderCribV2 = renderCribV2;
+            window.syncCribV2OnOpen = syncCribV2OnOpen;
+            window.chooseCribStarterRoom = chooseCribStarterRoom;
+            window.setCribRoomLayout = setCribRoomLayout;
+            window.toggleCribEditMode = toggleCribEditMode;
+            window.selectCribEditPiece = selectCribEditPiece;
+            window.resetCribFurniture = resetCribFurniture;
+        })();
 
         function handleAuthHeaderClick(){
             if (currentUser) {
