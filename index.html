@@ -1169,7 +1169,30 @@
         .hub-duo{display:grid;grid-template-columns:1.618fr 1fr;gap:clamp(.8rem,1.2vw,1.2rem);align-items:start}.hub-duo>*{min-width:0}
         #viewHub section,#viewRaunheimar section{padding-top:clamp(.5rem,1vw,1rem);padding-bottom:clamp(.5rem,1vw,1rem)}
         @media (min-width:961px){#viewRaunheimar #news-grid .card p{-webkit-line-clamp:1}#viewRaunheimar #news-grid{gap:.4rem}#viewRaunheimar #news-grid .card{padding:.45rem .7rem}.rh-bento{align-items:stretch}#viewRaunheimar .section-sub{margin-bottom:.5rem}}
-        .hub-right-stack{display:flex;flex-direction:column;gap:clamp(.6rem,1vw,1rem);min-width:0}#members #membersList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}@media (max-width:640px){#members #membersList{grid-template-columns:1fr}}#holmar.hub-compact{padding:.7rem .9rem}#holmar.hub-compact h2{font-size:1.05rem}#holmar.hub-compact .section-sub{font-size:.78rem;margin:.15rem 0 .5rem}#holmar.hub-compact #duelsList .card{padding:.5rem .65rem;font-size:.85rem}#holmar.hub-compact #duelsList{gap:.45rem}#holmar.hub-compact #duelFormCard{margin-top:.55rem!important;padding:.6rem .75rem}#holmar.hub-compact #duelFormCard h3{font-size:.92rem;margin:0 0 .35rem}
+        .hub-right-stack{display:flex;flex-direction:column;gap:clamp(.6rem,1vw,1rem);min-width:0}#members #membersList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}#viewHub>section{padding-top:.25rem;padding-bottom:.25rem}
+#viewHub #forums .forum-head-actions .btn{padding:.38rem .8rem}
+#viewHub #forums .forum-head{min-height:0}
+#viewHub .forum-pill{padding:.2rem .66rem}
+#viewHub #forums .section-sub{margin-bottom:.25rem}
+#viewHub .forum-toolbar{margin:.2rem 0 .3rem}
+#viewHub .forum-list>.card{padding:.4rem .85rem}
+#viewHub .hub-family-panel{padding:.5rem .75rem}
+#members .member-row{padding:.2rem .5rem}
+#members .member-avatar,#members .member-avatar-fallback{width:26px;height:26px}
+#members #membersList{gap:.3rem}
+.members-pager{margin-top:.35rem}
+.members-page-btn{min-width:1.6rem;height:1.6rem}
+#holmar.hub-compact #duelFormCard{margin-top:.4rem!important}
+#viewHub #deals .deal-note{display:none}
+#viewHub #deals .deal-card{padding:.32rem .5rem}
+#viewHub #deals>.section-sub{margin-bottom:.3rem}
+#viewHub #deals .deal-top{line-height:1.2}
+#viewHub #deals>.section-sub{max-width:none}
+#viewHub #deals .badge{margin-bottom:0}
+#viewHub #deals .deal-top{align-items:center}
+#viewHub #deals .deal-compare{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#viewHub #deals .deal-price{white-space:nowrap}
+@media (max-width:640px){#members #membersList{grid-template-columns:1fr}}#holmar.hub-compact{padding:.7rem .9rem}#holmar.hub-compact h2{font-size:1.05rem}#holmar.hub-compact .section-sub{font-size:.78rem;margin:.15rem 0 .5rem}#holmar.hub-compact #duelsList .card{padding:.5rem .65rem;font-size:.85rem}#holmar.hub-compact #duelsList{gap:.45rem}#holmar.hub-compact #duelFormCard{margin-top:.55rem!important;padding:.6rem .75rem}#holmar.hub-compact #duelFormCard h3{font-size:.92rem;margin:0 0 .35rem}
         @media (max-width:960px){.rh-bento,.hub-duo{grid-template-columns:1fr}.rh-hl{grid-template-columns:1fr}}
         @media (max-width:600px){#viewRaunheimar #events-grid{grid-template-columns:1fr!important}}
 body:not(.is-member) #viewHub{display:none!important}
@@ -1823,6 +1846,65 @@ body:not(.is-member) #viewHub{display:none!important}
 .ap-chance-list{display:flex;flex-direction:column;gap:6px;margin:6px 0 10px}.ap-chance-row{display:grid;grid-template-columns:28px minmax(150px,1.2fr) 1.6fr 92px;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;background:rgba(127,127,127,.08)}.ap-chance-ico{font-size:1.25rem;text-align:center}.ap-chance-name{display:flex;flex-direction:column;line-height:1.15;min-width:0}.ap-chance-name strong{font-size:.92rem}.ap-chance-name small{opacity:.7;font-size:.72rem}.ap-chance-row input[type=range]{width:100%;accent-color:#14b8a6}.ap-chance-badge{font-weight:700;font-size:.78rem;text-align:center;padding:3px 6px;border-radius:999px;background:rgba(20,184,166,.18)}
 </style>
     <script>(function(){var V=['puffin-viking','retro-98','bliss-xp','retro-8bit','holiday-1989','retro-16bit','retro-64','retro-ps1','retro-32bit','retro-dc','linux-term','ps2-menu','xbox-og','wow-forever','cs-16','cs-source'],t='puffin-viking';try{var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Atlantic/Reykjavik',month:'numeric',day:'numeric'}).formatToParts(new Date()),m=0,d=0;p.forEach(function(x){if(x.type==='month')m=+x.value;if(x.type==='day')d=+x.value});var md=m*100+d;if(md>=1201||md<=106)t='holiday-1989'}catch(e){}try{var o=localStorage.getItem('tls_occasion_theme');if(o&&V.indexOf(o)>=0)t=o;var a=localStorage.getItem('tls_admin_theme');if(localStorage.getItem('tls_is_admin')==='1'&&a&&V.indexOf(a)>=0)t=a;else if(localStorage.getItem('tls_is_member')==='1'){var mt=localStorage.getItem('tls_member_theme');if(mt==='puffin-viking'||(mt==='retro-32bit'&&localStorage.getItem('tls_32bit_unlocked')==='1'&&localStorage.getItem('tls_crib_v2_box_stage')!=='sealed')||(mt==='bliss-xp'&&localStorage.getItem('tls_bliss_unlocked')==='1'))t=mt}}catch(e){}try{if(localStorage.getItem('tls_crib_lights_on')==='false'&&sessionStorage.getItem('tls_augn_skip')!=='1'){var hh=+new Intl.DateTimeFormat('en-GB',{timeZone:'Atlantic/Reykjavik',hour:'2-digit',hour12:false}).format(new Date())%24;if(hh>=19||hh<6)t='augnhvild'}if(localStorage.getItem('tls_augn_manual')==='1')t='augnhvild'}catch(e){}document.documentElement.setAttribute('data-theme',t)})();</script>
+<style id="hub-compact">
+#viewHub>section{padding-top:.45rem;padding-bottom:.45rem}
+#viewHub #forums .forum-head{margin-bottom:.15rem}
+#viewHub #forums h2{font-size:1.35rem;line-height:1.2}
+#viewHub #forums>.container>.section-sub{margin:.1rem 0 .35rem;font-size:.82rem}
+#viewHub .forum-toolbar{margin:.3rem 0 .4rem}
+#viewHub .forum-list{gap:.45rem}
+#viewHub .forum-list>.card{padding:.55rem .85rem}
+#viewHub .forum-thread{padding:.55rem .75rem}
+#viewHub .hub-duo{gap:.7rem}
+#viewHub .hub-right-stack{gap:.6rem}
+#viewHub .hub-family-panel{padding:.6rem .8rem}
+#viewHub .hub-family-panel h2{font-size:1.1rem;line-height:1.2;margin:0}
+#viewHub .hub-family-panel>.section-sub{font-size:.78rem;margin:.12rem 0 .45rem}
+#members #membersList{grid-template-columns:repeat(2,minmax(0,1fr));gap:.35rem}
+#members .member-row{flex-direction:row;align-items:center;gap:.45rem;padding:.28rem .5rem;min-width:0}
+#members .member-rank{font-size:.74rem;font-weight:800;color:var(--accent-soft);min-width:1.6rem;flex-shrink:0}
+#members .member-avatar,#members .member-avatar-fallback{width:28px;height:28px;border-width:1px;font-size:.78rem}
+#members .member-name{flex:1;min-width:0;font-size:.86rem;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#members .member-name small{font-weight:600;color:var(--text-muted)}
+#members .member-row .elo-pill{font-size:.72rem;padding:.1rem .42rem;flex-shrink:0}
+#members .member-row:hover{border-color:var(--accent-soft)}
+.members-pager{display:flex;justify-content:center;align-items:center;gap:.3rem;flex-wrap:wrap;margin-top:.5rem}
+.members-page-btn{min-width:1.8rem;height:1.8rem;padding:0 .45rem;border-radius:6px;border:1px solid var(--border);background:var(--bg-elevated);color:var(--text-muted);font:inherit;font-size:.8rem;font-weight:700;cursor:pointer}
+.members-page-btn:hover{color:var(--text);border-color:var(--accent-soft)}
+.members-page-btn.active{background:var(--badge-bg);color:var(--badge-text);border-color:var(--accent)}
+#viewHub #deals #dealsGrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.4rem}
+#viewHub #deals .deal-card{padding:.38rem .55rem;gap:.1rem}
+#viewHub #deals .deal-top{margin:0;gap:.3rem}
+#viewHub #deals .deal-cat{font-size:.6rem;padding:.04rem .38rem}
+#viewHub #deals .badge{font-size:.6rem;padding:.04rem .38rem}
+#viewHub #deals .deal-card h3{font-size:.84rem;margin:.08rem 0 0;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#viewHub #deals .deal-line{display:flex;align-items:baseline;gap:.45rem;flex-wrap:wrap}
+#viewHub #deals .deal-price{font-size:.98rem;margin:0}
+#viewHub #deals .deal-store{font-size:.74rem;color:var(--text-muted);font-weight:600}
+#viewHub #deals .deal-link{font-size:.74rem;margin-left:auto}
+#viewHub #deals .deal-compare{font-size:.7rem;line-height:1.3}
+#viewHub #deals .deal-note{font-size:.66rem;margin:.02rem 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:1100px) and (min-width:641px){#viewHub #deals #dealsGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+#viewHub>section{padding-top:.25rem;padding-bottom:.25rem}
+#viewHub #forums .forum-head-actions .btn{padding:.38rem .8rem}
+#viewHub #forums .forum-head{min-height:0}
+#viewHub .forum-pill{padding:.2rem .66rem}
+#viewHub #forums .section-sub{margin-bottom:.25rem}
+#viewHub .forum-toolbar{margin:.2rem 0 .3rem}
+#viewHub .forum-list>.card{padding:.4rem .85rem}
+#viewHub .hub-family-panel{padding:.5rem .75rem}
+#members .member-row{padding:.2rem .5rem}
+#members .member-avatar,#members .member-avatar-fallback{width:26px;height:26px}
+#members #membersList{gap:.3rem}
+.members-pager{margin-top:.35rem}
+.members-page-btn{min-width:1.6rem;height:1.6rem}
+#holmar.hub-compact #duelFormCard{margin-top:.4rem!important}
+#viewHub #deals .deal-note{display:none}
+#viewHub #deals .deal-card{padding:.32rem .5rem}
+#viewHub #deals>.section-sub{margin-bottom:.3rem}
+#viewHub #deals .deal-top{line-height:1.2}
+@media (max-width:640px){#members #membersList{grid-template-columns:1fr}#viewHub #deals #dealsGrid{grid-template-columns:1fr}}
+</style>
 <style id="mobile-trim">@media(max-width:720px){.modal-overlay,#gamingcribModal{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(10,14,22,.92)}#gamingcribModal{overflow-y:auto;padding:.5rem}.crib-bar{padding:.5rem .65rem;gap:.45rem}.crib-bar-left{width:100%}.crib-bar-right{width:100%;gap:.4rem;justify-content:space-between;flex-wrap:nowrap}.crib-bar-right .crib-region-select{flex:1 1 auto;min-width:0;max-width:none;min-height:36px;font-size:.78rem}.crib-bar button,.crib-edit-bar button,.crib-edit-bar select{min-height:36px;touch-action:manipulation}.crib-shell:has(.crib-starter-picker:not([hidden])){max-height:92dvh;overflow-y:auto}.crib-stage:has(> .crib-starter-picker:not([hidden])){aspect-ratio:auto;overflow:visible}.crib-stage:has(> .crib-starter-picker:not([hidden])) > :not(.crib-starter-picker){display:none!important}.crib-starter-picker{position:relative;inset:auto;overflow:visible;justify-content:flex-start;padding:.85rem .8rem 1rem;gap:.75rem;backdrop-filter:none;background:#16100c}.crib-starter-head h3{font-size:1.12rem}.crib-starter-head p{font-size:.8rem;line-height:1.35}.crib-starter-grid{grid-template-columns:1fr;gap:.75rem;width:100%}.crib-starter-card{padding:.55rem;gap:.5rem}.crib-starter-meta{flex-wrap:nowrap;gap:.5rem}.crib-starter-name{font-size:1rem}.crib-starter-sub{display:block;font-size:.76rem}.crib-starter-cta{font-size:.8rem;padding:.34rem .82rem}.crib-shell:has(.crib-stage.is-edit-mode){overflow:visible;border-bottom:none;border-bottom-left-radius:0;border-bottom-right-radius:0;margin-bottom:245px}.crib-stage.is-edit-mode{overflow:visible}.crib-stage.is-edit-mode .crib-edit-svg{overflow:hidden}.crib-stage.is-edit-mode .crib-edit-bar{position:absolute;top:100%;left:-2px;right:-2px;bottom:auto;transform:none;width:calc(100% + 4px);border-radius:0 0 16px 16px;border:2px solid #c69148;border-top:1px solid rgba(217,164,86,.45);background:#1c1512;backdrop-filter:none;padding:.65rem .75rem .75rem;gap:.55rem;box-shadow:0 18px 36px rgba(0,0,0,.65)}.crib-edit-top{gap:.45rem;padding-bottom:.45rem}.crib-edit-head{gap:.4rem;width:100%}.crib-edit-hint{white-space:normal;line-height:1.25;font-size:.74rem}.crib-edit-actions{width:100%;justify-content:flex-end;margin-left:0}.crib-edit-cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem .65rem}.crib-edit-cats .crib-edit-sec:last-child{grid-column:1 / -1}.crib-edit-divider{display:none}.crib-edit-asset-lbl{width:100%;flex-direction:column;align-items:flex-start;gap:.25rem}.crib-edit-bar .crib-region-select{max-width:100%;width:100%;font-size:.78rem}.crib-edit-pill{width:100%;justify-content:center}.spoiler-wrap .spoiler-inner{min-height:8.6rem}.spoiler-cover{padding:.75rem .65rem;gap:.35rem}.spoiler-cover button{min-height:36px;padding:.4rem 1rem;touch-action:manipulation}}@media(max-width:720px),(prefers-reduced-motion:reduce){.st-track{will-change:auto}}</style>
 </head>
 <body>
@@ -1915,16 +1997,20 @@ body:not(.is-member) #viewHub{display:none!important}
         <div id="forumList" class="forum-list"><div class="card"><p style="color:var(--text-muted);margin:0">Hleður þráðum...</p></div></div>
     </div></section>
     <section id="highlights-samfelag"><div class="container"><div class="hub-duo">
-        <div class="hub-family-panel" id="members"><div class="hf-head"><h2>Meðlimir & ELO</h2><span class="hf-tag">ELO</span></div><p class="section-sub">Raunverulegir leikmannaprófílar, ELO-stigatafla og leikir sem samfélagið spilar.</p><div id="membersEmpty" class="card empty-state-card" style="display:none"></div><div class="grid" id="membersList"><div class="card"><p style="color:var(--text-muted)">Hleður meðlimum...</p></div></div></div>
-        <div class="hub-right-stack"><div class="hub-family-panel" id="samfelag"><div class="hf-head"><h2>Samfélag</h2><span class="hf-tag">Discord</span></div><p class="section-sub">Hjartað í Tölvuleikjasamfélaginu.</p><div class="card"><h3>Discord samfélagið</h3><p>Spjall, hólmar og leikjakvöld.</p><a href="https://discord.gg/dtYH6SPPTP" target="_blank" rel="noopener noreferrer">Taka þátt →</a></div></div>
-        <div class="hub-family-panel hub-compact" id="holmar"><div class="hf-head"><h2>Hólmar</h2><span class="hf-tag">ELO</span></div><p class="section-sub">Virkar áskoranir, úrslit og ELO-stigagjöf í beinni.</p><div id="duelGameFilters" class="duel-game-filters" role="tablist" aria-label="Sía hólma eftir leik"></div><div id="duelsList" class="duel-list"><div class="card"><p style="color:var(--text-muted)">Hleður hólmum...</p></div></div><div class="card" style="margin-top:1rem" id="duelFormCard"><h3>Skora á hólm</h3><div id="duelFormBody"><p style="font-size:.9rem;color:var(--text-muted)">Hleður...</p></div></div></div></div>
+        <div class="hub-family-panel" id="members"><div class="hf-head"><h2>Meðlimir & ELO</h2><span class="hf-tag">ELO</span></div><p class="section-sub">Raunverulegir leikmannaprófílar, ELO-stigatafla og leikir sem samfélagið spilar.</p><div id="membersEmpty" class="card empty-state-card" style="display:none"></div><div class="grid" id="membersList"><div class="card"><p style="color:var(--text-muted)">Hleður meðlimum...</p></div></div><nav class="members-pager" id="membersPager" aria-label="Síður meðlima"></nav></div>
+        <div class="hub-right-stack"><div class="hub-family-panel hub-compact" id="holmar"><div class="hf-head"><h2>Hólmar</h2><span class="hf-tag">ELO</span></div><p class="section-sub">Virkar áskoranir, úrslit og ELO-stigagjöf í beinni.</p><div id="duelGameFilters" class="duel-game-filters" role="tablist" aria-label="Sía hólma eftir leik"></div><div id="duelsList" class="duel-list"><div class="card"><p style="color:var(--text-muted)">Hleður hólmum...</p></div></div><div class="card" style="margin-top:1rem" id="duelFormCard"><h3>Skora á hólm</h3><div id="duelFormBody"><p style="font-size:.9rem;color:var(--text-muted)">Hleður...</p></div></div></div></div>
     </div></div></section>
-    <section id="deals" class="member-only"><div class="container"><h2>Markaður</h2><p class="section-sub" id="dealsSub">Staðfest verð og verðsamanburður hjá íslenskum verslunum.</p><div class="grid grid-3" id="dealsGrid"><div class="card"><p style="color:var(--text-muted);margin:0">Hleður tilboðum...</p></div></div></div></section>
+    <section id="hub-market"><div class="container">
+        <section id="deals" class="member-only hub-family-panel hub-compact"><div class="hf-head"><h2>Markaður</h2><span class="hf-tag">Leikjatölvur · Skjákort · Örgjörvar</span></div><p class="section-sub" id="dealsSub">Staðfest verð og verðsamanburður hjá íslenskum verslunum.</p><div class="grid" id="dealsGrid"><div class="card"><p style="color:var(--text-muted);margin:0">Hleður tilboðum...</p></div></div>
+        </section>
+    </div></section>
+
+
     </div>
 <script>(function(){var tr=document.getElementById('tabRaunheimar'),th=document.getElementById('tabHub'),vr=document.getElementById('viewRaunheimar'),vh=document.getElementById('viewHub'),B=document.body;function mem(){return B.classList.contains('is-member')}function go(h,push){if(h&&!mem())h=false;B.classList.toggle('mode-raunheimar',!h);B.classList.toggle('mode-hub',!!h);vr.hidden=h;vh.hidden=!h;vr.classList.toggle('active',!h);vh.classList.toggle('active',h);tr.classList.toggle('active',!h);th.classList.toggle('active',h);tr.setAttribute('aria-selected',h?'false':'true');th.setAttribute('aria-selected',h?'true':'false');if(push)history.replaceState(null,'',h?'#hub':location.pathname+location.search);}
 var bugs=0,RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;var SVG='<svg viewBox="0 0 14 14"><g stroke="#2b2118" stroke-width=".8" stroke-linecap="round"><path class="lg" d="M4 5L1.5 3.5M4 7H1M4 9L1.5 10.5"/><path class="lg lg2" d="M10 5l2.5-1.5M10 7h3M10 9l2.5 1.5"/><path d="M6 3L5 1M8 3l1-2" stroke-width=".6"/></g><ellipse cx="7" cy="8" rx="3.2" ry="4.2" fill="#3a2a17"/><circle cx="7" cy="3.6" r="1.6" fill="#1f1810"/><path d="M7 4.6V12" stroke="#120d08" stroke-width=".5"/><ellipse cx="6" cy="6.8" rx=".8" ry="1.4" fill="#8a5a22" opacity=".45"/></svg>';
 function bug(){th.classList.remove('clack');void th.offsetWidth;th.classList.add('clack');setTimeout(function(){th.classList.remove('clack')},200);if(RM||bugs>=3)return;bugs++;var r=th.getBoundingClientRect(),el=document.createElement('div');el.className='hub-crack-bug';el.innerHTML=SVG;document.body.appendChild(el);var x0=r.left+r.width*.58,y0=r.bottom-6,dir=Math.random()<.5?-1:1,dx=dir*(40+Math.random()*100),dy=60+Math.random()*90,cx=dir*(20+Math.random()*60),t0=null,D=1400+Math.random()*400,px=x0,py=y0;function f(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/D),q=p<.35?p:p<.45?.35+(p-.35)*.2:.37+(p-.45)*(.63/.55);var e=q*q*(3-2*q),x=x0+cx*Math.sin(Math.PI*e)+dx*e,y=y0+dy*e+Math.sin(e*18)*1.5,ang=Math.atan2(y-py,x-px)*57.3+90;if(p>0)el.style.transform='translate('+(x-6)+'px,'+(y-6)+'px) rotate('+ang+'deg)';px=x;py=y;el.style.opacity=p<.1?p*10:p>.75?(1-p)*4:1;if(p<1)requestAnimationFrame(f);else{el.remove();bugs--;}}el.style.transform='translate('+(x0-6)+'px,'+(y0-6)+'px)';requestAnimationFrame(f);}
-tr.addEventListener('click',function(){go(false,true)});th.addEventListener('click',function(e){if(!mem()){e.preventDefault();bug();return;}go(true,true)});var hubIds=['hub','highlights-samfelag','holmar','samfelag','deals','members'];function fromHash(){var id=location.hash.slice(1);if(hubIds.indexOf(id)>=0)go(mem(),false);else if(id==='frettir-vidburdir'||id==='news'||id==='events'||id==='highlights'||id==='studios'||id==='i-beinni'||id==='live')go(false,false);}B.classList.add('mode-raunheimar');fromHash();window.addEventListener('hashchange',fromHash);window.showHubMode=function(){go(true,false)};new MutationObserver(function(){if(!mem()&&!vh.hidden)go(false,false);else if(mem()&&hubIds.indexOf(location.hash.slice(1))>=0&&vh.hidden)go(true,false);}).observe(B,{attributes:true,attributeFilter:['class']});})();</script>
+tr.addEventListener('click',function(){go(false,true)});th.addEventListener('click',function(e){if(!mem()){e.preventDefault();bug();return;}go(true,true)});var hubIds=['hub','highlights-samfelag','holmar','deals','members'];function fromHash(){var id=location.hash.slice(1);if(hubIds.indexOf(id)>=0)go(mem(),false);else if(id==='frettir-vidburdir'||id==='news'||id==='events'||id==='highlights'||id==='studios'||id==='i-beinni'||id==='live')go(false,false);}B.classList.add('mode-raunheimar');fromHash();window.addEventListener('hashchange',fromHash);window.showHubMode=function(){go(true,false)};new MutationObserver(function(){if(!mem()&&!vh.hidden)go(false,false);else if(mem()&&hubIds.indexOf(location.hash.slice(1))>=0&&vh.hidden)go(true,false);}).observe(B,{attributes:true,attributeFilter:['class']});})();</script>
     <section id="contact" class="contact-bar"><span class="pako-hat-wrap"><span class="santa-hat santa-hat-contact" aria-hidden="true"><svg viewBox="0 0 100 80" width="100%" height="100%"><defs><linearGradient id="shR2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f04a4c"/><stop offset=".6" stop-color="#d9383a"/><stop offset="1" stop-color="#9e1f24"/></linearGradient></defs><path d="M14 62 C20 34 40 10 62 8 C76 7 88 18 92 34 L84 40 C80 28 72 22 64 24 C70 36 76 48 86 60 Z" fill="url(#shR2)"/><path d="M30 40 C38 24 50 14 60 12" stroke="#ff8a8a" stroke-width="3" fill="none" opacity=".6" stroke-linecap="round"/><circle cx="88" cy="40" r="9" fill="#fff"/><circle cx="85" cy="37" r="3" fill="#fff" opacity=".9"/><path d="M8 66 q6 -8 12 -2 q6 -7 12 -1 q6 -7 12 -1 q6 -7 12 -1 q6 -7 12 -1 q6 -7 12 0 q5 -4 8 2 q2 10 -6 12 q-6 6 -12 1 q-6 6 -12 1 q-6 6 -12 1 q-6 6 -12 1 q-6 6 -12 1 q-6 5 -11 -2 q-6 -4 -4 -12 z" fill="#fff" stroke="#e3e8ef" stroke-width="1"/></svg></span><picture><source srcset="pako.webp?v=3" type="image/webp"><img class="contact-pako" src="pako.png?v=3" alt="" aria-hidden="true" draggable="false" width="214" height="234" loading="lazy" decoding="async"></picture></span><p>Samstarf, kynning eða þátttaka? Ekki hika við að senda línu.</p><a class="contact-pill" href="mailto:tolvuleikjasamfelag@gmail.com">Hafa samband</a></section>
     <footer>Tölvuleikjasamfélagið · Ísland · <a href="https://discord.gg/dtYH6SPPTP" target="_blank" rel="noopener noreferrer" id="discordLink">Discord samfélagið</a> · <a href="skilmalar.html">Skilmálar &amp; Persónuvernd</a></footer>
     <div class="modal-overlay" id="profileModal" onclick="if(event.target===this)closeProfileModal()"></div>
@@ -5311,6 +5397,8 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             if (!list) return;
             if (!profilesCache.length) {
                 list.style.display = 'none';
+                membersPage = 1;
+                renderMembersPager(1);
                 if (empty) {
                     empty.style.display = 'flex';
                     empty.innerHTML = '<h3>Enginn skráður enn</h3>'
@@ -5323,31 +5411,41 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             }
             if (empty) empty.style.display = 'none';
             list.style.display = 'grid';
-            list.innerHTML = profilesCache.map((m, idx) => {
+            const ranked = profilesCache.slice().sort((a, b) => {
+                const d = (b.elo ?? 1000) - (a.elo ?? 1000);
+                if (d) return d;
+                return (Date.parse(a.created_at || '') || 0) - (Date.parse(b.created_at || '') || 0);
+            });
+            const pages = Math.max(1, Math.ceil(ranked.length / MEMBERS_PER_PAGE));
+            if (membersPage > pages) membersPage = pages;
+            if (membersPage < 1) membersPage = 1;
+            const start = (membersPage - 1) * MEMBERS_PER_PAGE;
+            list.innerHTML = ranked.slice(start, start + MEMBERS_PER_PAGE).map((m, idx) => {
                 const av = safeUrl(m.avatar_url);
-                const name = displayNameOf(m);
-                const role = roleLabel(m.site_role);
-                const games = Array.isArray(m.games) ? m.games : [];
                 const isMe = currentUser && currentUser.id === m.id;
-                return '<div class="card member-card" data-profile-id="' + esc(m.id) + '" role="button" tabindex="0">'
-                    + '<div class="member-head">'
+                return '<div class="card member-card member-row" data-profile-id="' + esc(m.id) + '" role="button" tabindex="0" title="Sjá prófíl">'
+                    + '<span class="member-rank">#' + (start + idx + 1) + '</span>'
                     + (av
-                        ? '<img class="member-avatar" src="' + esc(av) + '" alt="' + esc(handleOf(m)) + '" loading="lazy" decoding="async">'
+                        ? '<img class="member-avatar" src="' + esc(av) + '" alt="" loading="lazy" decoding="async">'
                         : '<div class="member-avatar-fallback">' + esc(initialOf(m)) + '</div>')
-                    + '<div class="member-meta">'
-                    + '<h3>#' + (idx + 1) + ' ' + esc(handleOf(m)) + (isMe ? ' (Þú)' : '') + '</h3>'
-                    + '</div></div>'
-                    + '<div class="member-stats">'
+                    + '<span class="member-name">' + esc(handleOf(m)) + (isMe ? ' <small>(Þú)</small>' : '') + '</span>'
                     + '<span class="elo-pill">' + esc(m.elo ?? 1000) + ' ELO</span>'
-                    + '<span class="record-pill">' + esc(m.wins ?? 0) + 'S – ' + esc(m.losses ?? 0) + 'T</span>'
-                    + '</div>'
-                    + (m.bio ? '<p style="font-size:.84rem;color:var(--text-muted);margin:0">' + esc(m.bio.length > 90 ? m.bio.slice(0, 87) + '...' : m.bio) + '</p>' : '')
-                    + '<div class="game-tags">'
-                    + (games.length
-                        ? games.slice(0, 4).map(g => '<span class="game-tag">' + esc(g) + '</span>').join('') + (games.length > 4 ? '<span class="game-tag">+' + (games.length - 4) + '</span>' : '')
-                        : '<span style="font-size:.8rem;color:var(--text-muted)">Engir leikir skráðir enn</span>')
-                    + '</div></div>';
+                    + '</div>';
             }).join('');
+            renderMembersPager(pages);
+        }
+
+        const MEMBERS_PER_PAGE = 10;
+        let membersPage = 1;
+        function renderMembersPager(pages){
+            const pager = document.getElementById('membersPager');
+            if (!pager) return;
+            let html = '';
+            for (let p = 1; p <= pages; p++) {
+                html += '<button type="button" class="members-page-btn' + (p === membersPage ? ' active' : '') + '" data-members-page="' + p + '"'
+                    + (p === membersPage ? ' aria-current="page"' : '') + ' aria-label="Síða ' + p + '">' + p + '</button>';
+            }
+            pager.innerHTML = html;
         }
 
         document.addEventListener('click', e => {
@@ -5367,6 +5465,8 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             if (reactBtn) { toggleDuelReaction(reactBtn.getAttribute('data-duel-react'), reactBtn.getAttribute('data-react-type')); return; }
             const resolveBtn = e.target.closest('[data-resolve-duel]');
             if (resolveBtn) { resolveAdminDuelDispute(resolveBtn.getAttribute('data-resolve-duel'), resolveBtn.getAttribute('data-resolve-winner') || null); return; }
+            const pgBtn = e.target.closest('[data-members-page]');
+            if (pgBtn) { membersPage = parseInt(pgBtn.getAttribute('data-members-page'), 10) || 1; renderMembers(); return; }
             const card = e.target.closest('.member-card[data-profile-id]');
             if (card) openProfileById(card.getAttribute('data-profile-id'));
         });
@@ -7125,7 +7225,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
         loadNews();
         async function loadEvents(){const grid=document.getElementById('events-grid');if(!grid)return;try{const res=await fetch('events.json',{cache:'default'});if(!res.ok)throw new Error(res.status);const now=new Date();const today=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;const items=(await res.json()).filter(e=>!e.isoDate||e.isoDate>=today).sort((a,b)=>(a.isoDate||'9999').localeCompare(b.isoDate||'9999'));grid.innerHTML=items.length?items.slice(0,4).map(e=>`<div class="card"><div><div style="display:flex;justify-content:space-between;align-items:center;gap:.4rem;margin-bottom:.35rem"><span class="badge">${e.badge||'Viðburður'}</span><span style="font-size:.72rem;color:var(--text-muted);white-space:nowrap">${e.date||''}</span></div><h3>${e.title}</h3>${e.location?`<p class="event-loc">📍 ${e.location}</p>`:''}<p>${e.description||''}</p></div>${e.link?`<a href="${e.link}" target="_blank" rel="noopener noreferrer" style="color:var(--accent-soft);font-size:.8rem;font-weight:600;text-decoration:none">Nánar →</a>`:''}</div>`).join(''):'<div class="card"><p>Engir viðburðir framundan skráðir í augnablikinu.</p></div>'}catch(e){grid.innerHTML='<div class="card"><p>Ekki tókst að hlaða viðburðum.</p></div>'}}
         loadEvents();
-        async function loadDeals(){const grid=document.getElementById('dealsGrid'),sub=document.getElementById('dealsSub');if(!grid)return;const escHtml=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const fmtDate=iso=>{const m=String(iso||'').match(/^(\d{4})-(\d{2})-(\d{2})$/);if(!m)return iso||'';const months=['janúar','febrúar','mars','apríl','maí','júní','júlí','ágúst','september','október','nóvember','desember'];return (+m[3])+'. '+(months[(+m[2])-1]||m[2])+' '+m[1];};try{const res=await fetch('deals.json?v=20261219',{cache:'default'});if(!res.ok)throw new Error(res.status);const data=await res.json();const items=Array.isArray(data.deals)?data.deals:[];if(sub&&data.updated_at){const stores=Array.isArray(data.stores_checked)&&data.stores_checked.length?' · Borið saman hjá '+data.stores_checked.join(', '):'';sub.textContent='Uppfært '+fmtDate(data.updated_at)+stores;}if(!items.length){grid.innerHTML='<div class="card"><p style="color:var(--text-muted);margin:0">Engin tilboð skráð í augnablikinu.</p></div>';return;}grid.innerHTML=items.map(d=>{const href=/^https:\/\//i.test(String(d.url||''))?d.url:'';const cmp=d.compare_store&&d.compare_price_formatted?('<p class="deal-compare">vs. '+escHtml(d.compare_price_formatted)+' hjá '+escHtml(d.compare_store)+(d.savings_formatted?' · <span class="deal-save">sparar '+escHtml(d.savings_formatted)+'</span>':'')+'</p>'):'';return '<div class="card deal-card"><div><div class="deal-top"><span class="deal-cat">'+escHtml(d.category||'Vélbúnaður')+'</span>'+(d.is_lowest?'<span class="badge">Lægsta verð</span>':'')+'</div><h3>'+escHtml(d.name)+'</h3><p class="deal-price">'+escHtml(d.price_formatted)+'</p>'+cmp+(d.note?'<p class="deal-note">'+escHtml(d.note)+'</p>':'')+'</div><div class="deal-foot"><span class="deal-store">'+escHtml(d.store)+'</span>'+(href?'<a class="deal-link" href="'+escHtml(href)+'" target="_blank" rel="noopener noreferrer">Skoða tilboð →</a>':'')+'</div></div>';}).join('');}catch(e){grid.innerHTML='<div class="card"><p style="color:var(--text-muted);margin:0">Ekki tókst að hlaða tilboðum.</p></div>';}}
+        async function loadDeals(){const grid=document.getElementById('dealsGrid'),sub=document.getElementById('dealsSub');if(!grid)return;const escHtml=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const fmtDate=iso=>{const m=String(iso||'').match(/^(\d{4})-(\d{2})-(\d{2})$/);if(!m)return iso||'';const months=['janúar','febrúar','mars','apríl','maí','júní','júlí','ágúst','september','október','nóvember','desember'];return (+m[3])+'. '+(months[(+m[2])-1]||m[2])+' '+m[1];};try{const res=await fetch('deals.json?v=20261223',{cache:'default'});if(!res.ok)throw new Error(res.status);const data=await res.json();const DEAL_CATS=['Leikjatölva','Skjákort','Örgjörvi'];const items=(Array.isArray(data.deals)?data.deals:[]).filter(d=>DEAL_CATS.includes(String(d.category||'').trim()));if(sub&&data.updated_at){const stores=Array.isArray(data.stores_checked)&&data.stores_checked.length?' · Borið saman hjá '+data.stores_checked.join(', '):'';sub.textContent='Uppfært '+fmtDate(data.updated_at)+stores;}if(!items.length){grid.innerHTML='<div class="card"><p style="color:var(--text-muted);margin:0">Engin tilboð skráð í augnablikinu.</p></div>';return;}grid.innerHTML=items.map(d=>{const href=/^https:\/\//i.test(String(d.url||''))?d.url:'';const cmp=d.compare_store&&d.compare_price_formatted?('<p class="deal-compare" title="vs. '+escHtml(d.compare_price_formatted)+' hjá '+escHtml(d.compare_store)+'">vs. '+escHtml(d.compare_price_formatted)+(d.savings_formatted?' · <span class="deal-save">sparar '+escHtml(d.savings_formatted)+'</span>':'')+'</p>'):'';return '<div class="card deal-card"><div class="deal-top"><span class="deal-cat">'+escHtml(d.category||'Vélbúnaður')+'</span>'+(d.is_lowest?'<span class="badge">Lægsta verð</span>':'')+'</div><h3 title="'+escHtml(d.name)+'">'+escHtml(d.name)+'</h3><div class="deal-line"><span class="deal-price">'+escHtml(d.price_formatted)+'</span><span class="deal-store">'+escHtml(d.store)+'</span>'+(href?'<a class="deal-link" href="'+escHtml(href)+'" target="_blank" rel="noopener noreferrer">Skoða →</a>':'')+'</div>'+cmp+(d.note?'<p class="deal-note" title="'+escHtml(d.note)+'">'+escHtml(d.note)+'</p>':'')+'</div>';}).join('');}catch(e){grid.innerHTML='<div class="card"><p style="color:var(--text-muted);margin:0">Ekki tókst að hlaða tilboðum.</p></div>';}}
         loadDeals();
         let liveStreamsCache = [];
         let activeLiveIdx = 0;
