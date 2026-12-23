@@ -1506,9 +1506,16 @@ body:not(.is-member) #viewHub{display:none!important}
         .crib-edit-btn:hover{background:#6d4528;box-shadow:0 0 10px rgba(212,155,75,.35)}
         .crib-edit-btn.active{background:linear-gradient(180deg,#e09f45,#b87926);color:#1d1208;border-color:#fde68a;box-shadow:0 0 12px rgba(251,191,36,.5)}
         .crib-edit-svg{position:absolute;inset:0;width:100%;height:100%;z-index:18;pointer-events:none;display:none}
-        .crib-stage.is-edit-mode .crib-edit-svg{display:block}
+        .crib-stage.is-edit-mode.is-holding-item .crib-edit-svg{display:block}
         .crib-edit-svg .grid-hit{pointer-events:auto;cursor:pointer}
-        .crib-edit-bar{position:absolute;left:50%;bottom:2%;transform:translateX(-50%);z-index:22;display:none;align-items:stretch;gap:.75rem;flex-wrap:wrap;justify-content:space-between;width:min(1040px,95%);padding:.55rem .85rem;border-radius:16px;background:rgba(24,15,9,.94);border:1.5px solid rgba(217,164,86,.62);box-shadow:0 12px 32px rgba(0,0,0,.68);backdrop-filter:blur(8px);pointer-events:auto}
+        .crib-edit-bar{position:absolute;left:50%;bottom:2%;transform:translateX(-50%);z-index:22;display:none;flex-direction:column;gap:.45rem;width:min(920px,94%);padding:.55rem .85rem;border-radius:16px;background:rgba(24,15,9,.94);border:1.5px solid rgba(217,164,86,.62);box-shadow:0 12px 32px rgba(0,0,0,.68);backdrop-filter:blur(8px);pointer-events:auto}
+        .crib-edit-top{display:flex;align-items:center;justify-content:space-between;gap:.65rem;flex-wrap:wrap;padding-bottom:.38rem;border-bottom:1px solid rgba(217,164,86,.22)}
+        .crib-edit-head{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}
+        .crib-edit-badge{font-size:.68rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#1d1208;background:#e09f45;padding:.14rem .5rem;border-radius:999px}
+        .crib-edit-cats{display:flex;align-items:stretch;gap:.75rem;flex-wrap:wrap;justify-content:space-between}
+        .crib-edit-cancel{background:rgba(239,68,68,.18);color:#fecaca;border:1px solid rgba(248,113,113,.45);border-radius:999px;padding:.14rem .52rem;font-size:.7rem;font-weight:700;cursor:pointer;font-family:inherit}
+        .crib-edit-cancel:hover{background:rgba(239,68,68,.32)}
+        .crib-edit-cancel[hidden]{display:none}
         .crib-stage.is-edit-mode .crib-edit-bar{display:flex}
         .crib-edit-sec{display:flex;flex-direction:column;gap:.32rem;min-width:0}
         .crib-edit-sec-title{font-size:.66rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#d6a96a;text-align:left;padding-left:.15rem}
@@ -2467,34 +2474,44 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
           <!-- Sims-Style Edit Mode Clickable Grid & Preview Overlay -->
           <svg class="crib-edit-svg" id="cribEditOverlaySvg" viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" aria-label="Herbergisnet til að raða"></svg>
 
-          <!-- Floating Edit Mode Panel (organized into Grid Movement + Assets Picker) -->
-          <div class="crib-edit-bar" id="cribEditBar" role="toolbar" aria-label="Raða herbergi">
-            <div class="crib-edit-sec">
-              <div class="crib-edit-sec-title">Færa á grind</div>
-              <div class="crib-edit-row">
-                <button type="button" class="crib-edit-pill active" data-piece="bed" onclick="selectCribEditPiece('bed')">🛏️ Rúm</button>
-                <button type="button" class="crib-edit-pill" data-piece="desk" onclick="selectCribEditPiece('desk')">🪑 Skrifborð</button>
-                <button type="button" class="crib-edit-pill" data-piece="tvTable" onclick="selectCribEditPiece('tvTable')">📺 Sjónvarpsborð</button>
-                <button type="button" class="crib-edit-pill" data-piece="profileFrame" onclick="selectCribEditPiece('profileFrame')">🖼️ Prófílmynd</button>
-                <button type="button" class="crib-edit-pill" id="cribEditRugPill" data-piece="rug" onclick="selectCribEditPiece('rug')" hidden>🧶 Teppi</button>
-                <span class="crib-edit-hint" id="cribEditHint">Smelltu á gólfreit til að færa</span>
+          <!-- Floating Edit Mode Panel (HLUTIR organized into Gólf · Veggir · Sérstakir reitir) -->
+          <div class="crib-edit-bar" id="cribEditBar" role="toolbar" aria-label="Hlutir í herbergi">
+            <div class="crib-edit-top">
+              <div class="crib-edit-head">
+                <span class="crib-edit-badge">Hlutir</span>
+                <span class="crib-edit-hint" id="cribEditHint">Smelltu á hlut í herberginu til að færa hann</span>
+                <button type="button" class="crib-edit-cancel" id="cribEditCancelBtn" onclick="cancelCribHolding()" hidden>✕ Hætta við</button>
+              </div>
+              <div class="crib-edit-actions">
+                <button type="button" class="crib-edit-act" onclick="resetCribFurniture()">↺ Endurstilla</button>
+                <button type="button" class="crib-edit-act save" onclick="toggleCribEditMode(false)">✓ Vista</button>
               </div>
             </div>
-            <div class="crib-edit-divider" aria-hidden="true"></div>
-            <div class="crib-edit-sec">
-              <div class="crib-edit-sec-title">Velja hluti</div>
-              <div class="crib-edit-row">
-                <label class="crib-edit-asset-lbl"><span>Teppi</span>
-                  <select id="cribRugSelect" class="crib-region-select" aria-label="Teppi í herbergi" onchange="setCribRug(this.value, true)"><option value="none">🪵 Ekkert teppi</option><option value="black-square">⬛ Svart teppi</option><option value="white-circle">⚪ Hvítt teppi</option></select>
-                </label>
-                <label class="crib-edit-asset-lbl"><span>Skór í glugga</span>
-                  <select id="cribShoeSelect" class="crib-region-select" aria-label="Skór í glugga" onchange="setCribShoe(this.value, true)"><option value="winter-boot">🥾 Vetrarskór</option><option value="sneaker">👟 Strigaskór</option><option value="wool-slipper">👞 Heimaskór</option><option value="none">🚫 Enginn skór</option></select>
-                </label>
+            <div class="crib-edit-cats">
+              <div class="crib-edit-sec">
+                <div class="crib-edit-sec-title">Gólf</div>
+                <div class="crib-edit-row">
+                  <label class="crib-edit-asset-lbl"><span>Teppi</span>
+                    <select id="cribRugSelect" class="crib-region-select" aria-label="Teppi í herbergi" onchange="setCribRug(this.value, true)"><option value="none">🪵 Ekkert teppi</option><option value="black-square">⬛ Svart teppi</option><option value="white-circle">⚪ Hvítt teppi</option></select>
+                  </label>
+                </div>
               </div>
-            </div>
-            <div class="crib-edit-actions">
-              <button type="button" class="crib-edit-act" onclick="resetCribFurniture()">↺ Endurstilla</button>
-              <button type="button" class="crib-edit-act save" onclick="toggleCribEditMode(false)">✓ Vista</button>
+              <div class="crib-edit-divider" aria-hidden="true"></div>
+              <div class="crib-edit-sec">
+                <div class="crib-edit-sec-title">Veggir</div>
+                <div class="crib-edit-row">
+                  <button type="button" class="crib-edit-pill" data-piece="profileFrame" onclick="selectCribEditPiece('profileFrame')" title="Færa prófílmynd á veggi">🖼️ Prófílmynd</button>
+                </div>
+              </div>
+              <div class="crib-edit-divider" aria-hidden="true"></div>
+              <div class="crib-edit-sec">
+                <div class="crib-edit-sec-title">Sérstakir reitir</div>
+                <div class="crib-edit-row">
+                  <label class="crib-edit-asset-lbl"><span>Skór í glugga</span>
+                    <select id="cribShoeSelect" class="crib-region-select" aria-label="Skór í glugga" onchange="setCribShoe(this.value, true)"><option value="winter-boot">🥾 Vetrarskór</option><option value="sneaker">👟 Strigaskór</option><option value="wool-slipper">👞 Heimaskór</option><option value="none">🚫 Enginn skór</option></select>
+                  </label>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -3606,7 +3623,10 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             }
         }
         document.addEventListener('keydown', e => {
-            if (e.key === 'Escape') { closeModal(); closeProfileModal(); closeWinnerModal(); closeGamingcrib(); }
+            if (e.key === 'Escape') {
+                if (typeof window.cancelCribHolding === 'function' && window.cancelCribHolding()) return;
+                closeModal(); closeProfileModal(); closeWinnerModal(); closeGamingcrib();
+            }
         });
         /* === My Crib v2 Engine: Layout 1/2, 2.5D Movable Furniture, 2x2 Wall-Only Profile Picture, 1-Point Perspective Floor Rugs & Starter Picker === */
         (function initCribV2Engine(){
@@ -3695,10 +3715,11 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             }
 
             let editMode = false;
-            let selectedPiece = 'bed';
+            let selectedPiece = null;
+            const PIECE_LABELS = { bed: '🛏️ Rúm', desk: '🪑 Skrifborð', tvTable: '📺 Sjónvarpsborð', profileFrame: '🖼️ Prófílmynd', rug: '🧶 Teppi' };
 
             function drawSlot(parent, c0, c1, r0, r1, h, label, accent = '#29d3f2'){
-                if (!editMode) return;
+                if (!editMode || !selectedPiece) return;
                 const slotParent = document.getElementById('cribSlotsLayer') || parent;
                 const g = el('g', { class: 'slot-box' }, slotParent);
                 const p00 = proj(c0, r0, h), p10 = proj(c1, r0, h), p11 = proj(c1, r1, h), p01 = proj(c0, r1, h);
@@ -4787,15 +4808,22 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             // Render Edit Mode Interactive Grid (Floor OR Walls depending on selectedPiece)
             function renderEditGrid(layout, pos){
                 const svg = document.getElementById('cribEditOverlaySvg');
+                const hintEl = document.getElementById('cribEditHint');
+                const cancelBtn = document.getElementById('cribEditCancelBtn');
                 if (!svg) return;
                 svg.innerHTML = '';
-                if (!editMode) return;
+                if (!editMode || !selectedPiece) {
+                    if (hintEl) hintEl.textContent = 'Smelltu á hlut í herberginu til að færa hann';
+                    if (cancelBtn) cancelBtn.hidden = true;
+                    return;
+                }
+                if (cancelBtn) cancelBtn.hidden = false;
 
                 const previewGroup = el('g', { id: 'cribHoverPreview', 'pointer-events': 'none' }, svg);
-                const hintEl = document.getElementById('cribEditHint');
+                const heldLabel = PIECE_LABELS[selectedPiece] || selectedPiece;
 
                 if (selectedPiece === 'profileFrame') {
-                    if (hintEl) hintEl.textContent = 'Smelltu á veggreit (2×2 á bak-, vinstri- eða hægrivegg)';
+                    if (hintEl) hintEl.textContent = 'Heldur á: ' + heldLabel + ' — smelltu á veggreit (Esc hættir við)';
                     // Draw valid clickable cells on BW, LW, RW
                     const addWallCell = (wall, col, row, strokeColor) => {
                         const q = getWallQuad(wall, col, row, 1, 1);
@@ -4822,6 +4850,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                             if (!isWallPatchValid(layout, wall, col, row)) return;
                             const nextPos = getFurniturePositions(layout);
                             nextPos.profileFrame = { wall, col, row };
+                            selectedPiece = null;
                             persistFurniturePositions(layout, nextPos, true);
                             renderCribV2();
                         });
@@ -4844,7 +4873,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                     const curQ = getWallQuad(pos.profileFrame.wall, pos.profileFrame.col, pos.profileFrame.row, 2, 2);
                     poly(svg, curQ, { fill: 'rgba(251,191,36,0.16)', stroke: '#fbbf24', 'stroke-width': '2.2', 'pointer-events': 'none' });
                 } else {
-                    if (hintEl) hintEl.textContent = selectedPiece === 'rug' ? 'Smelltu á gólfreit fyrir teppi (má vera undir húsgögnum)' : 'Smelltu á gólfreit til að færa';
+                    if (hintEl) hintEl.textContent = 'Heldur á: ' + heldLabel + ' — smelltu á gólfreit til að setja niður (Esc hættir við)';
                     const sz = FLOOR_SIZES[selectedPiece];
                     for (let r = 0; r < FL_ROWS; r++) {
                         for (let c = 0; c < BW_COLS; c++) {
@@ -4873,6 +4902,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                                 const rect = getPieceRect(selectedPiece, c, r);
                                 const nextPos = getFurniturePositions(layout);
                                 nextPos[selectedPiece] = { col: rect ? rect.col : c, row: rect ? rect.row : r };
+                                selectedPiece = null;
                                 persistFurniturePositions(layout, nextPos, true);
                                 renderCribV2();
                             });
@@ -4899,6 +4929,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                 setGeometry(layout);
                 stage.setAttribute('data-room-layout', layout);
                 stage.classList.toggle('is-edit-mode', editMode && !isVisitorMode);
+                stage.classList.toggle('is-holding-item', Boolean(editMode && !isVisitorMode && selectedPiece));
 
                 const editBtn = document.getElementById('cribEditToggleBtn');
                 if (editBtn) {
@@ -4913,9 +4944,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
 
                 // 1. Perspective Floor Rug (underneath all furniture)
                 const rugType = typeof getCribRug === 'function' ? getCribRug() : 'none';
-                const rugPill = document.getElementById('cribEditRugPill');
-                if (rugPill) rugPill.hidden = (rugType === 'none');
-                if (selectedPiece === 'rug' && rugType === 'none') selectedPiece = 'bed';
+                if (selectedPiece === 'rug' && rugType === 'none') selectedPiece = null;
                 if (rugType !== 'none') drawFloorRug(rugLayer, rugType, pos.rug.col, pos.rug.row);
 
                 // 2. Depth-sorted 2.5D Furniture (Bed, Desk, Moving Box next to Desk, TV-Table)
@@ -4987,13 +5016,21 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             function toggleCribEditMode(forceState, silent){
                 if (isVisitorMode && forceState !== false) return;
                 editMode = (typeof forceState === 'boolean') ? forceState : !editMode;
+                selectedPiece = null;
                 if (!silent) renderCribV2();
             }
 
             function selectCribEditPiece(piece){
                 if (!['bed', 'desk', 'tvTable', 'profileFrame', 'rug'].includes(piece)) return;
-                selectedPiece = piece;
+                selectedPiece = (selectedPiece === piece) ? null : piece;
                 renderCribV2();
+            }
+
+            function cancelCribHolding(){
+                if (!editMode || !selectedPiece) return false;
+                selectedPiece = null;
+                renderCribV2();
+                return true;
             }
 
             function resetCribFurniture(){
@@ -5053,6 +5090,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             window.setCribRoomLayout = setCribRoomLayout;
             window.toggleCribEditMode = toggleCribEditMode;
             window.selectCribEditPiece = selectCribEditPiece;
+            window.cancelCribHolding = cancelCribHolding;
             window.resetCribFurniture = resetCribFurniture;
             window.getCribBoxStage = getCribBoxStage;
             window.onCribBoxOpen = onCribBoxOpen;
