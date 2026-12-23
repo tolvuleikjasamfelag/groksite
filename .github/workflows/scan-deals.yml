@@ -1,0 +1,33 @@
+name: Scan Markaður Deals
+
+on:
+  schedule:
+    - cron: '0 7 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  scan-deals:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Scan Icelandic stores for console, GPU and CPU deals
+        run: python3 scripts/scan_deals.py
+      - name: Commit and push if deals.json changed
+        run: |
+          if git diff --quiet deals.json; then
+            echo "No changes to deals.json"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add deals.json
+          git commit -m "Markaður: update deals.json"
+          git push
