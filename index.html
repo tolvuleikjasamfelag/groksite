@@ -4108,10 +4108,18 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
     }, parent);
   }
 
+  function getTvTableSpec(col, row) {
+    if (row >= 1 && col === 0) return { facing: 'right', w: 2, d: 3, col: 0, row: Math.min(row, FL_ROWS - 3) };
+    if (row >= 1 && col >= BW_COLS - 2) return { facing: 'left', w: 2, d: 3, col: BW_COLS - 2, row: Math.min(row, FL_ROWS - 3) };
+    return { facing: 'front', w: 3, d: 2, col: Math.max(0, Math.min(col, BW_COLS - 3)), row: Math.max(0, Math.min(row, FL_ROWS - 2)) };
+  }
+
   function drawTvTable(parent, c0, r0) {
-    const c1 = c0 + 3;
-    const r1 = r0 + 2;
-    const g = el("g", { class: "furn-tvtable" }, parent);
+    const spec = getTvTableSpec(c0, r0);
+    c0 = spec.col; r0 = spec.row;
+    const c1 = c0 + spec.w;
+    const r1 = r0 + spec.d;
+    const g = el("g", { class: "furn-tvtable", "data-facing": spec.facing }, parent);
 
     poly(g, [
       proj(c0 - 0.12, r0, 0),
@@ -4126,6 +4134,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
     const shelfH0 = 0.44, shelfH1 = 0.58;
     const topH0 = 1.62, topH1 = 1.78;
     const centerC = (c0 + c1) / 2;
+    const midR = (r0 + r1) / 2;
 
     const blWheel = () => drawWheel(g, c0 + 0.24, r0 + 0.24);
     const brWheel = () => drawWheel(g, c1 - 0.24, r0 + 0.24);
@@ -4139,11 +4148,15 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
       top: "url(#oakTop)", front: "url(#oakFront)", left: "url(#oakSideLight)", right: "url(#oakSideDark)", strokeWidth: 1.4
     });
     drawWoodGrain(g, c0 + 0.16, c1 - 0.16, r0 + 0.16, r1 - 0.16, shelfH1, 2);
-    drawSlot(g, centerC - 0.78, centerC + 0.78, r0 + 0.34, r1 - 0.34, shelfH1 + 0.01, "tv-under", "#ffd166");
+    const slotW = spec.facing === 'front' ? 0.78 : 0.62;
+    const slotD = spec.facing === 'front' ? 0.66 : 0.82;
+    drawSlot(g, centerC - slotW, centerC + slotW, midR - slotD, midR + slotD, shelfH1 + 0.01, "tv-under", "#ffd166");
+
     if (getCribBoxStage() === 'plugged') {
-      const cw2 = CONSOLE_DIM.w / 2, cd2 = CONSOLE_DIM.d / 2, midR = (r0 + r1) / 2;
-      drawConsolePowerCable(g, c0, c1, r0, shelfH1);
-      drawBiosConsole(g, centerC - cw2, centerC + cw2, midR - cd2, midR + cd2, shelfH1, shelfH1 + CONSOLE_DIM.h, true);
+      drawConsolePowerCable(g, spec.facing, c0, c1, r0, r1, shelfH0, shelfH1);
+      const conW = spec.facing === 'front' ? CONSOLE_DIM.w : CONSOLE_DIM.d;
+      const conD = spec.facing === 'front' ? CONSOLE_DIM.d : CONSOLE_DIM.w;
+      drawBiosConsole(g, centerC - conW / 2, centerC + conW / 2, midR - conD / 2, midR + conD / 2, shelfH1, shelfH1 + CONSOLE_DIM.h, true, spec.facing);
     }
 
     const flWheel = () => drawWheel(g, c0 + 0.24, r1 - 0.24);
@@ -4166,14 +4179,11 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
     el("line", { x1: eL[0], y1: eL[1], x2: eR[0], y2: eR[1], stroke: "rgba(255,236,204,0.52)", "stroke-width": "1.15" }, g);
 
     const midC = (c0 + c1) / 2;
-    const midR = (r0 + r1) / 2;
     drawSlot(g, c0 + 0.14, midC - 0.07, r0 + 0.14, midR - 0.07, topH1 + 0.01, "T1", "#29d3f2");
     drawSlot(g, midC + 0.07, c1 - 0.14, r0 + 0.14, midR - 0.07, topH1 + 0.01, "T2", "#29d3f2");
     drawSlot(g, c0 + 0.14, midC - 0.07, midR + 0.07, r1 - 0.14, topH1 + 0.01, "T3", "#29d3f2");
     drawSlot(g, midC + 0.07, c1 - 0.14, midR + 0.07, r1 - 0.14, topH1 + 0.01, "T4", "#29d3f2");
   }
-
-
 
             // === 2.5D Moving Box (flutningabox) & Multi-Angle 32-Bit BIOS Console ===
             const CONSOLE_DIM = { w: 1.44, d: 1.18, h: 0.42 };
@@ -4203,9 +4213,10 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                 if (col < 0 || col + 2 > BW_COLS || row < 0 || row + 2 > FL_ROWS) return true;
                 for (const other of ['bed', 'desk', 'tvTable']) {
                     const oPos = pos[other];
-                    const oSz = FLOOR_SIZES[other];
-                    if (!oPos || !oSz) continue;
-                    if (col < oPos.col + oSz.w && col + 2 > oPos.col && row < oPos.row + oSz.d && row + 2 > oPos.row) return true;
+                    if (!oPos) continue;
+                    const oRect = getPieceRect(other, oPos.col, oPos.row);
+                    if (!oRect) continue;
+                    if (col < oRect.col + oRect.w && col + 2 > oRect.col && row < oRect.row + oRect.d && row + 2 > oRect.row) return true;
                 }
                 return false;
             }
@@ -4242,21 +4253,43 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                 return best;
             }
 
-            // Power cable looping from back of console on TV-table under-shelf toward back wall & off behind baseboard
-            function drawConsolePowerCable(parent, c0, c1, r0, shelfH1){
+            // Clearly visible power cord for current & future consoles in tv-under (adapts to front / right / left facing!)
+            function drawConsolePowerCable(parent, facing, c0, c1, r0, r1, shelfH0, shelfH1){
                 const midC = (c0 + c1) / 2;
-                const pStart = proj(midC, r0 + 0.28, shelfH1 + 0.14);
-                const pLoop = proj(midC + (midC > COL_VP ? 0.35 : -0.35), Math.max(0.05, r0 * 0.45), 0.18);
-                const pWall = proj(midC + (midC > COL_VP ? 0.65 : -0.65), 0, 0.04);
-                const pOff = proj(midC + (midC > COL_VP ? 1.15 : -1.15), 0, -0.02);
-                const dPath = 'M ' + pt(pStart) + ' Q ' + pt(pLoop) + ' ' + pt(pWall) + ' L ' + pt(pOff);
-                el('path', { d: dPath, fill: 'none', stroke: 'rgba(15,10,6,0.34)', 'stroke-width': '4.4', 'stroke-linecap': 'round', transform: 'translate(1 2)' }, parent);
-                el('path', { d: dPath, fill: 'none', stroke: '#17191f', 'stroke-width': '3.0', 'stroke-linecap': 'round' }, parent);
-                el('path', { d: dPath, fill: 'none', stroke: '#343946', 'stroke-width': '0.9', 'stroke-linecap': 'round', opacity: '0.65' }, parent);
+                let dPath = '';
+                if (facing === 'right') {
+                    // Against Left Wall (col 0): emerges visibly from rear-back corner of console, drapes off back of shelf & runs cleanly along left baseboard
+                    const pStart = proj(c0 + 0.55, r0 + 0.75, shelfH1 + 0.14);
+                    const pEdge  = proj(c0 + 0.65, r0 - 0.18, shelfH1 - 0.06);
+                    const pDrop  = proj(c0 + 0.45, Math.max(0.15, r0 - 0.55), 0.14);
+                    const pWall  = proj(0.05, Math.max(0.05, r0 - 1.15), 0.05);
+                    const pOff   = proj(0.00, Math.max(0.0, r0 - 1.85), 0.03);
+                    dPath = 'M ' + pt(pStart) + ' C ' + pt(pEdge) + ' ' + pt(pDrop) + ' ' + pt(pWall) + ' L ' + pt(pOff);
+                } else if (facing === 'left') {
+                    // Against Right Wall (col 18): emerges visibly from rear-back corner of console, drapes off back of shelf & runs cleanly along right baseboard
+                    const pStart = proj(c1 - 0.55, r0 + 0.75, shelfH1 + 0.14);
+                    const pEdge  = proj(c1 - 0.65, r0 - 0.18, shelfH1 - 0.06);
+                    const pDrop  = proj(c1 - 0.45, Math.max(0.15, r0 - 0.55), 0.14);
+                    const pWall  = proj(BW_COLS - 0.05, Math.max(0.05, r0 - 1.15), 0.05);
+                    const pOff   = proj(BW_COLS, Math.max(0.0, r0 - 1.85), 0.03);
+                    dPath = 'M ' + pt(pStart) + ' C ' + pt(pEdge) + ' ' + pt(pDrop) + ' ' + pt(pWall) + ' L ' + pt(pOff);
+                } else {
+                    // Facing forward: emerges visibly from rear corner on the camera-open side, sweeps past shelf edge, drapes down to baseboard & runs behind back wall
+                    const dir = midC >= COL_VP ? -1 : 1;
+                    const pStart = proj(midC + dir * 0.55, r0 + 0.58, shelfH1 + 0.14);
+                    const pShelf = proj(midC + dir * 1.15, r0 + 0.30, shelfH1 - 0.02);
+                    const pDrop  = proj(midC + dir * 1.38, r0 + 0.12, 0.18);
+                    const pWall  = proj(midC + dir * 1.65, 0, 0.06);
+                    const pBase  = proj(midC + dir * 2.10, 0, 0.02);
+                    dPath = 'M ' + pt(pStart) + ' C ' + pt(pShelf) + ' ' + pt(pDrop) + ' ' + pt(pWall) + ' L ' + pt(pBase);
+                }
+                el('path', { d: dPath, fill: 'none', stroke: 'rgba(12,7,4,0.42)', 'stroke-width': '5.4', 'stroke-linecap': 'round', transform: 'translate(1 2.2)' }, parent);
+                el('path', { d: dPath, fill: 'none', stroke: '#101319', 'stroke-width': '3.6', 'stroke-linecap': 'round' }, parent);
+                el('path', { d: dPath, fill: 'none', stroke: '#64748b', 'stroke-width': '1.1', 'stroke-linecap': 'round', opacity: '0.82' }, parent);
             }
 
-            // True 2.5D Perspective 32-Bit BIOS Console (dynamic left/right side face + beloved front-face design!)
-            function drawBiosConsole(parent, c0, c1, r0, r1, h0, h1, isPlugged){
+            // True 2.5D Perspective 32-Bit BIOS Console supporting 'front', 'right' (against left wall), and 'left' (against right wall)
+            function drawBiosConsole(parent, c0, c1, r0, r1, h0, h1, isPlugged, facing = 'front'){
                 const g = el('g', {
                     class: 'crib-console-interactive',
                     'data-action': isPlugged ? 'console-plugged' : 'console-poof'
@@ -4267,31 +4300,15 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                     fill: 'rgba(12,8,5,0.42)'
                 });
 
-                // Main 3D dark charcoal chassis (drawBox auto-renders left side when c0 > COL_VP OR right side when c1 < COL_VP!)
+                // Main 3D dark charcoal chassis
                 drawBox(g, c0, c1, r0, r1, h0, h1, {
                     top: '#2b313f',
-                    front: '#1e222b',
-                    left: '#151922',
-                    right: '#131720',
+                    front: facing === 'front' ? '#1e222b' : '#151922',
+                    left: facing === 'left' ? '#1e222b' : '#151922',
+                    right: facing === 'right' ? '#1e222b' : '#131720',
                     stroke: '#0c0f16',
                     strokeWidth: 1.45
                 });
-
-                // Subtle cooling vents on whichever side face is visible in 1-point perspective
-                if (c0 > COL_VP) {
-                    for (let i = 0; i < 3; i++) {
-                        const hh = h0 + (h1 - h0) * (0.28 + i * 0.22);
-                        const a = proj(c0, r0 + 0.22, hh), b = proj(c0, r1 - 0.22, hh);
-                        el('line', { x1: a[0].toFixed(1), y1: a[1].toFixed(1), x2: b[0].toFixed(1), y2: b[1].toFixed(1), stroke: '#2f3749', 'stroke-width': '1.2', 'stroke-linecap': 'round' }, g);
-                    }
-                }
-                if (c1 < COL_VP) {
-                    for (let i = 0; i < 3; i++) {
-                        const hh = h0 + (h1 - h0) * (0.28 + i * 0.22);
-                        const a = proj(c1, r0 + 0.22, hh), b = proj(c1, r1 - 0.22, hh);
-                        el('line', { x1: a[0].toFixed(1), y1: a[1].toFixed(1), x2: b[0].toFixed(1), y2: b[1].toFixed(1), stroke: '#2c3445', 'stroke-width': '1.2', 'stroke-linecap': 'round' }, g);
-                    }
-                }
 
                 // Raised top disc-lid bevel projected onto the top face
                 if (h1 < H_VP) {
@@ -4302,7 +4319,6 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                         proj(c1 - lidPadC, r1 - lidPadR, h1 + 0.03),
                         proj(c0 + lidPadC, r1 - lidPadR, h1 + 0.03)
                     ], { fill: '#252b37', stroke: '#3c4558', 'stroke-width': '0.9', 'stroke-linejoin': 'round' });
-                    // Circular disc tray ring projected onto top plane
                     const cc = (c0 + c1) / 2, rr = (r0 + r1) / 2;
                     const rx = (c1 - c0) * 0.24, ry = (r1 - r0) * 0.26;
                     const ringPts = [];
@@ -4313,37 +4329,82 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                     poly(g, ringPts, { fill: '#1a1f29', stroke: '#455066', 'stroke-width': '0.95' });
                 }
 
-                // Front face exact beloved 32-Bit BIOS front-base details!
-                const pTL = proj(c0, r1, h1), pTR = proj(c1, r1, h1), pBL = proj(c0, r1, h0);
-                const fx = pTL[0], fy = pTL[1], fw = pTR[0] - pTL[0], fh = pBL[1] - pTL[1];
-                if (fw > 12 && fh > 6) {
-                    // Top bevel highlight line
-                    el('line', { x1: (fx + 2).toFixed(1), y1: (fy + 1.2).toFixed(1), x2: (fx + fw - 2).toFixed(1), y2: (fy + 1.2).toFixed(1), stroke: '#475569', 'stroke-width': '1', opacity: '0.75' }, g);
-                    // Power LED (bright glowing green when plugged in, softer green when sitting on box)
-                    const ledX = fx + fw * 0.16, ledY = fy + fh * 0.44, ledR = Math.max(1.8, fh * 0.105);
-                    if (isPlugged) {
-                        el('circle', { cx: ledX.toFixed(1), cy: ledY.toFixed(1), r: (ledR * 2.1).toFixed(1), fill: 'rgba(34,197,94,0.34)' }, g);
+                // Helper to paint the beloved 32-Bit BIOS front panel onto ANY 3D face via normalized (u, v) in [0..1]
+                function drawFrontDetailsOnPlane(fp){
+                    // Top bevel highlight
+                    const b1 = fp(0.04, 0.07), b2 = fp(0.96, 0.07);
+                    el('line', { x1: b1[0].toFixed(1), y1: b1[1].toFixed(1), x2: b2[0].toFixed(1), y2: b2[1].toFixed(1), stroke: '#475569', 'stroke-width': '1', opacity: '0.78' }, g);
+                    // Power LED (glowing green when plugged)
+                    const ledP = fp(0.16, 0.44);
+                    if (isPlugged) el('circle', { cx: ledP[0].toFixed(1), cy: ledP[1].toFixed(1), r: '4.6', fill: 'rgba(34,197,94,0.38)' }, g);
+                    el('circle', { cx: ledP[0].toFixed(1), cy: ledP[1].toFixed(1), r: '2.3', fill: isPlugged ? '#22c55e' : '#16a34a' }, g);
+                    // Perspective-projected circular optical/dial emblem
+                    const dialOuter = [], dialInner = [];
+                    for (let i = 0; i < 16; i++) {
+                        const a = (i / 16) * Math.PI * 2;
+                        dialOuter.push(fp(0.44 + 0.11 * Math.cos(a), 0.43 + 0.28 * Math.sin(a)));
+                        dialInner.push(fp(0.44 + 0.045 * Math.cos(a), 0.43 + 0.12 * Math.sin(a)));
                     }
-                    el('circle', { cx: ledX.toFixed(1), cy: ledY.toFixed(1), r: ledR.toFixed(1), fill: isPlugged ? '#22c55e' : '#16a34a' }, g);
-                    // Center circular optical/dial emblem
-                    const dialX = fx + fw * 0.44, dialY = fy + fh * 0.43, dialR = Math.max(3.5, Math.min(fw * 0.11, fh * 0.30));
-                    el('circle', { cx: dialX.toFixed(1), cy: dialY.toFixed(1), r: dialR.toFixed(1), fill: '#14171f', stroke: '#3b4354', 'stroke-width': '1.4' }, g);
-                    el('circle', { cx: dialX.toFixed(1), cy: dialY.toFixed(1), r: (dialR * 0.42).toFixed(1), fill: '#262c38' }, g);
-                    // Right slate cartridge/port bar & crimson accent button
-                    el('rect', { x: (fx + fw * 0.65).toFixed(1), y: (fy + fh * 0.22).toFixed(1), width: (fw * 0.24).toFixed(1), height: (fh * 0.16).toFixed(1), rx: '1.5', fill: '#3b4354' }, g);
-                    el('rect', { x: (fx + fw * 0.65).toFixed(1), y: (fy + fh * 0.48).toFixed(1), width: (fw * 0.15).toFixed(1), height: (fh * 0.16).toFixed(1), rx: '1.5', fill: '#e11d48' }, g);
-                    // Crisp "32-BIT BIOS" label along lower front strip
-                    const txt = el('text', {
-                        x: (fx + fw * 0.48).toFixed(1),
-                        y: (fy + fh * 0.90).toFixed(1),
-                        'text-anchor': 'middle',
-                        fill: '#cbd5e1',
-                        'font-size': Math.max(5.5, Math.min(8.2, fw * 0.088)).toFixed(1),
-                        'font-weight': '800',
-                        'letter-spacing': '0.4',
-                        'font-family': 'system-ui, -apple-system, sans-serif'
-                    }, g);
-                    txt.textContent = '32-BIT BIOS';
+                    poly(g, dialOuter, { fill: '#14171f', stroke: '#3b4354', 'stroke-width': '1.3' });
+                    poly(g, dialInner, { fill: '#262c38' });
+                    // Right slate port bar & crimson accent button
+                    poly(g, [fp(0.65, 0.22), fp(0.89, 0.22), fp(0.89, 0.38), fp(0.65, 0.38)], { fill: '#3b4354' });
+                    poly(g, [fp(0.65, 0.48), fp(0.80, 0.48), fp(0.80, 0.64), fp(0.65, 0.64)], { fill: '#e11d48' });
+                }
+
+                if (facing === 'right') {
+                    // Front face is RIGHT plane (x = c1), facing toward opposite wall!
+                    const fp = (u, v) => proj(c1, r0 + u * (r1 - r0), h1 - v * (h1 - h0));
+                    drawFrontDetailsOnPlane(fp);
+                    // Cooling vents on the short camera-facing end (r = r1)
+                    for (let i = 0; i < 3; i++) {
+                        const hh = h0 + (h1 - h0) * (0.28 + i * 0.22);
+                        const a = proj(c0 + 0.18, r1, hh), b = proj(c1 - 0.18, r1, hh);
+                        el('line', { x1: a[0].toFixed(1), y1: a[1].toFixed(1), x2: b[0].toFixed(1), y2: b[1].toFixed(1), stroke: '#2f3749', 'stroke-width': '1.2', 'stroke-linecap': 'round' }, g);
+                    }
+                } else if (facing === 'left') {
+                    // Front face is LEFT plane (x = c0), facing toward opposite wall!
+                    const fp = (u, v) => proj(c0, r1 - u * (r1 - r0), h1 - v * (h1 - h0));
+                    drawFrontDetailsOnPlane(fp);
+                    // Cooling vents on the short camera-facing end (r = r1)
+                    for (let i = 0; i < 3; i++) {
+                        const hh = h0 + (h1 - h0) * (0.28 + i * 0.22);
+                        const a = proj(c0 + 0.18, r1, hh), b = proj(c1 - 0.18, r1, hh);
+                        el('line', { x1: a[0].toFixed(1), y1: a[1].toFixed(1), x2: b[0].toFixed(1), y2: b[1].toFixed(1), stroke: '#2f3749', 'stroke-width': '1.2', 'stroke-linecap': 'round' }, g);
+                    }
+                } else {
+                    // Facing forward: front panel on r = r1 + cooling vents on visible side face
+                    if (c0 > COL_VP) {
+                        for (let i = 0; i < 3; i++) {
+                            const hh = h0 + (h1 - h0) * (0.28 + i * 0.22);
+                            const a = proj(c0, r0 + 0.22, hh), b = proj(c0, r1 - 0.22, hh);
+                            el('line', { x1: a[0].toFixed(1), y1: a[1].toFixed(1), x2: b[0].toFixed(1), y2: b[1].toFixed(1), stroke: '#2f3749', 'stroke-width': '1.2', 'stroke-linecap': 'round' }, g);
+                        }
+                    }
+                    if (c1 < COL_VP) {
+                        for (let i = 0; i < 3; i++) {
+                            const hh = h0 + (h1 - h0) * (0.28 + i * 0.22);
+                            const a = proj(c1, r0 + 0.22, hh), b = proj(c1, r1 - 0.22, hh);
+                            el('line', { x1: a[0].toFixed(1), y1: a[1].toFixed(1), x2: b[0].toFixed(1), y2: b[1].toFixed(1), stroke: '#2c3445', 'stroke-width': '1.2', 'stroke-linecap': 'round' }, g);
+                        }
+                    }
+                    const fp = (u, v) => proj(c0 + u * (c1 - c0), r1, h1 - v * (h1 - h0));
+                    drawFrontDetailsOnPlane(fp);
+                    const pTL = proj(c0, r1, h1), pTR = proj(c1, r1, h1), pBL = proj(c0, r1, h0);
+                    const fx = pTL[0], fy = pTL[1], fw = pTR[0] - pTL[0], fh = pBL[1] - pTL[1];
+                    if (fw > 12 && fh > 6) {
+                        const txt = el('text', {
+                            x: (fx + fw * 0.48).toFixed(1),
+                            y: (fy + fh * 0.90).toFixed(1),
+                            'text-anchor': 'middle',
+                            fill: '#cbd5e1',
+                            'font-size': Math.max(5.5, Math.min(8.2, fw * 0.088)).toFixed(1),
+                            'font-weight': '800',
+                            'letter-spacing': '0.4',
+                            'font-family': 'system-ui, -apple-system, sans-serif'
+                        }, g);
+                        txt.textContent = '32-BIT BIOS';
+                    }
                 }
             }
 
@@ -4631,17 +4692,26 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                 return q.every(([x, y]) => x >= 2 && x <= 1278 && y >= 2 && y <= 718);
             }
 
-            function isFloorPatchValid(piece, col, row, pos){
+            function getPieceRect(piece, col, row){
+                if (piece === 'tvTable') {
+                    const s = getTvTableSpec(col, row);
+                    return { col: s.col, row: s.row, w: s.w, d: s.d };
+                }
                 const sz = FLOOR_SIZES[piece];
-                if (!sz) return false;
-                if (col < 0 || col > BW_COLS - sz.w || row < 0 || row > FL_ROWS - sz.d) return false;
+                return sz ? { col, row, w: sz.w, d: sz.d } : null;
+            }
+            function isFloorPatchValid(piece, col, row, pos){
+                const rect = getPieceRect(piece, col, row);
+                if (!rect) return false;
+                if (rect.col < 0 || rect.col + rect.w > BW_COLS || rect.row < 0 || rect.row + rect.d > FL_ROWS) return false;
                 if (piece === 'rug') return true; // rugs sit under furniture without blocking
                 for (const other of ['bed', 'desk', 'tvTable']) {
                     if (other === piece) continue;
                     const oPos = pos[other];
-                    const oSz = FLOOR_SIZES[other];
-                    if (!oPos || !oSz) continue;
-                    const overlap = col < oPos.col + oSz.w && col + sz.w > oPos.col && row < oPos.row + oSz.d && row + sz.d > oPos.row;
+                    if (!oPos) continue;
+                    const oRect = getPieceRect(other, oPos.col, oPos.row);
+                    if (!oRect) continue;
+                    const overlap = rect.col < oRect.col + oRect.w && rect.col + rect.w > oRect.col && rect.row < oRect.row + oRect.d && rect.row + rect.d > oRect.row;
                     if (overlap) return false;
                 }
                 return true;
@@ -4831,8 +4901,9 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                             cellPoly.addEventListener('mouseenter', () => {
                                 previewGroup.innerHTML = '';
                                 const valid = isFloorPatchValid(selectedPiece, c, r, pos);
-                                const cEnd = Math.min(BW_COLS, c + sz.w), rEnd = Math.min(FL_ROWS, r + sz.d);
-                                poly(previewGroup, [proj(c, r, 0), proj(cEnd, r, 0), proj(cEnd, rEnd, 0), proj(c, rEnd, 0)], {
+                                const rect = getPieceRect(selectedPiece, c, r) || { col: c, row: r, w: sz.w, d: sz.d };
+                                const cEnd = Math.min(BW_COLS, rect.col + rect.w), rEnd = Math.min(FL_ROWS, rect.row + rect.d);
+                                poly(previewGroup, [proj(rect.col, rect.row, 0), proj(cEnd, rect.row, 0), proj(cEnd, rEnd, 0), proj(rect.col, rEnd, 0)], {
                                     fill: valid ? 'rgba(34, 197, 94, 0.32)' : 'rgba(239, 68, 68, 0.36)',
                                     stroke: valid ? '#4ade80' : '#f87171',
                                     'stroke-width': '2.4'
@@ -4842,8 +4913,9 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                             cellPoly.addEventListener('click', (e) => {
                                 e.stopPropagation();
                                 if (!isFloorPatchValid(selectedPiece, c, r, pos)) return;
+                                const rect = getPieceRect(selectedPiece, c, r);
                                 const nextPos = getFurniturePositions(layout);
-                                nextPos[selectedPiece] = { col: c, row: r };
+                                nextPos[selectedPiece] = { col: rect ? rect.col : c, row: rect ? rect.row : r };
                                 persistFurniturePositions(layout, nextPos, true);
                                 renderCribV2();
                             });
