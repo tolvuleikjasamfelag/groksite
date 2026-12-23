@@ -4659,10 +4659,10 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                 if (col < 0 || col >= 20 || row < 0 || row >= 9) return false;
                 if (layout === 'layout1') {
                     if (col >= 4 && col <= 7 && row >= 0 && row <= 5) return false; // window cutout
-                    if (row <= 4 && (col - row) >= 14) return false; // 5 diagonal slope squares + above slope
+                    if (row <= 5 && (col - row) >= 14) return false; // slope squares + knee corner + above slope
                 } else {
                     if (col >= 12 && col <= 15 && row >= 0 && row <= 5) return false; // mirrored window cutout
-                    if (row <= 4 && (col + row) <= 5) return false; // mirrored 5 diagonal slope squares + above slope
+                    if (row <= 5 && (col + row) <= 5) return false; // mirrored slope squares + knee corner + above slope
                 }
                 return true;
             }
@@ -4699,10 +4699,10 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             function isSideWallCellValid(layout, wall, col, row){
                 const isKnee = (layout === 'layout1' && wall === 'RW') || (layout === 'layout2' && wall === 'LW');
                 const maxD = isKnee ? 3 : 4;
-                const minR = isKnee ? 5 : 0;
+                const minR = isKnee ? 6 : 0;
                 if (col < 0 || col >= maxD || row < minR || row >= 9) return false;
                 const q = getWallQuad(wall, col, row, 1, 1);
-                return q.every(([x, y]) => x >= 0 && x <= 1280 && y >= 0 && y <= 720);
+                return q.every(([x, y]) => x >= 0 && x <= 1280 && y >= -32 && y <= 720);
             }
 
             function isWallPatchValid(layout, wall, col, row){
@@ -4716,7 +4716,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                     }
                 }
                 const q = getWallQuad(wall, col, row, 2, 2);
-                return q.every(([x, y]) => x >= 2 && x <= 1278 && y >= 2 && y <= 718);
+                return q.every(([x, y]) => x >= 2 && x <= 1278 && y >= -32 && y <= 718);
             }
 
             function getPieceRect(piece, col, row){
