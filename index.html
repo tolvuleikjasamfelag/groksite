@@ -4153,7 +4153,6 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
     drawSlot(g, centerC - slotW, centerC + slotW, midR - slotD, midR + slotD, shelfH1 + 0.01, "tv-under", "#ffd166");
 
     if (getCribBoxStage() === 'plugged') {
-      drawConsolePowerCable(g, spec.facing, c0, c1, r0, r1, shelfH0, shelfH1);
       const conW = spec.facing === 'front' ? CONSOLE_DIM.w : CONSOLE_DIM.d;
       const conD = spec.facing === 'front' ? CONSOLE_DIM.d : CONSOLE_DIM.w;
       drawBiosConsole(g, centerC - conW / 2, centerC + conW / 2, midR - conD / 2, midR + conD / 2, shelfH1, shelfH1 + CONSOLE_DIM.h, true, spec.facing);
@@ -4253,36 +4252,6 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                 return best;
             }
 
-            // Clearly visible power cord for current & future consoles in tv-under (adapts to front / right / left facing!)
-            function drawConsolePowerCable(parent, facing, c0, c1, r0, r1, shelfH0, shelfH1){
-                const midC = (c0 + c1) / 2;
-                let dPath = '';
-                if (facing === 'right') {
-                    // Against Left Wall (col 0): emerges visibly from rear-back corner of console, drapes off back of shelf & runs cleanly along left baseboard
-                    const pStart = proj(c0 + 0.55, r0 + 0.75, shelfH1 + 0.14);
-                    const pEdge  = proj(c0 + 0.65, r0 - 0.18, shelfH1 - 0.06);
-                    const pDrop  = proj(c0 + 0.45, Math.max(0.15, r0 - 0.55), 0.14);
-                    const pWall  = proj(0.05, Math.max(0.05, r0 - 1.15), 0.05);
-                    const pOff   = proj(0.00, Math.max(0.0, r0 - 1.85), 0.03);
-                    dPath = 'M ' + pt(pStart) + ' C ' + pt(pEdge) + ' ' + pt(pDrop) + ' ' + pt(pWall) + ' L ' + pt(pOff);
-                } else if (facing === 'left') {
-                    // Against Right Wall (col 18): emerges visibly from rear-back corner of console, drapes off back of shelf & runs cleanly along right baseboard
-                    const pStart = proj(c1 - 0.55, r0 + 0.75, shelfH1 + 0.14);
-                    const pEdge  = proj(c1 - 0.65, r0 - 0.18, shelfH1 - 0.06);
-                    const pDrop  = proj(c1 - 0.45, Math.max(0.15, r0 - 0.55), 0.14);
-                    const pWall  = proj(BW_COLS - 0.05, Math.max(0.05, r0 - 1.15), 0.05);
-                    const pOff   = proj(BW_COLS, Math.max(0.0, r0 - 1.85), 0.03);
-                    dPath = 'M ' + pt(pStart) + ' C ' + pt(pEdge) + ' ' + pt(pDrop) + ' ' + pt(pWall) + ' L ' + pt(pOff);
-                } else {
-                    // Facing forward: emerges visibly from rear corner on the camera-open side, sweeps past shelf edge, drapes down to baseboard & runs behind back wall
-                    const dir = midC >= COL_VP ? -1 : 1;
-                    const pStart = proj(midC + dir * 0.55, r0 + 0.58, shelfH1 + 0.14);
-                    const pShelf = proj(midC + dir * 1.15, r0 + 0.30, shelfH1 - 0.02);
-                    const pDrop  = proj(midC + dir * 1.38, r0 + 0.12, 0.18);
-                    const pWall  = proj(midC + dir * 1.65, 0, 0.06);
-                    const pBase  = proj(midC + dir * 2.10, 0, 0.02);
-                    dPath = 'M ' + pt(pStart) + ' C ' + pt(pShelf) + ' ' + pt(pDrop) + ' ' + pt(pWall) + ' L ' + pt(pBase);
-                }
                 el('path', { d: dPath, fill: 'none', stroke: 'rgba(12,7,4,0.42)', 'stroke-width': '5.4', 'stroke-linecap': 'round', transform: 'translate(1 2.2)' }, parent);
                 el('path', { d: dPath, fill: 'none', stroke: '#101319', 'stroke-width': '3.6', 'stroke-linecap': 'round' }, parent);
                 el('path', { d: dPath, fill: 'none', stroke: '#64748b', 'stroke-width': '1.1', 'stroke-linecap': 'round', opacity: '0.82' }, parent);
