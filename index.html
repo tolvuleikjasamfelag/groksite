@@ -2665,8 +2665,30 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             }
             return q.slice(0, n);
         }
+        /* Spil #0 — onboarding card for brand-new users after 10 minutes on the site */
+        const DM0_DONE = 'tls_dm_card0_done', DM0_FIRST = 'tls_first_visit_at', DM0_DELAY = 600000;
+        const DM_CARD0 = { id: 'dm-00', number: 0, card0: true, icon: '👋', title: 'Hvernig líst þér á síðuna?', prompt: 'Þú ert búin(n) að skoða þig um á Tölvuleikjasamfélaginu í smá stund — hvernig líst þér á síðuna hingað til?', choiceA: { label: 'Mjög vel — flott stemning!', outcome: 'Frábært að heyra! Vertu velkomin(n) í hópinn — kíktu endilega í My Crib og skoðaðu næsta Spil dagsins á morgun.', alignment: 'good' }, choiceB: { label: 'Fín byrjun — mætti bæta eitt og annað', outcome: 'Takk fyrir heiðarleikann! Skelltu endilega hugmyndum eða ábendingum í Ábendingar í Þráðum — við smíðum síðuna saman.', alignment: 'good' } };
+        let dm0Timer = null;
+        function dm0State(){
+            try {
+                if (localStorage.getItem(DM0_DONE) === '1') return 'done';
+                let prior = false;
+                try { const o = JSON.parse(localStorage.getItem(DM_LS) || '{}') || {}; prior = Object.keys(o.answers || {}).length > 0; } catch (e) {}
+                if (prior || localStorage.getItem('tls_dm_last_alignment')) { localStorage.setItem(DM0_DONE, '1'); return 'done'; }
+                let first = Number(localStorage.getItem(DM0_FIRST));
+                if (!first) { first = Date.now(); localStorage.setItem(DM0_FIRST, String(first)); }
+                const left = DM0_DELAY - (Date.now() - first);
+                if (left > 0) { if (!dm0Timer) dm0Timer = setTimeout(() => { dm0Timer = null; dmUpdateDot(); }, left + 50); return 'wait'; }
+                return 'ready';
+            } catch (e) { return 'done'; }
+        }
         function dmUpdateDot(){
             const dot = document.getElementById('dmDot'); if (!dot) return;
+            const btn = document.getElementById('dmOpenBtn');
+            const s0 = dm0State();
+            if (btn) btn.hidden = s0 === 'wait';
+            if (s0 === 'wait') { dot.hidden = true; return; }
+            if (s0 === 'ready') { dot.hidden = false; return; }
             const st = dmLocal();
             const q = dmDeck ? dmBuildQueue() : null;
             const done = q ? q.length > 0 && q.every(c => st.answers[c.id]) : Object.keys(st.answers).length >= (Number(siteSettingsState.dm_cards_per_day) || 1);
@@ -2675,7 +2697,9 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
         async function openDmCard(){
             await dmLoadDeck();
             dmPreviewCard = null;
-            dmQueue = dmBuildQueue();
+            const s0 = dm0State();
+            if (s0 === 'wait') return;
+            dmQueue = s0 === 'ready' ? [DM_CARD0] : dmBuildQueue();
             const st = dmLocal();
             dmIdx = dmQueue.findIndex(c => !st.answers[c.id]); if (dmIdx < 0) dmIdx = Math.max(0, dmQueue.length - 1);
             dmRender();
@@ -2693,7 +2717,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             dmArmed = null;
             const c = dmQueue[dmIdx];
             const n = dmQueue.length;
-            const head = '<button type="button" class="dm-close" aria-label="Loka" onclick="closeDmCard()">×</button><div class="dm-top"><span>🎲 LEIKJASTJÓRNANDI · SPIL DAGSINS</span>' + (n > 1 ? '<span class="dm-prog">' + (dmIdx + 1) + ' / ' + n + '</span>' : '') + '</div><div class="dm-date">' + esc(dmDateLabel()) + (dmPreviewCard ? ' · forskoðun' : '') + '</div>';
+            const head = '<button type="button" class="dm-close" aria-label="Loka" onclick="closeDmCard()">×</button><div class="dm-top"><span>🎲 LEIKJASTJÓRNANDI · SPIL DAGSINS</span>' + (c && c.card0 ? '<span class="dm-prog dm-num0">Spil #0</span>' : '') + (n > 1 ? '<span class="dm-prog">' + (dmIdx + 1) + ' / ' + n + '</span>' : '') + '</div><div class="dm-date">' + esc(dmDateLabel()) + (dmPreviewCard ? ' · forskoðun' : '') + '</div>';
             if (!c) { el.innerHTML = head + '<p class="dm-prompt" style="margin-top:1rem">Stokkurinn er tómur í dag.</p>'; return; }
             const ans = answer || (dmPreviewCard ? null : dmLocal().answers[c.id]);
             let html = head + (c.custom ? '<div style="text-align:center"><span class="dm-star">⭐ FRÁ LEIKJASTJÓRNANDA</span></div>' : '') + '<div class="dm-emblem" aria-hidden="true">' + esc(c.icon || '🎲') + '</div><h3 class="dm-title">' + esc(c.title) + '</h3><p class="dm-prompt">' + esc(c.prompt) + '</p>';
@@ -2701,7 +2725,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                 html += '<div class="dm-result" role="status"><b>' + esc(ans.label) + '</b><p>' + esc(ans.outcome) + '</p></div><p class="dm-foot">✓ Komið í dag — nýtt spil á morgun</p>';
                 if (dmIdx < n - 1) html += '<button type="button" class="dm-next" onclick="dmIdx++;dmRender()">Næsta spil →</button>';
             } else {
-                html += '<div class="dm-choices" id="dmChoices"><button type="button" class="dm-ch" data-dm="A">' + esc(c.choiceA.label) + '<span class="dm-cue">Smelltu aftur til að staðfesta</span></button><button type="button" class="dm-ch" data-dm="B">' + esc(c.choiceB.label) + '<span class="dm-cue">Smelltu aftur til að staðfesta</span></button><button type="button" class="dm-ch dm-destiny" data-dm="D"><span class="dm-dice">🎲</span> Örlög (Tilviljun)<span class="dm-cue">Smelltu aftur til að staðfesta</span></button></div><p class="dm-hint">Veldu einu sinni, smelltu svo aftur til að staðfesta.</p>';
+                html += '<div class="dm-choices" id="dmChoices"><button type="button" class="dm-ch" data-dm="A">' + esc(c.choiceA.label) + '<span class="dm-cue">Smelltu aftur til að staðfesta</span></button><button type="button" class="dm-ch" data-dm="B">' + esc(c.choiceB.label) + '<span class="dm-cue">Smelltu aftur til að staðfesta</span></button>' + (c.card0 ? '' : '<button type="button" class="dm-ch dm-destiny" data-dm="D"><span class="dm-dice">🎲</span> Örlög (Tilviljun)<span class="dm-cue">Smelltu aftur til að staðfesta</span></button>') + '</div><p class="dm-hint">Veldu einu sinni, smelltu svo aftur til að staðfesta.</p>';
             }
             el.innerHTML = html;
         }
@@ -2726,6 +2750,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             }
             const finish = () => {
                 dmBusy = false;
+                if (c.card0) { try { localStorage.setItem(DM0_DONE, '1'); } catch (e) {} }
                 if (!dmPreviewCard) dmSave(c.id, ans);
                 dmRender(ans);
                 dmUpdateDot();
@@ -3032,7 +3057,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             if (!Number.isFinite(v)) v = siteSettingsState.window_event_chance_pct != null ? Number(siteSettingsState.window_event_chance_pct) : (t ? t.def : 5);
             return Math.max(0, Math.min(100, Number.isFinite(v) ? v : 5));
         }
-        const YULE_LAD_PEEK_MS = 1750, YULE_LAD_BOLT_MS = 520;
+        const YULE_LAD_BOLT_MS = 520; function yuleLadPeekMs(){ return 2000 + Math.floor(Math.random() * 1001); }
         let cribYuleLadTimers = [];
         function clearCribYuleLadTimers(){ cribYuleLadTimers.forEach(t => clearTimeout(t)); cribYuleLadTimers = []; }
         function isYuleLadWorkingHour(date){
@@ -3067,7 +3092,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                     cribYuleLadTimers.push(setTimeout(() => {
                         el.classList.add('yl-bolt');
                         cribYuleLadTimers.push(setTimeout(() => { el.classList.add('yl-gone'); evEl.hidden = true; evEl.innerHTML = ''; }, YULE_LAD_BOLT_MS));
-                    }, YULE_LAD_PEEK_MS));
+                    }, yuleLadPeekMs()));
                 }
             } else if (kind === 'aurora') {
                 evEl.innerHTML = '<div class="crib-aurora" title="Norðurljós yfir Reykjavík"></div>';
