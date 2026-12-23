@@ -1492,6 +1492,7 @@ body:not(.is-member) #viewHub{display:none!important}
 .ap-card-head{display:flex;align-items:center;justify-content:space-between;gap:.5rem}
 .ap-card-title{margin:0;font-size:.95rem;font-weight:800;color:#f8fafc;display:flex;align-items:center;gap:.45rem}
 .ap-card-tag{font-size:.68rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:.18rem .52rem;border-radius:999px;background:rgba(56,189,248,.14);color:#7dd3fc;border:1px solid rgba(56,189,248,.3);white-space:nowrap}
+.ap-su-refresh{margin-left:auto;padding:.25rem .6rem;font-size:.75rem}#apStorageCard .ap-card-head{gap:.5rem}.ap-su-row{margin:.55rem 0}.ap-su-lbl{display:flex;justify-content:space-between;gap:.5rem;font-size:.82rem;margin-bottom:.3rem}.ap-su-bar{height:10px;border-radius:999px;background:rgba(148,163,184,.18);overflow:hidden}.ap-su-bar i{display:block;height:100%;width:0;border-radius:999px;background:#22c55e;transition:width .5s}.ap-su-bar i.warn{background:#f59e0b}.ap-su-bar i.crit{background:#ef4444}.ap-su-sub{opacity:.7;font-size:.74rem}
 .ap-card-gold .ap-card-tag{background:rgba(251,191,36,.14);color:#fcd34d;border-color:rgba(251,191,36,.34)}
 .ap-card-teal .ap-card-tag{background:rgba(20,184,166,.14);color:#5eead4;border-color:rgba(45,212,191,.34)}
 
@@ -1850,6 +1851,16 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                         <span class="ap-save-status" id="apOverviewStatus">Uppfært úr Supabase</span>
                         <button type="button" class="ap-quick-btn" onclick="adminJumpToLiveRequests()">Opna Í Beinni →</button>
                     </div>
+                </section>
+                <section class="ap-card" id="apStorageCard" data-master-only>
+                    <div class="ap-card-head">
+                        <h3 class="ap-card-title">💾 Geymsla &amp; gagnagrunnur</h3>
+                        <span class="ap-card-tag">Supabase Free</span>
+                        <button type="button" class="ap-quick-btn ap-su-refresh" onclick="loadAdminStorageUsage()" title="Endurhlaða">↻ Endurhlaða</button>
+                    </div>
+                    <div class="ap-su-row"><div class="ap-su-lbl"><span>Skráageymsla</span><strong id="apSuStorageTxt">–</strong></div><div class="ap-su-bar"><i id="apSuStorageBar"></i></div><small class="ap-su-sub" id="apSuStorageSub">–</small></div>
+                    <div class="ap-su-row"><div class="ap-su-lbl"><span>Gagnagrunnur</span><strong id="apSuDbTxt">–</strong></div><div class="ap-su-bar"><i id="apSuDbBar"></i></div></div>
+                    <small class="ap-su-sub" id="apSuChecked">Hleður…</small>
                 </section>
 
                 <!-- Card 2: Theme & Season Control -->
@@ -4924,6 +4935,23 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             if (lp) lp.textContent = admin ? '🔒 Aðeins Master sér' : '🔒 Heimur · Moderator';
             if (mod) loreFilter = 'Heimur';
         }
+
+        function fmtSuBytes(n){ n=Number(n)||0; return n>=1073741824 ? (n/1073741824).toFixed(2)+' GB' : (n/1048576).toFixed(1)+' MB'; }
+        function setSuBar(id,pct){ const el=document.getElementById(id); if(!el) return; el.style.width=Math.min(100,Math.max(pct,pct>0?1:0))+'%'; el.className=pct>=90?'crit':pct>=70?'warn':''; }
+        async function loadAdminStorageUsage(){
+            if (!isAdminNow() || typeof sb==='undefined' || !sb) return;
+            const ck=document.getElementById('apSuChecked'); if(ck) ck.textContent='Hleður…';
+            try {
+                const { data, error } = await sb.rpc('get_storage_usage');
+                if (error || !data) throw error || new Error('no data');
+                const sp=data.storage_bytes/data.storage_limit_bytes*100, dp=data.db_bytes/data.db_limit_bytes*100;
+                document.getElementById('apSuStorageTxt').textContent=fmtSuBytes(data.storage_bytes)+' / 1.00 GB ('+sp.toFixed(1)+'%)';
+                document.getElementById('apSuStorageSub').textContent=(data.storage_files||0)+' skrár';
+                document.getElementById('apSuDbTxt').textContent=fmtSuBytes(data.db_bytes)+' / 500 MB ('+dp.toFixed(1)+'%)';
+                setSuBar('apSuStorageBar',sp); setSuBar('apSuDbBar',dp);
+                if(ck) ck.textContent='Síðast athugað: '+new Date(data.checked_at).toLocaleTimeString('is-IS',{timeZone:'Atlantic/Reykjavik',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+            } catch(e){ if(ck) ck.textContent='Tókst ekki að sækja notkun.'; }
+        }
         function openAdminPanel(){
             if (!isStaffNow()) return;
             const modal = document.getElementById('adminPanelModal');
@@ -4938,7 +4966,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             loadAdminOverviewCounts();
             loadAdminDuelDisputes();
             loadLoreNotes();
-            if (isAdminNow()) loadAdminRoles();
+            if (isAdminNow()) { loadAdminRoles(); loadAdminStorageUsage(); }
         }
 
         let adminDisputedDuels = [];
