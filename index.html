@@ -1955,6 +1955,24 @@ body:not(.is-member) #viewHub{display:none!important}
 .duel-game-presets{display:flex;flex-wrap:wrap;gap:.22rem;margin:.25rem 0 0}
 .duel-game-preset{font:inherit;font-size:.64rem;font-weight:700;padding:.06rem .42rem;border-radius:999px;border:1px solid rgba(148,163,184,.3);background:rgba(148,163,184,.08);color:var(--text-muted);cursor:pointer;line-height:1.35}
 .duel-game-preset:hover,.duel-game-preset.active{border-color:rgba(56,189,248,.6);color:var(--text-main);background:rgba(56,189,248,.16)}
+.duel-game-preset.opp-willing{border-color:rgba(251,146,60,.7);color:var(--text-main);background:rgba(251,146,60,.14)}
+.duel-game-preset.opp-willing::before{content:"⚔️ ";font-size:.58rem}
+#viewHub #duelFormBody .duel-game-presets:has(.opp-custom){flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;padding-bottom:0}
+#viewHub #duelFormBody .duel-game-presets:has(.opp-custom)::-webkit-scrollbar{display:none}
+#viewHub #duelFormBody .duel-game-presets:has(.opp-custom) .duel-game-preset{flex-shrink:0}
+#members .member-duel-badge{font-size:.66rem;margin-left:.22rem;opacity:.8;vertical-align:1px}
+.duel-toggle{font:inherit;font-size:.78rem;font-weight:700;display:inline-flex;align-items:center;gap:.25rem;background:var(--bg-elevated);color:var(--text-muted);border:1px solid var(--border);padding:.16rem .55rem;border-radius:var(--radius-pill);cursor:pointer;line-height:1.35}
+.duel-toggle.on{border-color:rgba(251,146,60,.75);background:rgba(251,146,60,.18);color:var(--text)}
+.duel-toggle.on::after{content:"✓";font-weight:800;color:#fb923c}
+.duel-challenge-pill{font:inherit;font-size:.78rem;font-weight:700;display:inline-flex;align-items:center;gap:.25rem;background:rgba(251,146,60,.12);color:var(--text);border:1px solid rgba(251,146,60,.55);padding:.18rem .6rem;border-radius:var(--radius-pill);cursor:pointer;line-height:1.35}
+.duel-challenge-pill:hover,.duel-challenge-pill.active{background:rgba(251,146,60,.26);border-color:rgba(251,146,60,.9)}
+.profile-duel-block{margin:.1rem 0 .85rem;padding:.5rem .6rem;border-radius:10px;border:1px solid rgba(251,146,60,.35);background:rgba(251,146,60,.06)}
+.profile-duel-confirm{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem;margin-top:.5rem;padding-top:.45rem;border-top:1px dashed rgba(251,146,60,.35)}
+.profile-duel-confirm[hidden]{display:none}
+.profile-duel-confirm .pdc-q{font-size:.82rem;font-weight:700;flex:1 1 100%}
+.profile-duel-confirm input{margin:0;flex:1 1 140px;min-width:0;font-size:.8rem;padding:.3rem .5rem}
+.profile-duel-confirm .btn{font-size:.76rem;padding:.28rem .6rem}
+.profile-duel-confirm .status-msg{flex:1 1 100%;margin:0}
 .duel-ad-mine{font-size:.72rem;color:var(--text-muted);margin:.3rem 0 0;display:flex;align-items:center;gap:.4rem;flex-wrap:wrap}
 .duel-ad-mine .btn{font-size:.68rem;padding:.12rem .5rem}
 #holmar .duel-game-filters{margin-bottom:.4rem}
@@ -2762,6 +2780,126 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
         const duelAdSent = new Map();
         const DUEL_REACTION_TYPES = [['hype','🔥','Hype'],['popcorn','🍿','Spennandi'],['gg','👏','GG']];
         let editGamesDraft = [];
+        let editDuelGamesDraft = [];
+        function cleanDuelGames(arr){
+            const out = [];
+            (Array.isArray(arr) ? arr : []).forEach(g => {
+                const v = String(g || '').trim().slice(0, 40);
+                if (v && !out.some(x => x.toLowerCase() === v.toLowerCase()) && out.length < 12) out.push(v);
+            });
+            return out;
+        }
+        function duelBadgeHtml(m){
+            const dg = cleanDuelGames(m && m.duel_games);
+            if (!dg.length) return '';
+            const t = 'Til í hólm í: ' + dg.join(', ');
+            return ' <span class="member-duel-badge" title="' + esc(t) + '" aria-label="' + esc(t) + '">⚔️</span>';
+        }
+        function renderDraftDuelGames(){
+            const el = document.getElementById('editDuelGamesList');
+            if (!el) return;
+            const customs = editDuelGamesDraft.filter(g => !DUEL_GAME_PRESETS.some(p => p.toLowerCase() === g.toLowerCase()));
+            const all = DUEL_GAME_PRESETS.concat(customs);
+            el.innerHTML = all.map(g => {
+                const on = editDuelGamesDraft.some(x => x.toLowerCase() === g.toLowerCase());
+                return '<button type="button" class="duel-toggle' + (on ? ' on' : '') + '" data-duel-game-toggle="' + esc(g) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(g) + '</button>';
+            }).join('') + '<span style="font-size:.72rem;color:var(--text-muted);align-self:center;margin-left:.2rem">' + editDuelGamesDraft.length + '/12</span>';
+        }
+        function toggleDraftDuelGame(g){
+            const v = String(g || '').trim();
+            if (!v) return;
+            const i = editDuelGamesDraft.findIndex(x => x.toLowerCase() === v.toLowerCase());
+            const st = document.getElementById('profileSaveStatus');
+            if (i >= 0) editDuelGamesDraft.splice(i, 1);
+            else if (editDuelGamesDraft.length >= 12) { if (st) st.textContent = 'Hámark 12 leikir í „Til í hólm í“.'; return; }
+            else editDuelGamesDraft.push(DUEL_GAME_PRESETS.find(p => p.toLowerCase() === v.toLowerCase()) || v);
+            renderDraftDuelGames();
+        }
+        function addCustomDraftDuelGame(){
+            const inp = document.getElementById('newDuelGameInput');
+            if (!inp) return;
+            const v = inp.value.trim().slice(0, 40);
+            if (!v) return;
+            if (!editDuelGamesDraft.some(x => x.toLowerCase() === v.toLowerCase())) toggleDraftDuelGame(v);
+            inp.value = '';
+        }
+        function profileDuelGamesHtml(prof){
+            const dg = cleanDuelGames(prof.duel_games);
+            if (!dg.length) return '';
+            return '<div class="profile-duel-block" data-duel-opp="' + esc(prof.id) + '">'
+                + '<p style="font-size:.85rem;font-weight:700;margin-bottom:.35rem">⚔️ Til í hólm í:</p>'
+                + '<div class="game-tags">'
+                + dg.map(g => '<button type="button" class="duel-challenge-pill" data-profile-duel-game="' + esc(g) + '" data-profile-duel-opp="' + esc(prof.id) + '" title="Skora á ' + esc(handleOf(prof)) + ' í ' + esc(g) + '">⚔️ ' + esc(g) + '</button>').join('')
+                + '</div>'
+                + '<div id="profileDuelConfirm" class="profile-duel-confirm" hidden></div>'
+                + '</div>';
+        }
+        let profileDuelPick = null;
+        function pickProfileDuelGame(oppId, game, btn){
+            if (!currentUser) { signInWithDiscord(); return; }
+            const box = document.getElementById('profileDuelConfirm');
+            if (!box) return;
+            const prof = profilesCache.find(x => x.id === oppId);
+            profileDuelPick = { oppId, game };
+            document.querySelectorAll('#profileModal .duel-challenge-pill').forEach(b => b.classList.toggle('active', b === btn));
+            box.hidden = false;
+            box.innerHTML = '<span class="pdc-q">Skora á ' + esc(prof ? handleOf(prof) : 'meðlim') + ' í ' + esc(game) + '?</span>'
+                + '<input type="text" id="profileDuelNote" class="hub-input" maxlength="160" placeholder="Athugasemd (valfrjálst)" aria-label="Athugasemd (valfrjálst)">'
+                + '<button type="button" class="btn btn-primary" id="profileDuelSendBtn">⚔️ Senda áskorun</button>'
+                + '<button type="button" class="btn" id="profileDuelCancelBtn">Hætta við</button>'
+                + '<div id="profileDuelStatus" class="status-msg"></div>';
+            const n = document.getElementById('profileDuelNote');
+            if (n) { n.focus(); n.addEventListener('keydown', ev => { if (ev.key === 'Enter') { ev.preventDefault(); sendProfileDuelChallenge(); } }); }
+        }
+        function hideProfileDuelConfirm(){
+            const box = document.getElementById('profileDuelConfirm');
+            if (box) { box.hidden = true; box.innerHTML = ''; }
+            document.querySelectorAll('#profileModal .duel-challenge-pill').forEach(b => b.classList.remove('active'));
+            profileDuelPick = null;
+        }
+        async function sendProfileDuelChallenge(){
+            if (!sb || !currentUser) return signInWithDiscord();
+            if (!profileDuelPick) return;
+            const { oppId, game } = profileDuelPick;
+            if (oppId === currentUser.id) return;
+            const note = (document.getElementById('profileDuelNote')?.value || '').trim();
+            const st = document.getElementById('profileDuelStatus');
+            const btn = document.getElementById('profileDuelSendBtn');
+            if (btn) btn.disabled = true;
+            if (st) st.textContent = 'Sendir áskorun...';
+            try {
+                const { error } = await sb.from('duels').insert({ challenger_id: currentUser.id, opponent_id: oppId, game, note: note || null });
+                if (error) throw error;
+                const box = document.getElementById('profileDuelConfirm');
+                if (box) box.innerHTML = '<span class="pdc-q">✅ Áskorun send í ' + esc(game) + '!</span>';
+                profileDuelPick = null;
+                await loadDuels();
+            } catch (err) {
+                if (st) st.textContent = 'Villa: ' + (err.message || err);
+                if (btn) btn.disabled = false;
+            }
+        }
+        function highlightOpponentDuelGames(){
+            const sel = document.getElementById('duelOpponent');
+            const presets = document.querySelector('#duelFormBody .duel-game-presets');
+            if (!sel || !presets) return;
+            presets.querySelectorAll('.duel-game-preset.opp-custom').forEach(b => b.remove());
+            const opp = profilesCache.find(p => p.id === sel.value);
+            const dg = opp ? cleanDuelGames(opp.duel_games) : [];
+            presets.querySelectorAll('.duel-game-preset').forEach(b => {
+                const g = (b.getAttribute('data-duel-preset') || '').toLowerCase();
+                const on = dg.some(x => x.toLowerCase() === g);
+                b.classList.toggle('opp-willing', on);
+                if (on) b.title = 'Til í hólm í ' + b.getAttribute('data-duel-preset'); else b.removeAttribute('title');
+            });
+            // Keep the opponent's willing games visible first when custom games make the row scroll sideways.
+            DUEL_GAME_PRESETS.forEach(g => { const b = [...presets.querySelectorAll('.duel-game-preset:not(.opp-custom)')].find(x => x.getAttribute('data-duel-preset') === g); if (b) presets.appendChild(b); });
+            [...presets.querySelectorAll('.duel-game-preset.opp-willing:not(.opp-custom)')].reverse().forEach(b => presets.insertBefore(b, presets.firstChild));
+            presets.scrollLeft = 0;
+            dg.filter(g => !DUEL_GAME_PRESETS.some(p => p.toLowerCase() === g.toLowerCase())).forEach(g => {
+                presets.insertAdjacentHTML('afterbegin', '<button type="button" class="duel-game-preset opp-willing opp-custom" data-duel-preset="' + esc(g) + '" data-duel-preset-target="duelGame" title="Til í hólm í ' + esc(g) + '">' + esc(g) + '</button>');
+            });
+        }
 
         function esc(v){
             return String(v == null ? '' : v)
@@ -5427,7 +5565,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             if (!sb) return;
             const { data, error } = await sb
                 .from('profiles')
-                .select('id,discord_id,username,display_name,display_name_changed_at,is_admin,avatar_url,bio,games,elo,wins,losses,site_role,discord_roles,created_at')
+                .select('id,discord_id,username,display_name,display_name_changed_at,is_admin,avatar_url,bio,games,duel_games,elo,wins,losses,site_role,discord_roles,created_at')
                 .order('created_at', { ascending: true });
             if (error) {
                 console.error('loadProfiles error:', error);
@@ -5518,7 +5656,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                     + (av
                         ? '<img class="member-avatar" src="' + esc(av) + '" alt="" loading="lazy" decoding="async">'
                         : '<div class="member-avatar-fallback">' + esc(initialOf(m)) + '</div>')
-                    + '<span class="member-name">' + esc(handleOf(m)) + (isMe ? ' <small>(Þú)</small>' : '') + '</span>'
+                    + '<span class="member-name">' + esc(handleOf(m)) + (isMe ? ' <small>(Þú)</small>' : '') + '</span>' + duelBadgeHtml(m)
                     + '<span class="elo-pill">' + esc(m.elo ?? 1000) + ' ELO</span>'
                     + '</div>';
             }).join('');
@@ -5559,6 +5697,16 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             if (filterBtn) { duelGameFilter = filterBtn.getAttribute('data-duel-filter') || ''; renderDuels(); renderDuelAds(); return; }
             const formTabBtn = e.target.closest('[data-duel-form-tab]');
             if (formTabBtn) { duelFormTab = formTabBtn.getAttribute('data-duel-form-tab') === 'ad' ? 'ad' : 'challenge'; renderDuelForm(); return; }
+            const dgToggle = e.target.closest('[data-duel-game-toggle]');
+            if (dgToggle) { toggleDraftDuelGame(dgToggle.getAttribute('data-duel-game-toggle')); return; }
+            const dgAdd = e.target.closest('#addDuelGameBtn');
+            if (dgAdd) { addCustomDraftDuelGame(); return; }
+            const dgPill = e.target.closest('[data-profile-duel-game]');
+            if (dgPill) { pickProfileDuelGame(dgPill.getAttribute('data-profile-duel-opp'), dgPill.getAttribute('data-profile-duel-game'), dgPill); return; }
+            const dgSend = e.target.closest('#profileDuelSendBtn');
+            if (dgSend) { sendProfileDuelChallenge(); return; }
+            const dgCancel = e.target.closest('#profileDuelCancelBtn');
+            if (dgCancel) { hideProfileDuelConfirm(); return; }
             const presetBtn = e.target.closest('[data-duel-preset]');
             if (presetBtn) { const inp = document.getElementById(presetBtn.getAttribute('data-duel-preset-target') || 'duelGame'); if (inp) { inp.value = presetBtn.getAttribute('data-duel-preset') || ''; inp.focus(); presetBtn.parentNode.querySelectorAll('.duel-game-preset').forEach(b => b.classList.toggle('active', b === presetBtn)); } return; }
             const adChBtn = e.target.closest('[data-duel-ad-challenge]');
@@ -5575,6 +5723,9 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             if (pgBtn) { membersPage = parseInt(pgBtn.getAttribute('data-members-page'), 10) || 1; renderMembers(); return; }
             const card = e.target.closest('.member-card[data-profile-id]');
             if (card) openProfileById(card.getAttribute('data-profile-id'));
+        });
+        document.addEventListener('change', e => {
+            if (e.target && e.target.id === 'duelOpponent') highlightOpponentDuelGames();
         });
         document.addEventListener('keydown', e => {
             if (e.key === 'Enter' || e.key === ' ') {
@@ -5611,6 +5762,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                 avatar_url: currentUser?.user_metadata?.avatar_url || '',
                 bio: '',
                 games: [],
+                duel_games: [],
                 elo: 1000,
                 wins: 0,
                 losses: 0,
@@ -5649,6 +5801,12 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                     + '<input type="text" id="newGameInput" class="hub-input" style="margin:0;flex:1" maxlength="40" placeholder="Bæta við leik (t.d. CS2, Rocket League)">'
                     + '<button type="button" class="btn" onclick="addDraftGame()">+ Bæta við</button>'
                     + '</div>'
+                    + '<label style="display:block;font-size:.82rem;color:var(--text-muted);margin-top:.55rem">⚔️ Til í hólm í <small style="opacity:.8">— smelltu til að kveikja/slökkva</small></label>'
+                    + '<div id="editDuelGamesList" class="game-tags" style="margin:.35rem 0"></div>'
+                    + '<div style="display:flex;gap:.45rem;margin-top:.35rem">'
+                    + '<input type="text" id="newDuelGameInput" class="hub-input" style="margin:0;flex:1" maxlength="40" placeholder="Annar leikur (t.d. Smash Bros.)">'
+                    + '<button type="button" class="btn" id="addDuelGameBtn">+ Bæta við</button>'
+                    + '</div>'
                     + '<div id="profileSaveStatus" class="status-msg"></div>'
                     + '<div class="modal-actions">'
                     + '<button type="button" class="btn btn-primary" id="saveProfileBtn" onclick="saveMyProfile()">Vista breytingar</button>'
@@ -5664,6 +5822,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                         ? editGamesDraft.map(g => '<span class="game-tag">' + esc(g) + '</span>').join('')
                         : '<span style="font-size:.84rem;color:var(--text-muted)">Engir leikir skráðir</span>')
                     + '</div>'
+                    + profileDuelGamesHtml(prof)
                     + '<div class="modal-actions">'
                     + (currentUser ? '<button type="button" class="btn btn-primary" data-prefill-opp="' + esc(prof.id) + '">Skora á hólm</button>' : '')
                     + '<button type="button" class="btn" onclick="closeProfileModal()">Loka</button>'
@@ -5677,6 +5836,10 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                 renderDraftGames();
                 const ng = document.getElementById('newGameInput');
                 if (ng) ng.addEventListener('keydown', ev => { if (ev.key === 'Enter') { ev.preventDefault(); addDraftGame(); } });
+                editDuelGamesDraft = cleanDuelGames(prof.duel_games);
+                renderDraftDuelGames();
+                const ndg = document.getElementById('newDuelGameInput');
+                if (ndg) ndg.addEventListener('keydown', ev => { if (ev.key === 'Enter') { ev.preventDefault(); addCustomDraftDuelGame(); } });
             }
         }
 
@@ -5721,12 +5884,17 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             if (pendingGame && !editGamesDraft.some(g => g.toLowerCase() === pendingGame.toLowerCase())) {
                 editGamesDraft.push(pendingGame);
             }
+            const pendingDuelGame = (document.getElementById('newDuelGameInput')?.value || '').trim().slice(0, 40);
+            if (pendingDuelGame && editDuelGamesDraft.length < 12 && !editDuelGamesDraft.some(g => g.toLowerCase() === pendingDuelGame.toLowerCase())) {
+                editDuelGamesDraft.push(pendingDuelGame);
+            }
+            const duel_games = cleanDuelGames(editDuelGamesDraft);
             if (btn) btn.disabled = true;
             if (st) st.textContent = 'Vistar...';
             try {
                 const { error } = await sb
                     .from('profiles')
-                    .update(Object.assign({ bio: bio || null, games: editGamesDraft }, dnChanged ? { display_name } : {}))
+                    .update(Object.assign({ bio: bio || null, games: editGamesDraft, duel_games }, dnChanged ? { display_name } : {}))
                     .eq('id', currentUser.id);
                 if (error) throw error;
                 if (dnChanged) {
@@ -5755,7 +5923,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
         function prefillDuelOpponent(opponentId){
             closeProfileModal();
             const sel = document.getElementById('duelOpponent');
-            if (sel) sel.value = opponentId;
+            if (sel) { sel.value = opponentId; highlightOpponentDuelGames(); }
             if (window.showHubMode) window.showHubMode();
             const sec = document.getElementById('highlights-samfelag');
             if (sec) sec.scrollIntoView({ behavior: 'smooth' });
@@ -5833,6 +6001,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                 + duelGamePresetsHtml('duelGame', prevGame)
                 + '<button class="btn btn-primary" id="createDuelBtn" style="width:100%;margin-top:.45rem" onclick="createDuel()">Skora á hólm</button>'
                 + '<div id="duelFormStatus" class="status-msg"></div>';
+            highlightOpponentDuelGames();
         }
 
         async function createDuel(){
