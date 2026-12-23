@@ -1484,6 +1484,18 @@ body:not(.is-member) #viewHub{display:none!important}
         .crib-stage.is-edit-mode .crib-furn-piece:hover{filter:drop-shadow(0 0 6px rgba(251,191,36,.75))}
         .crib-stage.is-edit-mode .crib-furn-piece.is-selected{filter:drop-shadow(0 0 10px rgba(251,191,36,.95))}
         .crib-rug{display:none!important}
+        /* My Crib v2.2: 2.5D Moving Box (flutningabox) & Multi-Angle 32-Bit BIOS Console */
+        .crib-box-slot,.crib-tv-under-slot,.crib-console-cables{display:none!important}
+        .crib-stage:not(.is-edit-mode) .crib-box-interactive,
+        .crib-stage:not(.is-edit-mode) .crib-console-interactive{pointer-events:auto;cursor:pointer;transition:filter .16s ease}
+        .crib-stage:not(.is-edit-mode) .crib-box-interactive:hover,
+        .crib-stage:not(.is-edit-mode) .crib-console-interactive:hover{filter:drop-shadow(0 0 8px rgba(251,191,36,.85))}
+        #gamingcribModal.crib-visitor .crib-box-interactive,
+        #gamingcribModal.crib-visitor .crib-console-interactive{pointer-events:none!important;cursor:default!important}
+        .crib-box-pop{animation:cribBoxPop .36s cubic-bezier(.22,1.28,.36,1) both;transform-box:fill-box;transform-origin:center bottom}
+        @keyframes cribBoxPop{0%{transform:scale(1)}35%{transform:scale(1.06,.93)}70%{transform:scale(.98,1.03)}100%{transform:scale(1)}}
+        .crib-poof-fx{pointer-events:none;animation:cribPoofBurst .55s ease-out forwards;transform-box:fill-box;transform-origin:center}
+        @keyframes cribPoofBurst{0%{opacity:0;transform:scale(.35)}25%{opacity:1;transform:scale(1.08)}100%{opacity:0;transform:scale(1.55) translateY(-10px)}}
 
         /* Movable 2x2 Wall-Only Framed Profile Picture (homography projected onto BW / LW / RW) */
         .crib-wall-frame{position:absolute;left:0;top:0;width:100px;height:100px;transform-origin:0 0;z-index:2;pointer-events:none;box-sizing:border-box}
@@ -2262,6 +2274,27 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
         <stop offset="50%" stop-color="#b27031" />
         <stop offset="100%" stop-color="#8f5522" />
       </linearGradient>
+      <!-- Cardboard moving box (flutningabox) gradients -->
+      <linearGradient id="cardTop" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#dca972" />
+        <stop offset="100%" stop-color="#c69057" />
+      </linearGradient>
+      <linearGradient id="cardFront" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#c9935a" />
+        <stop offset="100%" stop-color="#a8723d" />
+      </linearGradient>
+      <linearGradient id="cardSideL" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#ba834c" />
+        <stop offset="100%" stop-color="#986332" />
+      </linearGradient>
+      <linearGradient id="cardSideR" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#a6713c" />
+        <stop offset="100%" stop-color="#845225" />
+      </linearGradient>
+      <linearGradient id="cardTape" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#ebd0a2" />
+        <stop offset="100%" stop-color="#d4b078" />
+      </linearGradient>
       <!-- Cozy cream/beige bedding gradients -->
       <linearGradient id="duvetTop" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0%" stop-color="#f7efe0" />
@@ -2315,6 +2348,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             <g id="cribRugLayer"></g>
             <g id="cribFurnitureLayer"></g>
             <g id="cribSlotsLayer"></g>
+            <g id="cribFxLayer"></g>
           </svg>
 
           <!-- Inward Plaster Window Reveal Walls (Top/Left/Right — wall color, z-index 8 under #cribLightFx so ceiling bulb lights them!) -->
@@ -3432,9 +3466,14 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             if (pill && isVisitorMode) { pill.textContent = 'Heimsókn · Skoðun'; pill.classList.add('is-visit'); }
             else if (pill && !cribPendingExitTheme) {
                 pill.classList.remove('is-visit');
-                pill.textContent = isPlugged
-                    ? (isTier2 ? 'Stig 2 · Blár snúrukassi (2 hólf) · 32-Bit BIOS tengd' : '32-Bit BIOS tölvan er tengd undir sjónvarpsborðinu')
-                    : 'Smelltu á tölvuna á kassanum til að tengja 32-Bit BIOS';
+                const st = (typeof window.getCribBoxStage === 'function') ? window.getCribBoxStage() : (isPlugged ? 'plugged' : 'sealed');
+                if (st === 'plugged') {
+                    pill.textContent = isTier2 ? 'Stig 2 · 32-Bit BIOS tölvan er tengd undir sjónvarpsborðinu' : '32-Bit BIOS tölvan er tengd undir sjónvarpsborðinu';
+                } else if (st === 'unpacked') {
+                    pill.textContent = 'Smelltu á 32-Bit BIOS tölvuna til að tengja hana við sjónvarpsborðið';
+                } else {
+                    pill.textContent = 'Smelltu á flutningakassann til að opna hann';
+                }
             }
         }
         async function loadCribStateForCurrentUser(){
@@ -4101,6 +4140,10 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
     });
     drawWoodGrain(g, c0 + 0.16, c1 - 0.16, r0 + 0.16, r1 - 0.16, shelfH1, 2);
     drawSlot(g, c0 + 0.40, c1 - 0.40, r0 + 0.28, r1 - 0.26, shelfH1 + 0.01, "tv-under", "#ffd166");
+    if (getCribBoxStage() === 'plugged') {
+      drawConsolePowerCable(g, c0, c1, r0, shelfH1);
+      drawBiosConsole(g, c0 + 0.34, c1 - 0.34, r0 + 0.22, r1 - 0.20, shelfH1, shelfH1 + 0.46, true);
+    }
 
     const flWheel = () => drawWheel(g, c0 + 0.24, r1 - 0.24);
     const frWheel = () => drawWheel(g, c1 - 0.24, r1 - 0.24);
@@ -4129,6 +4172,304 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
     drawSlot(g, midC + 0.07, c1 - 0.14, midR + 0.07, r1 - 0.14, topH1 + 0.01, "T4", "#29d3f2");
   }
 
+
+
+            // === 2.5D Moving Box (flutningabox) & Multi-Angle 32-Bit BIOS Console ===
+            function getCribBoxStage(){
+                const p = cribStateCache && cribStateCache.placed_items;
+                if (p && (p.box_stage === 'sealed' || p.box_stage === 'unpacked' || p.box_stage === 'plugged')) return p.box_stage;
+                if (!isVisitorMode) {
+                    try {
+                        const ls = localStorage.getItem('tls_crib_v2_box_stage');
+                        if (ls === 'sealed' || ls === 'unpacked' || ls === 'plugged') return ls;
+                    } catch (e) {}
+                }
+                if (cribStateCache && cribStateCache.active_console === 'retro-32bit') return 'plugged';
+                if (!isVisitorMode && typeof member32BitUnlocked !== 'undefined' && member32BitUnlocked) return 'plugged';
+                return 'sealed';
+            }
+
+            function setCribBoxStage(stage, persistRemote){
+                if (isVisitorMode) return;
+                const s = (stage === 'unpacked' || stage === 'plugged') ? stage : 'sealed';
+                cribStateCache.placed_items = Object.assign({}, cribStateCache.placed_items || {}, { box_stage: s });
+                try { localStorage.setItem('tls_crib_v2_box_stage', s); } catch (e) {}
+                if (persistRemote && typeof saveCribState === 'function') saveCribState();
+            }
+
+            function boxOverlapsOther(col, row, pos){
+                if (col < 0 || col + 2 > BW_COLS || row < 0 || row + 2 > FL_ROWS) return true;
+                for (const other of ['bed', 'desk', 'tvTable']) {
+                    const oPos = pos[other];
+                    const oSz = FLOOR_SIZES[other];
+                    if (!oPos || !oSz) continue;
+                    if (col < oPos.col + oSz.w && col + 2 > oPos.col && row < oPos.row + oSz.d && row + 2 > oPos.row) return true;
+                }
+                return false;
+            }
+
+            // Always anchor 2x2 flutningabox next to desk on the side closer to the sloped wall
+            function computeMovingBoxPos(layout, pos){
+                const d = pos.desk;
+                const slopeRight = (layout !== 'layout2');
+                const candidates = slopeRight
+                    ? [
+                        { col: d.col + 4, row: d.row },
+                        { col: d.col - 2, row: d.row },
+                        { col: d.col + 2, row: d.row + 2 },
+                        { col: d.col, row: d.row + 2 }
+                    ]
+                    : [
+                        { col: d.col - 2, row: d.row },
+                        { col: d.col + 4, row: d.row },
+                        { col: d.col, row: d.row + 2 },
+                        { col: d.col + 2, row: d.row + 2 }
+                    ];
+                for (const cand of candidates) {
+                    if (!boxOverlapsOther(cand.col, cand.row, pos)) return cand;
+                }
+                // Last resort: scan nearest open 2x2 floor cell to desk
+                let best = candidates[0], bestDist = 1e9;
+                for (let r = 0; r <= FL_ROWS - 2; r++) {
+                    for (let c = 0; c <= BW_COLS - 2; c++) {
+                        if (boxOverlapsOther(c, r, pos)) continue;
+                        const dist = Math.abs(c - (d.col + 1)) + Math.abs(r - d.row) * 2;
+                        if (dist < bestDist) { bestDist = dist; best = { col: c, row: r }; }
+                    }
+                }
+                return best;
+            }
+
+            // Power cable looping from back of console on TV-table under-shelf toward back wall & off behind baseboard
+            function drawConsolePowerCable(parent, c0, c1, r0, shelfH1){
+                const midC = (c0 + c1) / 2;
+                const pStart = proj(midC, r0 + 0.28, shelfH1 + 0.14);
+                const pLoop = proj(midC + (midC > COL_VP ? 0.35 : -0.35), Math.max(0.05, r0 * 0.45), 0.18);
+                const pWall = proj(midC + (midC > COL_VP ? 0.65 : -0.65), 0, 0.04);
+                const pOff = proj(midC + (midC > COL_VP ? 1.15 : -1.15), 0, -0.02);
+                const dPath = 'M ' + pt(pStart) + ' Q ' + pt(pLoop) + ' ' + pt(pWall) + ' L ' + pt(pOff);
+                el('path', { d: dPath, fill: 'none', stroke: 'rgba(15,10,6,0.34)', 'stroke-width': '4.4', 'stroke-linecap': 'round', transform: 'translate(1 2)' }, parent);
+                el('path', { d: dPath, fill: 'none', stroke: '#17191f', 'stroke-width': '3.0', 'stroke-linecap': 'round' }, parent);
+                el('path', { d: dPath, fill: 'none', stroke: '#343946', 'stroke-width': '0.9', 'stroke-linecap': 'round', opacity: '0.65' }, parent);
+            }
+
+            // True 2.5D Perspective 32-Bit BIOS Console (dynamic left/right side face + beloved front-face design!)
+            function drawBiosConsole(parent, c0, c1, r0, r1, h0, h1, isPlugged){
+                const g = el('g', {
+                    class: 'crib-console-interactive',
+                    'data-action': isPlugged ? 'console-plugged' : 'console-poof'
+                }, parent);
+
+                // Contact shadow
+                poly(g, [proj(c0 - 0.06, r0 - 0.04, h0), proj(c1 + 0.06, r0 - 0.04, h0), proj(c1 + 0.09, r1 + 0.08, h0), proj(c0 - 0.09, r1 + 0.08, h0)], {
+                    fill: 'rgba(12,8,5,0.42)'
+                });
+
+                // Main 3D dark charcoal chassis (drawBox auto-renders left side when c0 > COL_VP OR right side when c1 < COL_VP!)
+                drawBox(g, c0, c1, r0, r1, h0, h1, {
+                    top: '#2b313f',
+                    front: '#1e222b',
+                    left: '#151922',
+                    right: '#131720',
+                    stroke: '#0c0f16',
+                    strokeWidth: 1.45
+                });
+
+                // Subtle cooling vents on whichever side face is visible in 1-point perspective
+                if (c0 > COL_VP) {
+                    for (let i = 0; i < 3; i++) {
+                        const hh = h0 + (h1 - h0) * (0.28 + i * 0.22);
+                        const a = proj(c0, r0 + 0.22, hh), b = proj(c0, r1 - 0.22, hh);
+                        el('line', { x1: a[0].toFixed(1), y1: a[1].toFixed(1), x2: b[0].toFixed(1), y2: b[1].toFixed(1), stroke: '#2f3749', 'stroke-width': '1.2', 'stroke-linecap': 'round' }, g);
+                    }
+                }
+                if (c1 < COL_VP) {
+                    for (let i = 0; i < 3; i++) {
+                        const hh = h0 + (h1 - h0) * (0.28 + i * 0.22);
+                        const a = proj(c1, r0 + 0.22, hh), b = proj(c1, r1 - 0.22, hh);
+                        el('line', { x1: a[0].toFixed(1), y1: a[1].toFixed(1), x2: b[0].toFixed(1), y2: b[1].toFixed(1), stroke: '#2c3445', 'stroke-width': '1.2', 'stroke-linecap': 'round' }, g);
+                    }
+                }
+
+                // Raised top disc-lid bevel projected onto the top face
+                if (h1 < H_VP) {
+                    const lidPadC = (c1 - c0) * 0.10, lidPadR = (r1 - r0) * 0.14;
+                    poly(g, [
+                        proj(c0 + lidPadC, r0 + lidPadR, h1 + 0.03),
+                        proj(c1 - lidPadC, r0 + lidPadR, h1 + 0.03),
+                        proj(c1 - lidPadC, r1 - lidPadR, h1 + 0.03),
+                        proj(c0 + lidPadC, r1 - lidPadR, h1 + 0.03)
+                    ], { fill: '#252b37', stroke: '#3c4558', 'stroke-width': '0.9', 'stroke-linejoin': 'round' });
+                    // Circular disc tray ring projected onto top plane
+                    const cc = (c0 + c1) / 2, rr = (r0 + r1) / 2;
+                    const rx = (c1 - c0) * 0.24, ry = (r1 - r0) * 0.26;
+                    const ringPts = [];
+                    for (let i = 0; i < 18; i++) {
+                        const a = (i / 18) * Math.PI * 2;
+                        ringPts.push(proj(cc + rx * Math.cos(a), rr + ry * Math.sin(a), h1 + 0.035));
+                    }
+                    poly(g, ringPts, { fill: '#1a1f29', stroke: '#455066', 'stroke-width': '0.95' });
+                }
+
+                // Front face exact beloved 32-Bit BIOS front-base details!
+                const pTL = proj(c0, r1, h1), pTR = proj(c1, r1, h1), pBL = proj(c0, r1, h0);
+                const fx = pTL[0], fy = pTL[1], fw = pTR[0] - pTL[0], fh = pBL[1] - pTL[1];
+                if (fw > 12 && fh > 6) {
+                    // Top bevel highlight line
+                    el('line', { x1: (fx + 2).toFixed(1), y1: (fy + 1.2).toFixed(1), x2: (fx + fw - 2).toFixed(1), y2: (fy + 1.2).toFixed(1), stroke: '#475569', 'stroke-width': '1', opacity: '0.75' }, g);
+                    // Power LED (bright glowing green when plugged in, softer green when sitting on box)
+                    const ledX = fx + fw * 0.16, ledY = fy + fh * 0.44, ledR = Math.max(1.8, fh * 0.105);
+                    if (isPlugged) {
+                        el('circle', { cx: ledX.toFixed(1), cy: ledY.toFixed(1), r: (ledR * 2.1).toFixed(1), fill: 'rgba(34,197,94,0.34)' }, g);
+                    }
+                    el('circle', { cx: ledX.toFixed(1), cy: ledY.toFixed(1), r: ledR.toFixed(1), fill: isPlugged ? '#22c55e' : '#16a34a' }, g);
+                    // Center circular optical/dial emblem
+                    const dialX = fx + fw * 0.44, dialY = fy + fh * 0.43, dialR = Math.max(3.5, Math.min(fw * 0.11, fh * 0.30));
+                    el('circle', { cx: dialX.toFixed(1), cy: dialY.toFixed(1), r: dialR.toFixed(1), fill: '#14171f', stroke: '#3b4354', 'stroke-width': '1.4' }, g);
+                    el('circle', { cx: dialX.toFixed(1), cy: dialY.toFixed(1), r: (dialR * 0.42).toFixed(1), fill: '#262c38' }, g);
+                    // Right slate cartridge/port bar & crimson accent button
+                    el('rect', { x: (fx + fw * 0.65).toFixed(1), y: (fy + fh * 0.22).toFixed(1), width: (fw * 0.24).toFixed(1), height: (fh * 0.16).toFixed(1), rx: '1.5', fill: '#3b4354' }, g);
+                    el('rect', { x: (fx + fw * 0.65).toFixed(1), y: (fy + fh * 0.48).toFixed(1), width: (fw * 0.15).toFixed(1), height: (fh * 0.16).toFixed(1), rx: '1.5', fill: '#e11d48' }, g);
+                    // Crisp "32-BIT BIOS" label along lower front strip
+                    const txt = el('text', {
+                        x: (fx + fw * 0.48).toFixed(1),
+                        y: (fy + fh * 0.90).toFixed(1),
+                        'text-anchor': 'middle',
+                        fill: '#cbd5e1',
+                        'font-size': Math.max(5.5, Math.min(8.2, fw * 0.088)).toFixed(1),
+                        'font-weight': '800',
+                        'letter-spacing': '0.4',
+                        'font-family': 'system-ui, -apple-system, sans-serif'
+                    }, g);
+                    txt.textContent = '32-BIT BIOS';
+                }
+            }
+
+            let pendingBoxPop = false;
+            function drawMovingBox(parent, c0, r0, stage){
+                const c1 = c0 + 2, r1 = r0 + 2, h1 = 1.55;
+                const g = el('g', {
+                    class: 'furn-movingbox' + (stage === 'sealed' ? ' crib-box-interactive' : '') + (pendingBoxPop ? ' crib-box-pop' : ''),
+                    'data-action': stage === 'sealed' ? 'box-open' : 'box-idle'
+                }, parent);
+                pendingBoxPop = false;
+
+                // Soft contact shadow on floor planks
+                poly(g, [proj(c0 - 0.10, r0, 0), proj(c1 + 0.12, r0, 0), proj(c1 + 0.18, r1 + 0.16, 0), proj(c0 - 0.14, r1 + 0.16, 0)], {
+                    fill: 'rgba(48,26,10,0.28)', filter: 'url(#softShadow)'
+                });
+
+                // Main 2.5D cardboard moving box
+                drawBox(g, c0, c1, r0, r1, 0, h1, {
+                    top: 'url(#cardTop)',
+                    front: 'url(#cardFront)',
+                    left: 'url(#cardSideL)',
+                    right: 'url(#cardSideR)',
+                    stroke: '#583416',
+                    strokeWidth: 1.55
+                });
+
+                // Closed cardboard top flaps center seam
+                const midC = (c0 + c1) / 2;
+                const seamB = proj(midC, r0, h1), seamF = proj(midC, r1, h1);
+                el('line', { x1: seamB[0].toFixed(1), y1: seamB[1].toFixed(1), x2: seamF[0].toFixed(1), y2: seamF[1].toFixed(1), stroke: '#6c421e', 'stroke-width': '1.35' }, g);
+
+                // Subtle front top-edge highlight
+                const eL = proj(c0 + 0.05, r1, h1 - 0.01), eR = proj(c1 - 0.05, r1, h1 - 0.01);
+                el('line', { x1: eL[0].toFixed(1), y1: eL[1].toFixed(1), x2: eR[0].toFixed(1), y2: eR[1].toFixed(1), stroke: 'rgba(255,232,196,0.45)', 'stroke-width': '1.1' }, g);
+
+                // Packing tape strip when SEALED (across top seam + folded down front face)
+                if (stage === 'sealed') {
+                    const tw = 0.22;
+                    poly(g, [proj(midC - tw, r0, h1), proj(midC + tw, r0, h1), proj(midC + tw, r1, h1), proj(midC - tw, r1, h1)], {
+                        fill: 'url(#cardTape)', stroke: '#8c6434', 'stroke-width': '0.95', opacity: '0.94'
+                    });
+                    poly(g, [proj(midC - tw, r1, h1), proj(midC + tw, r1, h1), proj(midC + tw, r1, h1 - 0.42), proj(midC - tw, r1, h1 - 0.42)], {
+                        fill: '#d9b57c', stroke: '#8c6434', 'stroke-width': '0.95', opacity: '0.92'
+                    });
+                } else {
+                    // Subtle torn-tape crease mark on front lip showing it was opened & folded shut
+                    const t1 = proj(midC - 0.14, r1, h1), t2 = proj(midC + 0.14, r1, h1 - 0.12);
+                    el('line', { x1: t1[0].toFixed(1), y1: t1[1].toFixed(1), x2: t2[0].toFixed(1), y2: t2[1].toFixed(1), stroke: 'rgba(92,54,22,0.32)', 'stroke-width': '1' }, g);
+                }
+
+                // Front face stencil: "MY CRIB" + subtle box handle cutout
+                const pFL = proj(c0, r1, h1), pFR = proj(c1, r1, h1), pFB = proj(c0, r1, 0);
+                const fw = pFR[0] - pFL[0], fh = pFB[1] - pFL[1];
+                const cx = pFL[0] + fw * 0.5;
+                if (stage !== 'sealed') {
+                    el('rect', { x: (cx - fw * 0.16).toFixed(1), y: (pFL[1] + fh * 0.16).toFixed(1), width: (fw * 0.32).toFixed(1), height: Math.max(4, fh * 0.08).toFixed(1), rx: '3', fill: '#6e431d', opacity: '0.68' }, g);
+                }
+                const lbl = el('text', {
+                    x: cx.toFixed(1),
+                    y: (pFL[1] + fh * 0.60).toFixed(1),
+                    'text-anchor': 'middle',
+                    fill: '#5c3617',
+                    'font-size': Math.max(10, Math.min(16, fw * 0.155)).toFixed(1),
+                    'font-weight': '800',
+                    'letter-spacing': '0.9',
+                    'font-family': 'system-ui, -apple-system, sans-serif',
+                    opacity: '0.86'
+                }, g);
+                lbl.textContent = 'MY CRIB';
+
+                // Stage 2 ('unpacked'): 32-Bit BIOS console sits right on top of the closed moving box!
+                if (stage === 'unpacked') {
+                    drawBiosConsole(g, c0 + 0.14, c1 - 0.14, r0 + 0.24, r1 - 0.20, h1, h1 + 0.46, false);
+                }
+            }
+
+            function spawnCribPoof(x, y){
+                const fxLayer = document.getElementById('cribFxLayer');
+                if (!fxLayer) return;
+                const g = el('g', { class: 'crib-poof-fx', transform: 'translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ')' }, fxLayer);
+                const puffs = [[-18, -6, 15], [16, -8, 14], [0, -16, 17], [-10, 8, 13], [12, 7, 13], [0, 0, 19]];
+                for (const [px, py, r] of puffs) {
+                    el('circle', { cx: px, cy: py, r, fill: '#fff8ec', opacity: '0.92', stroke: '#e6c999', 'stroke-width': '1.2' }, g);
+                }
+                const stars = [[-28, -22], [28, -20], [0, -34], [-26, 16], [26, 14]];
+                for (const [sx, sy] of stars) {
+                    el('circle', { cx: sx, cy: sy, r: '3.2', fill: '#fbbf24' }, g);
+                }
+                setTimeout(() => { if (g.parentNode) g.parentNode.removeChild(g); }, 580);
+            }
+
+            function onCribBoxOpen(){
+                if (isVisitorMode || editMode) return;
+                if (getCribBoxStage() !== 'sealed') return;
+                pendingBoxPop = true;
+                setCribBoxStage('unpacked', true);
+                renderCribV2();
+                if (typeof renderCribBoxAndConsole === 'function') renderCribBoxAndConsole();
+            }
+
+            async function onCribConsolePoof(){
+                if (isVisitorMode || editMode) return;
+                const layout = getRoomLayout();
+                setGeometry(layout);
+                const pos = getFurniturePositions(layout);
+                const boxPos = computeMovingBoxPos(layout, pos);
+                const pBox = proj(boxPos.col + 1, boxPos.row + 1, 1.85);
+                const pTv = proj(pos.tvTable.col + 1.5, pos.tvTable.row + 1, 0.90);
+
+                setCribBoxStage('plugged', false);
+                if (typeof onCribConsoleClick === 'function') await onCribConsoleClick();
+                renderCribV2();
+                spawnCribPoof(pBox[0], pBox[1]);
+                spawnCribPoof(pTv[0], pTv[1]);
+            }
+
+            function onCribPluggedConsoleClick(){
+                if (isVisitorMode || editMode) return;
+                cribPendingExitTheme = 'retro-32bit';
+                const pill = document.getElementById('cribStatusPill');
+                if (pill) pill.textContent = '🎮 32-Bit BIOS virkt! Þemað birtist þegar þú ferð út úr herberginu.';
+                const layout = getRoomLayout();
+                setGeometry(layout);
+                const pos = getFurniturePositions(layout);
+                const pTv = proj(pos.tvTable.col + 1.5, pos.tvTable.row + 1, 0.90);
+                spawnCribPoof(pTv[0], pTv[1]);
+            }
 
             // 1-Point Perspective Floor-Grid Rug Renderer (always underneath furniture!)
             function drawFloorRug(parent, rugType, c0, r0){
@@ -4547,10 +4888,13 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                 if (selectedPiece === 'rug' && rugType === 'none') selectedPiece = 'bed';
                 if (rugType !== 'none') drawFloorRug(rugLayer, rugType, pos.rug.col, pos.rug.row);
 
-                // 2. Depth-sorted 2.5D Furniture (Bed, Desk, TV-Table)
+                // 2. Depth-sorted 2.5D Furniture (Bed, Desk, Moving Box next to Desk, TV-Table)
+                const boxPos = computeMovingBoxPos(layout, pos);
+                const boxStage = getCribBoxStage();
                 const items = [
                     { type: 'bed', c0: pos.bed.col, r0: pos.bed.row, w: 4 },
                     { type: 'desk', c0: pos.desk.col, r0: pos.desk.row, w: 4 },
+                    { type: 'movingBox', c0: boxPos.col, r0: boxPos.row, w: 2 },
                     { type: 'tvTable', c0: pos.tvTable.col, r0: pos.tvTable.row, w: 3 }
                 ].sort((a, b) => {
                     if (a.r0 !== b.r0) return a.r0 - b.r0;
@@ -4558,6 +4902,10 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                 });
 
                 for (const item of items) {
+                    if (item.type === 'movingBox') {
+                        drawMovingBox(furnLayer, item.c0, item.r0, boxStage);
+                        continue;
+                    }
                     const wrap = el('g', {
                         class: 'crib-furn-piece' + (editMode && selectedPiece === item.type ? ' is-selected' : ''),
                         'data-piece': item.type
@@ -4625,8 +4973,17 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                 renderCribV2();
             }
 
-            // Click handlers for selecting furniture / wall frame in Edit Mode, and toggling rug outside Edit Mode
+            // Click handlers for selecting furniture / wall frame in Edit Mode, box/console 3-step flow, and toggling rug
             document.addEventListener('click', e => {
+                if (!editMode && !isVisitorMode && e.target.closest) {
+                    const actEl = e.target.closest('[data-action]');
+                    if (actEl) {
+                        const act = actEl.getAttribute('data-action');
+                        if (act === 'box-open') { e.stopPropagation(); onCribBoxOpen(); return; }
+                        if (act === 'console-poof') { e.stopPropagation(); onCribConsolePoof(); return; }
+                        if (act === 'console-plugged') { e.stopPropagation(); onCribPluggedConsoleClick(); return; }
+                    }
+                }
                 const furn = e.target.closest && e.target.closest('.crib-furn-piece');
                 if (furn) {
                     const piece = furn.getAttribute('data-piece');
@@ -4667,6 +5024,9 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             window.toggleCribEditMode = toggleCribEditMode;
             window.selectCribEditPiece = selectCribEditPiece;
             window.resetCribFurniture = resetCribFurniture;
+            window.getCribBoxStage = getCribBoxStage;
+            window.onCribBoxOpen = onCribBoxOpen;
+            window.onCribConsolePoof = onCribConsolePoof;
         })();
 
         function handleAuthHeaderClick(){
