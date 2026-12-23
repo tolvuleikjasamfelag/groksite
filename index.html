@@ -1466,6 +1466,9 @@ body:not(.is-member) #viewHub{display:none!important}
         .crib-window-reveal-svg{position:absolute;left:27.8125%;top:8.3333%;width:18.125%;height:41.1111%;z-index:8;pointer-events:none;display:block;overflow:visible}
         .crib-stage[data-room-layout="layout2"] .crib-window-reveal-svg{left:53.828125%}
         .crib-window-reveal-svg .win-rev-top,.crib-window-reveal-svg .win-rev-left,.crib-window-reveal-svg .win-rev-right{transition:fill .35s ease,opacity .35s ease}
+        .crib-stage .win-persp-l2{display:none}
+        .crib-stage[data-room-layout="layout2"] .win-persp-l1{display:none}
+        .crib-stage[data-room-layout="layout2"] .win-persp-l2{display:inline}
         /* Directional plaster reveal tones matching back wall (#edcca9..#fae1c3) + ceiling bulb direction */
         .crib-stage{--rev-top:#ddb68c;--rev-left:#f7dcb9;--rev-right:#e5bd91;--rev-bulb-op:.34}
         .crib-stage[data-room-layout="layout2"]{--rev-left:#e5bd91;--rev-right:#f7dcb9}
@@ -2378,24 +2381,29 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                 <stop offset="100%" stop-color="#7a4c24" stop-opacity="0.18" />
               </linearGradient>
             </defs>
-            <!-- Top inward plaster reveal -->
-            <polygon class="win-rev-top" points="369,64 575,64 558,80 386,80" style="fill:var(--rev-top)" />
-            <polygon points="369,64 575,64 558,80 386,80" fill="url(#revBulbTop)" style="opacity:calc(0.55 + var(--rev-bulb-op))" />
-            <!-- Left inward plaster reveal -->
-            <polygon class="win-rev-left" points="369,64 386,80 386,326 369,336" style="fill:var(--rev-left)" />
-            <polygon points="369,64 386,80 386,326 369,336" fill="url(#revDepthL)" style="opacity:calc(0.45 + var(--rev-bulb-op))" />
-            <!-- Right inward plaster reveal -->
-            <polygon class="win-rev-right" points="575,64 575,336 558,326 558,80" style="fill:var(--rev-right)" />
-            <polygon points="575,64 575,336 558,326 558,80" fill="url(#revDepthR)" style="opacity:calc(0.45 + var(--rev-bulb-op))" />
-            <!-- Clean plaster alcove edges & miter creases -->
-            <path d="M369 336 V64 H575 V336" fill="none" stroke="#855f3d" stroke-width="1.25" stroke-linejoin="round" opacity="0.72" />
-            <path d="M369 64 L386 80 M575 64 L558 80" fill="none" stroke="#966c47" stroke-width="1" opacity="0.6" />
+            <!-- Layout 1 (Window LEFT of VP 650,260): Top + Left inward reveals follow exact VP rays; right reveal occluded -->
+            <g class="win-persp-l1">
+              <polygon class="win-rev-top" points="362.5,64 558,64 558,80 386,80" style="fill:var(--rev-top)" />
+              <polygon points="362.5,64 558,64 558,80 386,80" fill="url(#revBulbTop)" style="opacity:calc(0.55 + var(--rev-bulb-op))" />
+              <polygon class="win-rev-left" points="362.5,64 386,80 386,326 362.5,332" style="fill:var(--rev-left)" />
+              <polygon points="362.5,64 386,80 386,326 362.5,332" fill="url(#revDepthL)" style="opacity:calc(0.45 + var(--rev-bulb-op))" />
+              <path d="M362.5 332 V64 H558 V326" fill="none" stroke="#855f3d" stroke-width="1.25" stroke-linejoin="round" opacity="0.72" />
+              <path d="M362.5 64 L386 80" fill="none" stroke="#966c47" stroke-width="1" opacity="0.6" />
+            </g>
+            <!-- Layout 2 (Window RIGHT of VP 630,260): Top + Right inward reveals follow exact VP rays; left reveal occluded -->
+            <g class="win-persp-l2">
+              <polygon class="win-rev-top" points="386,64 581.2,64 558,80 386,80" style="fill:var(--rev-top)" />
+              <polygon points="386,64 581.2,64 558,80 386,80" fill="url(#revBulbTop)" style="opacity:calc(0.55 + var(--rev-bulb-op))" />
+              <polygon class="win-rev-right" points="581.2,64 581.2,332 558,326 558,80" style="fill:var(--rev-right)" />
+              <polygon points="581.2,64 581.2,332 558,326 558,80" fill="url(#revDepthR)" style="opacity:calc(0.45 + var(--rev-bulb-op))" />
+              <path d="M386 326 V64 H581.2 V332" fill="none" stroke="#855f3d" stroke-width="1.25" stroke-linejoin="round" opacity="0.72" />
+              <path d="M581.2 64 L558 80" fill="none" stroke="#966c47" stroke-width="1" opacity="0.6" />
+            </g>
           </svg>
 
           <!-- Live Interactive SVG Window Frame (crisp white inner frame/sash, left-side handle, and ONE single continuous white windowsill) -->
           <svg class="crib-window-frame-svg" id="cribWindowFrameSvg" viewBox="356 60 232 296" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <g id="windowFrameOverlay" data-slot="window-frame">
-              <rect x="364" y="344" width="220" height="10" rx="2" fill="rgba(68,42,20,0.28)" filter="url(#sillShadow)" />
 
               <!-- Crisp white inner window frame -->
               <path fill="#e3dace" stroke="#5c4736" stroke-width="1.2" stroke-linejoin="round" fill-rule="evenodd"
@@ -2424,10 +2432,21 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                 </g>
               </g>
 
-              <!-- ONE Single Continuous White Windowsill (no extra divider board/line!) -->
-              <polygon points="386,326 558,326 584,339 360,339" fill="#fbf7ee" stroke="#5c4736" stroke-width="1.35" stroke-linejoin="round" />
-              <rect x="360" y="339" width="224" height="9" rx="1.5" fill="#e5dccb" stroke="#5c4736" stroke-width="1.4" />
-              <line x1="362" y1="340.5" x2="582" y2="340.5" stroke="#fffdf8" stroke-width="1" opacity="0.85" />
+              <!-- ONE Single Continuous White Windowsill in true 1-point perspective -->
+              <g class="win-persp-l1">
+                <polygon points="327,342.5 555,342.5 565,334.5 565,341 555,349 327,349" fill="rgba(68,42,20,0.28)" filter="url(#sillShadow)" />
+                <polygon points="360,326 564,326 553.7,334 325.2,334" fill="#fbf7ee" stroke="#5c4736" stroke-width="1.35" stroke-linejoin="round" />
+                <polygon points="325.2,334 553.7,334 553.7,342.5 325.2,342.5" fill="#e5dccb" stroke="#5c4736" stroke-width="1.35" stroke-linejoin="round" />
+                <polygon points="553.7,334 564,326 564,334.5 553.7,342.5" fill="#d3c8b4" stroke="#5c4736" stroke-width="1.3" stroke-linejoin="round" />
+                <line x1="327" y1="335.5" x2="552" y2="335.5" stroke="#fffdf8" stroke-width="1" opacity="0.85" />
+              </g>
+              <g class="win-persp-l2">
+                <polygon points="380,334.5 390,342.5 618,342.5 618,349 390,349 380,341" fill="rgba(68,42,20,0.28)" filter="url(#sillShadow)" />
+                <polygon points="380,326 584,326 618.4,334 390.0,334" fill="#fbf7ee" stroke="#5c4736" stroke-width="1.35" stroke-linejoin="round" />
+                <polygon points="390.0,334 618.4,334 618.4,342.5 390.0,342.5" fill="#e5dccb" stroke="#5c4736" stroke-width="1.35" stroke-linejoin="round" />
+                <polygon points="380,326 390.0,334 390.0,342.5 380,334.5" fill="#d3c8b4" stroke="#5c4736" stroke-width="1.3" stroke-linejoin="round" />
+                <line x1="391.5" y1="335.5" x2="616.5" y2="335.5" stroke="#fffdf8" stroke-width="1" opacity="0.85" />
+              </g>
             </g>
           </svg>
 
