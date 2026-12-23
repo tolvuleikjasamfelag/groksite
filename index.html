@@ -1770,6 +1770,7 @@ body:not(.is-member) #viewHub{display:none!important}
 #adminPanelModal.is-mod-view #apPaneRoadmap{grid-template-columns:1fr}
 .duel-confirm-box{margin-top:.55rem;padding:.65rem .75rem;border-radius:10px;border:1px solid rgba(251,191,36,.38);background:rgba(251,191,36,.08);display:flex;flex-direction:column;gap:.45rem}
 .duel-confirm-title{font-size:.84rem;font-weight:700}
+.duel-cancel-row{align-items:center;margin-top:.35rem}
 .duel-pending-pill{display:inline-flex;align-items:center;gap:.3rem;font-size:.78rem;font-weight:700;padding:.24rem .62rem;border-radius:999px;background:rgba(56,189,248,.14);color:#7dd3fc;border:1px solid rgba(56,189,248,.32);margin-top:.35rem}
 .duel-disputed-pill{display:inline-flex;align-items:center;gap:.3rem;font-size:.78rem;font-weight:800;padding:.26rem .65rem;border-radius:999px;background:rgba(248,113,113,.16);color:#fca5a5;border:1px solid rgba(248,113,113,.38);margin-top:.35rem}
 .duel-report-hint{font-size:.75rem;color:var(--text-muted);width:100%;margin-bottom:.1rem}
@@ -5392,7 +5393,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             if (!sb) return;
             const { data, error } = await sb
                 .from('duels')
-                .select('id,challenger_id,opponent_id,game,note,status,winner_id,elo_delta,created_at,completed_at,reported_winner_id,reported_by,reported_at,disputed_by,dispute_reason,disputed_at,resolution_note')
+                .select('id,challenger_id,opponent_id,game,note,status,winner_id,elo_delta,created_at,completed_at,reported_winner_id,reported_by,reported_at,disputed_by,dispute_reason,disputed_at,resolution_note,cancel_requested_by,cancel_requested_at')
                 .order('created_at', { ascending: false })
                 .limit(30);
             if (error) {
@@ -5481,6 +5482,10 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             if (statusBtn) { updateDuelStatus(statusBtn.getAttribute('data-duel-id'), statusBtn.getAttribute('data-duel-status')); return; }
             const reportBtn = e.target.closest('[data-report-duel][data-winner-id]');
             if (reportBtn) { reportDuelResult(reportBtn.getAttribute('data-report-duel'), reportBtn.getAttribute('data-winner-id')); return; }
+            const cancelReqBtn = e.target.closest('[data-duel-cancel-request]');
+            if (cancelReqBtn) { requestDuelCancel(cancelReqBtn.getAttribute('data-duel-cancel-request')); return; }
+            const cancelRespBtn = e.target.closest('[data-duel-cancel-respond]');
+            if (cancelRespBtn) { respondDuelCancel(cancelRespBtn.getAttribute('data-duel-cancel-respond'), cancelRespBtn.getAttribute('data-cancel-accept') === 'true'); return; }
             const confirmBtn = e.target.closest('[data-confirm-duel]');
             if (confirmBtn) { confirmDuelResult(confirmBtn.getAttribute('data-confirm-duel')); return; }
             const disputeBtn = e.target.closest('[data-dispute-duel]');
@@ -5835,8 +5840,34 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                     actions += '<button class="btn btn-primary" data-report-duel="' + esc(d.id) + '" data-winner-id="' + esc(uid) + '">🏆 Ég vann</button>';
                     actions += '<button class="btn" data-report-duel="' + esc(d.id) + '" data-winner-id="' + esc(otherId) + '">Andstæðingur vann</button>';
                 }
-                if ((d.status === 'pending' || d.status === 'accepted') && isParticipant) {
+                // Pending: challenger may withdraw the challenge directly (opponent has not accepted yet).
+                if (d.status === 'pending' && isChallenger) {
                     actions += '<button class="btn" data-duel-id="' + esc(d.id) + '" data-duel-status="canceled">Hætta við</button>';
+                }
+                // Accepted: canceling needs BOTH players to agree.
+                let cancelHtml = '';
+                if (d.status === 'accepted') {
+                    const cancelBy = d.cancel_requested_by || null;
+                    if (isParticipant) {
+                        if (!cancelBy) {
+                            actions += '<button type="button" class="btn" data-duel-cancel-request="' + esc(d.id) + '">Óska eftir að hætta við</button>';
+                        } else if (cancelBy === uid) {
+                            cancelHtml = '<div class="duel-actions duel-cancel-row">'
+                                + '<span class="duel-pending-pill">⏳ Bíður samþykkis andstæðings um að hætta við</span>'
+                                + '<button type="button" class="btn" data-duel-cancel-respond="' + esc(d.id) + '" data-cancel-accept="false">Draga til baka</button>'
+                                + '</div>';
+                        } else {
+                            const reqName = displayNameOf(byId.get(cancelBy));
+                            cancelHtml = '<div class="duel-confirm-box duel-cancel-box">'
+                                + '<div class="duel-confirm-title">🤝 ' + esc(reqName) + ' vill hætta við hólm</div>'
+                                + '<div class="duel-actions" style="margin-top:0">'
+                                + '<button type="button" class="btn btn-primary" data-duel-cancel-respond="' + esc(d.id) + '" data-cancel-accept="true">✅ Samþykkja að hætta við</button>'
+                                + '<button type="button" class="btn" data-duel-cancel-respond="' + esc(d.id) + '" data-cancel-accept="false">❌ Halda áfram</button>'
+                                + '</div></div>';
+                        }
+                    } else if (cancelBy) {
+                        cancelHtml = '<div class="duel-pending-pill">⏳ Ósk um að hætta við bíður samþykkis</div>';
+                    }
                 }
 
                 let reactionsHtml = '';
@@ -5857,6 +5888,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                     + '<div class="duel-players">' + esc(chName) + ' <span style="color:var(--text-muted);font-weight:400">vs</span> ' + esc(opName) + '</div>'
                     + (d.note ? '<div class="duel-note">' + esc(d.note) + '</div>' : '')
                     + resultHtml
+                    + cancelHtml
                     + reactionsHtml
                     + '<div style="font-size:.75rem;color:var(--text-muted)">' + esc(formatDateIS(d.completed_at || d.disputed_at || d.reported_at || d.created_at)) + '</div>'
                     + (actions ? '<div class="duel-actions">' + actions + '</div>' : '')
@@ -5873,6 +5905,28 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                 return;
             }
             await loadDuels();
+        }
+
+        async function requestDuelCancel(duelId){
+            if (!sb || !currentUser) return;
+            try {
+                const { error } = await sb.rpc('request_duel_cancel', { p_duel_id: duelId });
+                if (error) throw error;
+                await loadDuels();
+            } catch (err) {
+                alert('Ekki tókst að óska eftir að hætta við: ' + (err.message || err));
+            }
+        }
+
+        async function respondDuelCancel(duelId, accept){
+            if (!sb || !currentUser) return;
+            try {
+                const { error } = await sb.rpc('respond_duel_cancel', { p_duel_id: duelId, p_accept: !!accept });
+                if (error) throw error;
+                await loadDuels();
+            } catch (err) {
+                alert('Ekki tókst að svara ósk um að hætta við: ' + (err.message || err));
+            }
         }
 
         async function reportDuelResult(duelId, winnerId){
