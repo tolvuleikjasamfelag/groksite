@@ -259,6 +259,83 @@
         .crib-augn-hint{display:none;font-size:.72rem;color:#e8a85e;margin-left:.6rem;white-space:nowrap}
         .crib-augn-hint.show{display:inline}
 
+        /* ===== Noble-3310 (admin-only): slate-blue/silver-grey 2000 plastic brick phone shell with recessed backlit olive-green LCD bubbles, original & logo-free ===== */
+        [data-theme="noble-3310"] {
+            --bg:#435264; --bg-deep:#364354; --bg-card:#92a57d; --bg-elevated:#9eb388; --input-bg:#9eb388;
+            --accent:#54b9da; --accent-soft:#7fcbe4; --text:#e9edf1; --text-muted:#c3ccd5;
+            --border:#2e3a48;
+            --header-bg:linear-gradient(180deg,#3d4b5c 0%,#364354 100%); --header-text:#eef1f4; --header-border:0;
+            --nav-bg:#364354; --nav-text:#e9edf1;
+            --pill-bg:#c6cbd2; --pill-text:#1f2a37; --pill-border:#8d959e; --pill-hover-bg:#e5e8ec; --pill-hover-text:#1f2a37;
+            --btn-bg:linear-gradient(180deg,#e5e8ec 0%,#c6cbd2 58%,#adb4bc 100%); --btn-text:#1f2a37; --btn-border:1px solid #7f8892;
+            --primary-bg:linear-gradient(180deg,#e5e8ec 0%,#c6cbd2 58%,#adb4bc 100%); --primary-text:#1f2a37; --primary-border:1px solid #7f8892;
+            --badge-bg:#1b2418; --badge-text:#9eb388;
+            --link:#d6f0fa; --heading-line:#c7ccd2;
+            --radius:8px; --radius-sm:6px; --radius-pill:999px;
+            --font:ui-monospace,'Cascadia Mono','Courier New',monospace; --heading-font:ui-monospace,'Cascadia Mono','Courier New',monospace;
+            --card-shadow:none; --scheme:dark;
+            --gold:#c7ccd2;
+        }
+        /* Shell: matte slate-blue molded plastic */
+        [data-theme="noble-3310"] body{background-color:#435264;background-image:radial-gradient(rgba(255,255,255,.035) .7px,transparent 1px),radial-gradient(rgba(10,16,24,.07) .7px,transparent 1px),linear-gradient(180deg,#49586b 0%,#3f4d5e 45%,#3a4757 100%);background-size:3px 3px,5px 5px,100% 100%;background-attachment:fixed;color:#e9edf1}
+        [data-theme="noble-3310"] header{backdrop-filter:none;border-bottom:3px solid #c7ccd2;box-shadow:inset 0 -1px 0 #8f98a2,inset 0 1px 0 rgba(255,255,255,.12),0 4px 10px rgba(10,16,24,.35)}
+        [data-theme="noble-3310"] .section-nav{background:#364354;border-bottom:2px solid #b6bdc5}
+        [data-theme="noble-3310"] .logo{font-weight:700;letter-spacing:.02em;color:#eef1f4;text-shadow:0 1px 0 rgba(10,16,24,.6)}
+        [data-theme="noble-3310"] .logo,[data-theme="noble-3310"] .logo:hover,[data-theme="noble-3310"] a.logo{text-decoration:none;background:none}
+        [data-theme="noble-3310"] .logo img{border-radius:50%;border:2px solid #c7ccd2;box-shadow:0 1px 3px rgba(10,16,24,.5);filter:none}
+        [data-theme="noble-3310"] footer,[data-theme="noble-3310"] #contact{background:#364354;color:#e9edf1;border-top:3px solid #c7ccd2;box-shadow:inset 0 1px 0 #8f98a2}
+        [data-theme="noble-3310"] #contact p,[data-theme="noble-3310"] #contact a{color:#e9edf1!important}
+        [data-theme="noble-3310"] #contact a:hover{color:#1f2a37!important;background:#c7ccd2}
+        /* Silver-grey molded keypad / navi buttons on the shell */
+        [data-theme="noble-3310"] header .btn,[data-theme="noble-3310"] .mode-btn,[data-theme="noble-3310"] .dm-btn,[data-theme="noble-3310"] .auth-header-btn,[data-theme="noble-3310"] .admin-theme-btn,[data-theme="noble-3310"] .nav-pill,[data-theme="noble-3310"] .theme-select{
+            background:linear-gradient(180deg,#e5e8ec 0%,#c6cbd2 58%,#adb4bc 100%)!important;color:#1f2a37!important;border:1px solid #7f8892!important;border-radius:999px;box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 2px 4px rgba(15,22,30,.45)!important;text-shadow:none;filter:none}
+        [data-theme="noble-3310"] .mode-btn{border-radius:14px;position:relative}
+        [data-theme="noble-3310"] header .btn:hover,[data-theme="noble-3310"] .mode-btn:hover,[data-theme="noble-3310"] .dm-btn:hover,[data-theme="noble-3310"] .auth-header-btn:hover{background:linear-gradient(180deg,#f1f3f5 0%,#d4d9de 58%,#bcc3ca 100%)!important;color:#1f2a37!important}
+        [data-theme="noble-3310"] header .btn:active,[data-theme="noble-3310"] .mode-btn:active{box-shadow:inset 0 2px 4px rgba(15,22,30,.35)!important;transform:translateY(1px)}
+        [data-theme="noble-3310"] .mode-btn.active{background:linear-gradient(180deg,#eef1f4 0%,#d2d7dd 58%,#b6bdc5 100%)!important;color:#14202c!important;border-color:#6f7882!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -4px 0 #54b9da,0 2px 4px rgba(15,22,30,.45)!important}
+        [data-theme="noble-3310"] .facebook-btn,[data-theme="noble-3310"] .fb-header-btn{background:linear-gradient(180deg,#e5e8ec 0%,#c6cbd2 58%,#adb4bc 100%)!important;color:#1f2a37!important;border:1px solid #7f8892!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 2px 4px rgba(15,22,30,.45)!important;border-radius:999px}
+        [data-theme="noble-3310"] .facebook-btn svg,[data-theme="noble-3310"] .fb-header-btn svg{fill:#1f2a37}
+        [data-theme="noble-3310"] body:not(.is-member) #tabHub{background:linear-gradient(180deg,#c9ced4 0%,#aeb5bd 60%,#969ea7 100%)!important;color:#4a5562!important;border-color:#7f8892!important;box-shadow:inset 0 2px 4px rgba(15,22,30,.3)!important;filter:none;text-shadow:none!important}
+        [data-theme="noble-3310"] body:not(.is-member) #tabHub::after{display:none}
+        /* LCD bubbles: recessed silver + dark-slate bezel around backlit olive-green screen */
+        [data-theme="noble-3310"] .hub-family-panel,[data-theme="noble-3310"] #forums>.container,[data-theme="noble-3310"] .live-stage,[data-theme="noble-3310"] .modal,[data-theme="noble-3310"] .cookie-note{
+            background-color:#92a57d;background-image:radial-gradient(rgba(27,36,24,.11) .6px,transparent .9px);background-size:3px 3px;
+            color:#1b2418;border:3px solid #2e3a48;border-radius:10px;
+            box-shadow:0 0 0 2px #c7ccd2,0 8px 20px rgba(14,20,28,.45),inset 0 2px 6px rgba(20,30,15,.35);
+            font-family:var(--font)}
+        [data-theme="noble-3310"] #forums>.container{padding:1rem 1.25rem;margin-top:.4rem;margin-bottom:.4rem}
+        [data-theme="noble-3310"] .hub-family-panel::after{display:none}
+        [data-theme="noble-3310"] .hub-family-panel,[data-theme="noble-3310"] #forums>.container{--text:#1b2418;--text-muted:#31402b;--bg-card:#9eb388;--bg-elevated:#a6bb90;--border:#253320;--link:#1b2418;--input-bg:#9eb388}
+        [data-theme="noble-3310"] .hub-family-panel h2,[data-theme="noble-3310"] .hub-family-panel h3,[data-theme="noble-3310"] .hub-family-panel h4,[data-theme="noble-3310"] #forums h2,[data-theme="noble-3310"] #forums h3{color:#1b2418;text-shadow:none}
+        [data-theme="noble-3310"] .hub-family-panel .section-sub,[data-theme="noble-3310"] .hub-family-panel .muted,[data-theme="noble-3310"] .hub-family-panel small,[data-theme="noble-3310"] .hub-family-panel p,[data-theme="noble-3310"] #forums .section-sub,[data-theme="noble-3310"] #forums p,[data-theme="noble-3310"] #forums small{color:#31402b}
+        [data-theme="noble-3310"] .hub-family-panel .hf-head h2,[data-theme="noble-3310"] #forums h2{border-bottom:none}
+        [data-theme="noble-3310"] .hf-tag{color:#31402b;border:1px solid #253320;border-radius:2px;background:transparent}
+        [data-theme="noble-3310"] .hf-divider{background:#253320;opacity:.55}
+        [data-theme="noble-3310"] .hub-family-panel a,[data-theme="noble-3310"] #forums a{color:#1b2418;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+        [data-theme="noble-3310"] .hub-family-panel a:hover,[data-theme="noble-3310"] #forums a:hover{background:#1b2418;color:#9eb388}
+        /* Inner items inside LCD */
+        [data-theme="noble-3310"] .card,[data-theme="noble-3310"] .member-row,[data-theme="noble-3310"] .forum-thread,[data-theme="noble-3310"] .deal-card{background:#9eb388;color:#1b2418;border:1.5px solid #253320;border-radius:2px;box-shadow:none}
+        [data-theme="noble-3310"] .card:hover{box-shadow:2px 2px 0 #253320;transform:none}
+        [data-theme="noble-3310"] .card h3,[data-theme="noble-3310"] .card h4{color:#1b2418}
+        [data-theme="noble-3310"] .card p{color:#31402b}
+        [data-theme="noble-3310"] .badge,[data-theme="noble-3310"] .forum-cat-badge{background:#1b2418!important;color:#9eb388!important;border:1px solid #1b2418!important;border-radius:2px;font-family:var(--font)}
+        [data-theme="noble-3310"] .hub-family-panel .btn,[data-theme="noble-3310"] #forums .btn,[data-theme="noble-3310"] .hub-family-panel button:not(.mode-btn),[data-theme="noble-3310"] #forums button,[data-theme="noble-3310"] .leikjanet-btn{
+            background:#9eb388;color:#1b2418;border:1.5px solid #253320;border-radius:2px;box-shadow:none;font-family:var(--font);text-shadow:none}
+        [data-theme="noble-3310"] .hub-family-panel button:not(.mode-btn):hover,[data-theme="noble-3310"] #forums button:hover,[data-theme="noble-3310"] .leikjanet-btn:hover{background:#1b2418;color:#9eb388}
+        [data-theme="noble-3310"] .hub-family-panel .btn-primary,[data-theme="noble-3310"] .hub-family-panel button.active,[data-theme="noble-3310"] #forums button.active,[data-theme="noble-3310"] #forums [aria-selected="true"],[data-theme="noble-3310"] .mk-filters button.active{background:#1b2418!important;color:#9eb388!important;border-color:#1b2418!important}
+        [data-theme="noble-3310"] .btn-discord-glow,[data-theme="noble-3310"] .discord-btn{background:#1b2418!important;color:#9eb388!important;border:1.5px solid #1b2418!important;box-shadow:none!important;border-radius:2px}
+        [data-theme="noble-3310"] .btn-discord-glow:hover,[data-theme="noble-3310"] .discord-btn:hover{background:#9eb388!important;color:#1b2418!important;border-color:#253320!important;filter:none}
+        [data-theme="noble-3310"] .hub-family-panel input,[data-theme="noble-3310"] .hub-family-panel textarea,[data-theme="noble-3310"] .hub-family-panel select,[data-theme="noble-3310"] #forums input,[data-theme="noble-3310"] #forums textarea,[data-theme="noble-3310"] #forums select{background:#9eb388!important;color:#1b2418!important;border:1.5px solid #253320!important;border-radius:2px!important;font-family:var(--font)}
+        [data-theme="noble-3310"] .cookie-note p,[data-theme="noble-3310"] .cookie-note a{color:#1b2418}
+        [data-theme="noble-3310"] .cookie-note .btn{background:#1b2418;color:#9eb388;border:1.5px solid #1b2418;border-radius:2px}
+        [data-theme="noble-3310"] .hub-family-panel a[style],[data-theme="noble-3310"] #forums a[style],[data-theme="noble-3310"] .live-opt-note a{color:#1b2418!important;text-decoration:underline!important}
+        [data-theme="noble-3310"] .deal-price,[data-theme="noble-3310"] .status-msg,[data-theme="noble-3310"] .role-pill{color:#1b2418!important}
+        [data-theme="noble-3310"] .deal-compare,[data-theme="noble-3310"] .deal-card small{color:#31402b!important}
+        /* Admin theme menu = small LCD */
+        [data-theme="noble-3310"] .admin-theme-menu{background:#92a57d;color:#1b2418;border:2px solid #2e3a48;border-radius:8px;box-shadow:0 0 0 2px #c7ccd2,0 8px 20px rgba(14,20,28,.45)}
+        [data-theme="noble-3310"] .admin-theme-menu li:hover,[data-theme="noble-3310"] .admin-theme-menu li:focus{background:#1b2418;color:#9eb388}
+        [data-theme="noble-3310"] .admin-theme-menu .at-occ,[data-theme="noble-3310"] .admin-theme-menu .at-occ *{color:#1b2418}
+
         *{box-sizing:border-box;margin:0;padding:0}
         html{color-scheme:var(--scheme)}
         body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.5;display:flex;flex-direction:column;align-items:center}
@@ -1849,7 +1926,7 @@ body:not(.is-member) #viewHub{display:none!important}
 
 .ap-chance-list{display:flex;flex-direction:column;gap:6px;margin:6px 0 10px}.ap-chance-row{display:grid;grid-template-columns:28px minmax(150px,1.2fr) 1.6fr 92px;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;background:rgba(127,127,127,.08)}.ap-chance-ico{font-size:1.25rem;text-align:center}.ap-chance-name{display:flex;flex-direction:column;line-height:1.15;min-width:0}.ap-chance-name strong{font-size:.92rem}.ap-chance-name small{opacity:.7;font-size:.72rem}.ap-chance-row input[type=range]{width:100%;accent-color:#14b8a6}.ap-chance-badge{font-weight:700;font-size:.78rem;text-align:center;padding:3px 6px;border-radius:999px;background:rgba(20,184,166,.18)}
 </style>
-    <script>(function(){var V=['puffin-viking','retro-98','bliss-xp','retro-8bit','holiday-1989','retro-16bit','retro-64','retro-ps1','retro-32bit','retro-dc','linux-term','ps2-menu','xbox-og','wow-forever','cs-16','cs-source'],t='puffin-viking';try{var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Atlantic/Reykjavik',month:'numeric',day:'numeric'}).formatToParts(new Date()),m=0,d=0;p.forEach(function(x){if(x.type==='month')m=+x.value;if(x.type==='day')d=+x.value});var md=m*100+d;if(md>=1201||md<=106)t='holiday-1989'}catch(e){}try{var o=localStorage.getItem('tls_occasion_theme');if(o&&V.indexOf(o)>=0)t=o;var a=localStorage.getItem('tls_admin_theme');if(localStorage.getItem('tls_is_admin')==='1'&&a&&V.indexOf(a)>=0)t=a;else if(localStorage.getItem('tls_is_member')==='1'){var mt=localStorage.getItem('tls_member_theme');if(mt==='puffin-viking'||(mt==='retro-32bit'&&localStorage.getItem('tls_32bit_unlocked')==='1'&&localStorage.getItem('tls_crib_v2_box_stage')!=='sealed')||(mt==='bliss-xp'&&localStorage.getItem('tls_bliss_unlocked')==='1'))t=mt}}catch(e){}try{if(localStorage.getItem('tls_crib_lights_on')==='false'&&sessionStorage.getItem('tls_augn_skip')!=='1'){var hh=+new Intl.DateTimeFormat('en-GB',{timeZone:'Atlantic/Reykjavik',hour:'2-digit',hour12:false}).format(new Date())%24;if(hh>=19||hh<6)t='augnhvild'}if(localStorage.getItem('tls_augn_manual')==='1')t='augnhvild'}catch(e){}document.documentElement.setAttribute('data-theme',t)})();</script>
+    <script>(function(){var V=['puffin-viking','retro-98','bliss-xp','retro-8bit','holiday-1989','retro-16bit','retro-64','retro-ps1','retro-32bit','retro-dc','linux-term','ps2-menu','xbox-og','wow-forever','cs-16','cs-source'],t='puffin-viking';try{var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Atlantic/Reykjavik',month:'numeric',day:'numeric'}).formatToParts(new Date()),m=0,d=0;p.forEach(function(x){if(x.type==='month')m=+x.value;if(x.type==='day')d=+x.value});var md=m*100+d;if(md>=1201||md<=106)t='holiday-1989'}catch(e){}try{var o=localStorage.getItem('tls_occasion_theme');if(o&&V.indexOf(o)>=0)t=o;var a=localStorage.getItem('tls_admin_theme');if(localStorage.getItem('tls_is_admin')==='1'&&a&&(V.indexOf(a)>=0||a==='noble-3310'))t=a;else if(localStorage.getItem('tls_is_member')==='1'){var mt=localStorage.getItem('tls_member_theme');if(mt==='puffin-viking'||(mt==='retro-32bit'&&localStorage.getItem('tls_32bit_unlocked')==='1'&&localStorage.getItem('tls_crib_v2_box_stage')!=='sealed')||(mt==='bliss-xp'&&localStorage.getItem('tls_bliss_unlocked')==='1'))t=mt}}catch(e){}try{if(localStorage.getItem('tls_crib_lights_on')==='false'&&sessionStorage.getItem('tls_augn_skip')!=='1'){var hh=+new Intl.DateTimeFormat('en-GB',{timeZone:'Atlantic/Reykjavik',hour:'2-digit',hour12:false}).format(new Date())%24;if(hh>=19||hh<6)t='augnhvild'}if(localStorage.getItem('tls_augn_manual')==='1')t='augnhvild'}catch(e){}document.documentElement.setAttribute('data-theme',t)})();</script>
 <style id="hub-compact">
 #viewHub>section{padding-top:.45rem;padding-bottom:.45rem}
 #viewHub #forums .forum-head{margin-bottom:.15rem}
@@ -6893,7 +6970,8 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             ['xbox-og', 'Green Core 2001', '2001'],
             ['cs-16', 'Canner 1.6', '2003'],
             ['cs-source', 'Canner Source', '2004'],
-            ['wow-forever', 'MMO Classic Gold', '2004']
+            ['wow-forever', 'MMO Classic Gold', '2004'],
+            ['noble-3310', 'Noble\u20113310', '2000 · Aðeins Master']
         ];
         function themeNumLabel(k){ const i = ADMIN_THEMES.findIndex(x => x[0] === k); const n = i >= 0 ? ADMIN_THEMES[i][1] : k; return i === 0 ? '(Default) ' + n : (k === 'augnhvild' ? n : (i > 1 ? (i - 2) + ' · ' + n : n)); }
         (function(){
@@ -7016,7 +7094,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             const seas = getSeasonalTheme();
             const status = occ ? 'Sérstakt tilefni: ' + themeLabel(occ) : (seas ? 'Sjálfgefið núna: ' + themeLabel(seas.id) + ' (árstíð)' : 'Sjálfgefið núna: Pakó');
             let extra = '';
-            if (occ && occ !== cur) extra = '<button type="button" class="at-occ-mini" data-occ="set">Setja ' + esc(themeLabel(cur)) + ' fyrir alla</button>';
+            if (occ && occ !== cur && cur !== 'noble-3310') extra = '<button type="button" class="at-occ-mini" data-occ="set">Setja ' + esc(themeLabel(cur)) + ' fyrir alla</button>';
             const note = occ ? (occ === cur ? 'Þetta þema er í loftinu fyrir alla.' : 'Þú forskoðar ' + esc(themeLabel(cur)) + ' — aðeins þú sérð það.') : 'Forskoðun er aðeins fyrir þig.';
             return '<li class="at-occ" role="presentation"><span class="at-occ-status" id="atOccStatus">' + esc(status) + '</span>'
                 + '<button type="button" class="at-occ-toggle" role="switch" aria-checked="' + Boolean(occ) + '" data-occ="' + (occ ? 'clear' : 'set') + '"><span class="at-occ-sw"></span>Sérstakt tilefni (allir)</button>'
@@ -7127,7 +7205,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
         function setOccasionCache(v){ siteOccasionTheme = v || null; try { if (v) localStorage.setItem('tls_occasion_theme', v); else localStorage.removeItem('tls_occasion_theme'); } catch (e) {} }
         function applyDefaultThemeForViewer(){
             let t = getSiteDefaultTheme();
-            if (typeof isAdminNow === 'function' && isAdminNow()) { try { const a = localStorage.getItem('tls_admin_theme'); if (a && HUB_THEMES.indexOf(a) >= 0) t = a; } catch (e) {} }
+            if (typeof isAdminNow === 'function' && isAdminNow()) { try { const a = localStorage.getItem('tls_admin_theme'); if (a && (HUB_THEMES.indexOf(a) >= 0 || a === 'noble-3310')) t = a; } catch (e) {} }
             else if (typeof currentUser !== 'undefined' && currentUser && typeof memberUnlockedThemes === 'function') { try { const m = localStorage.getItem('tls_member_theme'); if (m && memberUnlockedThemes().indexOf(m) >= 0) t = m; } catch (e) {} }
             if (augnhvildActive()) t = 'augnhvild';
             if (t !== document.documentElement.getAttribute('data-theme')) applyTheme(t);
@@ -7223,6 +7301,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
         function themeLabel(k){ const e = ADMIN_THEMES.find(x => x[0] === k); return e ? e[1] : k; }
         async function setSiteOccasion(v){
             if (!sb || !isAdminNow()) return;
+            if (v === 'noble-3310') { const s0 = document.getElementById('atOccStatus'); if (s0) s0.textContent = 'Noble-3310 er aðeins fyrir Master'; return; }
             const st = document.getElementById('atOccStatus'); if (st) st.textContent = 'Vista…';
             const { data, error } = await sb.from('site_settings').update({ occasion_theme: v, updated_at: new Date().toISOString(), updated_by: currentUser.id }).eq('id', 1).select('occasion_theme');
             if (error || !data || !data.length) { if (st) st.textContent = 'Villa við vistun'; return; }
@@ -7631,7 +7710,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             const st = document.getElementById('apThemeSaveStatus');
             const on = Boolean(document.getElementById('apOccasionToggle')?.checked);
             const chosen = document.getElementById('apOccasionSelect')?.value || 'puffin-viking';
-            const nextVal = on && HUB_THEMES.indexOf(chosen) >= 0 ? chosen : null;
+            const nextVal = on && HUB_THEMES.indexOf(chosen) >= 0 && chosen !== 'noble-3310' ? chosen : null;
             if (btn) btn.disabled = true;
             if (st) st.textContent = 'Vista…';
             try {
@@ -7727,7 +7806,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                 }
             });
         })();
-        function applyTheme(t){if(t==='augnhvild'&&!isAugnhvildHours()){let d='puffin-viking';try{d=(typeof getSiteDefaultTheme==='function'&&getSiteDefaultTheme())||localStorage.getItem('hub_theme')||d}catch(e){}t=(d==='augnhvild')?'puffin-viking':d}if(t==='augnhvild'){document.documentElement.setAttribute('data-theme',t);return}if(t==='retro-32bit'&&!(typeof isAdminNow==='function'&&isAdminNow())&&!(typeof member32BitUnlocked!=='undefined'&&member32BitUnlocked)&&!(typeof siteOccasionTheme!=='undefined'&&siteOccasionTheme==='retro-32bit')){let d='puffin-viking';try{d=(typeof getSiteDefaultTheme==='function'&&getSiteDefaultTheme())||d}catch(e){}t=(d==='retro-32bit')?'puffin-viking':d}if(HUB_THEMES.indexOf(t)<0)t='puffin-viking';document.documentElement.setAttribute('data-theme',t);const sel=document.getElementById('themeSelect');if(sel)sel.value=t;try{localStorage.setItem('hub_theme',t)}catch(e){}}
+        function applyTheme(t){if(t==='augnhvild'&&!isAugnhvildHours()){let d='puffin-viking';try{d=(typeof getSiteDefaultTheme==='function'&&getSiteDefaultTheme())||localStorage.getItem('hub_theme')||d}catch(e){}t=(d==='augnhvild')?'puffin-viking':d}if(t==='augnhvild'){document.documentElement.setAttribute('data-theme',t);return}if(t==='retro-32bit'&&!(typeof isAdminNow==='function'&&isAdminNow())&&!(typeof member32BitUnlocked!=='undefined'&&member32BitUnlocked)&&!(typeof siteOccasionTheme!=='undefined'&&siteOccasionTheme==='retro-32bit')){let d='puffin-viking';try{d=(typeof getSiteDefaultTheme==='function'&&getSiteDefaultTheme())||d}catch(e){}t=(d==='retro-32bit')?'puffin-viking':d}if(t==='noble-3310'&&!(typeof isAdminNow==='function'&&isAdminNow())){let d='puffin-viking';try{d=(typeof getSiteDefaultTheme==='function'&&getSiteDefaultTheme())||d}catch(e){}t=(d==='noble-3310')?'puffin-viking':d}if(t!=='noble-3310'&&HUB_THEMES.indexOf(t)<0)t='puffin-viking';document.documentElement.setAttribute('data-theme',t);const sel=document.getElementById('themeSelect');if(sel)sel.value=t;try{localStorage.setItem('hub_theme',t)}catch(e){}}
         applyDefaultThemeForViewer();
         fetchSiteSettings();
         (function(){const ts=document.getElementById('themeSelect');if(ts)ts.addEventListener('change',e=>{applyTheme(e.target.value)})})();
