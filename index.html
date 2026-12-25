@@ -3153,6 +3153,73 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             const n = displayNameOf(p).trim();
             return n ? n.charAt(0).toUpperCase() : '?';
         }
+
+        function isDiscordAvatarUrl(u){
+            if (!u || typeof u !== 'string') return false;
+            try {
+                const h = new URL(u).hostname.toLowerCase();
+                return h === 'cdn.discordapp.com' || h === 'media.discordapp.net' || h === 'cdn.discord.com';
+            } catch (e) { return false; }
+        }
+        let discordAvatarSyncPromise = null;
+        let discordAvatarSyncedKey = '';
+        async function syncDiscordAvatarIfChanged(){
+            if (!sb || !currentUser || !currentProfile) return;
+            const meta = currentUser.user_metadata || {};
+            const freshAvatar = meta.avatar_url || meta.picture || '';
+            if (typeof freshAvatar !== 'string' || freshAvatar.indexOf('https://') !== 0) return;
+            let freshOk = '';
+            try {
+                const parsed = new URL(freshAvatar);
+                if (parsed.protocol === 'https:') freshOk = parsed.href;
+            } catch (e) { return; }
+            if (!freshOk) return;
+            const stored = typeof currentProfile.avatar_url === 'string' ? currentProfile.avatar_url : '';
+            if (stored === freshAvatar || stored === freshOk) return;
+            // Profiles only store Discord avatars today; never overwrite a non-Discord custom URL.
+            if (stored && !isDiscordAvatarUrl(stored)) return;
+            const key = currentUser.id + '|' + freshOk;
+            if (discordAvatarSyncedKey === key) return;
+            if (discordAvatarSyncPromise) { await discordAvatarSyncPromise; return; }
+            const uid = currentUser.id;
+            discordAvatarSyncPromise = (async () => {
+                const { error } = await sb.from('profiles').update({ avatar_url: freshOk }).eq('id', uid);
+                if (error) { console.warn('avatar sync', error); return; }
+                discordAvatarSyncedKey = key;
+                if (currentProfile && currentProfile.id === uid) currentProfile.avatar_url = freshOk;
+                const cached = profilesCache.find(x => x.id === uid);
+                if (cached) cached.avatar_url = freshOk;
+                const crib = document.getElementById('gamingcribModal');
+                const avImg = document.getElementById('cribAvatarImg');
+                if (avImg && crib && crib.classList.contains('active') && !(typeof isVisitorMode !== 'undefined' && isVisitorMode)) {
+                    avImg.onerror = () => { avImg.onerror = null; avImg.src = 'pako.webp'; };
+                    avImg.src = freshOk;
+                }
+            })();
+            try { await discordAvatarSyncPromise; } finally { discordAvatarSyncPromise = null; }
+        }
+        document.addEventListener('error', function (e) {
+            const img = e.target;
+            if (!(img instanceof HTMLImageElement)) return;
+            if (img.id === 'cribAvatarImg') {
+                img.onerror = null;
+                const src = img.getAttribute('src') || '';
+                if (src.indexOf('pako.webp') === -1) img.src = 'pako.webp';
+                return;
+            }
+            if (!img.hasAttribute('data-avatar-fb')) return;
+            img.onerror = null;
+            const initial = img.getAttribute('data-avatar-fb') || '?';
+            let cls = 'member-avatar-fallback';
+            let tag = 'div';
+            if (img.classList.contains('auth-avatar')) { cls = 'auth-avatar-fallback'; tag = 'span'; }
+            else if (img.classList.contains('forum-avatar')) { cls = 'forum-avatar-fb'; tag = 'span'; }
+            else if (img.classList.contains('duel-ad-av')) { cls = 'duel-ad-av-fb'; tag = 'span'; }
+            const fb = document.createElement(tag);
+            fb.className = cls;
+            fb.textContent = initial;
+            img.replaceWith(fb);
+        }, true);
         function roleLabel(r){
             return '';
         }
@@ -5852,7 +5919,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             const name = displayNameOf(p);
             const av = safeUrl(p.avatar_url);
             btn.innerHTML = (av
-                ? '<img class="auth-avatar" src="' + esc(av) + '" alt="" loading="lazy" decoding="async">'
+                ? '<img class="auth-avatar" src="' + esc(av) + '" alt="" loading="lazy" decoding="async" data-avatar-fb="' + esc(initialOf(p)) + '">'
                 : '<span class="auth-avatar-fallback">' + esc(initialOf(p)) + '</span>')
                 + '<span class="auth-name">' + esc(name) + '</span>';
             btn.title = 'Prófíllinn minn (' + name + ')';
@@ -5874,6 +5941,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             if (currentUser) {
                 currentProfile = profilesCache.find(p => p.id === currentUser.id) || null;
                 await refreshModStatus();
+                await syncDiscordAvatarIfChanged();
             } else {
                 currentIsMod = false;
             }
@@ -5951,7 +6019,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                 return '<div class="card member-card member-row" data-profile-id="' + esc(m.id) + '" role="button" tabindex="0" title="Sjá prófíl">'
                     + '<span class="member-rank">#' + (start + idx + 1) + '</span>'
                     + (av
-                        ? '<img class="member-avatar" src="' + esc(av) + '" alt="" loading="lazy" decoding="async">'
+                        ? '<img class="member-avatar" src="' + esc(av) + '" alt="" loading="lazy" decoding="async" data-avatar-fb="' + esc(initialOf(m)) + '">'
                         : '<div class="member-avatar-fallback">' + esc(initialOf(m)) + '</div>')
                     + '<span class="member-name">' + esc(handleOf(m)) + (isMe ? ' <small>(Þú)</small>' : '') + '</span>' + duelBadgeHtml(m)
                     + '<span class="elo-pill">' + esc(m.elo ?? 1000) + ' ELO</span>'
@@ -6082,7 +6150,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                 + ('<button type="button" class="gamingcrib-btn crib-icon" id="gamingcribBtn" onclick="closeProfileModal();' + (isMe ? 'openGamingcrib()' : 'openCribVisitById(\'' + esc(prof.id) + '\')') + '" title="' + esc(isMe ? 'My Crib' : 'Heimsækja My Crib · ' + name) + '" aria-label="' + esc(isMe ? 'My Crib' : 'Heimsækja My Crib · ' + name) + '"><svg class="gamingcrib-stencil" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M4 21 L24 4 L44 21" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M33 11.5 V6 H38 V15.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 17 V39 Q10 40 11 40 H37 Q38 40 38 39 V17" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>')
                 + '<div class="member-head has-crib' + (showAdminBtn ? ' has-admin' : '') + '" style="margin-bottom:.75rem">'
                 + (av
-                    ? '<img class="member-avatar" src="' + esc(av) + '" alt="' + esc(name) + '">'
+                    ? '<img class="member-avatar" src="' + esc(av) + '" alt="' + esc(name) + '" data-avatar-fb="' + esc(initialOf(prof)) + '">'
                     : '<div class="member-avatar-fallback">' + esc(initialOf(prof)) + '</div>')
                 + '<div class="member-meta">'
                 + '<h3>' + esc(name) + '</h3>'
@@ -6393,7 +6461,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                 else if (sent) action = '<span class="duel-ad-status">' + esc(sent) + '</span>';
                 else if (uid) action = '<button type="button" class="btn btn-primary" data-duel-ad-challenge="' + esc(a.id) + '">⚔️ Skora á</button>';
                 return '<div class="duel-ad' + (isMe ? ' is-me' : '') + '">'
-                    + (av ? '<img class="duel-ad-av" src="' + esc(av) + '" alt="" loading="lazy" decoding="async">' : '<span class="duel-ad-av-fb">' + esc(p ? initialOf(p) : '?') + '</span>')
+                    + (av ? '<img class="duel-ad-av" src="' + esc(av) + '" alt="" loading="lazy" decoding="async" data-avatar-fb="' + esc(p ? initialOf(p) : '?') + '">' : '<span class="duel-ad-av-fb">' + esc(p ? initialOf(p) : '?') + '</span>')
                     + '<span class="duel-ad-name" data-profile-id="' + esc(a.user_id) + '" title="Sjá prófíl">' + esc(p ? handleOf(p) : '@meðlimur') + (isMe ? ' <small>(Þú)</small>' : '') + '</span>'
                     + '<span class="elo-pill">' + esc(p && p.elo != null ? p.elo : 1000) + ' ELO</span>'
                     + '<span class="duel-ad-game" title="' + esc(a.game) + '">' + esc(a.game) + '</span>'
@@ -6810,7 +6878,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             const p = profilesCache.find(x => x.id === authorId);
             const name = forumAuthorName(authorId);
             const av = safeUrl(p && p.avatar_url);
-            if (av) return '<img class="forum-avatar" src="' + esc(av) + '" alt="' + esc(name) + '" loading="lazy" decoding="async">';
+            if (av) return '<img class="forum-avatar" src="' + esc(av) + '" alt="' + esc(name) + '" loading="lazy" decoding="async" data-avatar-fb="' + esc(name.charAt(0).toUpperCase() || 'M') + '">';
             return '<span class="forum-avatar-fb">' + esc(name.charAt(0).toUpperCase() || 'M') + '</span>';
         }
         function forumFmtTime(iso){
