@@ -2170,6 +2170,20 @@ footer{padding-top:.35rem!important;padding-bottom:.35rem!important}
 #viewHub #forums .forum-thread{border-radius:12px}
 @media (max-width:520px){.forum-sort-head{width:100%;justify-content:flex-start}.forum-image.is-compact img{max-width:100%}}
 </style>
+<style id="thraedir-2col">
+/* HUB Þræðir: two side-by-side columns on desktop so cards don't stretch across unused width */
+@media (min-width:820px){
+  #viewHub #forumList.forum-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem;align-items:start}
+  #viewHub #forumList.forum-list > .forum-thread.is-open,
+  #viewHub #forumList.forum-list > .card:not(.forum-thread){grid-column:1 / -1}
+  #viewHub #forumList.forum-list > .forum-thread{min-width:0}
+  #viewHub #forumList.forum-list > .forum-thread .forum-title{font-size:.98rem}
+  #viewHub #forumList.forum-list > .forum-thread:not(.is-open) .forum-snippet{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+}
+@media (max-width:819px){
+  #viewHub #forumList.forum-list{display:flex;flex-direction:column}
+}
+</style>
 </head>
 <body>
     <header><div class="container" style="display:flex;align-items:center;justify-content:space-between;width:100%;">
@@ -6966,7 +6980,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                         + '<span class="status-msg" id="forumReplyStatus-' + esc(t.id) + '" style="margin:0"></span>'
                         + '</div></div></div>';
                 }
-                return '<article class="card forum-thread" data-thread-id="' + esc(t.id) + '">'
+                return '<article class="card forum-thread' + (isOpen ? ' is-open' : '') + '" data-thread-id="' + esc(t.id) + '">'
                     + '<div class="forum-votes" aria-label="Atkvæði">'
                     + '<button type="button" class="forum-vote-btn up' + (myVote === 1 ? ' active' : '') + '" aria-label="Kjósa upp" data-forum-vote="' + esc(t.id) + '" data-vote-val="1"' + lockAttr + '>▲</button>'
                     + '<span class="forum-score">' + esc(score) + '</span>'
