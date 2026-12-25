@@ -2184,6 +2184,14 @@ footer{padding-top:.35rem!important;padding-bottom:.35rem!important}
   #viewHub #forumList.forum-list{display:flex;flex-direction:column}
 }
 </style>
+<style id="thraedir-split">
+#viewHub #forumList.forum-list.is-split{display:block}
+.forum-split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;align-items:start}
+.forum-split-col{display:flex;flex-direction:column;gap:.55rem;min-width:0}
+.forum-col-head{margin:0;font-size:.82rem;line-height:1.2;font-weight:800;color:var(--text-muted)}
+.forum-more-wrap{grid-column:1 / -1;display:flex;justify-content:center;margin-top:.35rem}
+@media (max-width:819px){.forum-split{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
     <header><div class="container" style="display:flex;align-items:center;justify-content:space-between;width:100%;">
@@ -6746,7 +6754,9 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
         let forumRepliesCache = [];
         let forumVotesCache = [];
         let forumActiveCategory = 'Allt';
-        let forumSortMode = 'newest';
+        let forumSortMode = 'split';
+        let forumExpandedLane = null;
+        let forumVisibleCount = 6;
         let forumExpandedId = null;
         const FORUM_LIVE_CAT = 'Í Beinni';
         let forumLiveRequestMode = false;
@@ -6863,11 +6873,17 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             renderForums();
         }
         function setForumSort(mode){
-            forumSortMode = mode;
+            forumSortMode = (forumSortMode === mode) ? 'split' : mode;
+            forumVisibleCount = 6;
+            forumExpandedId = null;
+            forumExpandedLane = null;
             renderForums();
         }
-        function toggleForumThread(threadId){
-            forumExpandedId = forumExpandedId === threadId ? null : threadId;
+        function toggleForumThread(threadId, lane){
+            lane = lane || 'all';
+            const same = forumExpandedId === threadId && (forumExpandedLane || 'all') === lane;
+            forumExpandedId = same ? null : threadId;
+            forumExpandedLane = same ? null : lane;
             renderForums();
         }
         async function loadForums(){
@@ -6931,14 +6947,18 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                 ? forumThreadsCache.filter(t => t.category !== FORUM_LIVE_CAT)
                 : forumThreadsCache.filter(t => t.category === forumActiveCategory))
                 .filter(t => !needle || [t.title, t.body, t.category, forumAuthorName(t.author_id)].some(v => String(v || '').toLowerCase().includes(needle)));
-            filtered.sort((a, b) => {
+            const byNewest = (a, b) => {
                 if (Boolean(b.pinned) !== Boolean(a.pinned)) return b.pinned ? 1 : -1;
-                if (forumSortMode === 'popular') {
-                    const sd = forumPopularity(b) - forumPopularity(a);
-                    if (sd !== 0) return sd;
-                }
                 return Date.parse(b.created_at || 0) - Date.parse(a.created_at || 0);
-            });
+            };
+            const engagement = (t) => Math.max(0, forumScoreOf(t.id)) + forumRepliesCache.filter(r => r.thread_id === t.id).length;
+            const byPopular = (a, b) => {
+                if (Boolean(b.pinned) !== Boolean(a.pinned)) return b.pinned ? 1 : -1;
+                const sd = engagement(b) - engagement(a);
+                if (sd !== 0) return sd;
+                return Date.parse(b.created_at || 0) - Date.parse(a.created_at || 0);
+            };
+            filtered.sort(forumSortMode === 'popular' ? byPopular : byNewest);
             if (!filtered.length) {
                 const msg = forumThreadsCache.length
                     ? 'Engir þræðir í flokknum „' + esc(forumActiveCategory) + '“ enn.'
@@ -6947,11 +6967,11 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                 return;
             }
             const isAdmin = Boolean(currentProfile && currentProfile.is_admin);
-            listEl.innerHTML = filtered.map(t => {
+            const renderForumCard = (t, lane) => {
                 const score = forumScoreOf(t.id);
                 const myVote = forumMyVote(t.id);
                 const replies = forumRepliesCache.filter(r => r.thread_id === t.id);
-                const isOpen = forumExpandedId === t.id;
+                const isOpen = forumExpandedId === t.id && (forumExpandedLane || 'all') === (lane || 'all');
                 const canDel = Boolean(currentUser && (currentUser.id === t.author_id || isAdmin));
                 const canDelImg = Boolean(t.image_path && currentUser && (currentUser.id === t.author_id || isAdmin || (typeof isModNow === 'function' && isModNow())));
                 const authorName = forumAuthorName(t.author_id);
@@ -6980,7 +7000,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                         + '<span class="status-msg" id="forumReplyStatus-' + esc(t.id) + '" style="margin:0"></span>'
                         + '</div></div></div>';
                 }
-                return '<article class="card forum-thread' + (isOpen ? ' is-open' : '') + '" data-thread-id="' + esc(t.id) + '">'
+                return '<article class="card forum-thread' + (isOpen ? ' is-open' : '') + '" data-thread-id="' + esc(t.id) + '" data-forum-lane="' + esc(lane || 'all') + '">'
                     + '<div class="forum-votes" aria-label="Atkvæði">'
                     + '<button type="button" class="forum-vote-btn up' + (myVote === 1 ? ' active' : '') + '" aria-label="Kjósa upp" data-forum-vote="' + esc(t.id) + '" data-vote-val="1"' + lockAttr + '>▲</button>'
                     + '<span class="forum-score">' + esc(score) + '</span>'
@@ -6995,10 +7015,10 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                     + '<span title="' + esc(forumFmtTime(t.created_at)) + '">· ' + esc(forumRelTime(t.created_at)) + '</span>'
                     + '<span>· 💬 ' + replies.length + (replies.length === 1 ? ' svar' : ' svör') + '</span>'
                     + '</div>'
-                    + '<div class="forum-title-row"><h3 class="forum-title" data-forum-open="' + esc(t.id) + '" role="button" tabindex="0">' + esc(t.title) + '</h3></div>'
+                    + '<div class="forum-title-row"><h3 class="forum-title" data-forum-open="' + esc(t.id) + '" data-forum-lane="' + esc(lane || 'all') + '" role="button" tabindex="0">' + esc(t.title) + '</h3></div>'
                     + (isOpen ? '' : (t.is_spoiler ? forumSpoilerWrap(t.id, '<p class="forum-snippet">' + esc(snippet) + '</p>' + forumImageHtml(t, true)) : '<p class="forum-snippet">' + esc(snippet) + '</p>' + forumImageHtml(t, true)))
                     + '<div class="forum-actions">'
-                    + '<button type="button" class="forum-act-btn" data-forum-open="' + esc(t.id) + '">' + (isOpen ? 'Fela þráð' : 'Opna &amp; svara (' + replies.length + ')') + '</button>'
+                    + '<button type="button" class="forum-act-btn" data-forum-open="' + esc(t.id) + '" data-forum-lane="' + esc(lane || 'all') + '">' + (isOpen ? 'Fela þráð' : 'Opna &amp; svara (' + replies.length + ')') + '</button>'
                     + (isAdmin ? '<button type="button" class="forum-act-btn" data-forum-pin="' + esc(t.id) + '">' + (t.pinned ? 'Losa' : '📌 Festa') + '</button>' : '')
                     + (canDel ? '<button type="button" class="forum-act-btn" onclick="event.stopPropagation();toggleForumSpoiler(\'' + esc(t.id) + '\')">' + (t.is_spoiler ? '✓ Ekki spoiler' : '⚠️ Spoiler') + '</button>' : '')
                     + (canDelImg ? '<button type="button" class="forum-act-btn danger" data-forum-del-image="' + esc(t.id) + '">🗑️ Eyða mynd</button>' : '')
@@ -7006,7 +7026,24 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                     + '</div>'
                     + drawerHtml
                     + '</div></article>';
-            }).join('');
+            };
+            if (forumSortMode === 'split') {
+                const newest = filtered.slice().sort(byNewest).slice(0, 3);
+                const popular = filtered.slice().sort(byPopular).slice(0, 3);
+                listEl.classList.add('is-split');
+                listEl.innerHTML = '<div class="forum-split">'
+                    + '<div class="forum-split-col" data-forum-col="newest"><h3 class="forum-col-head">🕒 Nýjast</h3>' + newest.map(t => renderForumCard(t, 'newest')).join('') + '</div>'
+                    + '<div class="forum-split-col" data-forum-col="popular"><h3 class="forum-col-head">🔥 Vinsælast</h3>' + popular.map(t => renderForumCard(t, 'popular')).join('') + '</div>'
+                    + '</div>';
+            } else {
+                listEl.classList.remove('is-split');
+                const shown = filtered.slice(0, forumVisibleCount);
+                let html = shown.map(t => renderForumCard(t, 'all')).join('');
+                if (filtered.length > shown.length) {
+                    html += '<div class="forum-more-wrap"><button type="button" class="btn" data-forum-more>Sjá fleiri</button></div>';
+                }
+                listEl.innerHTML = html;
+            }
         }
         const forumSpoilerRevealed = new Set();
         function forumSpoilerWrap(id, innerHtml){
@@ -7225,6 +7262,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                 if (liveReq) {} else if (data) {
                     forumThreadsCache.unshift(data);
                     forumExpandedId = data.id;
+                    forumExpandedLane = forumSortMode === 'split' ? 'newest' : 'all';
                     renderForums();
                 } else {
                     await loadForums();
@@ -7338,7 +7376,9 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             const voteBtn = e.target.closest('[data-forum-vote]');
             if (voteBtn) { voteForumThread(voteBtn.getAttribute('data-forum-vote'), Number(voteBtn.getAttribute('data-vote-val'))); return; }
             const openEl = e.target.closest('[data-forum-open]');
-            if (openEl) { toggleForumThread(openEl.getAttribute('data-forum-open')); return; }
+            if (openEl) { toggleForumThread(openEl.getAttribute('data-forum-open'), openEl.getAttribute('data-forum-lane') || 'all'); return; }
+            const moreBtn = e.target.closest('[data-forum-more]');
+            if (moreBtn) { forumVisibleCount += 6; renderForums(); return; }
             const pinBtn = e.target.closest('[data-forum-pin]');
             if (pinBtn) { togglePinForumThread(pinBtn.getAttribute('data-forum-pin')); return; }
             const delImgBtn = e.target.closest('[data-forum-del-image]');
