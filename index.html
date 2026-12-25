@@ -1333,11 +1333,30 @@ body:not(.is-member) #viewHub{display:none!important}
           body.mode-raunheimar #viewRaunheimar #events-grid .card h3{font-size:.92rem;line-height:1.22;margin:.1rem 0}
           body.mode-raunheimar .rh-hl .card{padding:.5rem .75rem}
         }
+        /* Raunheimar side panel: compact dividers on every desktop height, and keep Stúdíó inside the panel */
+        @media (min-width:1024px) and (min-height:760px){
+          body.mode-raunheimar .rh-side{overflow:hidden}
+          body.mode-raunheimar .rh-side .hf-divider{margin-top:.35rem;margin-bottom:.35rem;flex:0 0 auto}
+          body.mode-raunheimar .rh-side #highlights,body.mode-raunheimar .rh-side #studios{flex:0 0 auto}
+          body.mode-raunheimar .rh-side #events{display:flex;flex-direction:column;flex:0 1 auto;min-height:0;overflow:hidden}
+          body.mode-raunheimar #viewRaunheimar .rh-side #events-grid{flex:0 1 auto;min-height:0;overflow-y:auto;align-content:start}
+        }
         @media (min-width:1024px) and (min-height:760px) and (max-height:1000px){
           body.mode-raunheimar #viewRaunheimar #events-grid .card p{-webkit-line-clamp:1}
           body.mode-raunheimar .rh-hl .card h3,body.mode-raunheimar .rh-hl .card p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
           body.mode-raunheimar .rh-hl .card{padding:.4rem .7rem}body.mode-raunheimar .st-set .card{padding:.4rem .7rem}
-          body.mode-raunheimar .rh-side .hf-divider{margin-top:.35rem;margin-bottom:.35rem}
+        }
+        /* Short desktop heights: slim the Events cards (hide the description line) so all three Events stay visible above Highlights and Stúdíó */
+        @media (min-width:1024px) and (min-height:760px) and (max-height:840px){
+          body.mode-raunheimar #viewRaunheimar .rh-side #events-grid{gap:.35rem}
+          body.mode-raunheimar #viewRaunheimar .rh-side #events-grid .card{padding:.28rem .6rem}
+          body.mode-raunheimar #viewRaunheimar .rh-side #events-grid .card h3{font-size:.84rem;line-height:1.15;margin:.02rem 0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1;overflow:hidden}
+          body.mode-raunheimar #viewRaunheimar .rh-side #events-grid .card>div>div:first-child{margin-bottom:.05rem!important}
+          body.mode-raunheimar #viewRaunheimar .rh-side #events-grid .event-loc{font-size:.7rem;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+          body.mode-raunheimar #viewRaunheimar .rh-side #events-grid .card p:not(.event-loc){display:none}
+          body.mode-raunheimar #viewRaunheimar .rh-side #events-grid .card>a{font-size:.72rem;line-height:1.15}
+          body.mode-raunheimar .rh-side #studios .st-set .card p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+          body.mode-raunheimar .rh-side .hf-divider{margin-top:.25rem;margin-bottom:.25rem}
         }
         @media (max-width:960px){.st-set .card{flex-basis:calc((100cqw - var(--st-gap))/2)}}
     
@@ -2142,10 +2161,10 @@ footer{padding-top:.35rem!important;padding-bottom:.35rem!important}
     </div></header>
     <div class="hscroll" id="heroScroll">
         <button type="button" class="hscroll-rod" id="hscrollToggle" aria-label="Opna borðann með Pakó" aria-expanded="false" aria-controls="hscrollBody"><img class="hscroll-closed-art" src="scroll-closed.webp" alt="" width="1200" height="180" decoding="async"></button>
-        <div class="hscroll-body" id="hscrollBody"><div class="hscroll-clip"><div class="hscroll-fabric"><div class="hscroll-art"><h1 class="sr-only">Miðstöð íslenska leikjasamfélagsins</h1><img src="scroll-open.webp" alt="Miðstöð íslenska leikjasamfélagsins — Hæ, ég heiti Pakó! Vinir mínir og ég erum inná discord! Allt að gerast á einum stað: Þræðir, Skora á hólm, fréttir, viðburðir o.fl." width="1200" height="1207" decoding="async"><div class="hscroll-cta"><a href="https://discord.gg/dtYH6SPPTP" class="btn btn-discord-glow" id="heroSignupBtn" onclick="event.stopPropagation();return handleHeroClick(event)"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="flex:none"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg><span>Nýskráning</span></a></div></div></div>
+        <div class="hscroll-body" id="hscrollBody"><div class="hscroll-clip"><div class="hscroll-fabric"><div class="hscroll-art"><h1 class="sr-only">Miðstöð íslenska leikjasamfélagsins</h1><img src="scroll-open.webp" alt="Miðstöð íslenska leikjasamfélagsins — Hæ, ég heiti Pakó! Vinir mínir og ég erum inná discord! Allt að gerast á einum stað: Þræðir, Skora á hólm, fréttir, viðburðir o.fl." width="1200" height="1207" decoding="async"></div></div>
         <button type="button" class="hscroll-bottom" id="hscrollBottom" aria-label="Rúlla borða upp" tabindex="-1"></button></div></div>
     </div>
-    <script>(function(){var w=document.getElementById('heroScroll'),t=document.getElementById('hscrollToggle'),b=document.getElementById('hscrollBottom'),body=document.getElementById('hscrollBody');function set(o){w.classList.toggle('open',o);t.setAttribute('aria-expanded',o?'true':'false');t.setAttribute('aria-label',o?'Rúlla borða upp':'Opna borðann með Pakó');if(b)b.tabIndex=-1;}t.addEventListener('click',function(){set(!w.classList.contains('open'))});if(b)b.addEventListener('click',function(){set(false)});body.addEventListener('click',function(e){if(e.target.closest('#heroSignupBtn'))return;if(w.classList.contains('open'))set(false)});var fine=window.matchMedia('(hover: hover) and (pointer: fine)');w.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse'&&fine.matches&&w.classList.contains('open')){w.classList.add('snap');set(false);setTimeout(function(){w.classList.remove('snap')},240);}});})();</script>
+    <script>(function(){var w=document.getElementById('heroScroll'),t=document.getElementById('hscrollToggle'),b=document.getElementById('hscrollBottom'),body=document.getElementById('hscrollBody');function set(o){w.classList.toggle('open',o);t.setAttribute('aria-expanded',o?'true':'false');t.setAttribute('aria-label',o?'Rúlla borða upp':'Opna borðann með Pakó');if(b)b.tabIndex=-1;}t.addEventListener('click',function(){set(!w.classList.contains('open'))});if(b)b.addEventListener('click',function(){set(false)});body.addEventListener('click',function(e){if(w.classList.contains('open'))set(false)});var fine=window.matchMedia('(hover: hover) and (pointer: fine)');w.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse'&&fine.matches&&w.classList.contains('open')){w.classList.add('snap');set(false);setTimeout(function(){w.classList.remove('snap')},240);}});})();</script>
     <div class="mode-switch" role="tablist" aria-label="Svæði"><button type="button" role="tab" id="tabRaunheimar" class="mode-btn active" aria-selected="true" aria-controls="viewRaunheimar">Raunheimar</button><button type="button" role="tab" id="tabHub" class="mode-btn" aria-selected="false" aria-controls="viewHub">HUB</button></div>
     <div id="viewRaunheimar" class="mode-view active" role="tabpanel" aria-labelledby="tabRaunheimar"><section id="frettir-vidburdir"><div class="container"><div class="rh-bento">
         <div class="hub-family-panel rh-news"><div id="news" class="fv-block hf-part"><div class="hf-head"><h2>Fréttir</h2><span class="hf-tag">Nýjast</span></div><p class="section-sub">Nýjustu fréttir úr íslenska leikjaheiminum.</p><div id="news-grid" class="grid"></div></div></div>
