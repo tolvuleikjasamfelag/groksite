@@ -1850,6 +1850,24 @@ body:not(.is-member) #viewHub{display:none!important}
 .ap-dm-row button{font:inherit;font-size:.7rem;font-weight:800;border-radius:7px;padding:.2rem .5rem;cursor:pointer;border:1px solid rgba(148,163,184,.35);background:transparent;color:#cbd5e1}
 .ap-dm-row button.x{border-color:transparent;color:#f87171;padding:.2rem .35rem}
 .ap-dm-row.ap-dm-draft{grid-template-columns:1fr;gap:.3rem}.ap-dm-draft .t{white-space:normal}.ap-dm-draft .acts{justify-content:flex-start}
+.ap-dm-refresh{font:inherit;font-size:.7rem;font-weight:800;border-radius:7px;padding:.2rem .55rem;cursor:pointer;border:1px solid rgba(148,163,184,.35);background:transparent;color:#cbd5e1}
+.ap-dm-refresh:hover{border-color:rgba(192,132,252,.6);color:#f8fafc}
+#apDmStats{display:flex;flex-direction:column;gap:.5rem;margin-top:.5rem;max-height:420px;overflow:auto}
+.ap-dm-stat{padding:.55rem .65rem;border-radius:11px;background:rgba(255,255,255,.035);border:1px solid rgba(148,163,184,.14)}
+.ap-dm-stat-head{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem;flex-wrap:wrap;margin-bottom:.4rem}
+.ap-dm-stat-head .t{font-size:.82rem;font-weight:800;color:#f8fafc;min-width:0}
+.ap-dm-stat-head .t .ap-dm-src{margin-left:0;margin-right:.25rem}
+.ap-dm-stat-head .n{font-size:.74rem;font-weight:800;color:#d8b4fe;white-space:nowrap}
+.ap-dm-stat-line{display:grid;grid-template-columns:1fr auto;gap:.1rem .5rem;align-items:center;margin-top:.3rem;font-size:.74rem;color:#e2e8f0}
+.ap-dm-stat-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+.ap-dm-stat-name .lbl{font-weight:500;color:#94a3b8}
+.ap-dm-stat-val{font-variant-numeric:tabular-nums;font-weight:800;color:#f8fafc;white-space:nowrap}
+.ap-dm-stat-track{grid-column:1/-1;display:block;height:8px;border-radius:999px;background:rgba(148,163,184,.16);overflow:hidden}
+.ap-dm-stat-fill{display:block;height:100%;border-radius:999px;transition:width .35s ease}
+.ap-dm-stat-fill.a{background:linear-gradient(90deg,#38bdf8,#7dd3fc)}
+.ap-dm-stat-fill.b{background:linear-gradient(90deg,#a78bfa,#d8b4fe)}
+.ap-dm-stat-fill.d{background:linear-gradient(90deg,#f59e0b,#fcd34d)}
+.ap-dm-stat-when{margin-top:.35rem;font-size:.66rem;color:#64748b}
 .ap-master{display:inline-flex;align-items:center;margin-left:.45rem;padding:.12rem .55rem;border-radius:999px;font-size:.66rem;font-weight:900;letter-spacing:.05em;vertical-align:middle;color:#1f1300;background:linear-gradient(90deg,#f59e0b,#fde68a,#f59e0b);box-shadow:0 0 12px rgba(251,191,36,.35)}
 #adminPanelModal [hidden]{display:none!important}
 .ap-mod-badge{display:inline-flex;align-items:center;margin-left:.45rem;padding:.12rem .55rem;border-radius:999px;font-size:.66rem;font-weight:900;letter-spacing:.05em;vertical-align:middle;color:#eff6ff;background:linear-gradient(90deg,#1d4ed8,#3b82f6,#0ea5e9);box-shadow:0 0 12px rgba(59,130,246,.45)}
@@ -2425,6 +2443,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                         <button type="button" class="ap-save-btn" id="apDmSaveBtn" onclick="saveDmCustomCard()">🚀 Birta spil</button>
                     </div>
                     <details class="ap-dm-hist" id="apDmDrafts" open><summary>📝 Næstu spil (drög) <span class="ap-card-tag" id="apDmDraftCount">0 drög</span></summary><ul class="ap-dm-list" id="apDmDraftList"></ul></details>
+                    <details class="ap-dm-hist" id="apDmStatsWrap" open><summary><span>📊 Svör &amp; hlutföll (nafnlaust)</span><button type="button" class="ap-dm-refresh" onclick="event.preventDefault();event.stopPropagation();dmLoadStats()">↻ Uppfæra</button></summary><p class="ap-dm-note">Aðeins heildarfjöldi og hlutföll — engin persónugögn eða hver svaraði hverju.</p><div id="apDmStats" aria-live="polite"><p class="ap-dm-note">Sæki tölur…</p></div></details>
                     <details class="ap-dm-hist" id="apDmHist" open><summary>📜 Fyrri spil <span class="ap-card-tag" id="apDmHistCount">0 spil í sögu</span></summary><ul class="ap-dm-list" id="apDmHistList"></ul></details>
                 </section>
             </div>
@@ -3545,6 +3564,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
         }
         function dmSave(id, ans){
             const st = dmLocal();
+            const dmFirstAnswer = !st.answers[id];
             const align = ans.alignment === 'evil' ? 'evil' : 'good';
             st.answers[id] = { k: ans.k, label: ans.label, outcome: ans.outcome, alignment: align };
             const ks = Object.keys(st.answers); if (ks.length > 50) ks.slice(0, ks.length - 50).forEach(k => { delete st.answers[k]; });
@@ -3560,6 +3580,18 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                 saveCribState();
             }
             if (typeof applyCribShoe === 'function') applyCribShoe();
+            if (dmFirstAnswer) dmRecordAnswer(id, ans);
+        }
+        /* 📊 Anonymous answer counter: only card id + choice (+ card title/labels). No user id, no IP, no session id.
+           Counted once per browser per card; never in 👁️ Forskoða preview or staff "Sjá sem meðlimur" preview. */
+        function dmRecordAnswer(id, ans){
+            try {
+                if (!sb || dmPreviewCard || isVisitorMode) return;
+                if (typeof previewAsMember !== 'undefined' && previewAsMember && typeof isRealStaffNow === 'function' && isRealStaffNow()) return;
+                const k = ans && ans.k; if (k !== 'A' && k !== 'B' && k !== 'D') return;
+                const c = (dmQueue && dmQueue[dmIdx] && dmQueue[dmIdx].id === id) ? dmQueue[dmIdx] : (id === 'dm-00' ? DM_CARD0 : {});
+                sb.rpc('record_dm_card_answer', { p_card_id: String(id), p_choice: k, p_title: String(c.title || '').slice(0, 160), p_label_a: String((c.choiceA && c.choiceA.label) || '').slice(0, 160), p_label_b: String((c.choiceB && c.choiceB.label) || '').slice(0, 160) }).then(() => {}, () => {});
+            } catch (e) {}
         }
         (function(){
             const HOLD = 750; let press = null;
@@ -3599,6 +3631,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             const on = dmValid(cc);
             const badge = document.getElementById('apDmBadge'); if (badge) badge.textContent = on ? 'Spil í loftinu' : 'Í bið · Handvirk birting';
             dmLoadDrafts();
+            dmLoadStats();
             const set = (id, val) => { const el = document.getElementById(id); if (el && document.activeElement !== el) el.value = val || ''; };
             dmLoadDeck().then(dmRenderHistory);
             if (on) { set('apDmIcon', cc.icon || '🎲'); set('apDmTitle', cc.title); set('apDmPrompt', cc.prompt); set('apDmAL', cc.choiceA.label); set('apDmAO', cc.choiceA.outcome); set('apDmAAlign', cc.choiceA.alignment || 'good'); set('apDmBL', cc.choiceB.label); set('apDmBO', cc.choiceB.outcome); set('apDmBAlign', cc.choiceB.alignment || 'evil'); set('apDmDest', cc.destiny && cc.destiny.outcome); }
@@ -3723,6 +3756,38 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             const d = dmDrafts[i]; if (!d) return;
             if (dmEditingDraftId === d.id) dmSetEditing(null);
             dmWriteDrafts(dmDrafts.filter(x => x.id !== d.id), document.getElementById('apDmStatus'));
+        }
+        /* 📊 Svör & hlutföll (nafnlaust) — staff-only read of aggregate counts via mod_dm_card_stats */
+        let dmStatsRows = null, dmStatsErr = false;
+        async function dmLoadStats(){
+            const box = document.getElementById('apDmStats'); if (!box) return;
+            if (!sb || !isStaffNow()) return;
+            try {
+                const { data, error } = await sb.rpc('mod_dm_card_stats');
+                if (error || !Array.isArray(data)) { dmStatsErr = dmStatsRows === null; }
+                else { dmStatsRows = data; dmStatsErr = false; }
+            } catch (e) { dmStatsErr = dmStatsRows === null; }
+            dmRenderStats();
+        }
+        function dmRenderStats(){
+            const box = document.getElementById('apDmStats'); if (!box) return;
+            if (dmStatsErr) { box.innerHTML = '<p class="ap-dm-note">Ekki tókst að sækja tölur — reyndu ↻ Uppfæra aftur.</p>'; return; }
+            const rows = (dmStatsRows || []).filter(r => r && r.card_id);
+            if (!rows.length) { box.innerHTML = '<p class="ap-dm-note">Engin svör skráð ennþá — tölur birtast hér um leið og fólk svarar Spili #0 eða birtu spili.</p>'; return; }
+            const num = v => Math.max(0, Number(v) || 0);
+            const bar = (cls, name, label, n, total) => {
+                const pct = total ? Math.round(n * 100 / total) : 0;
+                return '<div class="ap-dm-stat-line"><span class="ap-dm-stat-name">' + name + (label ? ' <span class="lbl">· ' + esc(label) + '</span>' : '') + '</span><span class="ap-dm-stat-val">' + n + ' · ' + pct + '%</span><span class="ap-dm-stat-track" role="img" aria-label="' + pct + '%"><span class="ap-dm-stat-fill ' + cls + '" style="width:' + pct + '%"></span></span></div>';
+            };
+            box.innerHTML = rows.map(r => {
+                const a = num(r.count_a), b = num(r.count_b), d = num(r.count_d), total = a + b + d;
+                const is0 = r.card_id === 'dm-00';
+                let when = ''; try { if (r.last_answer_at) { const dt = new Date(r.last_answer_at); const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Atlantic/Reykjavik', day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(dt).reduce((o, x) => (o[x.type] = x.value, o), {}); when = parts.day + '. ' + ['jan','feb','mar','apr','maí','jún','júl','ágú','sep','okt','nóv','des'][Number(parts.month) - 1] + ' kl. ' + parts.hour + ':' + parts.minute; } } catch (e) {}
+                return '<div class="ap-dm-stat"><div class="ap-dm-stat-head"><span class="t">' + (is0 ? '<span class="ap-dm-src">Spil #0</span> ' : '<span class="ap-dm-src c">⭐ Birt spil</span> ') + esc(r.card_title || r.card_id) + '</span><span class="n">Samtals: ' + total + ' svör</span></div>'
+                    + bar('a', 'Val A', r.label_a, a, total) + bar('b', 'Val B', r.label_b, b, total)
+                    + ((d > 0 || !is0) ? bar('d', '🎲 Örlög', '', d, total) : '')
+                    + (when ? '<div class="ap-dm-stat-when">Síðasta svar: ' + esc(when) + '</div>' : '') + '</div>';
+            }).join('');
         }
         dmLoadDeck().then(dmUpdateDot);
         /* Easter eggs: central registry + tiny runner (state lives in crib_state.placed_items.easter_eggs) */
