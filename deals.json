@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-24",
-  "updated": "24. desember 2026",
+  "updated_at": "2026-12-25",
+  "updated": "25. desember 2026",
   "stores_checked": [
     "Kísildalur",
     "ELKO",
@@ -18,16 +18,16 @@
       "name": "Nintendo Switch 2",
       "category": "Leikjatölva",
       "model_key": "switch 2",
-      "price_isk": 79990,
-      "price_formatted": "79.990 kr",
-      "store": "Tölvutek",
-      "url": "https://www.tolvutek.is/shop/leikjadeild-tolvutek-leikjatolvur-418/10015151-nintendo-switch-2-leikjatolva-330",
+      "price_isk": 76995,
+      "price_formatted": "76.995 kr",
+      "store": "Tölvulistinn",
+      "url": "https://tl.is/nintendo-switch-2-leikjavel19.html",
       "is_lowest": true,
-      "compare_store": "ELKO",
-      "compare_price_formatted": "84.995 kr",
-      "savings_formatted": "5.005 kr",
+      "compare_store": "Tölvutek",
+      "compare_price_formatted": "79.990 kr",
+      "savings_formatted": "2.995 kr",
       "note": "Borið saman hjá 3 verslunum · Á lager",
-      "compare_url": "https://elko.is/vorur/nintendo-switch-2-leikjatolva-389627/SW2SWITCH2"
+      "compare_url": "https://www.tolvutek.is/shop/leikjadeild-tolvutek-leikjatolvur-418/10015151-nintendo-switch-2-leikjatolva-330"
     },
     {
       "name": "Nintendo Switch OLED",
@@ -73,19 +73,19 @@
       "note": "Á lager"
     },
     {
-      "name": "ASRock Radeon RX 9070XT Challenger 16GB",
+      "name": "Gigabyte GeForce RTX 5070 Ti 16GB Eagle OC Ice, Hvítt",
       "category": "Skjákort",
-      "model_key": "rx 9070 xt 16gb",
-      "price_isk": 169500,
-      "price_formatted": "169.500 kr",
-      "store": "Kísildalur",
-      "url": "https://kd.is/category/12/products/4392",
+      "model_key": "rtx 5070 ti 16gb",
+      "price_isk": 229991,
+      "price_formatted": "229.991 kr",
+      "store": "Tölvutek",
+      "url": "https://www.tolvutek.is/shop/tolvur-og-skjair-ihlutir-skjakort-554/n507teaocice-16gd-gigabyte-geforce-rtx-5070-ti-16gb-eagle-oc-ice-skjakort-hvitt-7111",
       "is_lowest": true,
-      "compare_store": "Tölvutek",
-      "compare_price_formatted": "199.990 kr",
-      "savings_formatted": "30.490 kr",
+      "compare_store": "Kísildalur",
+      "compare_price_formatted": "244.500 kr",
+      "savings_formatted": "14.509 kr",
       "note": "Borið saman hjá 2 verslunum · Á lager",
-      "compare_url": "https://www.tolvutek.is/shop/tolvur-og-skjair-ihlutir-skjakort-554/r9070xtgamioc-16gd-gigabyte-radeon-rx-9070-xt-16gb-gaming-oc-skjakort-7605"
+      "compare_url": "https://kd.is/category/12/products/4111"
     },
     {
       "name": "ASUS GeForce RTX 5060Ti Dual OC 16GB",
@@ -103,19 +103,34 @@
       "compare_url": "https://tl.is/zotac-rtx5060-ti-twin-edge-oc-skjakort-16gb-gddr7.html"
     },
     {
-      "name": "Palit GeForce RTX 5070Ti GamingPro-S (Slim), 16GB",
+      "name": "ASRock Radeon RX 9070XT Challenger 16GB",
       "category": "Skjákort",
-      "model_key": "rtx 5070 ti 16gb",
-      "price_isk": 244500,
-      "price_formatted": "244.500 kr",
+      "model_key": "rx 9070 xt 16gb",
+      "price_isk": 169500,
+      "price_formatted": "169.500 kr",
       "store": "Kísildalur",
-      "url": "https://kd.is/category/12/products/4111",
+      "url": "https://kd.is/category/12/products/4392",
       "is_lowest": true,
       "compare_store": "Tölvutek",
-      "compare_price_formatted": "249.990 kr",
-      "savings_formatted": "5.490 kr",
+      "compare_price_formatted": "179.989 kr",
+      "savings_formatted": "10.489 kr",
       "note": "Borið saman hjá 2 verslunum · Á lager",
-      "compare_url": "https://www.tolvutek.is/shop/tolvur-og-skjair-ihlutir-skjakort-554/n507teaocice-16gd-gigabyte-geforce-rtx-5070-ti-16gb-eagle-oc-ice-skjakort-hvitt-7111"
+      "compare_url": "https://www.tolvutek.is/shop/tolvur-og-skjair-ihlutir-skjakort-554/r9070xtgamioc-16gd-gigabyte-radeon-rx-9070-xt-16gb-gaming-oc-skjakort-7605"
+    },
+    {
+      "name": "Gainward GeForce RTX 5080 Python III 16GB",
+      "category": "Skjákort",
+      "model_key": "rtx 5080 16gb",
+      "price_isk": 329991,
+      "price_formatted": "329.991 kr",
+      "store": "Tölvutek",
+      "url": "https://www.tolvutek.is/shop/tolvur-og-skjair-ihlutir-skjakort-554/ne75080019t2-gb2035t-gainward-rtx-5080-python-iii-16gb-skjakort-11569",
+      "is_lowest": true,
+      "compare_store": "Kísildalur",
+      "compare_price_formatted": "339.500 kr",
+      "savings_formatted": "9.509 kr",
+      "note": "Borið saman hjá 3 verslunum · Á lager",
+      "compare_url": "https://kd.is/category/12/products/4667"
     },
     {
       "name": "Gainward GeForce RTX 5050 8GB Ghost",
@@ -131,21 +146,6 @@
       "savings_formatted": "5.005 kr",
       "note": "Borið saman hjá 2 verslunum · Á lager",
       "compare_url": "https://tl.is/zotac-rtx5050-twin-edge-oc-skjakort-8gb-gddr6.html"
-    },
-    {
-      "name": "ASRock Radeon RX 9060XT Challenger 16GB OC",
-      "category": "Skjákort",
-      "model_key": "rx 9060 xt 16gb",
-      "price_isk": 107500,
-      "price_formatted": "107.500 kr",
-      "store": "Kísildalur",
-      "url": "https://kd.is/category/12/products/4092",
-      "is_lowest": true,
-      "compare_store": "Tölvulistinn",
-      "compare_price_formatted": "109.995 kr",
-      "savings_formatted": "2.495 kr",
-      "note": "Borið saman hjá 2 verslunum · Á lager",
-      "compare_url": "https://tl.is/asus-dual-rx9060-xt-16gb-skjakort.html"
     },
     {
       "name": "Intel Core Ultra 5 245K",
@@ -178,34 +178,19 @@
       "compare_url": "https://www.tolvutek.is/shop/tolvur-og-skjair-ihlutir-orgjorvar-559/100-100000719wof-amd-ryzen-9-9950x3d-16-kjarna-leikjaorgjorvi-retail-an-viftu-179"
     },
     {
-      "name": "AMD Ryzen 7 9700X",
+      "name": "Intel Core Ultra 5 225F",
       "category": "Örgjörvi",
-      "model_key": "ryzen 7 9700x",
-      "price_isk": 39500,
-      "price_formatted": "39.500 kr",
-      "store": "Kísildalur",
-      "url": "https://kd.is/category/9/products/3613",
+      "model_key": "core ultra 5 225f",
+      "price_isk": 14995,
+      "price_formatted": "14.995 kr",
+      "store": "Tölvutek",
+      "url": "https://www.tolvutek.is/shop/tolvur-og-skjair-ihlutir-orgjorvar-559/bx80768225f-intel-core-ultra-5-225f-14-kjarna-ai-orgjorvi-retail-5015",
       "is_lowest": true,
-      "compare_store": "Tölvulistinn",
-      "compare_price_formatted": "46.995 kr",
-      "savings_formatted": "7.495 kr",
-      "note": "Borið saman hjá 2 verslunum · Á lager",
-      "compare_url": "https://tl.is/amd-am5-ryzen-7-9700x-3-8ghz-5-5ghz-tray.html"
-    },
-    {
-      "name": "AMD Ryzen 9 9900X",
-      "category": "Örgjörvi",
-      "model_key": "ryzen 9 9900x",
-      "price_isk": 62500,
-      "price_formatted": "62.500 kr",
-      "store": "Kísildalur",
-      "url": "https://kd.is/category/9/products/3637",
-      "is_lowest": true,
-      "compare_store": "Tölvulistinn",
-      "compare_price_formatted": "67.995 kr",
-      "savings_formatted": "5.495 kr",
-      "note": "Borið saman hjá 2 verslunum · Á lager",
-      "compare_url": "https://tl.is/amd-am5-ryzen-9-9900x-4-4ghz-5-6ghz-tray.html"
+      "compare_store": "Kísildalur",
+      "compare_price_formatted": "23.500 kr",
+      "savings_formatted": "8.505 kr",
+      "note": "Borið saman hjá 3 verslunum · Á lager",
+      "compare_url": "https://kd.is/category/9/products/4125"
     },
     {
       "name": "AMD Ryzen 7 9850X3D",
@@ -236,6 +221,21 @@
       "savings_formatted": "3.495 kr",
       "note": "Borið saman hjá 3 verslunum · Á lager",
       "compare_url": "https://tl.is/amd-am4-ryzen-5-5600x-3-7ghz-4-6ghz-tray.html"
+    },
+    {
+      "name": "AMD Ryzen 7 9700X",
+      "category": "Örgjörvi",
+      "model_key": "ryzen 7 9700x",
+      "price_isk": 39500,
+      "price_formatted": "39.500 kr",
+      "store": "Kísildalur",
+      "url": "https://kd.is/category/9/products/3613",
+      "is_lowest": true,
+      "compare_store": "Tölvulistinn",
+      "compare_price_formatted": "42.296 kr",
+      "savings_formatted": "2.796 kr",
+      "note": "Borið saman hjá 2 verslunum · Á lager",
+      "compare_url": "https://tl.is/amd-am5-ryzen-7-9700x-3-8ghz-5-5ghz-tray.html"
     }
   ],
   "categories": [
