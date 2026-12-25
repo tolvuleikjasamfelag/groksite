@@ -343,6 +343,8 @@
         h1,h2,h3{font-family:var(--heading-font)}
         .container{max-width:1000px;margin:0 auto;padding:0 1.25rem}
         header{position:sticky;top:0;z-index:100;background:var(--header-bg);color:var(--header-text);backdrop-filter:blur(12px);border-bottom:var(--header-border);padding:.85rem 0;display:flex;align-items:center;justify-content:center;width:100%}
+        header>.container{position:relative;z-index:2}
+        header::after{z-index:0;pointer-events:none}
         .logo{display:flex;align-items:center;gap:.85rem;font-weight:700;font-size:1.5rem;color:var(--header-text)}
         .logo img{height:60px;width:auto;border-radius:50%}
         .nav-right{display:flex;align-items:center;gap:.75rem}
