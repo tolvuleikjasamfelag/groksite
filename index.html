@@ -2130,6 +2130,46 @@ footer{padding-top:.35rem!important;padding-bottom:.35rem!important}
 }
 </style>
 <style id="mobile-trim">@media(max-width:720px){.modal-overlay,#gamingcribModal{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(10,14,22,.92)}#gamingcribModal{overflow-y:auto;padding:.5rem}.crib-bar{padding:.5rem .65rem;gap:.45rem}.crib-bar-left{width:100%}.crib-bar-right{width:100%;gap:.4rem;justify-content:space-between;flex-wrap:nowrap}.crib-bar-right .crib-region-select{flex:1 1 auto;min-width:0;max-width:none;min-height:36px;font-size:.78rem}.crib-bar button,.crib-edit-bar button,.crib-edit-bar select{min-height:36px;touch-action:manipulation}.crib-shell:has(.crib-starter-picker:not([hidden])){max-height:92dvh;overflow-y:auto}.crib-stage:has(> .crib-starter-picker:not([hidden])){aspect-ratio:auto;overflow:visible}.crib-stage:has(> .crib-starter-picker:not([hidden])) > :not(.crib-starter-picker){display:none!important}.crib-starter-picker{position:relative;inset:auto;overflow:visible;justify-content:flex-start;padding:.85rem .8rem 1rem;gap:.75rem;backdrop-filter:none;background:#16100c}.crib-starter-head h3{font-size:1.12rem}.crib-starter-head p{font-size:.8rem;line-height:1.35}.crib-starter-grid{grid-template-columns:1fr;gap:.75rem;width:100%}.crib-starter-card{padding:.55rem;gap:.5rem}.crib-starter-meta{flex-wrap:nowrap;gap:.5rem}.crib-starter-name{font-size:1rem}.crib-starter-sub{display:block;font-size:.76rem}.crib-starter-cta{font-size:.8rem;padding:.34rem .82rem}.crib-shell:has(.crib-stage.is-edit-mode){overflow:visible;border-bottom:none;border-bottom-left-radius:0;border-bottom-right-radius:0;margin-bottom:245px}.crib-stage.is-edit-mode{overflow:visible}.crib-stage.is-edit-mode .crib-edit-svg{overflow:hidden}.crib-stage.is-edit-mode .crib-edit-bar{position:absolute;top:100%;left:-2px;right:-2px;bottom:auto;transform:none;width:calc(100% + 4px);border-radius:0 0 16px 16px;border:2px solid #c69148;border-top:1px solid rgba(217,164,86,.45);background:#1c1512;backdrop-filter:none;padding:.65rem .75rem .75rem;gap:.55rem;box-shadow:0 18px 36px rgba(0,0,0,.65)}.crib-edit-top{gap:.45rem;padding-bottom:.45rem}.crib-edit-head{gap:.4rem;width:100%}.crib-edit-hint{white-space:normal;line-height:1.25;font-size:.74rem}.crib-edit-actions{width:100%;justify-content:flex-end;margin-left:0}.crib-edit-cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem .65rem}.crib-edit-cats .crib-edit-sec:last-child{grid-column:1 / -1}.crib-edit-divider{display:none}.crib-edit-asset-lbl{width:100%;flex-direction:column;align-items:flex-start;gap:.25rem}.crib-edit-bar .crib-region-select{max-width:100%;width:100%;font-size:.78rem}.crib-edit-pill{width:100%;justify-content:center}.spoiler-wrap .spoiler-inner{min-height:8.6rem}.spoiler-cover{padding:.75rem .65rem;gap:.35rem}.spoiler-cover button{min-height:36px;padding:.4rem 1rem;touch-action:manipulation}}@media(max-width:720px),(prefers-reduced-motion:reduce){.st-track{will-change:auto}}</style>
+
+<style id="thread-images-highlights">
+/* Raunheimar Highlights: preview-only teasers of the most popular Þræðir */
+#highlightsList.rh-hl-preview{grid-template-columns:1fr;gap:.4rem}
+.rh-hl-card{display:flex;align-items:stretch;gap:.6rem;min-width:0;padding:.45rem .6rem;border:1px solid var(--border);border-radius:var(--radius-sm,10px);background:var(--bg-card,rgba(255,255,255,.04));cursor:default;pointer-events:none;user-select:text}
+.rh-hl-thumb{position:relative;flex:0 0 84px;width:84px;height:56px;border-radius:8px;overflow:hidden;background:var(--bg-elevated);border:1px solid var(--border)}
+.rh-hl-thumb img{display:block;width:100%;height:100%;object-fit:cover}
+.rh-hl-thumb.is-spoiler img{filter:blur(9px);transform:scale(1.15)}
+.rh-hl-spoiler{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:.62rem;font-weight:800;color:#f5c04a;background:rgba(10,10,14,.35);text-shadow:0 1px 2px #000}
+.rh-hl-text{min-width:0;display:flex;flex-direction:column;justify-content:center;gap:.15rem}
+.rh-hl-card h3{margin:0;font-size:.88rem;line-height:1.25;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
+.rh-hl-meta{margin:0;font-size:.72rem;line-height:1.2;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rh-hl-empty{grid-column:1/-1;padding:.55rem .7rem;border:1px dashed var(--border);border-radius:10px;color:var(--text-muted);font-size:.82rem}
+
+@media (min-width:1024px) and (min-height:760px) and (max-height:840px){
+  .rh-hl-thumb{flex-basis:72px;width:72px;height:46px}
+  .rh-hl-card{padding:.32rem .5rem}
+  .rh-hl-card h3{font-size:.8rem;-webkit-line-clamp:2}
+}
+/* Þræðir: image attach + organized bubble */
+.forum-sort-head{padding:.15rem;border:1px solid var(--border);border-radius:999px;background:var(--bg-elevated)}
+.forum-sort-head .forum-pill{border-color:transparent;background:transparent}
+.forum-sort-head .forum-pill.active{background:var(--badge-bg);color:var(--badge-text);border-color:var(--accent)}
+.forum-image-pick{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin:.15rem 0 .55rem}
+.forum-image-pick[hidden]{display:none}
+.forum-image-label{display:inline-flex;align-items:center;gap:.35rem;padding:.38rem .75rem;border-radius:999px;border:1px dashed var(--border);background:var(--bg-elevated);color:var(--text);font-size:.82rem;font-weight:700;cursor:pointer}
+.forum-image-label:hover{border-color:var(--accent-soft)}
+.forum-image-note{font-size:.74rem;color:var(--text-muted)}
+.forum-image-preview{position:relative;display:inline-block}
+.forum-image-preview[hidden]{display:none}
+.forum-image-preview img{display:block;width:112px;height:72px;object-fit:cover;border-radius:8px;border:1px solid var(--border)}
+.forum-image-remove{position:absolute;top:-8px;right:-8px;width:24px;height:24px;border-radius:50%;border:1px solid var(--border);background:#1b1b22;color:#fff;font-size:.78rem;line-height:1;cursor:pointer}
+.forum-image{margin:.45rem 0 .1rem}
+.forum-image img{display:block;max-width:100%;max-height:420px;width:auto;height:auto;border-radius:10px;border:1px solid var(--border);object-fit:contain;background:rgba(0,0,0,.18)}
+.forum-image.is-compact img{max-height:110px;max-width:220px;object-fit:cover}
+.forum-image-missing{font-size:.78rem;color:var(--text-muted)}
+#viewHub #forums .forum-toolbar{margin:.55rem 0 .7rem;padding:.45rem .55rem;border:1px solid var(--border);border-radius:12px;background:rgba(255,255,255,.025)}
+#viewHub #forums .forum-thread{border-radius:12px}
+@media (max-width:520px){.forum-sort-head{width:100%;justify-content:flex-start}.forum-image.is-compact img{max-width:100%}}
+</style>
 </head>
 <body>
     <header><div class="container" style="display:flex;align-items:center;justify-content:space-between;width:100%;">
@@ -2172,7 +2212,7 @@ footer{padding-top:.35rem!important;padding-bottom:.35rem!important}
         <div class="hub-family-panel rh-side">
         <div id="events" class="fv-block hf-part"><span id="vidburdir"></span><div class="hf-head"><h2>Events</h2><span class="hf-tag">Framundan</span></div><p class="section-sub">Mót, hátíðir, kynningar og fleira framundan.</p><div id="events-grid" class="grid"></div></div>
         <div class="hf-divider" role="separator" aria-hidden="true"></div>
-        <div id="highlights" class="fv-block hf-part"><div class="hf-head"><h2>Highlights</h2><span class="hf-tag">Ísland</span></div><div id="highlightsList" class="rh-hl"><div class="card"><span class="badge">Nýtt</span><h3>Discord serverinn er uppfærður</h3><p>Hreinsað upp og gert faglegra.</p></div><div class="card"><span class="badge">Íslenskt</span><h3>EVE Online · CCP</h3><p>Flaggskip íslenskrar leikjaþróunar.</p></div><div class="card"><span class="badge">Íslenskt</span><h3>Echoes of the End · Myrkur</h3><p>Íslenskt hasarævintýri.</p></div></div></div>
+        <div id="highlights" class="fv-block hf-part"><div class="hf-head"><h2>Highlights</h2><span class="hf-tag">Vinsælustu Þræðir · forskoðun</span></div><div id="highlightsList" class="rh-hl rh-hl-preview" aria-live="polite"><div class="rh-hl-empty">Hleður vinsælustu þráðunum…</div></div></div>
         <div class="hf-divider" role="separator" aria-hidden="true"></div>
         <div id="studios" class="fv-block hf-part"><div class="hf-head"><h2>Stúdíó</h2><span class="hf-tag">Stúdíó &amp; síður</span><a href="https://leikjanet.is" target="_blank" rel="noopener noreferrer" class="leikjanet-btn" aria-label="Leikjanet.is (opnast í nýjum flipa)"><span aria-hidden="true">🕹️</span> Leikjanet.is ↗</a></div><div class="st-marquee" aria-label="Íslensk leikjastúdíó"><div class="st-track"><div class="st-set"><div class="card"><h3>CCP / Fenris</h3><p>EVE Online</p><a href="https://fenris.com" target="_blank" rel="noopener noreferrer">Síða →</a></div><div class="card"><h3>Myrkur Games</h3><p>Echoes of the End</p><a href="https://myrkur.is" target="_blank" rel="noopener noreferrer">Síða →</a></div><div class="card"><h3>1939 Games</h3><p>KARDS</p><a href="https://1939games.com" target="_blank" rel="noopener noreferrer">Síða →</a></div><div class="card"><h3>Solid Clouds</h3><p>Starborne</p><a href="https://www.solidclouds.com" target="_blank" rel="noopener noreferrer">Síða →</a></div><div class="card"><h3>Porcelain Fortress</h3><p>No Time To Relax</p><a href="https://www.porcelainfortress.com" target="_blank" rel="noopener noreferrer">Síða →</a></div><div class="card"><h3>Parity</h3><p>Island of Winds</p><a href="https://parity.is" target="_blank" rel="noopener noreferrer">Síða →</a></div><div class="card"><h3>Aldin Dynamics</h3><p>Waltz of the Wizard</p><a href="https://www.aldin.io" target="_blank" rel="noopener noreferrer">Síða →</a></div><div class="card"><h3>Mainframe</h3><p>Pax Dei</p><a href="https://themainframe.com" target="_blank" rel="noopener noreferrer">Síða →</a></div><div class="card"><h3>Kadabuda</h3><p>Indie stúdíó</p><a href="https://kadabuda.com" target="_blank" rel="noopener noreferrer">Síða →</a></div></div><div class="st-set" aria-hidden="true"><div class="card"><h3>CCP / Fenris</h3><p>EVE Online</p><a href="https://fenris.com" target="_blank" rel="noopener noreferrer" tabindex="-1">Síða →</a></div><div class="card"><h3>Myrkur Games</h3><p>Echoes of the End</p><a href="https://myrkur.is" target="_blank" rel="noopener noreferrer" tabindex="-1">Síða →</a></div><div class="card"><h3>1939 Games</h3><p>KARDS</p><a href="https://1939games.com" target="_blank" rel="noopener noreferrer" tabindex="-1">Síða →</a></div><div class="card"><h3>Solid Clouds</h3><p>Starborne</p><a href="https://www.solidclouds.com" target="_blank" rel="noopener noreferrer" tabindex="-1">Síða →</a></div><div class="card"><h3>Porcelain Fortress</h3><p>No Time To Relax</p><a href="https://www.porcelainfortress.com" target="_blank" rel="noopener noreferrer" tabindex="-1">Síða →</a></div><div class="card"><h3>Parity</h3><p>Island of Winds</p><a href="https://parity.is" target="_blank" rel="noopener noreferrer" tabindex="-1">Síða →</a></div><div class="card"><h3>Aldin Dynamics</h3><p>Waltz of the Wizard</p><a href="https://www.aldin.io" target="_blank" rel="noopener noreferrer" tabindex="-1">Síða →</a></div><div class="card"><h3>Mainframe</h3><p>Pax Dei</p><a href="https://themainframe.com" target="_blank" rel="noopener noreferrer" tabindex="-1">Síða →</a></div><div class="card"><h3>Kadabuda</h3><p>Indie stúdíó</p><a href="https://kadabuda.com" target="_blank" rel="noopener noreferrer" tabindex="-1">Síða →</a></div></div></div></div></div>
         </div>
@@ -2183,7 +2223,7 @@ footer{padding-top:.35rem!important;padding-bottom:.35rem!important}
         <div class="forum-head">
             <div class="forum-head-left"><h2>Þræðir</h2><span class="hf-tag">Meðlimir</span></div>
             <div class="forum-head-actions">
-                
+                <div class="forum-sort forum-sort-head" id="forumSortControls" role="group" aria-label="Röðun þráða"></div>
                 <button type="button" class="btn btn-primary" id="forumNewBtn" onclick="toggleForumComposer()">+ Nýr þráður</button>
             </div>
         </div>
@@ -2206,6 +2246,15 @@ footer{padding-top:.35rem!important;padding-bottom:.35rem!important}
                 <input type="text" id="forumTitleInput" class="hub-input" style="margin:0" maxlength="140" placeholder="Titill þráðar (3–140 stafir)">
             </div>
             <textarea id="forumBodyInput" class="hub-input" maxlength="4000" placeholder="Skrifaðu þráðinn þinn hér..."></textarea>
+            <div class="forum-image-pick" id="forumImagePick">
+                <label class="forum-image-label" for="forumImageInput">🖼️ Bæta við mynd (valfrjálst · 1 mynd)</label>
+                <input type="file" id="forumImageInput" accept="image/jpeg,image/png,image/webp" hidden>
+                <div class="forum-image-preview" id="forumImagePreview" hidden>
+                    <img id="forumImagePreviewImg" alt="Forskoðun á mynd sem fylgir þræðinum">
+                    <button type="button" class="forum-image-remove" id="forumImageRemove" aria-label="Fjarlægja mynd">✕</button>
+                </div>
+                <span class="forum-image-note" id="forumImageNote">Myndin er minnkuð og staðsetningargögn fjarlægð sjálfkrafa.</span>
+            </div>
             <label class="forum-spoiler-toggle" id="forumSpoilerLabel"><input type="checkbox" id="forumSpoilerInput"><span><strong>⚠️ Inniheldur spilliefni (Spoiler)</strong><small>T.d. fyrir tölvuleik, bíómynd eða þátt — efnið verður falið þar til lesandi smellir</small></span></label>
             <div style="display:flex;align-items:center;gap:.5rem;flex-wrap:wrap">
                 <button type="button" class="btn btn-primary" id="forumSubmitBtn" onclick="submitForumThread()">Birta þráð</button>
@@ -2215,7 +2264,7 @@ footer{padding-top:.35rem!important;padding-bottom:.35rem!important}
         </div>
         <div class="forum-toolbar">
             <div class="forum-cats" id="forumCatFilters" role="tablist" aria-label="Flokkar þráða"></div>
-            <div class="forum-search-sort"><input type="search" id="forumSearchInput" class="hub-input forum-search" placeholder="Leita í þráðum..." aria-label="Leita í þráðum" maxlength="80"><div class="forum-sort" id="forumSortControls" role="group" aria-label="Röðun"></div></div>
+            <div class="forum-search-sort"><input type="search" id="forumSearchInput" class="hub-input forum-search" placeholder="Leita í þráðum..." aria-label="Leita í þráðum" maxlength="80"></div>
         </div>
         <div id="forumFeedbackIntro" class="forum-fb-intro" hidden><p><strong>Segðu okkur hreint út.</strong> Hér má gagnrýna síðuna, benda á villur, viðra áhyggjur eða stinga upp á því sem mætti betur fara. Hreinskilni er vel þegin — höldum þessu sanngjörnu og málefnalegu.</p><button type="button" class="btn btn-primary" onclick="openFeedbackComposer()">+ Senda ábendingu</button></div>
         <div id="forumList" class="forum-list"><div class="card"><p style="color:var(--text-muted);margin:0">Hleður þráðum...</p></div></div>
@@ -5965,6 +6014,12 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             if (!sb || !currentUser || isAdminNow()) return;
             if (!confirm('Ertu alveg viss?\n\nÞetta eyðir aðganginum þínum VARANLEGA: prófílnum, My Crib, öllum færslum og svörum í Þráðum, atkvæðum og hólmum.\n\nEkki er hægt að afturkalla þetta.')) return;
             try {
+                try {
+                    const uid = currentUser.id;
+                    const listed = await sb.storage.from('thread-images').list(uid, { limit: 100 });
+                    const names = (listed.data || []).map(f => uid + '/' + f.name);
+                    if (names.length) await sb.storage.from('thread-images').remove(names);
+                } catch (e) {}
                 const { error } = await sb.rpc('delete_my_account');
                 if (error) throw error;
                 try { await sb.auth.signOut(); } catch (e) {}
@@ -6693,6 +6748,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             if (sel) { sel.hidden = forumLiveRequestMode; if (!forumLiveRequestMode) { sel.value = forumActiveCategory === 'Ábendingar' ? 'Ábendingar' : 'Almennt'; sel.onchange = syncForumBodyHint; } }
             if (badge) badge.hidden = !forumLiveRequestMode;
             { const sp = document.getElementById('forumSpoilerInput'); if (sp) sp.checked = false; const sl = document.getElementById('forumSpoilerLabel'); if (sl) sl.hidden = forumLiveRequestMode; }
+            { const ip = document.getElementById('forumImagePick'); if (ip) ip.hidden = forumLiveRequestMode; if (forumLiveRequestMode) clearForumImagePick(); }
             const grid = document.querySelector('#forumComposer .forum-composer-grid');
             if (grid) grid.style.gridTemplateColumns = forumLiveRequestMode ? 'max-content 1fr' : '';
             if (t) t.placeholder = forumLiveRequestMode ? 'Nafn á rás (t.d. Lellzario)' : 'Titill þráðar (3–140 stafir)';
@@ -6743,6 +6799,33 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                 return d.toISOString().slice(0, 16).replace('T', ' ');
             }
         }
+        function forumPopularity(t){
+            const likes = Math.max(0, forumScoreOf(t.id));
+            const replies = forumRepliesCache.filter(r => r.thread_id === t.id).length;
+            const ageH = Math.max(0, (Date.now() - Date.parse(t.created_at || 0)) / 36e5);
+            return (likes + replies * 1.5 + 0.15) / Math.pow(ageH + 2, 0.55);
+        }
+        function forumRelTime(iso){
+            const ms = Date.parse(iso || '');
+            if (!ms) return '';
+            const sec = Math.max(0, (Date.now() - ms) / 1000);
+            if (sec < 60) return 'rétt í þessu';
+            if (sec < 3600) return Math.floor(sec / 60) + ' mín';
+            if (sec < 86400) return Math.floor(sec / 3600) + ' klst';
+            if (sec < 86400 * 14) return Math.floor(sec / 86400) + ' d';
+            return forumFmtTime(iso);
+        }
+        function forumImageSrc(url){
+            const u = safeUrl(url);
+            if (!u) return '';
+            const prefix = SUPABASE_URL + '/storage/v1/object/public/thread-images/';
+            return u.startsWith(prefix) ? u : '';
+        }
+        function forumImageHtml(t, compact){
+            const src = forumImageSrc(compact ? (t.thumb_url || t.image_url) : t.image_url);
+            if (!src) return '';
+            return '<div class="forum-image' + (compact ? ' is-compact' : '') + '"><img src="' + esc(src) + '" alt="Mynd með þræðinum" loading="lazy" decoding="async"></div>';
+        }
         function forumScoreOf(threadId){
             let sum = 0;
             for (const v of forumVotesCache) if (v.thread_id === threadId) sum += Number(v.value || 0);
@@ -6782,7 +6865,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                 return;
             }
             const [tRes, rRes, vRes] = await Promise.all([
-                sb.from('forum_threads').select('id,author_id,category,title,body,pinned,is_spoiler,created_at,updated_at').order('pinned', { ascending: false }).order('created_at', { ascending: false }),
+                sb.from('forum_threads').select('id,author_id,category,title,body,pinned,is_spoiler,image_url,thumb_url,image_path,created_at,updated_at').order('pinned', { ascending: false }).order('created_at', { ascending: false }),
                 sb.from('forum_replies').select('id,thread_id,author_id,body,created_at').order('created_at', { ascending: true }),
                 sb.from('forum_votes').select('thread_id,user_id,value')
             ]);
@@ -6826,8 +6909,8 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                 })() : '');
             }
             if (sortEl) {
-                sortEl.innerHTML = '<button type="button" class="forum-pill' + (forumSortMode === 'newest' ? ' active' : '') + '" data-forum-sort="newest">Nýjast</button>'
-                    + '<button type="button" class="forum-pill' + (forumSortMode === 'popular' ? ' active' : '') + '" data-forum-sort="popular">Vinsælast</button>';
+                sortEl.innerHTML = '<button type="button" class="forum-pill' + (forumSortMode === 'newest' ? ' active' : '') + '" data-forum-sort="newest" aria-pressed="' + (forumSortMode === 'newest' ? 'true' : 'false') + '">🕒 Nýjast</button>'
+                    + '<button type="button" class="forum-pill' + (forumSortMode === 'popular' ? ' active' : '') + '" data-forum-sort="popular" aria-pressed="' + (forumSortMode === 'popular' ? 'true' : 'false') + '">🔥 Vinsælast</button>';
             }
             const needle = forumSearch.trim().toLowerCase();
             const filtered = (forumActiveCategory === 'Allt'
@@ -6837,7 +6920,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             filtered.sort((a, b) => {
                 if (Boolean(b.pinned) !== Boolean(a.pinned)) return b.pinned ? 1 : -1;
                 if (forumSortMode === 'popular') {
-                    const sd = forumScoreOf(b.id) - forumScoreOf(a.id);
+                    const sd = forumPopularity(b) - forumPopularity(a);
                     if (sd !== 0) return sd;
                 }
                 return Date.parse(b.created_at || 0) - Date.parse(a.created_at || 0);
@@ -6856,6 +6939,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                 const replies = forumRepliesCache.filter(r => r.thread_id === t.id);
                 const isOpen = forumExpandedId === t.id;
                 const canDel = Boolean(currentUser && (currentUser.id === t.author_id || isAdmin));
+                const canDelImg = Boolean(t.image_path && currentUser && (currentUser.id === t.author_id || isAdmin || (typeof isModNow === 'function' && isModNow())));
                 const authorName = forumAuthorName(t.author_id);
                 const snippet = t.body.length > 160 ? t.body.slice(0, 157) + '...' : t.body;
                 let drawerHtml = '';
@@ -6873,7 +6957,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                         }).join('')
                         : '<p style="font-size:.84rem;color:var(--text-muted);margin:0 0 .5rem">Engin svör enn — vertu fyrst(ur) til að svara!</p>';
                     drawerHtml = '<div class="forum-drawer">'
-                        + (t.is_spoiler ? forumSpoilerWrap(t.id, '<p class="forum-body-full">' + esc(t.body) + '</p>') : '<p class="forum-body-full">' + esc(t.body) + '</p>')
+                        + (t.is_spoiler ? forumSpoilerWrap(t.id, '<p class="forum-body-full">' + esc(t.body) + '</p>' + forumImageHtml(t, false)) : '<p class="forum-body-full">' + esc(t.body) + '</p>' + forumImageHtml(t, false))
                         + '<div class="forum-replies">' + repliesHtml + '</div>'
                         + '<div class="forum-reply-form">'
                         + '<textarea class="hub-input" id="forumReplyInput-' + esc(t.id) + '" maxlength="2000" placeholder="Skrifaðu svar..."' + lockAttr + '></textarea>'
@@ -6894,15 +6978,16 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                     + '<span class="forum-cat-badge" data-cat="' + esc(t.category) + '">' + esc(t.category) + '</span>'
                     + (t.is_spoiler ? '<span class="forum-spoiler-badge">⚠️ Spoiler</span>' : '')
                     + (t.author_id ? '<button type="button" class="forum-author forum-author-btn" title="Skoða prófíl" onclick="event.stopPropagation();openProfileById(\'' + esc(t.author_id) + '\')">' + forumAuthorAvatarHtml(t.author_id) + esc(authorName) + '</button>' : '<span class="forum-author">' + forumAuthorAvatarHtml(t.author_id) + esc(authorName) + '</span>')
-                    + '<span>· ' + esc(forumFmtTime(t.created_at)) + '</span>'
+                    + '<span title="' + esc(forumFmtTime(t.created_at)) + '">· ' + esc(forumRelTime(t.created_at)) + '</span>'
                     + '<span>· 💬 ' + replies.length + (replies.length === 1 ? ' svar' : ' svör') + '</span>'
                     + '</div>'
                     + '<div class="forum-title-row"><h3 class="forum-title" data-forum-open="' + esc(t.id) + '" role="button" tabindex="0">' + esc(t.title) + '</h3></div>'
-                    + (isOpen ? '' : (t.is_spoiler ? forumSpoilerWrap(t.id, '<p class="forum-snippet">' + esc(snippet) + '</p>') : '<p class="forum-snippet">' + esc(snippet) + '</p>'))
+                    + (isOpen ? '' : (t.is_spoiler ? forumSpoilerWrap(t.id, '<p class="forum-snippet">' + esc(snippet) + '</p>' + forumImageHtml(t, true)) : '<p class="forum-snippet">' + esc(snippet) + '</p>' + forumImageHtml(t, true)))
                     + '<div class="forum-actions">'
                     + '<button type="button" class="forum-act-btn" data-forum-open="' + esc(t.id) + '">' + (isOpen ? 'Fela þráð' : 'Opna &amp; svara (' + replies.length + ')') + '</button>'
                     + (isAdmin ? '<button type="button" class="forum-act-btn" data-forum-pin="' + esc(t.id) + '">' + (t.pinned ? 'Losa' : '📌 Festa') + '</button>' : '')
                     + (canDel ? '<button type="button" class="forum-act-btn" onclick="event.stopPropagation();toggleForumSpoiler(\'' + esc(t.id) + '\')">' + (t.is_spoiler ? '✓ Ekki spoiler' : '⚠️ Spoiler') + '</button>' : '')
+                    + (canDelImg ? '<button type="button" class="forum-act-btn danger" data-forum-del-image="' + esc(t.id) + '">🗑️ Eyða mynd</button>' : '')
                     + (canDel ? '<button type="button" class="forum-act-btn danger" data-forum-del-thread="' + esc(t.id) + '">Eyða</button>' : '')
                     + '</div>'
                     + drawerHtml
@@ -6926,6 +7011,159 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             if (error) { showForumNotice('Tókst ekki að breyta spoiler-merkingu.'); return; }
             t.is_spoiler = next; renderForums();
         }
+
+        const THREAD_IMAGE_BUCKET = 'thread-images';
+        let forumPendingImage = null;
+        let forumPendingPreviewUrl = '';
+        function threadThumbPath(path){
+            return String(path || '').replace(/\.(webp|jpg)$/, '-thumb.$1');
+        }
+        async function deleteThreadImageFiles(path){
+            if (!sb || !path) return;
+            try { await sb.storage.from(THREAD_IMAGE_BUCKET).remove([path, threadThumbPath(path)]); } catch (e) { console.warn('thread image cleanup', e); }
+        }
+        function clearForumImagePick(){
+            forumPendingImage = null;
+            if (forumPendingPreviewUrl) { URL.revokeObjectURL(forumPendingPreviewUrl); forumPendingPreviewUrl = ''; }
+            const inp = document.getElementById('forumImageInput');
+            if (inp) inp.value = '';
+            const prev = document.getElementById('forumImagePreview');
+            if (prev) prev.hidden = true;
+            const img = document.getElementById('forumImagePreviewImg');
+            if (img) img.removeAttribute('src');
+        }
+        function canvasToBlob(canvas, type, quality){
+            return new Promise(resolve => canvas.toBlob(b => resolve(b), type, quality));
+        }
+        function loadForumImageFile(file){
+            return new Promise((resolve, reject) => {
+                const url = URL.createObjectURL(file);
+                const img = new Image();
+                img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
+                img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('Ekki tókst að lesa myndina.')); };
+                img.src = url;
+            });
+        }
+        async function encodeForumImage(img, maxW, maxH, quality){
+            const scale = Math.min(1, maxW / img.naturalWidth, maxH / img.naturalHeight);
+            const w = Math.max(1, Math.round(img.naturalWidth * scale));
+            const h = Math.max(1, Math.round(img.naturalHeight * scale));
+            const canvas = document.createElement('canvas');
+            canvas.width = w; canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            let blob = await canvasToBlob(canvas, 'image/webp', quality);
+            let ext = 'webp', mime = 'image/webp';
+            if (!blob || blob.type !== 'image/webp') {
+                blob = await canvasToBlob(canvas, 'image/jpeg', 0.82);
+                ext = 'jpg'; mime = 'image/jpeg';
+            }
+            if (!blob) throw new Error('Ekki tókst að vinna myndina.');
+            return { blob, ext, mime };
+        }
+        async function prepareForumImage(file){
+            const ok = ['image/jpeg', 'image/png', 'image/webp'];
+            if (!file || !ok.includes(file.type)) throw new Error('Veldu JPG, PNG eða WebP mynd.');
+            if (file.size > 12 * 1024 * 1024) throw new Error('Myndin er of stór (hámark 12 MB fyrir vinnslu).');
+            const img = await loadForumImageFile(file);
+            let full = await encodeForumImage(img, 1000, 1000, 0.80);
+            if (full.blob.size > 450 * 1024) full = await encodeForumImage(img, 1000, 1000, 0.62);
+            if (full.blob.size > 450 * 1024) throw new Error('Myndin er of þung eftir þjöppun. Prófaðu minni mynd.');
+            let thumb = await encodeForumImage(img, 360, 360, 0.72);
+            if (thumb.ext !== full.ext) {
+                // Keep one extension so the thumbnail path can be derived from the full image path.
+                thumb = full.ext === 'jpg' ? await encodeForumImage(img, 360, 360, 0.72) : thumb;
+                if (thumb.ext !== full.ext) throw new Error('Ekki tókst að vinna myndina.');
+            }
+            return { full, thumb };
+        }
+        async function uploadForumImage(file){
+            const prepared = await prepareForumImage(file);
+            const id = crypto.randomUUID();
+            const ext = prepared.full.ext;
+            const base = currentUser.id + '/' + id;
+            const path = base + '.' + ext;
+                        const up1 = await sb.storage.from(THREAD_IMAGE_BUCKET).upload(path, prepared.full.blob, { cacheControl: '31536000', contentType: prepared.full.mime, upsert: false });
+            if (up1.error) throw up1.error;
+            const up2 = await sb.storage.from(THREAD_IMAGE_BUCKET).upload(base + '-thumb.' + ext, prepared.thumb.blob, { cacheControl: '31536000', contentType: prepared.thumb.mime, upsert: false });
+            if (up2.error) {
+                await deleteThreadImageFiles(path);
+                throw up2.error;
+            }
+            const image_url = sb.storage.from(THREAD_IMAGE_BUCKET).getPublicUrl(path).data.publicUrl;
+            const thumb_url = sb.storage.from(THREAD_IMAGE_BUCKET).getPublicUrl(base + '-thumb.' + ext).data.publicUrl;
+            return { image_url, thumb_url, image_path: path };
+        }
+        async function removeForumThreadImage(threadId){
+            if (!sb || !currentUser) return;
+            if (!confirm('Eyða myndinni af þessum þræði?')) return;
+            try {
+                const { data, error } = await sb.rpc('remove_forum_thread_image', { p_thread_id: threadId });
+                if (error) throw error;
+                if (data) await deleteThreadImageFiles(data);
+                const t = forumThreadsCache.find(x => x.id === threadId);
+                if (t) { t.image_url = null; t.thumb_url = null; t.image_path = null; }
+                renderForums();
+                loadRaunheimarHighlights();
+            } catch (err) {
+                showForumNotice('Tókst ekki að eyða myndinni.');
+                console.error('removeForumThreadImage', err);
+            }
+        }
+        function bindForumImagePick(){
+            const inp = document.getElementById('forumImageInput');
+            const rm = document.getElementById('forumImageRemove');
+            if (!inp || inp.dataset.bound) return;
+            inp.dataset.bound = '1';
+            inp.addEventListener('change', async () => {
+                const file = inp.files && inp.files[0];
+                const note = document.getElementById('forumImageNote');
+                if (!file) return;
+                try {
+                    await prepareForumImage(file);
+                    forumPendingImage = file;
+                    if (forumPendingPreviewUrl) URL.revokeObjectURL(forumPendingPreviewUrl);
+                    forumPendingPreviewUrl = URL.createObjectURL(file);
+                    const img = document.getElementById('forumImagePreviewImg');
+                    if (img) img.src = forumPendingPreviewUrl;
+                    const prev = document.getElementById('forumImagePreview');
+                    if (prev) prev.hidden = false;
+                    if (note) note.textContent = 'Myndin er minnkuð og staðsetningargögn fjarlægð sjálfkrafa.';
+                } catch (err) {
+                    clearForumImagePick();
+                    if (note) note.textContent = err && err.message ? err.message : 'Ógild mynd.';
+                }
+            });
+            rm?.addEventListener('click', () => clearForumImagePick());
+        }
+        async function loadRaunheimarHighlights(){
+            const list = document.getElementById('highlightsList');
+            if (!list || !sb) return;
+            try {
+                const { data, error } = await sb.rpc('get_raunheimar_highlights');
+                if (error) throw error;
+                const rows = Array.isArray(data) ? data.slice(0, 2) : [];
+                if (!rows.length) {
+                    list.innerHTML = '<div class="rh-hl-empty">Engir vinsælir þræðir enn.</div>';
+                    return;
+                }
+                list.innerHTML = rows.map(r => {
+                    const thumb = forumImageSrc(r.thumb_url);
+                    const spoiler = !!r.is_spoiler;
+                    const likes = Number(r.likes_count || 0);
+                    const replies = Number(r.replies_count || 0);
+                    const thumbHtml = thumb
+                        ? '<div class="rh-hl-thumb' + (spoiler ? ' is-spoiler' : '') + '"><img src="' + esc(thumb) + '" alt="" loading="lazy" decoding="async">' + (spoiler ? '<span class="rh-hl-spoiler">👁️ Spoiler</span>' : '') + '</div>'
+                        : '';
+                    return '<article class="rh-hl-card">' + thumbHtml
+                        + '<div class="rh-hl-text"><h3>' + esc(r.title || '') + '</h3>'
+                        + '<p class="rh-hl-meta">' + esc(r.category || '') + ' · ▲ ' + esc(likes) + ' · 💬 ' + esc(replies) + (spoiler && !thumb ? ' · 👁️ Spoiler' : '') + '</p></div></article>';
+                }).join('');
+            } catch (err) {
+                list.innerHTML = '<div class="rh-hl-empty">Engir vinsælir þræðir enn.</div>';
+            }
+        }
+
         async function submitForumThread(){
             if (!sb || !currentUser) return;
             if (getNameGraceRemainingMs(currentProfile) > 0) { renderForums(); return; }
@@ -6942,13 +7180,21 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             if (!body || body.length > 4000) { if (st) st.textContent = 'Skrifaðu texta fyrir þráðinn.'; return; }
             if (btn) btn.disabled = true;
             if (st) st.textContent = liveReq ? 'Sendir beiðni...' : 'Birtir þráð...';
+            let uploaded = null;
             try {
+                if (!liveReq && forumPendingImage) {
+                    if (st) st.textContent = 'Hleður upp mynd...';
+                    uploaded = await uploadForumImage(forumPendingImage);
+                }
+                const row = { author_id: currentUser.id, category: cat, title, body, is_spoiler: Boolean(document.getElementById('forumSpoilerInput')?.checked) };
+                if (uploaded) { row.image_url = uploaded.image_url; row.thumb_url = uploaded.thumb_url; row.image_path = uploaded.image_path; }
                 const { data, error } = await sb
                     .from('forum_threads')
-                    .insert({ author_id: currentUser.id, category: cat, title, body, is_spoiler: Boolean(document.getElementById('forumSpoilerInput')?.checked) })
-                    .select('id,author_id,category,title,body,pinned,is_spoiler,created_at,updated_at')
+                    .insert(row)
+                    .select('id,author_id,category,title,body,pinned,is_spoiler,image_url,thumb_url,image_path,created_at,updated_at')
                     .single();
                 if (error) throw error;
+                clearForumImagePick();
                 if (titleEl) titleEl.value = '';
                 if (bodyEl) bodyEl.value = '';
                 { const sp = document.getElementById('forumSpoilerInput'); if (sp) sp.checked = false; }
@@ -6970,6 +7216,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                     await loadForums();
                 }
             } catch (err) {
+                if (uploaded) await deleteThreadImageFiles(uploaded.image_path);
                 if (st) st.textContent = forumErrMsg(err);
             } finally {
                 if (btn) btn.disabled = false;
@@ -7042,8 +7289,11 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
         }
         async function deleteForumThread(threadId){
             if (!sb || !currentUser) return;
+            const doomed = forumThreadsCache.find(x => x.id === threadId);
+            const doomedPath = doomed && doomed.image_path;
             try {
                 const { error } = await sb.from('forum_threads').delete().eq('id', threadId);
+                if (!error && doomedPath) await deleteThreadImageFiles(doomedPath);
                 if (error) throw error;
                 forumThreadsCache = forumThreadsCache.filter(x => x.id !== threadId);
                 forumRepliesCache = forumRepliesCache.filter(x => x.thread_id !== threadId);
@@ -7077,6 +7327,8 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             if (openEl) { toggleForumThread(openEl.getAttribute('data-forum-open')); return; }
             const pinBtn = e.target.closest('[data-forum-pin]');
             if (pinBtn) { togglePinForumThread(pinBtn.getAttribute('data-forum-pin')); return; }
+            const delImgBtn = e.target.closest('[data-forum-del-image]');
+            if (delImgBtn) { removeForumThreadImage(delImgBtn.getAttribute('data-forum-del-image')); return; }
             const delThreadBtn = e.target.closest('[data-forum-del-thread]');
             if (delThreadBtn) { deleteForumThread(delThreadBtn.getAttribute('data-forum-del-thread')); return; }
             const sendReplyBtn = e.target.closest('[data-forum-send-reply]');
@@ -7958,6 +8210,8 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
         (function(){const ts=document.getElementById('themeSelect');if(ts)ts.addEventListener('change',e=>{applyTheme(e.target.value)})})();
         async function loadNews(){const grid=document.getElementById('news-grid');if(!grid)return;try{const res=await fetch('news.json',{cache:'default'});if(!res.ok)throw new Error(res.status);const months={janúar:1,febrúar:2,mars:3,apríl:4,maí:5,júní:6,júlí:7,ágúst:8,september:9,október:10,nóvember:11,desember:12};const parseDate=d=>{const m=(d||'').toLowerCase().match(/(\d{1,2})\.\s*([a-zþðáéíóúýö]+)\s+(\d{4})/);return m?(+m[3]*10000+(months[m[2]]||0)*100+ +m[1]):0};const items=(await res.json()).sort((a,b)=>parseDate(b.date)-parseDate(a.date));grid.innerHTML=items.slice(0,6).map(n=>`<div class="card"><div><div style="display:flex;justify-content:space-between;align-items:center;gap:.4rem;margin-bottom:.35rem"><span class="badge">${n.badge||'Fréttir'}</span><span style="font-size:.72rem;color:var(--text-muted);white-space:nowrap">${n.date||''}</span></div><h3>${n.title}</h3><p>${n.description||''}</p></div>${n.link?`<a href="${n.link}" target="_blank" rel="noopener noreferrer" style="color:var(--accent-soft);font-size:.8rem;font-weight:600;text-decoration:none">Lesa meira →</a>`:''}</div>`).join('')}catch(e){grid.innerHTML='<div class="card"><p>Ekki tókst að hlaða fréttum.</p></div>'}}
         loadNews();
+        bindForumImagePick();
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => { const wait = () => { if (sb) loadRaunheimarHighlights(); else setTimeout(wait, 80); }; wait(); }); else { const wait = () => { if (sb) loadRaunheimarHighlights(); else setTimeout(wait, 80); }; wait(); }
         async function loadEvents(){const grid=document.getElementById('events-grid');if(!grid)return;try{const res=await fetch('events.json',{cache:'default'});if(!res.ok)throw new Error(res.status);const now=new Date();const today=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;const items=(await res.json()).filter(e=>!e.isoDate||e.isoDate>=today).sort((a,b)=>(a.isoDate||'9999').localeCompare(b.isoDate||'9999'));grid.innerHTML=items.length?items.slice(0,4).map(e=>`<div class="card"><div><div style="display:flex;justify-content:space-between;align-items:center;gap:.4rem;margin-bottom:.35rem"><span class="badge">${e.badge||'Viðburður'}</span><span style="font-size:.72rem;color:var(--text-muted);white-space:nowrap">${e.date||''}</span></div><h3>${e.title}</h3>${e.location?`<p class="event-loc">📍 ${e.location}</p>`:''}<p>${e.description||''}</p></div>${e.link?`<a href="${e.link}" target="_blank" rel="noopener noreferrer" style="color:var(--accent-soft);font-size:.8rem;font-weight:600;text-decoration:none">Nánar →</a>`:''}</div>`).join(''):'<div class="card"><p>Engir viðburðir framundan skráðir í augnablikinu.</p></div>'}catch(e){grid.innerHTML='<div class="card"><p>Ekki tókst að hlaða viðburðum.</p></div>'}}
         loadEvents();
         let dealsCache=null,dealsFilter='all';
