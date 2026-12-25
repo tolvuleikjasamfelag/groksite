@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tölvuleikjasamfélagið</title>
     <link rel="icon" type="image/png" href="favicon.png">
-    <link rel="preload" as="image" href="hero.webp" type="image/webp" fetchpriority="high">
+    <link rel="preload" as="image" href="scroll-closed.webp" type="image/webp" fetchpriority="high">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Saira:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
@@ -1164,21 +1164,21 @@
         }
         @media (min-width:1440px) and (prefers-reduced-motion:reduce){.grid>.card,#news-grid>*,#events-grid>*{transition:none}.grid>.card:hover,#news-grid>*:hover,#events-grid>*:hover{transform:none}}
         .hscroll{--ease:cubic-bezier(0.22,1,0.36,1);position:relative;max-width:min(calc(100% - 4.5rem),660px);margin:0 auto;padding:.6rem 0 1.2rem}
-        .hscroll-rod{position:relative;display:block;width:100%;height:44px;border:0;padding:0;cursor:pointer;border-radius:22px;background:repeating-linear-gradient(90deg,rgba(90,60,20,.0) 0 38px,rgba(90,60,20,.12) 39px 40px),linear-gradient(180deg,#e8d5ae 0%,#e3cfa6 18%,#c8a974 48%,#9c7948 78%,#e8d5ae 100%);box-shadow:0 8px 18px rgba(0,0,0,.5),inset 0 -3px 6px rgba(60,35,10,.45),inset 0 2px 2px rgba(255,245,220,.6);transition:transform .2s var(--ease)}
-        .hscroll-rod::before,.hscroll-rod::after,.hscroll-bottom::before,.hscroll-bottom::after{content:"";position:absolute;top:50%;width:34px;height:20px;margin-top:-10px;border-radius:5px;background:linear-gradient(180deg,#3e2412 0%,#5c3820 45%,#26150a 100%);box-shadow:0 2px 4px rgba(0,0,0,.5)}
-        .hscroll-rod::before,.hscroll-bottom::before{left:-30px;border-left:9px solid #b88c3e;border-image:linear-gradient(180deg,#6e4e1c 0%,#e6c27a 45%,#b88c3e 70%,#6e4e1c 100%) 1}
-        .hscroll-rod::after,.hscroll-bottom::after{right:-30px;border-right:9px solid #b88c3e;border-image:linear-gradient(180deg,#6e4e1c 0%,#e6c27a 45%,#b88c3e 70%,#6e4e1c 100%) 1}
-        .hscroll-seal{position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d33a2c 0%,#9b1515 45%,#5e0a0a 100%);box-shadow:0 2px 5px rgba(0,0,0,.55),inset 0 0 0 3px rgba(255,190,150,.18),inset 0 -2px 3px rgba(0,0,0,.4)}
-        .hscroll-seal::before{content:"";position:absolute;left:-46px;right:-46px;top:50%;height:3px;margin-top:-1.5px;z-index:-1;background:repeating-linear-gradient(45deg,#8a6a3a 0 3px,#5a4020 3px 5px);border-radius:2px}
-        .hscroll-rod:focus-visible{outline:2px solid #e6c27a;outline-offset:4px}
+        .hscroll-rod{position:relative;z-index:2;display:block;width:100%;height:auto;border:0;padding:0;margin:0;cursor:pointer;border-radius:0;background:transparent;box-shadow:none;-webkit-tap-highlight-color:transparent}
+        .hscroll-rod::before,.hscroll-rod::after,.hscroll-bottom::before,.hscroll-bottom::after{content:none;display:none}
+        .hscroll-closed-art{display:block;width:min(100%,600px);height:auto;margin:0 auto;pointer-events:none;filter:drop-shadow(0 8px 14px rgba(0,0,0,.42));transition:transform .22s var(--ease),filter .22s var(--ease),opacity .2s var(--ease)}
+        .hscroll-rod:focus-visible{outline:2px solid #e6c27a;outline-offset:4px;border-radius:12px}
         @keyframes hsNudge{0%{transform:translateY(0) rotate(0)}35%{transform:translateY(3px) rotate(-.6deg)}70%{transform:translateY(1px) rotate(.4deg)}100%{transform:translateY(2px) rotate(0)}}
-        .hscroll:not(.open) .hscroll-rod:hover{animation:hsNudge .32s var(--ease) 1 forwards}
-        .hscroll-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .26s var(--ease)}
+        .hscroll:not(.open) .hscroll-rod:hover .hscroll-closed-art{animation:hsNudge .32s var(--ease) 1 forwards;filter:drop-shadow(0 12px 18px rgba(0,0,0,.48)) drop-shadow(0 0 12px rgba(230,194,122,.5))}
+        .hscroll.open .hscroll-rod{pointer-events:none}
+        .hscroll.open .hscroll-closed-art{opacity:0;transform:scale(.94)}
+        .hscroll-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .42s var(--ease)}
         .hscroll.open .hscroll-body{grid-template-rows:1fr}
-        .hscroll-clip{overflow:hidden;min-height:0}
-        .hscroll-fabric{margin:0 14px;padding:10px 10px 12px;background:radial-gradient(ellipse at center,#f7f0e2 0%,#efe3cb 72%,#d6bc8e 100%);box-shadow:0 10px 26px rgba(0,0,0,.5),inset 0 0 18px rgba(90,55,20,.42)}
-        .hscroll-art{position:relative;max-width:640px;margin:0 auto}
-        .hscroll-art img{width:100%;height:auto;max-height:min(68vh,620px);display:block;object-fit:contain;margin:0 auto;border-radius:4px}
+        .hscroll-clip{overflow:hidden;min-height:0;padding:0;margin:0}.hscroll.open .hscroll-clip{overflow:visible}
+        .hscroll-fabric{margin:0;padding:0;background:transparent;box-shadow:none}
+        .hscroll-art{position:relative;max-width:540px;margin:0 auto}
+        .hscroll-art img{width:100%;height:auto;max-height:min(64vh,560px);display:block;object-fit:contain;margin:0 auto;border-radius:0;cursor:pointer;filter:drop-shadow(0 16px 22px rgba(0,0,0,.42));transition:transform .22s var(--ease),filter .22s var(--ease)}
+        .hscroll.open .hscroll-art img:hover{transform:translateY(-2px);filter:drop-shadow(0 20px 26px rgba(0,0,0,.48)) drop-shadow(0 0 12px rgba(230,194,122,.38))}
         .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
         .hscroll-cta{display:flex;justify-content:center;padding-top:10px}
         .hscroll-cta .btn{padding:.55rem 1.25rem;font-size:.92rem}
@@ -1191,19 +1191,16 @@
         .hscroll-speech::before{bottom:-26px;border-width:26px 16px 0 10px;border-color:#1a1612 transparent transparent transparent}
         .hscroll-speech::after{bottom:-20px;margin-left:3px;border-width:21px 12px 0 7px;border-color:#fffdf7 transparent transparent transparent}
         @media (max-width:640px){.hscroll-speech{position:static;width:auto;margin:8px 0 14px;border-radius:18px}.hscroll-intro{position:static;transform:none;width:auto;text-align:center;}.hscroll-intro .hero-buttons{justify-content:center}.hscroll-intro{margin-top:8px;background:rgba(8,8,12,.88)}.hscroll-fabric{padding:6px}}
-        .hscroll-bottom{position:relative;display:block;width:100%;height:22px;margin-top:-4px;border:0;padding:0;cursor:pointer;border-radius:11px;background:linear-gradient(180deg,#3e2412 0%,#5c3820 45%,#26150a 100%);box-shadow:0 6px 14px rgba(0,0,0,.5);opacity:0;transform:translateY(-8px);pointer-events:none;transition:opacity .2s var(--ease),transform .26s var(--ease)}
-        .hscroll-bottom::before,.hscroll-bottom::after{width:14px;height:22px;margin-top:-11px;background:linear-gradient(180deg,#3e2412 0%,#5c3820 45%,#26150a 100%)}
-        .hscroll-bottom::before{left:-14px}.hscroll-bottom::after{right:-14px}
-        .hscroll-rod::before{left:-24px}.hscroll-rod::after{right:-24px}
-        .hscroll.open .hscroll-bottom{opacity:1;transform:none;pointer-events:auto}
-        .hscroll.snap .hscroll-body{transition:grid-template-rows .19s cubic-bezier(0.55,0,0.85,0.35)}
-        .hscroll.snap .hscroll-bottom{transition:opacity .15s ease-in,transform .19s cubic-bezier(0.55,0,0.85,0.35)}
+        .hscroll-bottom{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;opacity:0;pointer-events:none}
+        .hscroll.open .hscroll-bottom{opacity:0;pointer-events:none}
+        .hscroll.snap .hscroll-body{transition:grid-template-rows .22s cubic-bezier(0.55,0,0.85,0.35)}
+        .hscroll.snap .hscroll-closed-art{transition:opacity .16s ease-in,transform .22s cubic-bezier(0.55,0,0.85,0.35)}
         @media (prefers-reduced-motion:reduce){.hscroll *{animation:none !important;transition:none !important}}
         .hscroll{z-index:80;width:100%;padding:.35rem 0 .35rem}
-        .hscroll-body{position:absolute;left:0;right:0;top:calc(100% - .35rem);pointer-events:none}
+        .hscroll-body{position:absolute;left:0;right:0;top:0;z-index:3;pointer-events:none}
         .hscroll.open .hscroll-body{pointer-events:auto}
-        .hscroll.open .hscroll-fabric{box-shadow:0 28px 60px rgba(0,0,0,.65),0 12px 24px rgba(0,0,0,.45),inset 0 0 18px rgba(90,55,20,.55)}
-        .hscroll-bottom{filter:drop-shadow(0 14px 18px rgba(0,0,0,.5))}
+        .hscroll.open .hscroll-fabric{box-shadow:none;background:transparent}
+        .hscroll-cta{position:relative;z-index:4}
         .hscroll+script+section,#frettir-vidburdir{padding-top:clamp(.6rem,1.2vw,1.2rem)}
         #news-grid{grid-template-columns:1fr}
         #events-grid{grid-template-columns:1fr}
@@ -2144,11 +2141,11 @@ footer{padding-top:.35rem!important;padding-bottom:.35rem!important}
         </div>
     </div></header>
     <div class="hscroll" id="heroScroll">
-        <button type="button" class="hscroll-rod" id="hscrollToggle" aria-label="Tölvuleikjasamfélagið borði" aria-expanded="false" aria-controls="hscrollBody"><span class="hscroll-seal" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 2l2 8 8 2-8 2-2 8-2-8-8-2 8-2z" fill="#f3d28a" opacity=".85"/><circle cx="12" cy="12" r="2" fill="#7a0f0f"/></svg></span></button>
-        <div class="hscroll-body" id="hscrollBody"><div class="hscroll-clip"><div class="hscroll-fabric"><div class="hscroll-art"><h1 class="sr-only">Miðstöð íslenska leikjasamfélagsins</h1><img src="hero.webp" alt="Miðstöð íslenska leikjasamfélagsins — Hæ, ég heiti Pakó! Vinir mínir og ég erum inná discord! Allt að gerast á einum stað: Þræðir, Skora á hólm, fréttir, viðburðir o.fl." width="1100" height="1107" decoding="async"><div class="hscroll-cta"><a href="https://discord.gg/dtYH6SPPTP" class="btn btn-discord-glow" id="heroSignupBtn" onclick="event.stopPropagation();return handleHeroClick(event)"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="flex:none"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg><span>Nýskráning</span></a></div></div></div>
+        <button type="button" class="hscroll-rod" id="hscrollToggle" aria-label="Opna borðann með Pakó" aria-expanded="false" aria-controls="hscrollBody"><img class="hscroll-closed-art" src="scroll-closed.webp" alt="" width="1300" height="230" decoding="async"></button>
+        <div class="hscroll-body" id="hscrollBody"><div class="hscroll-clip"><div class="hscroll-fabric"><div class="hscroll-art"><h1 class="sr-only">Miðstöð íslenska leikjasamfélagsins</h1><img src="scroll-open.webp" alt="Miðstöð íslenska leikjasamfélagsins — Hæ, ég heiti Pakó! Vinir mínir og ég erum inná discord! Allt að gerast á einum stað: Þræðir, Skora á hólm, fréttir, viðburðir o.fl." width="1200" height="1207" decoding="async"><div class="hscroll-cta"><a href="https://discord.gg/dtYH6SPPTP" class="btn btn-discord-glow" id="heroSignupBtn" onclick="event.stopPropagation();return handleHeroClick(event)"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="flex:none"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg><span>Nýskráning</span></a></div></div></div>
         <button type="button" class="hscroll-bottom" id="hscrollBottom" aria-label="Rúlla borða upp" tabindex="-1"></button></div></div>
     </div>
-    <script>(function(){var w=document.getElementById('heroScroll'),t=document.getElementById('hscrollToggle'),b=document.getElementById('hscrollBottom');function set(o){w.classList.toggle('open',o);t.setAttribute('aria-expanded',o?'true':'false');b.tabIndex=o?0:-1;}t.addEventListener('click',function(){set(!w.classList.contains('open'))});b.addEventListener('click',function(){set(false)});var fine=window.matchMedia('(hover: hover) and (pointer: fine)');w.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse'&&fine.matches&&w.classList.contains('open')){w.classList.add('snap');set(false);setTimeout(function(){w.classList.remove('snap')},220);}});})();</script>
+    <script>(function(){var w=document.getElementById('heroScroll'),t=document.getElementById('hscrollToggle'),b=document.getElementById('hscrollBottom'),body=document.getElementById('hscrollBody');function set(o){w.classList.toggle('open',o);t.setAttribute('aria-expanded',o?'true':'false');t.setAttribute('aria-label',o?'Rúlla borða upp':'Opna borðann með Pakó');if(b)b.tabIndex=-1;}t.addEventListener('click',function(){set(!w.classList.contains('open'))});if(b)b.addEventListener('click',function(){set(false)});body.addEventListener('click',function(e){if(e.target.closest('#heroSignupBtn'))return;if(w.classList.contains('open'))set(false)});var fine=window.matchMedia('(hover: hover) and (pointer: fine)');w.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse'&&fine.matches&&w.classList.contains('open')){w.classList.add('snap');set(false);setTimeout(function(){w.classList.remove('snap')},240);}});})();</script>
     <div class="mode-switch" role="tablist" aria-label="Svæði"><button type="button" role="tab" id="tabRaunheimar" class="mode-btn active" aria-selected="true" aria-controls="viewRaunheimar">Raunheimar</button><button type="button" role="tab" id="tabHub" class="mode-btn" aria-selected="false" aria-controls="viewHub">HUB</button></div>
     <div id="viewRaunheimar" class="mode-view active" role="tabpanel" aria-labelledby="tabRaunheimar"><section id="frettir-vidburdir"><div class="container"><div class="rh-bento">
         <div class="hub-family-panel rh-news"><div id="news" class="fv-block hf-part"><div class="hf-head"><h2>Fréttir</h2><span class="hf-tag">Nýjast</span></div><p class="section-sub">Nýjustu fréttir úr íslenska leikjaheiminum.</p><div id="news-grid" class="grid"></div></div></div>
