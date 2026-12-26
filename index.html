@@ -4133,7 +4133,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             const h = +new Intl.DateTimeFormat('en-GB', { timeZone: 'Atlantic/Reykjavik', hour: 'numeric', hourCycle: 'h23' }).format(date || new Date());
             return h >= 22 || h < 6;
         }
-        function rollCribWindowEvent(phase, force){
+        function rollCribWindowEvent(phase, force, forceKind){
             const evEl = document.getElementById('cribWinEvent');
             if (!evEl) return;
             clearCribYuleLadTimers();
@@ -4143,7 +4143,9 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             const now = new Date();
             const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Atlantic/Reykjavik', month: 'numeric', day: 'numeric' }).formatToParts(now);
             let m = 0, d = 0; parts.forEach(x => { if (x.type === 'month') m = +x.value; if (x.type === 'day') d = +x.value; });
-            let kind = force ? 'yule_lads' : (siteSettingsState.window_event_mode || 'auto');
+            // force = forskoðun úr Stjórnborði: sýnir tegundina sem adminPreviewWindowEvent valdi (forceKind), aldrei sjálfgefið jólasvein.
+            let kind = force ? (forceKind || '') : (siteSettingsState.window_event_mode || 'auto');
+            if (force && !CRIB_WIN_EVENT_TYPES.some(t => t.key === kind)) return;
             if (kind === 'auto') {
                 if (m === 12 && d >= 12 && d <= 24) { if (!isYuleLadWorkingHour(now)) return; kind = 'yule_lads'; }
                 else if (m === 12 && d === 31) kind = 'fireworks';
@@ -8268,11 +8270,40 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                 if (btn) btn.disabled = false;
             }
         }
+        // Les líkurnar eins og þær eru núna á sleðunum í Stjórnborði (líka óvistaðar breytingar), annars vistaðar stillingar.
+        function readAdminWinChanceInputs(){
+            const out = {};
+            CRIB_WIN_EVENT_TYPES.forEach(t => {
+                const inp = document.querySelector('#apWinChanceList input[data-chance-key="' + t.key + '"]');
+                let v = inp ? Number(inp.value) : cribWinChance(t.key);
+                if (!Number.isFinite(v)) v = cribWinChance(t.key);
+                out[t.key] = Math.max(0, Math.min(100, v));
+            });
+            return out;
+        }
+        // Vegið handahóf meðal viðburða sem eru yfir 0%. Skilar null ef allir eru á 0%.
+        function pickCribWinPreviewKind(chances){
+            const pool = CRIB_WIN_EVENT_TYPES.filter(t => Number(chances[t.key]) > 0);
+            const total = pool.reduce((sum, t) => sum + Number(chances[t.key]), 0);
+            if (!pool.length || total <= 0) return null;
+            let r = Math.random() * total;
+            for (const t of pool) { r -= Number(chances[t.key]); if (r < 0) return t.key; }
+            return pool[pool.length - 1].key;
+        }
         function adminPreviewWindowEvent(){
             if (!isAdminNow()) return;
+            const kind = pickCribWinPreviewKind(readAdminWinChanceInputs());
             closeAdminPanel();
             openGamingcrib();
-            rollCribWindowEvent(document.getElementById('cribWindow')?.getAttribute('data-phase') || 'night', true);
+            const phase = document.getElementById('cribWindow')?.getAttribute('data-phase') || 'night';
+            if (!kind) {
+                rollCribWindowEvent(phase, true, null); // hreinsar gluggann og stöðvar jólasveina-tímamæla
+                showThemeUnlockToast('🪟 Enginn viðburður er yfir 0% — hækkaðu líkur á a.m.k. einum viðburði til að prófa.');
+                return;
+            }
+            rollCribWindowEvent(phase, true, kind);
+            const t = CRIB_WIN_EVENT_TYPES.find(x => x.key === kind);
+            if (t) showThemeUnlockToast('🪟 Prófun: ' + t.icon + ' ' + t.name);
         }
         async function saveAdminWindowSettings(){
             if (!sb || !isAdminNow()) return;
