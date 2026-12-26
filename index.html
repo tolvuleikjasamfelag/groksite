@@ -10135,7 +10135,7 @@ function renderBdayPicker(){
   const m0 = md ? +md.slice(0, 2) : 0, d0 = md ? +md.slice(3) : 0;
   let days = '<option value="">Dagur</option>'; for (let i = 1; i <= 31; i++) days += '<option value="' + i + '"' + (i === d0 ? ' selected' : '') + '>' + i + '</option>';
   let mos = '<option value="">Mánuður</option>'; MONTHS.forEach((n, i) => { mos += '<option value="' + (i + 1) + '"' + (i + 1 === m0 ? ' selected' : '') + '>' + n + '</option>'; });
-  box.innerHTML = '<label class="t" for="bdayDay">🎂 Afmælisdagur (dagur &amp; mánuður)</label><div class="row"><select id="bdayDay" aria-label="Afmælisdagur — dagur">' + days + '</select><select id="bdayMonth" aria-label="Afmælisdagur — mánuður">' + mos + '</select><button type="button" id="bdayClear">Hreinsa</button><span class="st" id="bdaySt"></span></div><small>Valfrjálst · ekkert fæðingarár. Aðeins dagur og mánuður eru geymd svo eldri frændi viti hvenær afmælið er.</small>';
+  box.innerHTML = '<label class="t" for="bdayDay">🎂 Afmælisdagur (dagur &amp; mánuður)</label><div class="row"><select id="bdayDay" aria-label="Afmælisdagur — dagur">' + days + '</select><select id="bdayMonth" aria-label="Afmælisdagur — mánuður">' + mos + '</select><button type="button" id="bdayClear">Hreinsa</button><span class="st" id="bdaySt"></span></div><small>Valfrjálst · ekkert fæðingarár. Aðeins dagur og mánuður eru geymd svo þú getir þegið gjöf þegar þú átt afmæli.</small>';
   st.parentElement.insertBefore(box, st);
   const save = () => {
     const d = +document.getElementById('bdayDay').value, m = +document.getElementById('bdayMonth').value;
