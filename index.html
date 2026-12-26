@@ -1820,6 +1820,14 @@ body:not(.is-member) #viewHub{display:none!important}
 .ap-rm-todo{background:rgba(251,191,36,.14);color:#fcd34d;border:1px solid rgba(251,191,36,.4)}
 .ap-rm-next{background:rgba(56,189,248,.14);color:#7dd3fc;border:1px solid rgba(56,189,248,.4)}
 .ap-rm-idea{background:rgba(192,132,252,.14);color:#d8b4fe;border:1px solid rgba(192,132,252,.4)}
+/* Staða & Vegvísir: equal compact cards with inner scroll */
+#apPaneRoadmap > .ap-card{height:240px;min-height:240px;display:flex;flex-direction:column;overflow:hidden}
+#apPaneRoadmap > .ap-card > .ap-card-head{flex:0 0 auto}
+#apPaneRoadmap > .ap-card > .ap-rm-list{flex:1 1 auto;min-height:0;overflow-y:auto;padding-right:4px;scrollbar-width:thin;scrollbar-color:rgba(148,163,184,.45) transparent;overscroll-behavior:contain}
+#apPaneRoadmap > .ap-card > .ap-rm-list::-webkit-scrollbar{width:6px}
+#apPaneRoadmap > .ap-card > .ap-rm-list::-webkit-scrollbar-track{background:transparent}
+#apPaneRoadmap > .ap-card > .ap-rm-list::-webkit-scrollbar-thumb{background:rgba(148,163,184,.4);border-radius:999px}
+@media (max-width:760px){#apPaneRoadmap > .ap-card{height:230px;min-height:230px;max-height:230px}}
 .ap-card.ap-card-violet{border-color:rgba(192,132,252,.32)}
 .ap-card-violet .ap-card-tag{background:rgba(192,132,252,.14);color:#d8b4fe;border-color:rgba(192,132,252,.34)}
 /* DM daily card */
