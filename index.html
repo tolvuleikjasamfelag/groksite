@@ -2306,6 +2306,13 @@ footer{padding-top:.35rem!important;padding-bottom:.35rem!important}
 .crib-stage.is-edit-mode .crib-wall-poster.is-selected{box-shadow:0 0 0 3px #fbbf24,0 0 14px rgba(251,191,36,.9)}
 .crib-edit-pill.poster-pill img,.crib-edit-pill.poster-pill svg{width:14px;height:20px;vertical-align:middle}
 .crib-poster-down{margin-left:.3rem;font-size:.68rem!important;padding:.18rem .45rem!important}
+
+.ap-dm-count{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin:.55rem 0 .45rem}
+.ap-dm-count .ap-label{margin:0}
+.ap-dm-count-pills{display:inline-flex;gap:.25rem;padding:.2rem;border-radius:999px;background:rgba(15,23,42,.55);border:1px solid rgba(167,139,250,.45)}
+.ap-dm-count-pill{font:inherit;font-size:.78rem;font-weight:800;padding:.32rem .8rem;border-radius:999px;border:1px solid transparent;background:transparent;color:#cbd5e1;cursor:pointer}
+.ap-dm-count-pill.on{background:linear-gradient(90deg,#7c3aed,#a78bfa);color:#fff;box-shadow:0 0 0 2px rgba(167,139,250,.35)}
+.ap-dm-extra-grid{margin-top:.5rem;padding:.5rem;border-radius:10px;border:1px dashed rgba(167,139,250,.4)}
 </style>
 </head>
 <body>
@@ -9653,17 +9660,35 @@ dmUpdateDot = function(){
 };
 
 /* ---------- Admin: editor fields for C/D, drafts list, preview buttons, seed ---------- */
+let dmChoiceCount = 2; /* 2 · 3 · 4 valkostir í ritlinum */
 function installAdminFields(){
-  const dest = document.getElementById('apDmDest'); if (!dest || document.getElementById('apDmCL')) return;
-  const wrap = dest.closest('.ap-field') || dest.parentElement;
-  const d = document.createElement('details'); d.className = 'ap-dm-extra'; d.id = 'apDmExtraChoices';
-  d.innerHTML = '<summary>➕ Valkostir C og D (valfrjálst · 3–4 vala spil)</summary><div class="ap-dm-2">'
-    + '<div class="ap-field"><label class="ap-label" for="apDmCL">Valkostur C</label><input id="apDmCL" class="ap-input" maxlength="60"></div>'
-    + '<div class="ap-field"><label class="ap-label" for="apDmCO">Niðurstaða C</label><input id="apDmCO" class="ap-input" maxlength="240"></div>'
-    + '<div class="ap-field"><label class="ap-label" for="apDmDL">Valkostur D</label><input id="apDmDL" class="ap-input" maxlength="60"></div>'
-    + '<div class="ap-field"><label class="ap-label" for="apDmDO">Niðurstaða D</label><input id="apDmDO" class="ap-input" maxlength="240"></div>'
-    + '</div><p class="ap-dm-note" style="margin:.35rem 0 0">Ef C eða D er útfyllt hverfur 🎲 Örlög af spilinu svo D rekist ekki á teninginn.</p>';
-  wrap.parentElement.insertBefore(d, wrap);
+  const grid = document.querySelector('#apDmCard .ap-dm-2'); if (!grid || document.getElementById('apDmCountSel')) return;
+  const sel = document.createElement('div'); sel.className = 'ap-dm-count'; sel.id = 'apDmCountSel';
+  sel.innerHTML = '<span class="ap-label" id="apDmCountLbl">Fjöldi valkosta</span><div class="ap-dm-count-pills" role="radiogroup" aria-labelledby="apDmCountLbl">'
+    + [2, 3, 4].map(n => '<button type="button" class="ap-dm-count-pill" role="radio" data-count="' + n + '" aria-checked="' + (n === 2) + '" onclick="setDmChoiceCount(' + n + ')">' + n + ' valkostir</button>').join('') + '</div>';
+  grid.parentElement.insertBefore(sel, grid);
+  const extra = document.createElement('div'); extra.className = 'ap-dm-2 ap-dm-extra-grid'; extra.id = 'apDmExtraChoices';
+  extra.innerHTML = '<div class="ap-field" data-choice="C"><label class="ap-label" for="apDmCL">Valkostur C</label><input id="apDmCL" class="ap-input" maxlength="60"></div>'
+    + '<div class="ap-field" data-choice="C"><label class="ap-label" for="apDmCO">Niðurstaða C</label><input id="apDmCO" class="ap-input" maxlength="240"></div>'
+    + '<div class="ap-field" data-choice="D"><label class="ap-label" for="apDmDL">Valkostur D</label><input id="apDmDL" class="ap-input" maxlength="60"></div>'
+    + '<div class="ap-field" data-choice="D"><label class="ap-label" for="apDmDO">Niðurstaða D</label><input id="apDmDO" class="ap-input" maxlength="240"></div>';
+  grid.parentElement.insertBefore(extra, grid.nextSibling);
+  applyDmChoiceCount();
+}
+function applyDmChoiceCount(){
+  document.querySelectorAll('#apDmCountSel .ap-dm-count-pill').forEach(b => { const on = Number(b.dataset.count) === dmChoiceCount; b.classList.toggle('on', on); b.setAttribute('aria-checked', on ? 'true' : 'false'); });
+  document.querySelectorAll('#apDmExtraChoices [data-choice="C"]').forEach(el => { el.hidden = dmChoiceCount < 3; });
+  document.querySelectorAll('#apDmExtraChoices [data-choice="D"]').forEach(el => { el.hidden = dmChoiceCount < 4; });
+  const ex = document.getElementById('apDmExtraChoices'); if (ex) ex.hidden = dmChoiceCount < 3;
+  const dest = document.getElementById('apDmDest'); const dw = dest && (dest.closest('.ap-field') || dest.parentElement); if (dw) dw.hidden = dmChoiceCount > 2;
+}
+function setDmChoiceCount(n){ dmChoiceCount = (n === 3 || n === 4) ? n : 2; installAdminFields(); applyDmChoiceCount(); }
+window.setDmChoiceCount = setDmChoiceCount;
+function dmChoiceCountMissing(){
+  const v = id => String(document.getElementById(id)?.value || '').trim();
+  if (dmChoiceCount >= 3 && !v('apDmCL')) return 'Fylltu út valkost C';
+  if (dmChoiceCount >= 4 && !v('apDmDL')) return 'Fylltu út valkost D';
+  return '';
 }
 let formMeta = null; /* lore metadata of the draft/card currently loaded in the form */
 const _dmFormCard = dmFormCard;
@@ -9671,8 +9696,10 @@ dmFormCard = function(){
   const card = _dmFormCard();
   const v = id => String(document.getElementById(id)?.value || '').trim();
   const c = v('apDmCL'), dd = v('apDmDL');
-  if (c) card.choiceC = { label: c, outcome: v('apDmCO'), alignment: 'good' };
-  if (dd) card.choiceD = { label: dd, outcome: v('apDmDO'), alignment: 'good' };
+  if (dmChoiceCount < 3) delete card.destiny; /* re-added below for 2 choices */
+  if (dmChoiceCount >= 3 && c) card.choiceC = { label: c, outcome: v('apDmCO'), alignment: 'good' };
+  if (dmChoiceCount >= 4 && dd) card.choiceD = { label: dd, outcome: v('apDmDO'), alignment: 'good' };
+  if (dmChoiceCount < 3 && document.getElementById('apDmDest') && v('apDmDest')) card.destiny = { outcome: v('apDmDest') };
   if (card.choiceC || card.choiceD) delete card.destiny;
   if (formMeta && dmEditingDraftId && dmDrafts.some(d => d && d.id === dmEditingDraftId && isUncleCard(d))) Object.keys(formMeta).forEach(k => { card[k] = formMeta[k]; });
   return card;
@@ -9682,7 +9709,7 @@ function fillExtra(c){
   const set = (id, val) => { const el = document.getElementById(id); if (el) el.value = val || ''; };
   const C = choiceObj(c, 'C'), D = choiceObj(c, 'D');
   set('apDmCL', C && C.label); set('apDmCO', C && C.outcome); set('apDmDL', D && D.label); set('apDmDO', D && D.outcome);
-  const det = document.getElementById('apDmExtraChoices'); if (det && (C || D)) det.open = true;
+  dmChoiceCount = D ? 4 : (C ? 3 : 2); applyDmChoiceCount();
   formMeta = null;
   if (c && isUncleCard(c)) { formMeta = {}; ['trigger_type', 'gift_reward', 'lore_label'].forEach(k => { if (c[k] != null) formMeta[k] = c[k]; }); if (!formMeta.trigger_type) formMeta.trigger_type = 'birthday_3d'; }
 }
@@ -9753,6 +9780,13 @@ const _dmRenderStats = dmRenderStats;
 dmRenderStats = function(){
   _dmRenderStats();
 };
+
+/* Choice-count validation for save / draft / preview */
+[['saveDmCustomCard'], ['saveDmDraft'], ['previewDmCustomCard']].forEach(([fn]) => {
+  const orig = window[fn] || eval(fn);
+  const wrapped = function(){ const miss = dmChoiceCountMissing(); if (miss) { const st = document.getElementById('apDmStatus'); if (st) st.textContent = miss; return; } return orig.apply(this, arguments); };
+  if (fn === 'saveDmCustomCard') saveDmCustomCard = wrapped; else if (fn === 'saveDmDraft') saveDmDraft = wrapped; else previewDmCustomCard = wrapped;
+});
 
 /* ---------- Birthday picker in profile (day + month only) ---------- */
 const MONTHS = ['Janúar', 'Febrúar', 'Mars', 'Apríl', 'Maí', 'Júní', 'Júlí', 'Ágúst', 'September', 'Október', 'Nóvember', 'Desember'];
