@@ -2444,6 +2444,23 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                             <button type="button" class="ap-quick-btn" id="apPreviewWinBtn" onclick="adminPreviewWindowEvent()">Prófa viðburð í My Crib</button>
                         </div>
                     </section>
+                    <section class="ap-card" id="apNoticeCard" data-master-only style="align-self:start;padding:.72rem .85rem;gap:.45rem">
+                        <div class="ap-card-head" style="margin-bottom:0">
+                            <h3 class="ap-card-title">📣 Tilkynningaborði</h3>
+                            <label style="display:inline-flex;align-items:center;gap:.45rem;cursor:pointer;font-size:.76rem;color:#94a3b8">
+                                <span>Sýna</span>
+                                <span class="ap-switch"><input type="checkbox" id="apNoticeToggle"><span class="ap-switch-track"></span></span>
+                            </label>
+                        </div>
+                        <div style="display:flex;gap:.45rem;align-items:center">
+                            <input type="text" id="apNoticeText" class="ap-input" maxlength="240" placeholder="1-línu tilkynning neðst á vefnum…" style="flex:1;min-width:0;padding:.4rem .6rem;font-size:.8rem" aria-label="Texti tilkynningar">
+                            <button type="button" class="ap-save-btn" id="apSaveNoticeBtn" onclick="saveAdminNoticeSettings()" style="padding:.4rem .72rem;font-size:.78rem;white-space:nowrap">Vista</button>
+                        </div>
+                        <div style="display:flex;justify-content:space-between;align-items:center;font-size:.72rem;color:#64748b">
+                            <span class="ap-save-status" id="apNoticeSaveStatus"></span>
+                            <span class="ap-hint" id="apNoticeCharCount">0 / 240</span>
+                        </div>
+                    </section>
                 </div>
                 <!-- Right column -->
                 <div class="ap-col">
@@ -2479,23 +2496,6 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                                 <button type="button" class="ap-quick-btn" id="apBehSummaryToggle" onclick="toggleAdminBehaviorSummary()">📊 Hegðunaryfirlit (leynilegt)</button>
                             </div>
                             <ul class="ap-beh-summary-list" id="apBehSummaryList" hidden></ul>
-                        </div>
-                    </section>
-                    <section class="ap-card" id="apNoticeCard" data-master-only style="align-self:start;padding:.72rem .85rem;gap:.45rem">
-                        <div class="ap-card-head" style="margin-bottom:0">
-                            <h3 class="ap-card-title">📣 Tilkynningaborði</h3>
-                            <label style="display:inline-flex;align-items:center;gap:.45rem;cursor:pointer;font-size:.76rem;color:#94a3b8">
-                                <span>Sýna</span>
-                                <span class="ap-switch"><input type="checkbox" id="apNoticeToggle"><span class="ap-switch-track"></span></span>
-                            </label>
-                        </div>
-                        <div style="display:flex;gap:.45rem;align-items:center">
-                            <input type="text" id="apNoticeText" class="ap-input" maxlength="240" placeholder="1-línu tilkynning neðst á vefnum…" style="flex:1;min-width:0;padding:.4rem .6rem;font-size:.8rem" aria-label="Texti tilkynningar">
-                            <button type="button" class="ap-save-btn" id="apSaveNoticeBtn" onclick="saveAdminNoticeSettings()" style="padding:.4rem .72rem;font-size:.78rem;white-space:nowrap">Vista</button>
-                        </div>
-                        <div style="display:flex;justify-content:space-between;align-items:center;font-size:.72rem;color:#64748b">
-                            <span class="ap-save-status" id="apNoticeSaveStatus"></span>
-                            <span class="ap-hint" id="apNoticeCharCount">0 / 240</span>
                         </div>
                     </section>
                     <section class="ap-card ap-card-teal" id="apLegalCard" data-master-only>
