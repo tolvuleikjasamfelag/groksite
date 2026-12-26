@@ -1839,6 +1839,8 @@ body:not(.is-member) #viewHub{display:none!important}
 /* Stjórnborð control tab: two independent columns so short cards never leave row gaps */
 #apPaneControl{align-items:start}
 #apPaneControl .ap-col{display:flex;flex-direction:column;gap:.75rem;min-width:0}
+#apPaneCrib{align-items:start}
+#apPaneCrib .ap-col{display:flex;flex-direction:column;gap:.75rem;min-width:0}
 #apRoleList{max-height:150px}
 #apPaneDm{grid-template-columns:1fr}
 #apPaneDm .ap-dm-layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:1rem 1.4rem;align-items:start}
@@ -2500,6 +2502,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             </div>
             <div class="ap-tabs" role="tablist">
                 <button type="button" class="ap-tab active" id="apTabControl" role="tab" aria-selected="true" onclick="switchAdminTab('control')">🎛️ Stjórnborð</button>
+                <button type="button" class="ap-tab" id="apTabCrib" role="tab" aria-selected="false" aria-controls="apPaneCrib" data-master-only onclick="switchAdminTab('crib')">🏠 My Crib</button>
                 <button type="button" class="ap-tab" id="apTabRoadmap" role="tab" aria-selected="false" onclick="switchAdminTab('roadmap')">🗺️ Staða &amp; Vegvísir</button>
                 <button type="button" class="ap-tab" id="apTabDm" role="tab" aria-selected="false" aria-controls="apPaneDm" onclick="switchAdminTab('dm')">🎲 Spil dagsins</button>
                 <button type="button" class="ap-tab" id="apTabLoreBtn" role="tab" aria-selected="false" onclick="switchAdminTab('lore')">📖 Saga &amp; Lore</button>
@@ -2557,40 +2560,6 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                         <div class="ap-actions">
                             <span class="ap-save-status" id="apThemeSaveStatus"></span>
                             <button type="button" class="ap-save-btn" id="apSaveThemeBtn" onclick="saveAdminThemeSettings()">Vista þemastillingu</button>
-                        </div>
-                    </section>
-                    <section class="ap-card ap-card-teal" data-master-only>
-                        <div class="ap-card-head">
-                            <h3 class="ap-card-title">🪟 Gluggaviðburðir í My Crib</h3>
-                            <span class="ap-card-tag">My Crib</span>
-                        </div>
-                        <label class="ap-switch-row">
-                            <span class="ap-switch-text">
-                                <span class="ap-switch-title">Virkja handahófskennda viðburði</span>
-                                <span class="ap-switch-sub">Sjaldgæfir skuggar og veðurviðburðir utan glugga</span>
-                            </span>
-                            <span class="ap-switch">
-                                <input type="checkbox" id="apWinEventsToggle">
-                                <span class="ap-switch-track"></span>
-                            </span>
-                        </label>
-                        <div class="ap-field">
-                            <label class="ap-label" for="apWinEventMode">Hvaða viðburðir mega birtast</label>
-                            <select id="apWinEventMode" class="ap-select">
-                                <option value="auto">Sjálfvirkt (Árstíð / Jólasveinar)</option>
-                                <option value="yule_lads">Aðeins Jólasveinar</option>
-                                <option value="aurora">Aðeins Norðurljós</option>
-                                <option value="fireworks">Aðeins Áramótaflugeldar</option>
-                                <option value="off">Slökkt</option>
-                            </select>
-                        </div>
-                        <div class="ap-label" style="margin-top:10px">Líkur eftir tegund viðburðar <span class="ap-hint">(0% = aldrei · 100% = alltaf)</span></div>
-                        <div class="ap-chance-list" id="apWinChanceList"></div>
-                        <div class="ap-cal-pill" id="apYuleCalendarReadout">🎅 Athugar íslenskt dagatal…</div>
-                        <div class="ap-actions">
-                            <span class="ap-save-status" id="apWinSaveStatus"></span>
-                            <button type="button" class="ap-save-btn ap-save-teal" id="apSaveWinBtn" onclick="saveAdminWindowSettings()">Vista gluggastillingar</button>
-                            <button type="button" class="ap-quick-btn" id="apPreviewWinBtn" onclick="adminPreviewWindowEvent()">Prófa viðburð í My Crib</button>
                         </div>
                     </section>
                     <section class="ap-card" id="apNoticeCard" data-master-only style="align-self:start;padding:.72rem .85rem;gap:.45rem">
@@ -2661,6 +2630,44 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                             <li>✅ Málfrelsi + ólöglegt efni fjarlægt eftir tilkynningu</li>
                         </ul>
                         <a href="skilmalar.html" target="_blank" rel="noopener" style="font-size:.8rem;color:#38bdf8;font-weight:700">Opna Skilmála ↗</a>
+                    </section>
+                </div>
+            </div>
+            <div class="ap-body" id="apPaneCrib" role="tabpanel" aria-labelledby="apTabCrib" hidden>
+                <div class="ap-col">
+                    <section class="ap-card ap-card-teal" data-master-only>
+                        <div class="ap-card-head">
+                            <h3 class="ap-card-title">🪟 Gluggaviðburðir í My Crib</h3>
+                            <span class="ap-card-tag">My Crib</span>
+                        </div>
+                        <label class="ap-switch-row">
+                            <span class="ap-switch-text">
+                                <span class="ap-switch-title">Virkja handahófskennda viðburði</span>
+                                <span class="ap-switch-sub">Sjaldgæfir skuggar og veðurviðburðir utan glugga</span>
+                            </span>
+                            <span class="ap-switch">
+                                <input type="checkbox" id="apWinEventsToggle">
+                                <span class="ap-switch-track"></span>
+                            </span>
+                        </label>
+                        <div class="ap-field">
+                            <label class="ap-label" for="apWinEventMode">Hvaða viðburðir mega birtast</label>
+                            <select id="apWinEventMode" class="ap-select">
+                                <option value="auto">Sjálfvirkt (Árstíð / Jólasveinar)</option>
+                                <option value="yule_lads">Aðeins Jólasveinar</option>
+                                <option value="aurora">Aðeins Norðurljós</option>
+                                <option value="fireworks">Aðeins Áramótaflugeldar</option>
+                                <option value="off">Slökkt</option>
+                            </select>
+                        </div>
+                        <div class="ap-label" style="margin-top:10px">Líkur eftir tegund viðburðar <span class="ap-hint">(0% = aldrei · 100% = alltaf)</span></div>
+                        <div class="ap-chance-list" id="apWinChanceList"></div>
+                        <div class="ap-cal-pill" id="apYuleCalendarReadout">🎅 Athugar íslenskt dagatal…</div>
+                        <div class="ap-actions">
+                            <span class="ap-save-status" id="apWinSaveStatus"></span>
+                            <button type="button" class="ap-save-btn ap-save-teal" id="apSaveWinBtn" onclick="saveAdminWindowSettings()">Vista gluggastillingar</button>
+                            <button type="button" class="ap-quick-btn" id="apPreviewWinBtn" onclick="adminPreviewWindowEvent()">Prófa viðburð í My Crib</button>
+                        </div>
                     </section>
                 </div>
             </div>
@@ -8967,8 +8974,9 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             }
         }
         function switchAdminTab(t){
-            const panes = { control: ['apPaneControl', 'apTabControl'], roadmap: ['apPaneRoadmap', 'apTabRoadmap'], dm: ['apPaneDm', 'apTabDm'], lore: ['apTabLore', 'apTabLoreBtn'] };
+            const panes = { control: ['apPaneControl', 'apTabControl'], roadmap: ['apPaneRoadmap', 'apTabRoadmap'], dm: ['apPaneDm', 'apTabDm'], lore: ['apTabLore', 'apTabLoreBtn'], crib: ['apPaneCrib', 'apTabCrib'] };
             if (!panes[t]) t = 'control';
+            if (t === 'crib' && !isAdminNow()) t = 'control';
             Object.keys(panes).forEach(k => { const on = k === t; const p = document.getElementById(panes[k][0]), b = document.getElementById(panes[k][1]); if (p) p.hidden = !on; if (b) { b.classList.toggle('active', on); b.setAttribute('aria-selected', String(on)); } });
             if (t === 'lore') loadLoreNotes();
             if (t === 'dm' && typeof dmSyncAdmin === 'function') dmSyncAdmin();
@@ -9056,6 +9064,8 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             const lp = document.getElementById('apLorePrivBadge');
             if (lp) lp.textContent = admin ? '🔒 Aðeins Master sér' : '🔒 Heimur · Moderator';
             if (mod) loreFilter = 'Heimur';
+            const cribPane = document.getElementById('apPaneCrib');
+            if (!admin && cribPane && !cribPane.hidden) switchAdminTab('control');
         }
 
         function fmtSuBytes(n){ n=Number(n)||0; return n>=1073741824 ? (n/1073741824).toFixed(2)+' GB' : (n/1048576).toFixed(1)+' MB'; }
