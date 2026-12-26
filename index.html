@@ -3508,8 +3508,9 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             const k = (val === 'none' || CRIB_RUGS[val]) ? val : 'none';
             cribStateCache.placed_items = Object.assign({}, cribStateCache.placed_items || {}, { rug: k });
             try { localStorage.setItem('tls_crib_rug', k); } catch (e) {}
+            if (typeof syncMemberPrefs === 'function') syncMemberPrefs({ rug: k });
             applyCribRug();
-            if (persist) saveCribState();
+            if (persist && !(typeof syncMemberPrefs === 'function' && sb && currentUser)) saveCribState();
         }
         document.addEventListener('click', e => {
             if (e.target.closest && e.target.closest('#cribRug') && !isVisitorMode) {
@@ -3659,8 +3660,9 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             const k = (val === 'none' || CRIB_SHOES[val]) ? val : 'none';
             cribStateCache.placed_items = Object.assign({}, cribStateCache.placed_items || {}, { shoe: k });
             try { localStorage.setItem('tls_crib_shoe', k); } catch (e) {}
+            if (typeof syncMemberPrefs === 'function') syncMemberPrefs({ shoe: k });
             applyCribShoe();
-            if (persist) saveCribState();
+            if (persist && !(typeof syncMemberPrefs === 'function' && sb && currentUser)) saveCribState();
         }
         function recordYuleLadWindowSighting(){
             if (isVisitorMode) return;
@@ -3720,15 +3722,210 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             const on = !cribLightsOn();
             cribStateCache.placed_items = Object.assign({}, cribStateCache.placed_items || {}, { lights_on: on });
             try { localStorage.setItem('tls_crib_lights_on', String(on)); sessionStorage.removeItem('tls_augn_skip'); } catch (e) {}
+            if (typeof syncMemberPrefs === 'function') syncMemberPrefs({ lights_on: on });
             applyCribLighting();
-            if (sb && currentUser) {
+            if (sb && currentUser && !(typeof syncMemberPrefs === 'function')) {
                 sb.from('crib_state').upsert({ user_id: currentUser.id, unlocked_themes: cribStateCache.unlocked_themes || [], active_console: cribStateCache.active_console || null, shelf_tier: cribStateCache.shelf_tier || 1, placed_items: cribStateCache.placed_items, first_visit_done: Boolean(cribStateCache.first_visit_done), updated_at: new Date().toISOString() }, { onConflict: 'user_id' }).then(() => {}, () => {});
             }
         }
         document.addEventListener('click', e => { if (e.target.closest && e.target.closest('#cribLightSwitch')) { if (EasterEggManager.handleSwitchClick()) return; toggleCribLights(); } });
         function saveCribState(){
             if (!sb || !currentUser || isVisitorMode) return;
-            sb.from('crib_state').upsert({ user_id: currentUser.id, unlocked_themes: cribStateCache.unlocked_themes || [], active_console: cribStateCache.active_console || null, shelf_tier: cribStateCache.shelf_tier || 1, placed_items: cribStateCache.placed_items || {}, first_visit_done: Boolean(cribStateCache.first_visit_done), updated_at: new Date().toISOString() }, { onConflict: 'user_id' }).then(() => {}, () => {});
+            return Promise.resolve(sb.from('crib_state').upsert({ user_id: currentUser.id, unlocked_themes: cribStateCache.unlocked_themes || [], active_console: cribStateCache.active_console || null, shelf_tier: cribStateCache.shelf_tier || 1, placed_items: cribStateCache.placed_items || {}, first_visit_done: Boolean(cribStateCache.first_visit_done), updated_at: new Date().toISOString() }, { onConflict: 'user_id' })).then(r => { cribSaveFailed = Boolean(r && r.error); return !cribSaveFailed; }, () => { cribSaveFailed = true; return false; });
+        }
+        let cribSaveFailed = false;
+
+        /* ☁️ Member prefs sync — Supabase crib_state.placed_items.prefs is the source of truth for signed-in members;
+           localStorage stays a fast local cache (and the only store for logged-out guests). No new tables. */
+        const PREFS_OWNER_LS = 'tls_prefs_owner';
+        let cribPrefsLoadedFor = null, cribPrefsLoadingFor = null, cribPrefsSaveTimer = null, cribPrefsDirty = false;
+        function cribPrefsCanSync(){ return Boolean(sb && currentUser && !isVisitorMode && cribPrefsLoadedFor === currentUser.id); }
+        function cribPrefsLocal(){ const p = cribStateCache && cribStateCache.placed_items; const pr = p && p.prefs; return (pr && typeof pr === 'object' && !Array.isArray(pr)) ? pr : {}; }
+        function cribPrefsOwnerMismatch(){ try { const o = localStorage.getItem(PREFS_OWNER_LS); return Boolean(o && currentUser && o !== currentUser.id); } catch (e) { return false; } }
+        function cribPrefsThemeAllowed(k){
+            if (!k || typeof k !== 'string' || k === 'augnhvild') return false;
+            if (typeof isAdminNow === 'function' && isAdminNow()) return HUB_THEMES.indexOf(k) >= 0 && (k !== 'bliss-xp' || blissUnlockedNow());
+            return typeof memberUnlockedThemes === 'function' && memberUnlockedThemes().indexOf(k) >= 0;
+        }
+        function cribPrefsThemeLsKey(){ return (typeof isAdminNow === 'function' && isAdminNow()) ? 'tls_admin_theme' : 'tls_member_theme'; }
+        function cribPrefsDmIds(pi){
+            const out = [];
+            const add = id => { if (typeof id === 'string' && id && out.indexOf(id) < 0) out.push(id); };
+            const pr = pi && pi.prefs;
+            if (pr && Array.isArray(pr.dm_done)) pr.dm_done.forEach(add);
+            if (pi && Array.isArray(pi.dm_history)) pi.dm_history.forEach(h => { if (h && typeof h === 'object') add(h.id); });
+            return out;
+        }
+        function cribPrefsCapIds(ids){ return ids.length > 100 ? ids.slice(ids.length - 100) : ids; }
+        /* Merge remote crib_state with this browser's local cache. Remote wins for choices; answered cards are unioned. */
+        function hydrateMemberPrefsFromCrib(hadRow){
+            if (!currentUser || isVisitorMode) return;
+            const pi = Object.assign({}, (cribStateCache.placed_items && typeof cribStateCache.placed_items === 'object' && !Array.isArray(cribStateCache.placed_items)) ? cribStateCache.placed_items : {});
+            const prefs = Object.assign({}, (pi.prefs && typeof pi.prefs === 'object' && !Array.isArray(pi.prefs)) ? pi.prefs : {});
+            const before = JSON.stringify(prefs);
+            const foreign = cribPrefsOwnerMismatch();
+            const piBefore = JSON.stringify(pi);
+            const lsGet = k => { if (foreign) return null; try { return localStorage.getItem(k); } catch (e) { return null; } };
+            const lsSet = (k, v) => { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} };
+
+            /* 32-Bit BIOS unlock: authoritative from unlocked_themes / active_console / box_stage */
+            const unlocked32 = hadRow && (typeof isCrib32BitUnlocked === 'function' ? isCrib32BitUnlocked({ unlocked_themes: cribStateCache.unlocked_themes, active_console: cribStateCache.active_console, placed_items: pi }) : false);
+            if (typeof set32BitUnlocked === 'function') set32BitUnlocked(unlocked32);
+            const bs = pi.box_stage;
+            if (bs === 'sealed' || bs === 'unpacked' || bs === 'plugged') lsSet('tls_crib_v2_box_stage', bs);
+            else if (unlocked32) lsSet('tls_crib_v2_box_stage', cribStateCache.active_console === 'retro-32bit' ? 'plugged' : 'unpacked');
+            else if (foreign || !hadRow) lsSet('tls_crib_v2_box_stage', null);
+            if (bs === 'sealed' || bs === 'unpacked' || bs === 'plugged') prefs.box_stage = bs;
+
+            /* Room layout + furniture: mirror remote into the local cache; upload local-only progress if remote lacks it */
+            if (pi.room_layout === 'layout1' || pi.room_layout === 'layout2') {
+                lsSet('tls_crib_v2_layout', pi.room_layout);
+                if (pi.furniture_pos && typeof pi.furniture_pos === 'object') lsSet('tls_crib_v2_furniture', JSON.stringify(pi.furniture_pos));
+            } else if (!foreign) {
+                try {
+                    const ll = localStorage.getItem('tls_crib_v2_layout');
+                    if (ll === 'layout1' || ll === 'layout2') {
+                        pi.room_v = 2; pi.room_layout = ll;
+                        const raw = localStorage.getItem('tls_crib_v2_furniture');
+                        if (raw && !(pi.furniture_pos && typeof pi.furniture_pos === 'object')) { const fp = JSON.parse(raw); if (fp && typeof fp === 'object') pi.furniture_pos = fp; }
+                    } else if (foreign) {}
+                } catch (e) {}
+            } else { lsSet('tls_crib_v2_layout', null); lsSet('tls_crib_v2_furniture', null); }
+
+            /* Easter eggs + shoe spook day: remote authoritative, mirror to local cache */
+            if (pi.easter_eggs && typeof pi.easter_eggs === 'object') lsSet('tg_easter_eggs_v1', JSON.stringify(pi.easter_eggs));
+            else if (!foreign) { try { const le = JSON.parse(localStorage.getItem('tg_easter_eggs_v1') || 'null'); if (le && typeof le === 'object' && Object.keys(le).length) pi.easter_eggs = le; } catch (e) {} }
+            else lsSet('tg_easter_eggs_v1', null);
+            if (typeof pi.shoe_yule_spooked_day === 'string') lsSet('tls_shoe_spooked_day', pi.shoe_yule_spooked_day);
+
+            /* My Crib quick prefs: top-level placed_items (existing) → prefs → local cache */
+            const pick = (top, prefKey, lsKey, valid) => {
+                let v;
+                if (valid(top)) v = top;
+                else if (valid(prefs[prefKey])) v = prefs[prefKey];
+                else { const l = lsGet(lsKey); if (l !== null && valid(prefKey === 'lights_on' ? l === 'true' || l === 'false' : l)) v = prefKey === 'lights_on' ? l === 'true' : l; }
+                return v;
+            };
+            const region = pick(pi.window_region, 'region', 'tls_crib_region', v => typeof v === 'string' && Boolean(CRIB_REGIONS[v]));
+            if (region !== undefined) { pi.window_region = region; prefs.region = region; lsSet('tls_crib_region', region); }
+            else if (foreign) lsSet('tls_crib_region', null);
+            const lights = pick(pi.lights_on, 'lights_on', 'tls_crib_lights_on', v => typeof v === 'boolean');
+            if (lights !== undefined) { pi.lights_on = lights; prefs.lights_on = lights; lsSet('tls_crib_lights_on', String(lights)); }
+            else if (foreign) lsSet('tls_crib_lights_on', null);
+            const rugOk = v => typeof v === 'string' && (v === 'none' || Boolean(CRIB_RUGS[v]));
+            const rug = pick(pi.rug, 'rug', 'tls_crib_rug', rugOk);
+            if (rug !== undefined) { pi.rug = rug; prefs.rug = rug; lsSet('tls_crib_rug', rug); }
+            else if (foreign) lsSet('tls_crib_rug', null);
+            const shoeOk = v => typeof v === 'string' && (v === 'none' || Boolean(CRIB_SHOES[v]));
+            const shoe = pick(pi.shoe, 'shoe', 'tls_crib_shoe', shoeOk);
+            if (shoe !== undefined) { pi.shoe = shoe; prefs.shoe = shoe; lsSet('tls_crib_shoe', shoe); }
+            else if (foreign) lsSet('tls_crib_shoe', null);
+
+            /* Spil dagsins answered cards (union of remote prefs, remote dm_history and this browser's answers) */
+            const remoteIds = cribPrefsDmIds(pi);
+            let localAns = {};
+            if (!foreign) { try { const o = JSON.parse(localStorage.getItem(DM_LS) || '{}') || {}; if (o.answers && typeof o.answers === 'object') localAns = o.answers; } catch (e) {} }
+            const merged = remoteIds.slice();
+            Object.keys(localAns).forEach(id => { if (merged.indexOf(id) < 0) merged.push(id); });
+            const dmDone = cribPrefsCapIds(merged);
+            if (dmDone.length || Array.isArray(prefs.dm_done)) prefs.dm_done = dmDone;
+            const nextAns = {};
+            dmDone.forEach(id => { nextAns[id] = localAns[id] || { k: '', label: 'Svarað', outcome: 'Þú hefur þegar svarað þessu spili (vistað á aðganginum þínum).', alignment: 'good', synced: true }; });
+            if (foreign || dmDone.length) { try { const o = JSON.parse(localStorage.getItem(DM_LS) || '{}') || {}; localStorage.setItem(DM_LS, JSON.stringify({ date: o.date || dmToday(), answers: nextAns })); } catch (e) {} }
+            const alignRemote = (pi.dm_last_alignment === 'evil' || pi.dm_last_alignment === 'good') ? pi.dm_last_alignment : ((prefs.dm_last_alignment === 'evil' || prefs.dm_last_alignment === 'good') ? prefs.dm_last_alignment : null);
+            if (alignRemote) { prefs.dm_last_alignment = alignRemote; lsSet('tls_dm_last_alignment', alignRemote); }
+            else { const la = lsGet('tls_dm_last_alignment'); if (la === 'evil' || la === 'good') prefs.dm_last_alignment = la; else if (foreign) lsSet('tls_dm_last_alignment', null); }
+            const card0 = prefs.dm_card0_done === true || dmDone.indexOf('dm-00') >= 0 || dmDone.length > 0 || lsGet(DM0_DONE) === '1';
+            if (card0) { prefs.dm_card0_done = true; lsSet(DM0_DONE, '1'); }
+            else if (foreign) lsSet(DM0_DONE, null);
+
+            /* Cookie notice */
+            if (prefs.cookie_seen === true || lsGet('tls_cookie_notice_seen') === '1') {
+                prefs.cookie_seen = true; lsSet('tls_cookie_notice_seen', '1');
+                const cn = document.getElementById('cookieNote'); if (cn) cn.hidden = true;
+            } else if (foreign) lsSet('tls_cookie_notice_seen', null);
+
+            if (Object.keys(prefs).length || (pi.prefs && typeof pi.prefs === 'object')) pi.prefs = prefs;
+            cribStateCache.placed_items = pi;
+            cribPrefsLoadedFor = currentUser.id;
+
+            /* Active theme: remote prefs wins when valid & unlocked, otherwise keep this browser's choice */
+            const tKey = cribPrefsThemeLsKey();
+            let theme = null;
+            if (cribPrefsThemeAllowed(prefs.active_theme)) theme = prefs.active_theme;
+            else { const lt = lsGet(tKey); if (cribPrefsThemeAllowed(lt)) theme = lt; }
+            if (theme) { prefs.active_theme = theme; lsSet(tKey, theme); }
+            else if (foreign) lsSet(tKey, null);
+            lsSet(PREFS_OWNER_LS, currentUser.id);
+            try { applyDefaultThemeForViewer(); } catch (e) {}
+            try { dmUpdateDot(); } catch (e) {}
+            try { if (document.getElementById('gamingcribModal')?.classList.contains('active')) { applyCribRegionVisual(); } else applyCribLighting(); } catch (e) {}
+
+            if (JSON.stringify(prefs) !== before || JSON.stringify(pi) !== piBefore || cribPrefsDirty) { cribPrefsDirty = false; scheduleCribPrefsSave(50); }
+        }
+        function scheduleCribPrefsSave(ms){
+            if (!sb || !currentUser || isVisitorMode) return;
+            if (cribPrefsLoadedFor !== currentUser.id) { cribPrefsDirty = true; return; }
+            clearTimeout(cribPrefsSaveTimer);
+            cribPrefsSaveTimer = setTimeout(() => { cribPrefsSaveTimer = null; if (!isVisitorMode) saveCribState(); }, typeof ms === 'number' ? ms : 600);
+        }
+        /* Record changed prefs into placed_items.prefs (call after the local change) and debounce the upsert. */
+        function syncMemberPrefs(patch, immediate){
+            if (!sb || !currentUser || isVisitorMode) return;
+            const pi = Object.assign({}, cribStateCache.placed_items || {});
+            pi.prefs = Object.assign({}, (pi.prefs && typeof pi.prefs === 'object' && !Array.isArray(pi.prefs)) ? pi.prefs : {}, patch || {});
+            cribStateCache.placed_items = pi;
+            if (immediate && cribPrefsLoadedFor === currentUser.id) { clearTimeout(cribPrefsSaveTimer); cribPrefsSaveTimer = null; saveCribState(); }
+            else scheduleCribPrefsSave();
+        }
+        function noteMemberThemeChoice(k){
+            if (!k || k === 'augnhvild' || !currentUser) return;
+            syncMemberPrefs({ active_theme: k });
+        }
+        function noteMemberDmAnswer(id, align){
+            if (!sb || !currentUser || isVisitorMode) return;
+            const pr = cribPrefsLocal();
+            const ids = Array.isArray(pr.dm_done) ? pr.dm_done.slice() : [];
+            if (typeof id === 'string' && id && ids.indexOf(id) < 0) ids.push(id);
+            const patch = { dm_done: cribPrefsCapIds(ids) };
+            if (align === 'evil' || align === 'good') patch.dm_last_alignment = align;
+            let c0 = false; try { c0 = localStorage.getItem(DM0_DONE) === '1'; } catch (e) {}
+            if (c0 || id === 'dm-00') patch.dm_card0_done = true;
+            syncMemberPrefs(patch); /* dmSave() upserts right after, including these prefs */
+        }
+        function noteCookieNoticeSeen(){ if (currentUser) syncMemberPrefs({ cookie_seen: true }); }
+        window.addEventListener('pagehide', () => { if (cribPrefsSaveTimer) { clearTimeout(cribPrefsSaveTimer); cribPrefsSaveTimer = null; if (!isVisitorMode) saveCribState(); } });
+
+        /* 🚪 Sign-out safety: flush pending crib_state saves first, then clear this user's local cache (never touches crib_state rows). */
+        const USER_CACHE_LS_KEYS = ['tls_member_theme', 'tls_admin_theme', 'tls_32bit_unlocked', 'tls_crib_lights_on', 'tls_crib_region', 'tls_crib_rug', 'tls_crib_shoe', 'tls_crib_v2_box_stage', 'tls_crib_v2_layout', 'tls_crib_v2_furniture', 'tls_dm_card0_done', 'tls_dm_last_alignment', 'tg_dm_daily_v1', 'tls_shoe_spooked_day', 'tg_easter_eggs_v1', 'tls_first_visit_at', 'tls_augn_manual', 'tls_prefs_owner', 'hub_theme'];
+        async function flushCribStateBeforeSignOut(){
+            if (cribPrefsSaveTimer) { clearTimeout(cribPrefsSaveTimer); cribPrefsSaveTimer = null; }
+            if (!sb || !currentUser) return true;
+            const ownLoaded = cribPrefsLoadedFor === currentUser.id;
+            if (!ownLoaded) return !cribPrefsDirty && !cribSaveFailed;
+            const src = (isVisitorMode && cribOwnStateBackup) ? cribOwnStateBackup : cribStateCache;
+            try {
+                const r = await sb.from('crib_state').upsert({ user_id: currentUser.id, unlocked_themes: src.unlocked_themes || [], active_console: src.active_console || null, shelf_tier: src.shelf_tier || 1, placed_items: src.placed_items || {}, first_visit_done: Boolean(src.first_visit_done), updated_at: new Date().toISOString() }, { onConflict: 'user_id' });
+                const ok = !(r && r.error);
+                cribSaveFailed = !ok;
+                return ok;
+            } catch (e) { cribSaveFailed = true; return false; }
+        }
+        function clearUserCacheOnSignOut(){
+            try { USER_CACHE_LS_KEYS.forEach(k => localStorage.removeItem(k)); } catch (e) {}
+            try { sessionStorage.removeItem('tls_augn_skip'); } catch (e) {}
+            cribPrefsLoadedFor = null; cribPrefsDirty = false; cribSaveFailed = false;
+            member32BitUnlocked = false;
+            cribStateCache = { unlocked_themes: [], active_console: null, shelf_tier: 1, placed_items: {}, first_visit_done: false };
+            cribOwnStateBackup = null;
+        }
+        async function ensureMemberPrefsLoaded(){
+            if (!sb || !currentUser || isVisitorMode) return;
+            const uid = currentUser.id;
+            if (cribPrefsLoadedFor === uid || cribPrefsLoadingFor === uid) return;
+            cribPrefsLoadingFor = uid;
+            try { await loadCribStateForCurrentUser(); } catch (e) {}
+            if (cribPrefsLoadingFor === uid) cribPrefsLoadingFor = null;
         }
 
         /* 🎲 Spil dagsins — Dungeon Master daily card */
@@ -3861,6 +4058,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                 pi.dm_history = hist.filter(h => Math.floor(Date.parse(h.d + 'T00:00:00Z') / 864e5) >= cutoff).slice(-42);
                 pi.dm_last_alignment = align;
                 cribStateCache.placed_items = pi;
+                if (typeof noteMemberDmAnswer === 'function') noteMemberDmAnswer(id, align);
                 saveCribState();
             }
             if (typeof applyCribShoe === 'function') applyCribShoe();
@@ -4157,9 +4355,10 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             if (!CRIB_REGIONS[k] || isVisitorMode) return;
             cribStateCache.placed_items = Object.assign({}, cribStateCache.placed_items || {}, { window_region: k });
             try { localStorage.setItem('tls_crib_region', k); } catch (e) {}
+            if (typeof syncMemberPrefs === 'function') syncMemberPrefs({ region: k });
             applyCribRegionVisual();
             loadCribReykjavikWeather();
-            if (save && sb && currentUser) {
+            if (save && sb && currentUser && !(typeof syncMemberPrefs === 'function')) {
                 sb.from('crib_state').upsert({ user_id: currentUser.id, unlocked_themes: cribStateCache.unlocked_themes || [], active_console: cribStateCache.active_console || null, shelf_tier: cribStateCache.shelf_tier || 1, placed_items: cribStateCache.placed_items, first_visit_done: Boolean(cribStateCache.first_visit_done), updated_at: new Date().toISOString() }, { onConflict: 'user_id' }).then(() => {}, () => {});
             }
         }
@@ -4358,7 +4557,9 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                 const { data, error } = await sb.from('crib_state').select('unlocked_themes,active_console,shelf_tier,placed_items,first_visit_done').eq('user_id', currentUser.id).maybeSingle();
                 if (error || isVisitorMode) return;
                 if (!data) {
-                    set32BitUnlocked(false);
+                    cribStateCache = { unlocked_themes: [], active_console: null, shelf_tier: 1, placed_items: {}, first_visit_done: false };
+                    hydrateMemberPrefsFromCrib(false);
+                    if (!cribPrefsLoadedFor) set32BitUnlocked(false);
                     if (typeof renderAdminThemeMenu === 'function') { const m = document.getElementById('adminThemeMenu'); if (m && !m.hidden) renderAdminThemeMenu(); }
                     renderCribBoxAndConsole();
                     return;
@@ -4371,7 +4572,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                     first_visit_done: Boolean(data.first_visit_done)
                 };
                 if (document.getElementById('gamingcribModal')?.classList.contains('active')) { applyCribRegionVisual(); if (typeof window.syncCribV2OnOpen === 'function') window.syncCribV2OnOpen(); }
-                set32BitUnlocked(typeof isCrib32BitUnlocked === 'function' ? isCrib32BitUnlocked(cribStateCache) : (cribStateCache.unlocked_themes.indexOf('retro-32bit') >= 0 || cribStateCache.active_console === 'retro-32bit'));
+                hydrateMemberPrefsFromCrib(true);
                 if (typeof renderAdminThemeMenu === 'function') { const m = document.getElementById('adminThemeMenu'); if (m && !m.hidden) renderAdminThemeMenu(); }
                 renderCribBoxAndConsole();
             } catch (e) {}
@@ -4489,6 +4690,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                     if (isAdminNow()) localStorage.setItem('tls_admin_theme', nextT);
                     else localStorage.setItem('tls_member_theme', nextT);
                 } catch (e) {}
+                if (typeof noteMemberThemeChoice === 'function') noteMemberThemeChoice(nextT);
                 const menu = document.getElementById('adminThemeMenu');
                 if (menu && !menu.hidden) renderAdminThemeMenu();
                 showThemeUnlockToast('🎮 1 · 32-Bit BIOS opnað og virkjað!');
@@ -5090,7 +5292,8 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                 const s = (stage === 'unpacked' || stage === 'plugged') ? stage : 'sealed';
                 cribStateCache.placed_items = Object.assign({}, cribStateCache.placed_items || {}, { box_stage: s });
                 try { localStorage.setItem('tls_crib_v2_box_stage', s); } catch (e) {}
-                if (persistRemote && typeof saveCribState === 'function') saveCribState();
+                if (typeof syncMemberPrefs === 'function') syncMemberPrefs({ box_stage: s });
+                if (persistRemote && typeof saveCribState === 'function' && !(typeof syncMemberPrefs === 'function' && sb && currentUser)) saveCribState();
             }
 
             function boxOverlapsOther(col, row, pos){
@@ -5434,6 +5637,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                         if (typeof isAdminNow === 'function' && isAdminNow()) localStorage.setItem('tls_admin_theme', 'retro-32bit');
                         else localStorage.setItem('tls_member_theme', 'retro-32bit');
                     } catch (e) {}
+                    if (typeof noteMemberThemeChoice === 'function') noteMemberThemeChoice('retro-32bit');
                     const menu = document.getElementById('adminThemeMenu');
                     if (menu && !menu.hidden && typeof renderAdminThemeMenu === 'function') renderAdminThemeMenu();
                     close();
@@ -6113,7 +6317,11 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
 
         async function signOutUser(){
             if (!sb) return;
+            let flushed = true;
+            try { flushed = await flushCribStateBeforeSignOut(); } catch (e) { flushed = false; }
             await sb.auth.signOut();
+            /* Only drop the local cache once Supabase confirmed the save; otherwise keep it so it can re-merge on next login. */
+            if (flushed) clearUserCacheOnSignOut();
             currentUser = null;
             document.body.classList.remove('is-member');
             currentProfile = null;
@@ -7915,9 +8123,10 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                             placed_items: cRes.data.placed_items || {},
                             first_visit_done: Boolean(cRes.data.first_visit_done)
                         };
-                        set32BitUnlocked(isCrib32BitUnlocked(cRes.data));
+                        hydrateMemberPrefsFromCrib(true);
                     } else {
-                        set32BitUnlocked(false);
+                        cribStateCache = { unlocked_themes: [], active_console: null, shelf_tier: 1, placed_items: {}, first_visit_done: false };
+                        hydrateMemberPrefsFromCrib(false);
                     }
                 }
                 applyDefaultThemeForViewer();
@@ -7971,7 +8180,9 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             if (!member) closeAdminThemeMenu();
             if (wrap) { const b = document.getElementById('adminThemeBtn'); if (b) { b.setAttribute('aria-label', admin ? 'Þemu (stjórnandi)' : 'Þemu'); b.title = admin ? 'Þemu (aðeins stjórnandi)' : 'Þemu'; } }
             applyDefaultThemeForViewer();
+            if (!member) { cribPrefsLoadedFor = null; }
             if (member && !admin) refreshMemberUnlocks();
+            else if (member) ensureMemberPrefsLoaded();
         }
         (function(){
             const btn = document.getElementById('adminThemeBtn'), menu = document.getElementById('adminThemeMenu'), wrap = document.getElementById('adminThemeWrap');
@@ -7993,6 +8204,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                 if (k === MEMBER_BLISS && !blissUnlockedNow()) return;
                 if (isAdminNow()) { applyTheme(k); try { localStorage.setItem('tls_admin_theme', k); } catch (e) {} }
                 else { if (memberUnlockedThemes().indexOf(k) < 0) return; applyTheme(k); try { localStorage.setItem('tls_member_theme', k); } catch (e) {} }
+                if (typeof noteMemberThemeChoice === 'function') noteMemberThemeChoice(k);
                 closeAdminThemeMenu();
             };
             menu.addEventListener('click', e => { e.stopPropagation(); const ap = e.target.closest('[data-admin-panel]'); if (ap) { closeAdminThemeMenu(); if (isStaffNow()) openAdminPanel(); return; } const ob = e.target.closest('[data-occ]'); if (ob) { if (isAdminNow()) setSiteOccasion(ob.getAttribute('data-occ') === 'set' ? currentThemeKey() : null); return; } pick(e.target.closest('li[data-tk]')); });
@@ -8849,7 +9061,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
   <p>Við notum engar auglýsinga- eða rakningarkökur — aðeins nauðsynlega vafrageymslu ef þú skráir þig inn með Discord. <a href="skilmalar.html">Skilmálar &amp; Persónuvernd</a></p>
   <button type="button" class="btn btn-primary" id="cookieNoteOk">Flott, skilið</button>
 </div>
-<script>(function(){var n=document.getElementById('cookieNote'),seen=false;try{seen=localStorage.getItem('tls_cookie_notice_seen')==='1'}catch(e){}if(!seen)n.hidden=false;document.getElementById('cookieNoteOk').onclick=function(){try{localStorage.setItem('tls_cookie_notice_seen','1')}catch(e){}n.remove()}})();</script>
+<script>(function(){var n=document.getElementById('cookieNote'),seen=false;try{seen=localStorage.getItem('tls_cookie_notice_seen')==='1'}catch(e){}if(!seen)n.hidden=false;document.getElementById('cookieNoteOk').onclick=function(){try{localStorage.setItem('tls_cookie_notice_seen','1')}catch(e){}n.remove();try{if(window.noteCookieNoticeSeen)noteCookieNoticeSeen()}catch(e){}}})();</script>
 <div id="memberPreviewBar" hidden style="position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:99999;display:flex;align-items:center;gap:.5rem;padding:.4rem .5rem .4rem .85rem;border-radius:999px;background:rgba(15,23,42,.95);color:#f8fafc;border:1.5px solid rgba(250,204,21,.75);box-shadow:0 8px 24px rgba(0,0,0,.5);font:600 .85rem system-ui,sans-serif"><span>👁️ Skoðar sem meðlimur</span><button type="button" onclick="setPreviewAsMember(false)" style="border:0;border-radius:999px;padding:.3rem .75rem;background:#facc15;color:#111827;font-weight:700;cursor:pointer">Til baka í Master ↩</button></div>
 <style>#memberPreviewBar[hidden]{display:none!important}</style>
 </body>
