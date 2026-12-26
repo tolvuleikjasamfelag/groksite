@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-25",
-  "updated": "25. desember 2026",
+  "updated_at": "2026-12-26",
+  "updated": "26. desember 2026",
   "stores_checked": [
     "Kísildalur",
     "ELKO",
@@ -14,21 +14,6 @@
     "Tölvutek"
   ],
   "deals": [
-    {
-      "name": "Nintendo Switch 2",
-      "category": "Leikjatölva",
-      "model_key": "switch 2",
-      "price_isk": 76995,
-      "price_formatted": "76.995 kr",
-      "store": "Tölvulistinn",
-      "url": "https://tl.is/nintendo-switch-2-leikjavel19.html",
-      "is_lowest": true,
-      "compare_store": "Tölvutek",
-      "compare_price_formatted": "79.990 kr",
-      "savings_formatted": "2.995 kr",
-      "note": "Borið saman hjá 3 verslunum · Á lager",
-      "compare_url": "https://www.tolvutek.is/shop/leikjadeild-tolvutek-leikjatolvur-418/10015151-nintendo-switch-2-leikjatolva-330"
-    },
     {
       "name": "Nintendo Switch OLED",
       "category": "Leikjatölva",
