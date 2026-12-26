@@ -2315,6 +2315,24 @@ footer{padding-top:.35rem!important;padding-bottom:.35rem!important}
 .ap-dm-count-pill.on{background:linear-gradient(90deg,#7c3aed,#a78bfa);color:#fff;box-shadow:0 0 0 2px rgba(167,139,250,.35)}
 .ap-dm-extra-grid{margin-top:.5rem;padding:.5rem;border-radius:10px;border:1px dashed rgba(167,139,250,.4)}
 </style>
+<style id="forum-edit-styles">
+.forum-edit-form{display:flex;flex-direction:column;gap:.6rem;margin:0 0 .9rem;color:var(--text);min-width:0}
+.forum-edit-top{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:.6rem}
+.forum-edit-field{display:flex;flex-direction:column;gap:.25rem;min-width:0}
+.forum-edit-field label{font-size:.82rem;font-weight:700;color:var(--text)}
+.forum-edit-form .hub-input{box-sizing:border-box;width:100%;min-width:0;margin:0}
+.forum-edit-form textarea.hub-input{min-height:100px;resize:vertical}
+.forum-edit-spoiler{display:flex;align-items:center;gap:.45rem;font-size:.84rem;color:var(--text);cursor:pointer}
+.forum-edit-spoiler input{accent-color:var(--accent);margin:0}
+.forum-edit-actions{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.forum-edit-error{font-size:.84rem;color:var(--text);font-weight:600;overflow-wrap:anywhere}
+.forum-edit-error:empty{display:none}
+.forum-edit-form :disabled{opacity:.65;cursor:default}
+.forum-edited{color:var(--text-muted);font-style:italic}
+.forum-act-btn.forum-edit-btn{color:var(--text)}
+@media(max-width:1100px){.forum-list.is-split .forum-edit-top{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.forum-edit-top{grid-template-columns:minmax(0,1fr)}.forum-edit-form .hub-input{font-size:16px}}
+</style>
 </head>
 <body>
     <header><div class="container" style="display:flex;align-items:center;justify-content:space-between;width:100%;">
@@ -7627,6 +7645,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             const same = forumExpandedId === threadId && (forumExpandedLane || 'all') === lane;
             forumExpandedId = same ? null : threadId;
             forumExpandedLane = same ? null : lane;
+            if (forumEdit && !forumEdit.saving) forumEdit = null;
             renderForums();
         }
         async function loadForums(){
@@ -7638,8 +7657,9 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                 renderForums();
                 return;
             }
+            const editRevAtLoad = forumEditRevision;
             const [tRes, rRes, vRes, rvRes] = await Promise.all([
-                sb.from('forum_threads').select('id,author_id,category,title,body,pinned,is_spoiler,image_url,thumb_url,image_path,created_at,updated_at').order('pinned', { ascending: false }).order('created_at', { ascending: false }),
+                sb.from('forum_threads').select('id,author_id,category,title,body,pinned,is_spoiler,image_url,thumb_url,image_path,created_at,updated_at,edited_at').order('pinned', { ascending: false }).order('created_at', { ascending: false }),
                 sb.from('forum_replies').select('id,thread_id,author_id,body,created_at').order('created_at', { ascending: true }),
                 sb.from('forum_votes').select('thread_id,user_id,value'),
                 sb.from('forum_reply_votes').select('reply_id,user_id')
@@ -7650,13 +7670,217 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                 if (list) list.innerHTML = '<div class="card"><p style="margin:0">Ekki tókst að hlaða þráðum.</p></div>';
                 return;
             }
-            forumThreadsCache = tRes.data || [];
+            forumThreadsCache = (tRes.data || []).map(t => {
+                const recent = forumRecentEdits.get(t.id);
+                return recent && recent.rev > editRevAtLoad ? Object.assign({}, t, recent.data) : t;
+            });
             forumRepliesCache = rRes.data || [];
             forumVotesCache = vRes.data || [];
             forumReplyVotesCache = (typeof rvRes !== 'undefined' && rvRes && !rvRes.error && Array.isArray(rvRes.data)) ? rvRes.data : [];
             renderForums();
         }
+        let forumEdit = null;
+        let forumEditPreserveReply = false;
+        let forumEditRevision = 0;
+        const forumRecentEdits = new Map();
+        const FORUM_EDIT_COLUMNS = 'id,author_id,category,title,body,pinned,is_spoiler,image_url,thumb_url,image_path,created_at,updated_at,edited_at';
+
+        function canEditForumThread(t){
+            return Boolean(t && currentUser && currentUser.id === t.author_id
+                && !(typeof previewAsMember !== 'undefined' && previewAsMember)
+                && !(typeof isVisitorMode !== 'undefined' && isVisitorMode));
+        }
+        function rerenderForumEdit(){
+            forumEditPreserveReply = true;
+            try { renderForums(); } finally { forumEditPreserveReply = false; }
+        }
+        function forumEditCategories(t){
+            if (t.category === FORUM_LIVE_CAT) return [FORUM_LIVE_CAT];
+            return FORUM_CATEGORIES.filter(c => c !== 'Allt' && c !== FORUM_LIVE_CAT);
+        }
+        function forumEditFormHtml(t){
+            const e = forumEdit;
+            const disabled = e.saving ? ' disabled' : '';
+            const cats = forumEditCategories(t);
+            return '<form id="forumEditForm" class="forum-edit-form" aria-label="Breyta þræði" novalidate>'
+                + '<div class="forum-edit-top">'
+                + '<div class="forum-edit-field"><label for="forumEditTitle">Titill</label><input type="text" id="forumEditTitle" class="hub-input" data-forum-edit-field="title" minlength="3" maxlength="140" required value="' + esc(e.title) + '"' + disabled + '></div>'
+                + '<div class="forum-edit-field"><label for="forumEditCategory">Flokkur</label><select id="forumEditCategory" class="hub-input" data-forum-edit-field="category"' + (t.category === FORUM_LIVE_CAT ? ' disabled' : disabled) + '>'
+                + cats.map(c => '<option value="' + esc(c) + '"' + (e.category === c ? ' selected' : '') + '>' + esc(c) + '</option>').join('')
+                + '</select></div></div>'
+                + '<div class="forum-edit-field"><label for="forumEditBody">Efni</label><textarea id="forumEditBody" class="hub-input" data-forum-edit-field="body" rows="4" maxlength="4000" required' + disabled + '>' + esc(e.body) + '</textarea></div>'
+                + '<label class="forum-edit-spoiler" for="forumEditSpoiler"><input type="checkbox" id="forumEditSpoiler" data-forum-edit-field="is_spoiler"' + (e.is_spoiler ? ' checked' : '') + disabled + '><span>⚠️ Inniheldur spilliefni (Spoiler)</span></label>'
+                + '<div class="forum-edit-actions"><button type="submit" id="forumEditSave" class="btn btn-primary"' + disabled + '>' + (e.saving ? 'Vista…' : 'Vista breytingar') + '</button>'
+                + '<button type="button" id="forumEditCancel" class="btn" data-forum-edit-cancel' + disabled + '>Hætta við</button>'
+                + '<span id="forumEditError" class="forum-edit-error" role="alert">' + esc(e.error || '') + '</span></div>'
+                + '</form>';
+        }
+        function startForumEdit(id){
+            const t = forumThreadsCache.find(x => x.id === id);
+            if (!sb || !canEditForumThread(t) || forumExpandedId !== id) return;
+            if (forumEdit && forumEdit.saving) return;
+            if (getNameGraceRemainingMs(currentProfile) > 0) { renderForums(); return; }
+            const original = { title: t.title || '', body: t.body || '', category: t.category, is_spoiler: Boolean(t.is_spoiler) };
+            forumEdit = Object.assign({ id: t.id, userId: currentUser.id, saving: false, error: '', original }, original);
+            rerenderForumEdit();
+            document.getElementById('forumEditTitle')?.focus({ preventScroll: true });
+        }
+        function cancelForumEdit(){
+            if (!forumEdit || forumEdit.saving) return;
+            forumEdit = null;
+            rerenderForumEdit();
+            document.querySelector('#forumList [data-forum-edit]')?.focus({ preventScroll: true });
+        }
+        function captureForumEdit(){
+            if (!forumEdit) return;
+            const title = document.getElementById('forumEditTitle');
+            const body = document.getElementById('forumEditBody');
+            const cat = document.getElementById('forumEditCategory');
+            const sp = document.getElementById('forumEditSpoiler');
+            if (title) forumEdit.title = title.value;
+            if (body) forumEdit.body = body.value;
+            if (cat) forumEdit.category = cat.value;
+            if (sp) forumEdit.is_spoiler = sp.checked;
+        }
+        function showForumEditError(msg){
+            if (!forumEdit) return;
+            forumEdit.error = msg;
+            const el = document.getElementById('forumEditError');
+            if (el) el.textContent = msg;
+        }
+        function setForumEditSaving(saving){
+            if (!forumEdit) return;
+            forumEdit.saving = saving;
+            const form = document.getElementById('forumEditForm');
+            if (!form) return;
+            form.querySelectorAll('input,textarea,select,button').forEach(el => { el.disabled = saving; });
+            const t = forumThreadsCache.find(x => x.id === forumEdit.id);
+            const cat = document.getElementById('forumEditCategory');
+            if (cat && t && t.category === FORUM_LIVE_CAT) cat.disabled = true;
+            const btn = document.getElementById('forumEditSave');
+            if (btn) btn.textContent = saving ? 'Vista…' : 'Vista breytingar';
+            form.setAttribute('aria-busy', saving ? 'true' : 'false');
+        }
+        function rememberForumEdit(data){
+            const fields = {};
+            ['category','title','body','is_spoiler','updated_at','edited_at'].forEach(k => { if (k in data) fields[k] = data[k]; });
+            forumRecentEdits.set(data.id, { rev: ++forumEditRevision, data: fields });
+            forumThreadsCache.forEach(t => { if (t.id === data.id) Object.assign(t, fields); });
+        }
+        async function saveForumEdit(){
+            if (!forumEdit || forumEdit.saving) return;
+            const e = forumEdit;
+            const t = forumThreadsCache.find(x => x.id === e.id);
+            if (!sb || !canEditForumThread(t) || currentUser.id !== e.userId) {
+                forumEdit = null; renderForums();
+                showForumNotice('Aðeins höfundur þráðarins getur breytt honum.');
+                return;
+            }
+            captureForumEdit();
+            const title = e.title.trim(), body = e.body.trim();
+            if (!title) { showForumEditError('Titill má ekki vera tómur.'); document.getElementById('forumEditTitle')?.focus({ preventScroll: true }); return; }
+            if ([...title].length < 3 || [...title].length > 140) { showForumEditError('Titill þarf að vera 3–140 stafir.'); document.getElementById('forumEditTitle')?.focus({ preventScroll: true }); return; }
+            if (!body) { showForumEditError('Efni má ekki vera tómt.'); document.getElementById('forumEditBody')?.focus({ preventScroll: true }); return; }
+            if ([...body].length > 4000) { showForumEditError('Efni má mest vera 4000 stafir.'); document.getElementById('forumEditBody')?.focus({ preventScroll: true }); return; }
+            if (!forumEditCategories(t).includes(e.category)) { showForumEditError('Veldu gildan flokk.'); return; }
+            if (getNameGraceRemainingMs(currentProfile) > 0) {
+                showForumEditError('Ekki er hægt að breyta þræði fyrstu 10 mínúturnar eftir breytingu á Birtinganafni.'); return;
+            }
+            const values = { title, body, category: e.category, is_spoiler: Boolean(e.is_spoiler) };
+            const patch = {};
+            Object.keys(values).forEach(k => { if (values[k] !== e.original[k]) patch[k] = values[k]; });
+            if (!Object.keys(patch).length) { cancelForumEdit(); return; }
+            showForumEditError('');
+            setForumEditSaving(true);
+            try {
+                const { data, error } = await sb.from('forum_threads')
+                    .update(patch)
+                    .eq('id', e.id)
+                    .eq('author_id', e.userId)
+                    .select(FORUM_EDIT_COLUMNS);
+                if (error) throw error;
+                if (!Array.isArray(data) || data.length !== 1) {
+                    const denied = new Error('FORUM_EDIT_DENIED'); denied.code = '42501'; throw denied;
+                }
+                if (currentUser && currentUser.id === e.userId) {
+                    rememberForumEdit(data[0]);
+                    if (patch.is_spoiler === true) forumSpoilerRevealed.delete(String(e.id));
+                    const updated = forumThreadsCache.find(x => x.id === e.id);
+                    if (updated && forumExpandedId === e.id) {
+                        if (forumActiveCategory !== 'Allt' && forumActiveCategory !== updated.category) forumActiveCategory = 'Allt';
+                        const needle = forumSearch.trim().toLowerCase();
+                        if (needle && ![updated.title, updated.body, updated.category, forumAuthorName(updated.author_id)].some(v => String(v || '').toLowerCase().includes(needle))) {
+                            forumSearch = '';
+                            const search = document.getElementById('forumSearchInput');
+                            if (search) search.value = '';
+                        }
+                    }
+                }
+                if (forumEdit === e) forumEdit = null;
+                rerenderForumEdit();
+                showForumNotice('Breytingar vistaðar.');
+                loadRaunheimarHighlights();
+            } catch (err) {
+                if (forumEdit !== e) return;
+                if (!currentUser || currentUser.id !== e.userId || !canEditForumThread(forumThreadsCache.find(x => x.id === e.id))) {
+                    forumEdit = null; renderForums(); return;
+                }
+                setForumEditSaving(false);
+                const msg = String(err && err.message || '');
+                if (msg.includes('FORUM_NAME_GRACE_LOCK')) showForumEditError(forumErrMsg(err));
+                else if (err && err.code === '42501') showForumEditError('Ekki tókst að vista. Þú hefur ekki heimild til að breyta þessum þræði eða honum hefur verið eytt.');
+                else showForumEditError('Ekki tókst að vista breytingarnar. Reyndu aftur.');
+            }
+        }
+        document.getElementById('forumList')?.addEventListener('input', e => {
+            if (e.target.closest('#forumEditForm')) { captureForumEdit(); if (forumEdit && forumEdit.error) showForumEditError(''); }
+        });
+        document.getElementById('forumList')?.addEventListener('change', e => {
+            if (e.target.closest('#forumEditForm')) { captureForumEdit(); if (forumEdit && forumEdit.error) showForumEditError(''); }
+        });
+        document.getElementById('forumList')?.addEventListener('submit', e => {
+            if (e.target.id === 'forumEditForm') { e.preventDefault(); saveForumEdit(); }
+        });
+        document.getElementById('forumList')?.addEventListener('keydown', e => {
+            if (e.key === 'Escape' && e.target.closest('#forumEditForm')) { e.preventDefault(); e.stopPropagation(); cancelForumEdit(); }
+        });
+
         function renderForums(){
+            const active = document.activeElement;
+            const activeEdit = active && active.closest && active.closest('#forumEditForm') ? active : null;
+            const focusId = activeEdit ? activeEdit.id : '';
+            let selStart = null, selEnd = null;
+            if (activeEdit && (activeEdit.tagName === 'TEXTAREA' || (activeEdit.tagName === 'INPUT' && activeEdit.type === 'text'))) {
+                selStart = activeEdit.selectionStart; selEnd = activeEdit.selectionEnd;
+            }
+            const reply = document.querySelector('#forumList .forum-thread.is-open .forum-reply-form textarea');
+            const replyId = reply ? reply.id : '';
+            const replyValue = reply ? reply.value : '';
+            const preserveReply = Boolean(forumEdit || forumEditPreserveReply);
+            const replyFocused = Boolean(reply && active === reply);
+            renderForumsContent();
+            if (preserveReply && replyId) {
+                const nextReply = document.getElementById(replyId);
+                if (nextReply) {
+                    nextReply.value = replyValue;
+                    if (replyFocused) nextReply.focus({ preventScroll: true });
+                }
+            }
+            if (focusId) {
+                const next = document.getElementById(focusId);
+                if (next && !next.disabled) {
+                    next.focus({ preventScroll: true });
+                    if (selStart !== null) { try { next.setSelectionRange(selStart, selEnd); } catch (e) {} }
+                }
+            }
+        }
+        function renderForumsContent(){
+            if (forumEdit) {
+                const editThread = forumThreadsCache.find(t => t.id === forumEdit.id);
+                if (!canEditForumThread(editThread) || currentUser.id !== forumEdit.userId) {
+                    if (!forumEdit.saving) forumEdit = null;
+                }
+            }
             const catsEl = document.getElementById('forumCatFilters');
             const sortEl = document.getElementById('forumSortControls');
             const listEl = document.getElementById('forumList');
@@ -7740,8 +7964,9 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                                 + '</div>';
                         }).join('')
                         : '<p style="font-size:.84rem;color:var(--text-muted);margin:0 0 .5rem">Engin svör enn — vertu fyrst(ur) til að svara!</p>';
+                    const editing = Boolean(forumEdit && forumEdit.id === t.id && forumEdit.userId === currentUser?.id && canEditForumThread(t));
                     drawerHtml = '<div class="forum-drawer">'
-                        + (t.is_spoiler ? forumSpoilerWrap(t.id, '<p class="forum-body-full">' + esc(t.body) + '</p>' + forumImageHtml(t, false)) : '<p class="forum-body-full">' + esc(t.body) + '</p>' + forumImageHtml(t, false))
+                        + (editing ? forumEditFormHtml(t) : t.is_spoiler ? forumSpoilerWrap(t.id, '<p class="forum-body-full">' + esc(t.body) + '</p>' + forumImageHtml(t, false)) : '<p class="forum-body-full">' + esc(t.body) + '</p>' + forumImageHtml(t, false))
                         + '<div class="forum-replies">' + repliesHtml + '</div>'
                         + '<div class="forum-reply-form">'
                         + '<textarea class="hub-input" id="forumReplyInput-' + esc(t.id) + '" maxlength="2000" placeholder="Skrifaðu svar..."' + lockAttr + '></textarea>'
@@ -7763,12 +7988,14 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                     + (t.is_spoiler ? '<span class="forum-spoiler-badge">⚠️ Spoiler</span>' : '')
                     + (t.author_id ? '<button type="button" class="forum-author forum-author-btn" title="Skoða prófíl" onclick="event.stopPropagation();openProfileById(\'' + esc(t.author_id) + '\')">' + forumAuthorAvatarHtml(t.author_id) + esc(authorName) + '</button>' : '<span class="forum-author">' + forumAuthorAvatarHtml(t.author_id) + esc(authorName) + '</span>')
                     + '<span title="' + esc(forumFmtTime(t.created_at)) + '">· ' + esc(forumRelTime(t.created_at)) + '</span>'
+                    + (t.edited_at ? '<span class="forum-edited" title="' + esc(forumFmtTime(t.edited_at)) + '">· breytt</span>' : '')
                     + '<span>· 💬 ' + replies.length + (replies.length === 1 ? ' svar' : ' svör') + '</span>'
                     + '</div>'
                     + '<div class="forum-title-row"><h3 class="forum-title" data-forum-open="' + esc(t.id) + '" data-forum-lane="' + esc(lane || 'all') + '" role="button" tabindex="0">' + esc(t.title) + '</h3></div>'
                     + (isOpen ? '' : (t.is_spoiler ? forumSpoilerWrap(t.id, '<p class="forum-snippet">' + esc(snippet) + '</p>' + forumImageHtml(t, true)) : '<p class="forum-snippet">' + esc(snippet) + '</p>' + forumImageHtml(t, true)))
                     + '<div class="forum-actions">'
                     + '<button type="button" class="forum-act-btn" data-forum-open="' + esc(t.id) + '" data-forum-lane="' + esc(lane || 'all') + '">' + (isOpen ? 'Fela þráð' : 'Opna &amp; svara (' + replies.length + ')') + '</button>'
+                    + (isOpen && canEditForumThread(t) && !(forumEdit && forumEdit.id === t.id) ? '<button type="button" class="forum-act-btn forum-edit-btn" data-forum-edit="' + esc(t.id) + '"' + lockAttr + '>✏️ Breyta</button>' : '')
                     + (isAdmin ? '<button type="button" class="forum-act-btn" data-forum-pin="' + esc(t.id) + '">' + (t.pinned ? 'Losa' : '📌 Festa') + '</button>' : '')
                     + (canDel ? '<button type="button" class="forum-act-btn" onclick="event.stopPropagation();toggleForumSpoiler(\'' + esc(t.id) + '\')">' + (t.is_spoiler ? '✓ Ekki spoiler' : '⚠️ Spoiler') + '</button>' : '')
                     + (canDelImg ? '<button type="button" class="forum-act-btn danger" data-forum-del-image="' + esc(t.id) + '">🗑️ Eyða mynd</button>' : '')
@@ -7808,9 +8035,14 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
         async function toggleForumSpoiler(id){
             const t = forumThreadsCache.find(x => x.id === id); if (!t || !sb) return;
             const next = !t.is_spoiler;
-            const { error } = await sb.from('forum_threads').update({ is_spoiler: next }).eq('id', id);
-            if (error) { showForumNotice('Tókst ekki að breyta spoiler-merkingu.'); return; }
-            t.is_spoiler = next; renderForums();
+            const { data, error } = await sb.from('forum_threads').update({ is_spoiler: next }).eq('id', id).select('id,is_spoiler,updated_at,edited_at');
+            if (error || !Array.isArray(data) || !data.length) { showForumNotice('Tókst ekki að breyta spoiler-merkingu.'); return; }
+            rememberForumEdit(data[0]);
+            if (forumEdit && forumEdit.id === id) {
+                forumEdit.is_spoiler = Boolean(data[0].is_spoiler);
+                forumEdit.original.is_spoiler = Boolean(data[0].is_spoiler);
+            }
+            renderForums();
         }
 
         const THREAD_IMAGE_BUCKET = 'thread-images';
@@ -8040,7 +8272,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                 const { data, error } = await sb
                     .from('forum_threads')
                     .insert(row)
-                    .select('id,author_id,category,title,body,pinned,is_spoiler,image_url,thumb_url,image_path,created_at,updated_at')
+                    .select('id,author_id,category,title,body,pinned,is_spoiler,image_url,thumb_url,image_path,created_at,updated_at,edited_at')
                     .single();
                 if (error) throw error;
                 clearForumImagePick();
@@ -8204,6 +8436,9 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             if (openEl) { toggleForumThread(openEl.getAttribute('data-forum-open'), openEl.getAttribute('data-forum-lane') || 'all'); return; }
             const moreBtn = e.target.closest('[data-forum-more]');
             if (moreBtn) { forumVisibleCount += 6; renderForums(); return; }
+            const editBtn = e.target.closest('[data-forum-edit]');
+            if (editBtn) { startForumEdit(editBtn.getAttribute('data-forum-edit')); return; }
+            if (e.target.closest('[data-forum-edit-cancel]')) { cancelForumEdit(); return; }
             const pinBtn = e.target.closest('[data-forum-pin]');
             if (pinBtn) { togglePinForumThread(pinBtn.getAttribute('data-forum-pin')); return; }
             const delImgBtn = e.target.closest('[data-forum-del-image]');
