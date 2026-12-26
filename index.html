@@ -1711,6 +1711,7 @@ body:not(.is-member) #viewHub{display:none!important}
         /* Fresh Permanent One-Time Starter Room Picker Overlay (Big Preview Images) */
         .crib-starter-picker{position:absolute;inset:0;z-index:35;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.15rem;padding:1.25rem 1.5rem;background:rgba(16,11,8,.86);backdrop-filter:blur(7px);text-align:center;pointer-events:auto}
         .crib-starter-picker[hidden]{display:none}
+        .crib-starter-cta[hidden]{display:none}
         .crib-starter-head h3{margin:0 0 .3rem;font-size:clamp(1.25rem,2.4vw,1.72rem);font-weight:800;color:#ffe6b5;letter-spacing:.01em}
         .crib-starter-head p{margin:0;font-size:clamp(.82rem,1.25vw,.96rem);color:#e6cfa9;max-width:660px}
         .crib-starter-grid{display:grid;grid-template-columns:repeat(2,minmax(260px,1fr));gap:1.25rem;width:min(980px,94%)}
@@ -3100,6 +3101,10 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
               </button>
             </div>
           </div>
+          <div class="crib-starter-picker crib-load-gate" id="cribLoadGate" role="status" aria-live="polite" hidden>
+            <div class="crib-starter-head"><h3 id="cribLoadGateText">Sæki herbergið þitt…</h3></div>
+            <button type="button" class="crib-starter-cta" id="cribLoadGateRetry" onclick="retryCribStateLoad()" hidden>Reyna aftur</button>
+          </div>
         </div>
       </div>
     </div>
@@ -3811,11 +3816,18 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             }
         }
         document.addEventListener('click', e => { if (e.target.closest && e.target.closest('#cribLightSwitch')) { if (EasterEggManager.handleSwitchClick()) return; toggleCribLights(); } });
+        function cribOwnStateReady(){ try { return !currentUser || isVisitorMode || cribPrefsLoadedFor === currentUser.id; } catch (e) { return true; } }
         function saveCribState(){
             if (!sb || !currentUser || isVisitorMode) return;
-            return Promise.resolve(sb.from('crib_state').upsert({ user_id: currentUser.id, unlocked_themes: cribStateCache.unlocked_themes || [], active_console: cribStateCache.active_console || null, shelf_tier: cribStateCache.shelf_tier || 1, placed_items: cribStateCache.placed_items || {}, first_visit_done: Boolean(cribStateCache.first_visit_done), updated_at: new Date().toISOString() }, { onConflict: 'user_id' })).then(r => { cribSaveFailed = Boolean(r && r.error); return !cribSaveFailed; }, () => { cribSaveFailed = true; return false; });
+            /* Never write before the initial load for this user finished — a fresh device's empty/default
+               cache must not overwrite the saved room. The change stays in the cache and is saved after hydration. */
+            if (cribPrefsLoadedFor !== currentUser.id) { cribPrefsDirty = true; cribSaveDeferred = true; ensureMemberPrefsLoaded(); return Promise.resolve(false); }
+            cribSaveDeferred = false;
+            return Promise.resolve(sb.from('crib_state').upsert({ user_id: currentUser.id, unlocked_themes: cribStateCache.unlocked_themes || [], active_console: cribStateCache.active_console || null, shelf_tier: cribStateCache.shelf_tier || 1, placed_items: cribStateCache.placed_items || {}, first_visit_done: Boolean(cribStateCache.first_visit_done), updated_at: new Date().toISOString() }, { onConflict: 'user_id' })).then(r => { cribSaveFailed = Boolean(r && r.error); if (r && r.error) console.warn('crib_state save failed:', r.error.message || r.error);
+                return !cribSaveFailed; }, () => { cribSaveFailed = true; return false; });
         }
-        let cribSaveFailed = false;
+        let cribPrefsPendingPatch = null;
+        let cribSaveFailed = false, cribSaveDeferred = false, cribPrefsLoadFailedFor = null, cribPrefsLoadPromise = null;
 
         /* ☁️ Member prefs sync — Supabase crib_state.placed_items.prefs is the source of truth for signed-in members;
            localStorage stays a fast local cache (and the only store for logged-out guests). No new tables. */
@@ -3843,7 +3855,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
         function hydrateMemberPrefsFromCrib(hadRow){
             if (!currentUser || isVisitorMode) return;
             const pi = Object.assign({}, (cribStateCache.placed_items && typeof cribStateCache.placed_items === 'object' && !Array.isArray(cribStateCache.placed_items)) ? cribStateCache.placed_items : {});
-            const prefs = Object.assign({}, (pi.prefs && typeof pi.prefs === 'object' && !Array.isArray(pi.prefs)) ? pi.prefs : {});
+            let prefs = Object.assign({}, (pi.prefs && typeof pi.prefs === 'object' && !Array.isArray(pi.prefs)) ? pi.prefs : {});
             const before = JSON.stringify(prefs);
             const foreign = cribPrefsOwnerMismatch();
             const piBefore = JSON.stringify(pi);
@@ -3927,9 +3939,33 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                 const cn = document.getElementById('cookieNote'); if (cn) cn.hidden = true;
             } else if (foreign) lsSet('tls_cookie_notice_seen', null);
 
+            /* Birthday / gift / unlocked posters: mirror remote prefs into the local cache; upload local-only values */
+            try {
+                if (typeof prefs.birthday_md === 'string' || prefs.birthday_md === null) lsSet('tls_birthday_md', prefs.birthday_md);
+                else if (!foreign) { const lb = lsGet('tls_birthday_md'); if (lb && /^\d\d-\d\d$/.test(lb)) prefs.birthday_md = lb; }
+                if (prefs.uncle_bday_gift && typeof prefs.uncle_bday_gift === 'object') lsSet('tls_uncle_bday_gift', JSON.stringify(prefs.uncle_bday_gift));
+                else if (!foreign) { const lg = JSON.parse(localStorage.getItem('tls_uncle_bday_gift') || 'null'); if (lg && typeof lg === 'object') prefs.uncle_bday_gift = lg; }
+                if (Array.isArray(prefs.unlocked_items)) lsSet('tls_crib_unlocked_items', JSON.stringify(prefs.unlocked_items));
+                else if (!foreign) { const lu = JSON.parse(localStorage.getItem('tls_crib_unlocked_items') || 'null'); if (Array.isArray(lu) && lu.length) prefs.unlocked_items = lu; }
+                if (prefs.wall_posters && typeof prefs.wall_posters === 'object') lsSet('tls_crib_wall_posters', JSON.stringify(prefs.wall_posters));
+                else if (!foreign) { const lp = JSON.parse(localStorage.getItem('tls_crib_wall_posters') || 'null'); if (lp && typeof lp === 'object') prefs.wall_posters = lp; }
+            } catch (e) {}
+
             if (Object.keys(prefs).length || (pi.prefs && typeof pi.prefs === 'object')) pi.prefs = prefs;
             cribStateCache.placed_items = pi;
             cribPrefsLoadedFor = currentUser.id;
+            cribPrefsLoadFailedFor = null;
+            /* Choices made on this device while the load was still running win over the older remote copy */
+            if (cribPrefsPendingPatch) {
+                prefs = Object.assign({}, prefs, cribPrefsPendingPatch); cribPrefsPendingPatch = null; pi.prefs = prefs;
+                if (typeof prefs.region === 'string' && CRIB_REGIONS[prefs.region]) pi.window_region = prefs.region;
+                if (typeof prefs.lights_on === 'boolean') pi.lights_on = prefs.lights_on;
+                if (typeof prefs.rug === 'string') pi.rug = prefs.rug;
+                if (typeof prefs.shoe === 'string') pi.shoe = prefs.shoe;
+                if (prefs.box_stage === 'sealed' || prefs.box_stage === 'unpacked' || prefs.box_stage === 'plugged') pi.box_stage = prefs.box_stage;
+                cribStateCache.placed_items = pi; cribPrefsDirty = true;
+            }
+            if (cribSaveDeferred) { cribSaveDeferred = false; cribPrefsDirty = true; }
 
             /* Active theme: remote prefs wins when valid & unlocked, otherwise keep this browser's choice */
             const tKey = cribPrefsThemeLsKey();
@@ -3957,8 +3993,15 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             const pi = Object.assign({}, cribStateCache.placed_items || {});
             pi.prefs = Object.assign({}, (pi.prefs && typeof pi.prefs === 'object' && !Array.isArray(pi.prefs)) ? pi.prefs : {}, patch || {});
             cribStateCache.placed_items = pi;
-            if (immediate && cribPrefsLoadedFor === currentUser.id) { clearTimeout(cribPrefsSaveTimer); cribPrefsSaveTimer = null; saveCribState(); }
-            else scheduleCribPrefsSave();
+            if (cribPrefsLoadedFor !== currentUser.id) {
+                cribPrefsDirty = true;
+                /* Load failed (retry screen is showing): don't queue changes that would override the saved room on retry */
+                if (cribPrefsLoadFailedFor === currentUser.id) return;
+                cribPrefsPendingPatch = Object.assign({}, cribPrefsPendingPatch || {}, patch || {});
+                ensureMemberPrefsLoaded();
+                return;
+            }
+            clearTimeout(cribPrefsSaveTimer); cribPrefsSaveTimer = null; saveCribState();
         }
         function noteMemberThemeChoice(k){
             if (!k || k === 'augnhvild' || !currentUser) return;
@@ -3976,7 +4019,14 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             syncMemberPrefs(patch); /* dmSave() upserts right after, including these prefs */
         }
         function noteCookieNoticeSeen(){ if (currentUser) syncMemberPrefs({ cookie_seen: true }); }
-        window.addEventListener('pagehide', () => { if (cribPrefsSaveTimer) { clearTimeout(cribPrefsSaveTimer); cribPrefsSaveTimer = null; if (!isVisitorMode) saveCribState(); } });
+        function flushCribPrefsNow(){
+            if (cribPrefsSaveTimer) { clearTimeout(cribPrefsSaveTimer); cribPrefsSaveTimer = null; }
+            if (!sb || !currentUser || isVisitorMode) return;
+            if (cribPrefsLoadedFor !== currentUser.id) return;
+            if (cribPrefsDirty || cribSaveFailed) { cribPrefsDirty = false; saveCribState(); }
+        }
+        window.addEventListener('pagehide', flushCribPrefsNow);
+        document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flushCribPrefsNow(); });
 
         /* 🚪 Sign-out safety: flush pending crib_state saves first, then clear this user's local cache (never touches crib_state rows). */
         const USER_CACHE_LS_KEYS = ['tls_member_theme', 'tls_admin_theme', 'tls_32bit_unlocked', 'tls_crib_lights_on', 'tls_crib_region', 'tls_crib_rug', 'tls_crib_shoe', 'tls_crib_v2_box_stage', 'tls_crib_v2_layout', 'tls_crib_v2_furniture', 'tls_dm_card0_done', 'tls_dm_last_alignment', 'tg_dm_daily_v1', 'tls_shoe_spooked_day', 'tg_easter_eggs_v1', 'tls_first_visit_at', 'tls_augn_manual', 'tls_prefs_owner', 'hub_theme'];
@@ -4004,11 +4054,26 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
         async function ensureMemberPrefsLoaded(){
             if (!sb || !currentUser || isVisitorMode) return;
             const uid = currentUser.id;
-            if (cribPrefsLoadedFor === uid || cribPrefsLoadingFor === uid) return;
+            if (cribPrefsLoadedFor === uid) return;
+            if (cribPrefsLoadPromise && cribPrefsLoadingFor === uid) { try { await cribPrefsLoadPromise; } catch (e) {} return; }
             cribPrefsLoadingFor = uid;
-            try { await loadCribStateForCurrentUser(); } catch (e) {}
-            if (cribPrefsLoadingFor === uid) cribPrefsLoadingFor = null;
+            cribPrefsLoadPromise = (async () => { try { await loadCribStateForCurrentUser(); } catch (e) {} })();
+            try { await cribPrefsLoadPromise; } finally { if (cribPrefsLoadingFor === uid) { cribPrefsLoadingFor = null; cribPrefsLoadPromise = null; } }
         }
+        function cribPrefsPendingForUser(){ try { return Boolean(sb && currentUser && !isVisitorMode && cribPrefsLoadedFor !== currentUser.id); } catch (e) { return false; } }
+        function updateCribLoadGate(){
+            const gate = document.getElementById('cribLoadGate');
+            if (!gate) return;
+            const pending = cribPrefsPendingForUser() && document.getElementById('gamingcribModal')?.classList.contains('active');
+            gate.hidden = !pending;
+            if (!pending) return;
+            const failed = cribPrefsLoadFailedFor === currentUser.id;
+            const txt = document.getElementById('cribLoadGateText');
+            const btn = document.getElementById('cribLoadGateRetry');
+            if (txt) txt.textContent = failed ? 'Tókst ekki að sækja herbergið þitt. Athugaðu nettenginguna.' : 'Sæki herbergið þitt…';
+            if (btn) btn.hidden = !failed;
+        }
+        window.retryCribStateLoad = function(){ if (currentUser) cribPrefsLoadFailedFor = null; updateCribLoadGate(); ensureMemberPrefsLoaded(); };
 
         /* 🎲 Spil dagsins — Dungeon Master daily card */
         const DM_LS = 'tg_dm_daily_v1';
@@ -4705,8 +4770,15 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
         async function loadCribStateForCurrentUser(){
             if (!sb || !currentUser || isVisitorMode) return;
             try {
-                const { data, error } = await sb.from('crib_state').select('unlocked_themes,active_console,shelf_tier,placed_items,first_visit_done').eq('user_id', currentUser.id).maybeSingle();
-                if (error || isVisitorMode) return;
+                const uid = currentUser.id;
+                const { data, error } = await sb.from('crib_state').select('unlocked_themes,active_console,shelf_tier,placed_items,first_visit_done').eq('user_id', uid).maybeSingle();
+                if (isVisitorMode || !currentUser || currentUser.id !== uid) return;
+                if (error) {
+                    console.warn('crib_state load failed:', error.message || error);
+                    cribPrefsLoadFailedFor = uid;
+                    updateCribLoadGate();
+                    return;
+                }
                 if (!data) {
                     cribStateCache = { unlocked_themes: [], active_console: null, shelf_tier: 1, placed_items: {}, first_visit_done: false };
                     hydrateMemberPrefsFromCrib(false);
@@ -4726,7 +4798,9 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                 hydrateMemberPrefsFromCrib(true);
                 if (typeof renderAdminThemeMenu === 'function') { const m = document.getElementById('adminThemeMenu'); if (m && !m.hidden) renderAdminThemeMenu(); }
                 renderCribBoxAndConsole();
-            } catch (e) {}
+                updateCribLoadGate();
+                if (typeof window.syncCribV2OnOpen === 'function' && document.getElementById('gamingcribModal')?.classList.contains('active')) window.syncCribV2OnOpen();
+            } catch (e) { if (currentUser) cribPrefsLoadFailedFor = currentUser.id; updateCribLoadGate(); }
         }
         async function onCribConsoleClick(){
             if (cribAnimating || isVisitorMode) return;
@@ -4745,17 +4819,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             set32BitUnlocked(true);
             cribPendingExitTheme = 'retro-32bit';
 
-            if (sb && currentUser) {
-                sb.from('crib_state').upsert({
-                    user_id: currentUser.id,
-                    unlocked_themes: nextUnlocked,
-                    active_console: 'retro-32bit',
-                    shelf_tier: nextTier,
-                    placed_items: cribStateCache.placed_items || {},
-                    first_visit_done: true,
-                    updated_at: new Date().toISOString()
-                }, { onConflict: 'user_id' }).then(() => {}).catch(() => {});
-            }
+            if (sb && currentUser) saveCribState();
 
             renderCribBoxAndConsole();
             if (plugged) {
@@ -4822,6 +4886,8 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             if (typeof window.syncCribV2OnOpen === 'function') window.syncCribV2OnOpen();
             if (visiting) loadVisitedCribState(targetProfile.id); else loadCribStateForCurrentUser();
             m.classList.add('active');
+            /* The sync above ran before the modal was marked open, so re-check the loading gate now that it is open */
+            if (!visiting && typeof updateCribLoadGate === 'function') updateCribLoadGate();
             requestAnimationFrame(() => { if (typeof window.renderCribV2 === 'function') window.renderCribV2(); });
         }
         function closeGamingcrib(){
@@ -6302,12 +6368,16 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
 
             function syncCribV2OnOpen(){
                 const picker = document.getElementById('cribStarterPicker');
-                if (picker) picker.hidden = isVisitorMode || hasChosenV2Room();
+                const waiting = (typeof cribPrefsPendingForUser === 'function') && cribPrefsPendingForUser();
+                if (picker) picker.hidden = isVisitorMode || waiting || hasChosenV2Room();
+                if (typeof updateCribLoadGate === 'function') updateCribLoadGate();
+                if (waiting) ensureMemberPrefsLoaded();
                 renderCribV2();
             }
 
             function chooseCribStarterRoom(layout){
                 if (isVisitorMode) return;
+                if (typeof cribPrefsPendingForUser === 'function' && cribPrefsPendingForUser()) return;
                 const l = (layout === 'layout2') ? 'layout2' : 'layout1';
                 const defs = defaultPositionsFor(l);
                 persistFurniturePositions(l, defs, true);
@@ -6318,6 +6388,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
 
             function setCribRoomLayout(layout, persist){
                 if (isVisitorMode) return;
+                if (typeof cribPrefsPendingForUser === 'function' && cribPrefsPendingForUser()) return;
                 const l = (layout === 'layout2') ? 'layout2' : 'layout1';
                 const pos = getFurniturePositions(l);
                 persistFurniturePositions(l, pos, Boolean(persist));
@@ -8294,6 +8365,9 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                         hydrateMemberPrefsFromCrib(false);
                     }
                 }
+                else if (currentUser && cribPrefsLoadedFor !== currentUser.id) { cribPrefsLoadFailedFor = currentUser.id; }
+                updateCribLoadGate();
+                if (typeof window.syncCribV2OnOpen === 'function' && document.getElementById('gamingcribModal')?.classList.contains('active')) window.syncCribV2OnOpen();
                 applyDefaultThemeForViewer();
                 const menu = document.getElementById('adminThemeMenu'); if (menu && !menu.hidden) renderAdminThemeMenu();
             } catch (e) {}
