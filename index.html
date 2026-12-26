@@ -1079,7 +1079,7 @@
         .member-avatar-fallback{width:52px;height:52px;border-radius:50%;flex-shrink:0;border:2px solid var(--border);background:var(--bg-elevated);color:var(--text);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.15rem}
         .member-meta{min-width:0;flex:1}
         .member-meta h3{margin:0;font-size:1.05rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.bn-pill{display:inline-block;margin-left:.4rem;padding:.08rem .5rem;border-radius:999px;font-size:.7rem;font-weight:600;vertical-align:middle;border:1px solid var(--border,rgba(127,127,127,.35));color:var(--text-muted)}.bn-ready{color:#3ba55d;border-color:rgba(59,165,93,.5)}.bn-grace{color:#e0a030;border-color:rgba(224,160,48,.55)}.forum-grace-bar{margin:.2rem 0 .8rem;padding:.55rem .8rem;border:1px solid rgba(224,160,48,.55);border-left:4px solid #e0a030;border-radius:var(--radius-sm);background:var(--bg-elevated);color:var(--text);font-size:.86rem}.forum-grace-bar[hidden]{display:none}.forum-vote-btn:disabled,.forum-reply-form :disabled{opacity:.5;cursor:not-allowed}.hub-input:disabled{opacity:.6;cursor:not-allowed}
+.bn-pill{display:inline-block;margin-left:.4rem;padding:.08rem .5rem;border-radius:999px;font-size:.7rem;font-weight:600;vertical-align:middle;border:1px solid var(--border,rgba(127,127,127,.35));color:var(--text-muted)}.bn-ready{color:#3ba55d;border-color:rgba(59,165,93,.5)}.bn-grace{color:#e0a030;border-color:rgba(224,160,48,.55)}.bn-case-hint{margin:.3rem 0 0;font-size:.76rem;color:var(--text-muted);line-height:1.35}.bn-case-hint.bn-case-free{color:#3ba55d;font-weight:600}.forum-grace-bar{margin:.2rem 0 .8rem;padding:.55rem .8rem;border:1px solid rgba(224,160,48,.55);border-left:4px solid #e0a030;border-radius:var(--radius-sm);background:var(--bg-elevated);color:var(--text);font-size:.86rem}.forum-grace-bar[hidden]{display:none}.forum-vote-btn:disabled,.forum-reply-form :disabled{opacity:.5;cursor:not-allowed}.hub-input:disabled{opacity:.6;cursor:not-allowed}
         .member-handle{font-size:.78rem;color:var(--text-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
         .member-stats{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem}
         .elo-pill{display:inline-flex;align-items:center;gap:.25rem;background:var(--badge-bg);color:var(--badge-text);font-size:.78rem;font-weight:700;padding:.18rem .55rem;border-radius:var(--radius-sm)}
@@ -3280,6 +3280,28 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             return left > 0 && left <= NAME_GRACE_MS ? left : 0;
         }
         function graceMinutesLeft(p){ return Math.max(1, Math.ceil(getNameGraceRemainingMs(p) / 60000)); }
+        // Case-only Birtingarnafn tweaks (e.g. lellzario → Lellzario, þór → Þór) never use up the rename charge.
+        function bnNorm(v){ return String(v == null ? '' : v).trim(); }
+        function bnSameLetters(a, b){ return bnNorm(a).toLocaleLowerCase('is') === bnNorm(b).toLocaleLowerCase('is'); }
+        function bnIsCaseOnlyChange(a, b){ return bnNorm(a) !== bnNorm(b) && bnSameLetters(a, b); }
+        function updateBnCaseHint(){
+            const inp = document.getElementById('editDisplayName');
+            const hint = document.getElementById('bnCaseHint');
+            if (!inp || !hint) return;
+            const me = (currentUser && profilesCache.find(x => x.id === currentUser.id)) || currentProfile || {};
+            const cur = bnNorm(me.display_name);
+            const val = bnNorm(inp.value);
+            if (val && bnIsCaseOnlyChange(val, cur)) {
+                hint.textContent = '✨ Aðeins hástafir/lágstafir — notar engan miða';
+                hint.classList.add('bn-case-free');
+            } else if (val && val !== cur && !bnSameLetters(val, cur) && !bnCharge(me).ready && !(getNameGraceRemainingMs(me) > 0)) {
+                hint.textContent = 'Nýtt Birtinganafn notar nafnabreytingarmiðann (0/1 í boði núna). Hástafir og lágstafir nota ekki nafnabreytingarmiða.';
+                hint.classList.remove('bn-case-free');
+            } else {
+                hint.textContent = 'Hástafir og lágstafir nota ekki nafnabreytingarmiða — þú getur alltaf lagað þá, líka þegar 0/1 er í boði.';
+                hint.classList.remove('bn-case-free');
+            }
+        }
         function forumErrMsg(err){
             const msg = String(err && err.message || err);
             const m = msg.match(/FORUM_NAME_GRACE_LOCK:(\S+)/);
@@ -6737,7 +6759,8 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
 
             if (isMe) {
                 htmlInner += '<label style="display:block;font-size:.82rem;color:var(--text-muted);margin-top:.3rem">Birtingarnafn ' + bnPill(prof) + '</label>'
-                    + '<input type="text" id="editDisplayName" class="hub-input" maxlength="40" value="' + esc(prof.display_name || '') + '" placeholder="Birtingarnafn"' + ((bnCharge(prof).ready || getNameGraceRemainingMs(prof) > 0) ? '' : ' disabled') + '>'
+                    + '<input type="text" id="editDisplayName" class="hub-input" maxlength="40" value="' + esc(prof.display_name || '') + '" placeholder="Birtingarnafn" autocomplete="off" oninput="updateBnCaseHint()">'
+                    + '<p id="bnCaseHint" class="bn-case-hint" aria-live="polite">Hástafir og lágstafir nota ekki nafnabreytingarmiða — þú getur alltaf lagað þá, líka þegar 0/1 er í boði.</p>'
                     + '<label style="display:block;font-size:.82rem;color:var(--text-muted);margin-top:.45rem">Um mig (bio)</label>'
                     + '<textarea id="editBio" class="hub-input" maxlength="240" placeholder="Stutt kynning...">' + esc(prof.bio || '') + '</textarea>'
                     + '<label style="display:block;font-size:.82rem;color:var(--text-muted);margin-top:.45rem">Leikir sem ég spila</label>'
@@ -6822,8 +6845,15 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             const dnEl = document.getElementById('editDisplayName');
             const display_name = (dnEl?.value || '').trim();
             const meP = profilesCache.find(x => x.id === currentUser.id) || currentProfile || {};
-            const dnChanged = !!dnEl && !dnEl.disabled && display_name !== String(meP.display_name || '').trim();
+            const dnOld = String(meP.display_name || '').trim();
+            const dnChanged = !!dnEl && display_name !== dnOld;
+            const dnCaseOnly = dnChanged && !!display_name && bnSameLetters(display_name, dnOld);
             if (dnChanged && !display_name) { if (st) st.textContent = 'Birtingarnafn má ekki vera tómt.'; return; }
+            if (dnChanged && !dnCaseOnly && !bnCharge(meP).ready && !(getNameGraceRemainingMs(meP) > 0)) {
+                const c = bnCharge(meP);
+                if (st) st.textContent = 'Þú hefur nýlega breytt Birtingarnafni. Næsta breyting í boði ' + bnFmt(c.next) + '. Þú getur samt lagað hástafi og lágstafi án miða.';
+                return;
+            }
             const bio = (document.getElementById('editBio')?.value || '').trim();
             const pendingGame = (document.getElementById('newGameInput')?.value || '').trim();
             if (pendingGame && !editGamesDraft.some(g => g.toLowerCase() === pendingGame.toLowerCase())) {
@@ -6844,11 +6874,10 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                 if (error) throw error;
                 if (dnChanged) {
                     const now = new Date().toISOString();
-                    [meP, currentProfile].forEach(o => { if (o) { o.display_name = display_name; if (!(getNameGraceRemainingMs(o) > 0)) o.display_name_changed_at = now; } });
-                    if (dnEl) dnEl.disabled = true;
+                    [meP, currentProfile].forEach(o => { if (o) { o.display_name = display_name; if (!dnCaseOnly && !(getNameGraceRemainingMs(o) > 0)) o.display_name_changed_at = now; } });
                     const pl = document.querySelector('#profileModal .bn-pill');
                     if (pl) pl.outerHTML = bnPill(meP);
-                    if (dnEl) dnEl.disabled = !(getNameGraceRemainingMs(meP) > 0);
+                    updateBnCaseHint();
                     renderForums();
                 }
                 await loadProfiles();
@@ -8128,7 +8157,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                 if (pl && me) {
                     pl.outerHTML = bnPill(me);
                     const dn = document.getElementById('editDisplayName');
-                    if (dn) dn.disabled = !(bnCharge(me).ready || active);
+                    if (dn) dn.disabled = false;
                 }
             }
             forumGraceWasActive = active;
