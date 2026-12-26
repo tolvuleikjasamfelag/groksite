@@ -4278,6 +4278,9 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                     }
                 }
                 pool = pool.filter(k => cribWinChance(k) > 0);
+                // Norðurljós sjást bara að nóttu í venjulegum rekstri — líka ef sleðinn er á 100% eða hamurinn er „Aðeins Norðurljós“.
+                // (Forskoðun admin, force, má samt sýna þau hvenær sem er.)
+                if (phase !== 'night') pool = pool.filter(k => k !== 'aurora');
                 if (!pool.length) return;
                 const total = pool.reduce((sum, k) => sum + cribWinChance(k), 0);
                 let rr = Math.random() * total;
@@ -4299,6 +4302,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                     }, yuleLadPeekMs()));
                 }
             } else if (kind === 'aurora') {
+                if (!force && phase !== 'night') return; // Norðurljós bara að nóttu (nema í forskoðun admin)
                 evEl.innerHTML = '<div class="crib-aurora" title="Norðurljós yfir Reykjavík"></div>';
                 evEl.hidden = false;
             } else if (kind === 'fireworks') {
