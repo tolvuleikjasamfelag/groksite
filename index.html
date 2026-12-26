@@ -1799,6 +1799,13 @@ body:not(.is-member) #viewHub{display:none!important}
 .ap-tab:hover,.ap-tab:focus-visible{border-color:#38bdf8;color:#fff;outline:none}
 .ap-tab.active{background:rgba(56,189,248,.18);border-color:rgba(56,189,248,.6);color:#e0f2fe}
 .ap-body[hidden]{display:none!important}
+#apPaneDm{grid-template-columns:1fr}
+#apPaneDm .ap-dm-layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:1rem 1.4rem;align-items:start}
+#apPaneDm .ap-dm-col{display:flex;flex-direction:column;gap:.7rem;min-width:0}
+#apPaneDm .ap-dm-col-lists .ap-dm-hist{border-top:0;padding:.7rem .8rem;border:1px solid rgba(148,163,184,.16);border-radius:12px;background:rgba(255,255,255,.025)}
+#apPaneDm .ap-dm-col-lists .ap-dm-list{max-height:260px}
+#apPaneDm #apDmStats{max-height:460px}
+@media (max-width:900px){#apPaneDm .ap-dm-layout{grid-template-columns:1fr}}
 .ap-rm-progress{grid-column:1/-1;background:rgba(8,15,27,.68);border:1px solid rgba(148,163,184,.18);border-radius:14px;padding:.85rem 1rem;display:flex;flex-direction:column;gap:.6rem}
 .ap-rm-bar{display:flex;height:12px;border-radius:999px;overflow:hidden;gap:3px}
 .ap-rm-bar span{display:block;height:100%}
@@ -2333,6 +2340,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             <div class="ap-tabs" role="tablist">
                 <button type="button" class="ap-tab active" id="apTabControl" role="tab" aria-selected="true" onclick="switchAdminTab('control')">🎛️ Stjórnborð</button>
                 <button type="button" class="ap-tab" id="apTabRoadmap" role="tab" aria-selected="false" onclick="switchAdminTab('roadmap')">🗺️ Staða &amp; Vegvísir</button>
+                <button type="button" class="ap-tab" id="apTabDm" role="tab" aria-selected="false" aria-controls="apPaneDm" onclick="switchAdminTab('dm')">🎲 Spil dagsins</button>
                 <button type="button" class="ap-tab" id="apTabLoreBtn" role="tab" aria-selected="false" onclick="switchAdminTab('lore')">📖 Saga &amp; Lore</button>
             </div>
             <div class="ap-body" id="apPaneControl" role="tabpanel">
@@ -2506,36 +2514,44 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                     </ul>
                     <a href="skilmalar.html" target="_blank" rel="noopener" style="font-size:.8rem;color:#38bdf8;font-weight:700">Opna Skilmála ↗</a>
                 </section>
+            </div>
+            <div class="ap-body" id="apPaneDm" role="tabpanel" aria-labelledby="apTabDm" hidden>
                 <section class="ap-card ap-card-violet" id="apDmCard">
                     <div class="ap-card-head">
                         <h3 class="ap-card-title">🎲 Leikjastjórnandi · Spil dagsins</h3>
                         <span class="ap-card-tag" id="apDmBadge">Í bið · Handvirk birting</span>
                     </div>
-                    <p class="ap-dm-note" style="margin-top:0">✋ Sjálfvirki daglegi stokkurinn er í bið. Ekkert nýtt spil birtist nema þú gefir það út hér. Spil #0 birtist áfram nýjum gestum eftir 10 mínútur. <span class="ap-dm-editing" id="apDmEditing" hidden></span></p>
-                    <div class="ap-dm-grid">
-                        <div class="ap-field"><label class="ap-label" for="apDmIcon">Tákn</label><input id="apDmIcon" class="ap-input" maxlength="4" value="🎲"></div>
-                        <div class="ap-field"><label class="ap-label" for="apDmTitle">Titill</label><input id="apDmTitle" class="ap-input" maxlength="60" placeholder="t.d. Snjóstormur á LAN-inu"></div>
+                    <div class="ap-dm-layout">
+                    <div class="ap-dm-col ap-dm-col-form">
+                        <p class="ap-dm-note" style="margin-top:0">✋ Sjálfvirki daglegi stokkurinn er í bið. Ekkert nýtt spil birtist nema þú gefir það út hér. Spil #0 birtist áfram nýjum gestum eftir 10 mínútur. <span class="ap-dm-editing" id="apDmEditing" hidden></span></p>
+                        <div class="ap-dm-grid">
+                            <div class="ap-field"><label class="ap-label" for="apDmIcon">Tákn</label><input id="apDmIcon" class="ap-input" maxlength="4" value="🎲"></div>
+                            <div class="ap-field"><label class="ap-label" for="apDmTitle">Titill</label><input id="apDmTitle" class="ap-input" maxlength="60" placeholder="t.d. Snjóstormur á LAN-inu"></div>
+                        </div>
+                        <div class="ap-field"><label class="ap-label" for="apDmPrompt">Atburður / Spurning</label><textarea id="apDmPrompt" class="ap-input" maxlength="320" rows="2" placeholder="Hvað gerist? 1–2 setningar."></textarea></div>
+                        <div class="ap-dm-2">
+                            <div class="ap-field"><label class="ap-label" for="apDmAL">Valkostur A</label><input id="apDmAL" class="ap-input" maxlength="60"></div>
+                            <div class="ap-field"><label class="ap-label" for="apDmAO">Niðurstaða A</label><input id="apDmAO" class="ap-input" maxlength="240"></div>
+                            <div class="ap-field"><label class="ap-label" for="apDmAAlign">Stefnulína A (skórinn)</label><select id="apDmAAlign" class="ap-select"><option value="good">😇 Góð (🍊 Mandarína)</option><option value="evil">😈 Ill (🥔 Kartafla)</option></select></div>
+                            <div class="ap-field"><label class="ap-label" for="apDmBAlign">Stefnulína B (skórinn)</label><select id="apDmBAlign" class="ap-select"><option value="evil">😈 Ill (🥔 Kartafla)</option><option value="good">😇 Góð (🍊 Mandarína)</option></select></div>
+                            <div class="ap-field"><label class="ap-label" for="apDmBL">Valkostur B</label><input id="apDmBL" class="ap-input" maxlength="60"></div>
+                            <div class="ap-field"><label class="ap-label" for="apDmBO">Niðurstaða B</label><input id="apDmBO" class="ap-input" maxlength="240"></div>
+                        </div>
+                        <div class="ap-field"><label class="ap-label" for="apDmDest">🎲 Örlög (valfrjálst)</label><input id="apDmDest" class="ap-input" maxlength="240" placeholder="Óvænt niðurstaða ef einhver kastar teningnum"></div>
+                        <div class="ap-dm-btns">
+                            <span class="ap-save-status" id="apDmStatus"></span>
+                            <button type="button" class="ap-save-btn ap-ghost" onclick="clearDmCustomCard()">⏹️ Taka úr loftinu</button>
+                            <button type="button" class="ap-save-btn ap-ghost" onclick="previewDmCustomCard()">👁️ Forskoða</button>
+                            <button type="button" class="ap-save-btn ap-ghost" onclick="saveDmDraft()">💾 Vista í drög</button>
+                            <button type="button" class="ap-save-btn" id="apDmSaveBtn" onclick="saveDmCustomCard()">🚀 Birta spil</button>
+                        </div>
                     </div>
-                    <div class="ap-field"><label class="ap-label" for="apDmPrompt">Atburður / Spurning</label><textarea id="apDmPrompt" class="ap-input" maxlength="320" rows="2" placeholder="Hvað gerist? 1–2 setningar."></textarea></div>
-                    <div class="ap-dm-2">
-                        <div class="ap-field"><label class="ap-label" for="apDmAL">Valkostur A</label><input id="apDmAL" class="ap-input" maxlength="60"></div>
-                        <div class="ap-field"><label class="ap-label" for="apDmAO">Niðurstaða A</label><input id="apDmAO" class="ap-input" maxlength="240"></div>
-                        <div class="ap-field"><label class="ap-label" for="apDmAAlign">Stefnulína A (skórinn)</label><select id="apDmAAlign" class="ap-select"><option value="good">😇 Góð (🍊 Mandarína)</option><option value="evil">😈 Ill (🥔 Kartafla)</option></select></div>
-                        <div class="ap-field"><label class="ap-label" for="apDmBAlign">Stefnulína B (skórinn)</label><select id="apDmBAlign" class="ap-select"><option value="evil">😈 Ill (🥔 Kartafla)</option><option value="good">😇 Góð (🍊 Mandarína)</option></select></div>
-                        <div class="ap-field"><label class="ap-label" for="apDmBL">Valkostur B</label><input id="apDmBL" class="ap-input" maxlength="60"></div>
-                        <div class="ap-field"><label class="ap-label" for="apDmBO">Niðurstaða B</label><input id="apDmBO" class="ap-input" maxlength="240"></div>
+                    <div class="ap-dm-col ap-dm-col-lists">
+                        <details class="ap-dm-hist" id="apDmDrafts" open><summary>📝 Næstu spil (drög) <span class="ap-card-tag" id="apDmDraftCount">0 drög</span></summary><ul class="ap-dm-list" id="apDmDraftList"></ul></details>
+                        <details class="ap-dm-hist" id="apDmStatsWrap" open><summary><span>📊 Svör &amp; hlutföll (nafnlaust)</span><button type="button" class="ap-dm-refresh" onclick="event.preventDefault();event.stopPropagation();dmLoadStats()">↻ Uppfæra</button></summary><p class="ap-dm-note">Aðeins heildarfjöldi og hlutföll — engin persónugögn eða hver svaraði hverju.</p><div id="apDmStats" aria-live="polite"><p class="ap-dm-note">Sæki tölur…</p></div></details>
+                        <details class="ap-dm-hist" id="apDmHist" open><summary>📜 Fyrri spil <span class="ap-card-tag" id="apDmHistCount">0 spil í sögu</span></summary><ul class="ap-dm-list" id="apDmHistList"></ul></details>
                     </div>
-                    <div class="ap-field"><label class="ap-label" for="apDmDest">🎲 Örlög (valfrjálst)</label><input id="apDmDest" class="ap-input" maxlength="240" placeholder="Óvænt niðurstaða ef einhver kastar teningnum"></div>
-                    <div class="ap-dm-btns">
-                        <span class="ap-save-status" id="apDmStatus"></span>
-                        <button type="button" class="ap-save-btn ap-ghost" onclick="clearDmCustomCard()">⏹️ Taka úr loftinu</button>
-                        <button type="button" class="ap-save-btn ap-ghost" onclick="previewDmCustomCard()">👁️ Forskoða</button>
-                        <button type="button" class="ap-save-btn ap-ghost" onclick="saveDmDraft()">💾 Vista í drög</button>
-                        <button type="button" class="ap-save-btn" id="apDmSaveBtn" onclick="saveDmCustomCard()">🚀 Birta spil</button>
                     </div>
-                    <details class="ap-dm-hist" id="apDmDrafts" open><summary>📝 Næstu spil (drög) <span class="ap-card-tag" id="apDmDraftCount">0 drög</span></summary><ul class="ap-dm-list" id="apDmDraftList"></ul></details>
-                    <details class="ap-dm-hist" id="apDmStatsWrap" open><summary><span>📊 Svör &amp; hlutföll (nafnlaust)</span><button type="button" class="ap-dm-refresh" onclick="event.preventDefault();event.stopPropagation();dmLoadStats()">↻ Uppfæra</button></summary><p class="ap-dm-note">Aðeins heildarfjöldi og hlutföll — engin persónugögn eða hver svaraði hverju.</p><div id="apDmStats" aria-live="polite"><p class="ap-dm-note">Sæki tölur…</p></div></details>
-                    <details class="ap-dm-hist" id="apDmHist" open><summary>📜 Fyrri spil <span class="ap-card-tag" id="apDmHistCount">0 spil í sögu</span></summary><ul class="ap-dm-list" id="apDmHistList"></ul></details>
                 </section>
             </div>
             <div class="ap-body ap-lore" id="apTabLore" role="tabpanel" aria-labelledby="apTabLoreBtn" hidden>
@@ -7947,10 +7963,11 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             }
         }
         function switchAdminTab(t){
-            const panes = { control: ['apPaneControl', 'apTabControl'], roadmap: ['apPaneRoadmap', 'apTabRoadmap'], lore: ['apTabLore', 'apTabLoreBtn'] };
+            const panes = { control: ['apPaneControl', 'apTabControl'], roadmap: ['apPaneRoadmap', 'apTabRoadmap'], dm: ['apPaneDm', 'apTabDm'], lore: ['apTabLore', 'apTabLoreBtn'] };
             if (!panes[t]) t = 'control';
             Object.keys(panes).forEach(k => { const on = k === t; const p = document.getElementById(panes[k][0]), b = document.getElementById(panes[k][1]); if (p) p.hidden = !on; if (b) { b.classList.toggle('active', on); b.setAttribute('aria-selected', String(on)); } });
             if (t === 'lore') loadLoreNotes();
+            if (t === 'dm' && typeof dmSyncAdmin === 'function') dmSyncAdmin();
         }
         /* 🛡️ Private roles — public.admin_roles is readable only by Master (RLS); never rendered publicly */
         let roleMembers = [], roleMods = new Set();
