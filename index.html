@@ -2579,6 +2579,22 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                             <span class="ap-hint" id="apNoticeCharCount">0 / 240</span>
                         </div>
                     </section>
+                    <section class="ap-card ap-card-gold" id="apDisputesCard">
+                        <div class="ap-card-head">
+                            <h3 class="ap-card-title">⚔️ Deilur í hólmum</h3>
+                            <span class="ap-card-tag" id="apDisputesCountTag">0 í skoðun</span>
+                        </div>
+                        <div class="ap-dispute-list" id="apDisputesList">
+                            <div class="ap-dispute-empty">Hleður deilum…</div>
+                        </div>
+                        <div class="ap-beh-summary-wrap">
+                            <div class="ap-beh-summary-head">
+                                <span class="ap-save-status" id="apDisputesStatus">Aðeins sýnilegt Master &amp; Moderator</span>
+                                <button type="button" class="ap-quick-btn" id="apBehSummaryToggle" onclick="toggleAdminBehaviorSummary()">📊 Hegðunaryfirlit (leynilegt)</button>
+                            </div>
+                            <ul class="ap-beh-summary-list" id="apBehSummaryList" hidden></ul>
+                        </div>
+                    </section>
                 </div>
                 <!-- Right column -->
                 <div class="ap-col">
@@ -2599,22 +2615,6 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                         </div>
                         <ul class="ap-role-list" id="apRoleList"><li class="ap-lore-empty">Hleð meðlimum…</li></ul>
                         <span class="ap-save-status" id="apRoleSt"></span>
-                    </section>
-                    <section class="ap-card ap-card-gold" id="apDisputesCard">
-                        <div class="ap-card-head">
-                            <h3 class="ap-card-title">⚔️ Deilur í hólmum</h3>
-                            <span class="ap-card-tag" id="apDisputesCountTag">0 í skoðun</span>
-                        </div>
-                        <div class="ap-dispute-list" id="apDisputesList">
-                            <div class="ap-dispute-empty">Hleður deilum…</div>
-                        </div>
-                        <div class="ap-beh-summary-wrap">
-                            <div class="ap-beh-summary-head">
-                                <span class="ap-save-status" id="apDisputesStatus">Aðeins sýnilegt Master &amp; Moderator</span>
-                                <button type="button" class="ap-quick-btn" id="apBehSummaryToggle" onclick="toggleAdminBehaviorSummary()">📊 Hegðunaryfirlit (leynilegt)</button>
-                            </div>
-                            <ul class="ap-beh-summary-list" id="apBehSummaryList" hidden></ul>
-                        </div>
                     </section>
                     <section class="ap-card ap-card-teal" id="apLegalCard" data-master-only>
                         <div class="ap-card-head"><h3 class="ap-card-title">⚖️ Lög &amp; Sanngirni (PINCH skrá)</h3><span class="ap-lore-priv">🔒 Aðeins Master sér</span></div>
