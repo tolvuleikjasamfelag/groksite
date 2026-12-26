@@ -1799,6 +1799,10 @@ body:not(.is-member) #viewHub{display:none!important}
 .ap-tab:hover,.ap-tab:focus-visible{border-color:#38bdf8;color:#fff;outline:none}
 .ap-tab.active{background:rgba(56,189,248,.18);border-color:rgba(56,189,248,.6);color:#e0f2fe}
 .ap-body[hidden]{display:none!important}
+/* Stjórnborð control tab: two independent columns so short cards never leave row gaps */
+#apPaneControl{align-items:start}
+#apPaneControl .ap-col{display:flex;flex-direction:column;gap:.75rem;min-width:0}
+#apRoleList{max-height:150px}
 #apPaneDm{grid-template-columns:1fr}
 #apPaneDm .ap-dm-layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:1rem 1.4rem;align-items:start}
 #apPaneDm .ap-dm-col{display:flex;flex-direction:column;gap:.7rem;min-width:0}
@@ -2352,169 +2356,164 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                 <button type="button" class="ap-tab" id="apTabLoreBtn" role="tab" aria-selected="false" onclick="switchAdminTab('lore')">📖 Saga &amp; Lore</button>
             </div>
             <div class="ap-body" id="apPaneControl" role="tabpanel">
-                <!-- Card 1: Live Hub Overview -->
-                <section class="ap-card">
-                    <div class="ap-card-head">
-                        <h3 class="ap-card-title">📊 Staða vefsins</h3>
-                        <span class="ap-card-tag">Í beinni</span>
-                    </div>
-                    <div class="ap-stats-grid">
-                        <div class="ap-stat">
-                            <span class="ap-stat-val" id="apStatMembers">–</span>
-                            <span class="ap-stat-lbl">Meðlimir</span>
+                <!-- Left column -->
+                <div class="ap-col">
+                    <section class="ap-card">
+                        <div class="ap-card-head">
+                            <h3 class="ap-card-title">📊 Staða vefsins</h3>
+                            <span class="ap-card-tag">Í beinni</span>
                         </div>
-                        <div class="ap-stat">
-                            <span class="ap-stat-val" id="apStatThreads">–</span>
-                            <span class="ap-stat-lbl">Opinberir þræðir</span>
+                        <div class="ap-stats-grid">
+                            <div class="ap-stat">
+                                <span class="ap-stat-val" id="apStatMembers">–</span>
+                                <span class="ap-stat-lbl">Meðlimir</span>
+                            </div>
+                            <div class="ap-stat">
+                                <span class="ap-stat-val" id="apStatThreads">–</span>
+                                <span class="ap-stat-lbl">Opinberir þræðir</span>
+                            </div>
+                            <div class="ap-stat ap-stat-alert">
+                                <span class="ap-stat-val" id="apStatLiveReqs">–</span>
+                                <span class="ap-stat-lbl">Í Beinni beiðnir</span>
+                            </div>
                         </div>
-                        <div class="ap-stat ap-stat-alert">
-                            <span class="ap-stat-val" id="apStatLiveReqs">–</span>
-                            <span class="ap-stat-lbl">Í Beinni beiðnir</span>
+                        <div class="ap-info-row">
+                            <span>Gestir sjá núna:</span>
+                            <strong id="apVisitorThemeReadout">Pakó (Sjálfgefið)</strong>
                         </div>
-                    </div>
-                    <div class="ap-info-row">
-                        <span>Gestir sjá núna:</span>
-                        <strong id="apVisitorThemeReadout">Pakó (Sjálfgefið)</strong>
-                    </div>
-                    <div class="ap-actions">
-                        <span class="ap-save-status" id="apOverviewStatus">Uppfært úr Supabase</span>
-                        <button type="button" class="ap-quick-btn" onclick="adminJumpToLiveRequests()">Opna Í Beinni →</button>
-                    </div>
-                </section>
-                <section class="ap-card" id="apStorageCard" data-master-only>
-                    <div class="ap-card-head">
-                        <h3 class="ap-card-title">💾 Geymsla &amp; gagnagrunnur</h3>
-                        <span class="ap-card-tag">Supabase Free</span>
-                        <button type="button" class="ap-quick-btn ap-su-refresh" onclick="loadAdminStorageUsage()" title="Endurhlaða">↻ Endurhlaða</button>
-                    </div>
-                    <div class="ap-su-row"><div class="ap-su-lbl"><span>Skráageymsla</span><strong id="apSuStorageTxt">–</strong></div><div class="ap-su-bar"><i id="apSuStorageBar"></i></div><small class="ap-su-sub" id="apSuStorageSub">–</small></div>
-                    <div class="ap-su-row"><div class="ap-su-lbl"><span>Gagnagrunnur</span><strong id="apSuDbTxt">–</strong></div><div class="ap-su-bar"><i id="apSuDbBar"></i></div></div>
-                    <small class="ap-su-sub" id="apSuChecked">Hleður…</small>
-                </section>
-
-                <!-- Card 2: Theme & Season Control -->
-                <section class="ap-card ap-card-gold">
-                    <div class="ap-card-head">
-                        <h3 class="ap-card-title">🎨 Þema &amp; Árstíð</h3>
-                        <span class="ap-card-tag">Allir gestir</span>
-                    </div>
-                    <label class="ap-switch-row">
-                        <span class="ap-switch-text">
-                            <span class="ap-switch-title">Sérstakt tilefni (allir)</span>
-                            <span class="ap-switch-sub">Yfirskrifar árstíðarreglu og sjálfgefið þema</span>
-                        </span>
-                        <span class="ap-switch">
-                            <input type="checkbox" id="apOccasionToggle">
-                            <span class="ap-switch-track"></span>
-                        </span>
-                    </label>
-                    <div class="ap-field">
-                        <label class="ap-label" for="apOccasionSelect">Þema fyrir sérstakt tilefni <span class="ap-hint">16 þemu</span></label>
-                        <select id="apOccasionSelect" class="ap-select"></select>
-                    </div>
-                    <div class="ap-actions">
-                        <span class="ap-save-status" id="apThemeSaveStatus"></span>
-                        <button type="button" class="ap-save-btn" id="apSaveThemeBtn" onclick="saveAdminThemeSettings()">Vista þemastillingu</button>
-                    </div>
-                </section>
-
-                <!-- Card 2b: Duel Disputes & Private Behavior Review (Master + Moderators) -->
-                <section class="ap-card ap-card-gold" id="apDisputesCard">
-                    <div class="ap-card-head">
-                        <h3 class="ap-card-title">⚔️ Deilur í hólmum</h3>
-                        <span class="ap-card-tag" id="apDisputesCountTag">0 í skoðun</span>
-                    </div>
-                    <div class="ap-dispute-list" id="apDisputesList">
-                        <div class="ap-dispute-empty">Hleður deilum…</div>
-                    </div>
-                    <div class="ap-beh-summary-wrap">
-                        <div class="ap-beh-summary-head">
-                            <span class="ap-save-status" id="apDisputesStatus">Aðeins sýnilegt Master &amp; Moderator</span>
-                            <button type="button" class="ap-quick-btn" id="apBehSummaryToggle" onclick="toggleAdminBehaviorSummary()">📊 Hegðunaryfirlit (leynilegt)</button>
+                        <div class="ap-actions">
+                            <span class="ap-save-status" id="apOverviewStatus">Uppfært úr Supabase</span>
+                            <button type="button" class="ap-quick-btn" onclick="adminJumpToLiveRequests()">Opna Í Beinni →</button>
                         </div>
-                        <ul class="ap-beh-summary-list" id="apBehSummaryList" hidden></ul>
-                    </div>
-                </section>
-
-                <!-- Card 3: My Crib Random Window Events -->
-                <section class="ap-card ap-card-teal" data-master-only>
-                    <div class="ap-card-head">
-                        <h3 class="ap-card-title">🪟 Gluggaviðburðir í My Crib</h3>
-                        <span class="ap-card-tag">My Crib</span>
-                    </div>
-                    <label class="ap-switch-row">
-                        <span class="ap-switch-text">
-                            <span class="ap-switch-title">Virkja handahófskennda viðburði</span>
-                            <span class="ap-switch-sub">Sjaldgæfir skuggar og veðurviðburðir utan glugga</span>
-                        </span>
-                        <span class="ap-switch">
-                            <input type="checkbox" id="apWinEventsToggle">
-                            <span class="ap-switch-track"></span>
-                        </span>
-                    </label>
-                    <div class="ap-field">
-                        <label class="ap-label" for="apWinEventMode">Hvaða viðburðir mega birtast</label>
-                        <select id="apWinEventMode" class="ap-select">
-                            <option value="auto">Sjálfvirkt (Árstíð / Jólasveinar)</option>
-                            <option value="yule_lads">Aðeins Jólasveinar</option>
-                            <option value="aurora">Aðeins Norðurljós</option>
-                            <option value="fireworks">Aðeins Áramótaflugeldar</option>
-                            <option value="off">Slökkt</option>
-                        </select>
-                    </div>
-                    <div class="ap-label" style="margin-top:10px">Líkur eftir tegund viðburðar <span class="ap-hint">(0% = aldrei · 100% = alltaf)</span></div>
-                    <div class="ap-chance-list" id="apWinChanceList"></div>
-                    <div class="ap-cal-pill" id="apYuleCalendarReadout">🎅 Athugar íslenskt dagatal…</div>
-                    <div class="ap-actions">
-                        <span class="ap-save-status" id="apWinSaveStatus"></span>
-                        <button type="button" class="ap-save-btn ap-save-teal" id="apSaveWinBtn" onclick="saveAdminWindowSettings()">Vista gluggastillingar</button>
-                        <button type="button" class="ap-quick-btn" id="apPreviewWinBtn" onclick="adminPreviewWindowEvent()">Prófa viðburð í My Crib</button>
-                    </div>
-                </section>
-
-                <!-- Card 4: Site-Wide Notice Banner (compact) -->
-                <section class="ap-card" id="apNoticeCard" data-master-only style="align-self:start;padding:.72rem .85rem;gap:.45rem">
-                    <div class="ap-card-head" style="margin-bottom:0">
-                        <h3 class="ap-card-title">📣 Tilkynningaborði</h3>
-                        <label style="display:inline-flex;align-items:center;gap:.45rem;cursor:pointer;font-size:.76rem;color:#94a3b8">
-                            <span>Sýna</span>
-                            <span class="ap-switch"><input type="checkbox" id="apNoticeToggle"><span class="ap-switch-track"></span></span>
+                    </section>
+                    <section class="ap-card ap-card-gold">
+                        <div class="ap-card-head">
+                            <h3 class="ap-card-title">🎨 Þema &amp; Árstíð</h3>
+                            <span class="ap-card-tag">Allir gestir</span>
+                        </div>
+                        <label class="ap-switch-row">
+                            <span class="ap-switch-text">
+                                <span class="ap-switch-title">Sérstakt tilefni (allir)</span>
+                                <span class="ap-switch-sub">Yfirskrifar árstíðarreglu og sjálfgefið þema</span>
+                            </span>
+                            <span class="ap-switch">
+                                <input type="checkbox" id="apOccasionToggle">
+                                <span class="ap-switch-track"></span>
+                            </span>
                         </label>
-                    </div>
-                    <div style="display:flex;gap:.45rem;align-items:center">
-                        <input type="text" id="apNoticeText" class="ap-input" maxlength="240" placeholder="1-línu tilkynning neðst á vefnum…" style="flex:1;min-width:0;padding:.4rem .6rem;font-size:.8rem" aria-label="Texti tilkynningar">
-                        <button type="button" class="ap-save-btn" id="apSaveNoticeBtn" onclick="saveAdminNoticeSettings()" style="padding:.4rem .72rem;font-size:.78rem;white-space:nowrap">Vista</button>
-                    </div>
-                    <div style="display:flex;justify-content:space-between;align-items:center;font-size:.72rem;color:#64748b">
-                        <span class="ap-save-status" id="apNoticeSaveStatus"></span>
-                        <span class="ap-hint" id="apNoticeCharCount">0 / 240</span>
-                    </div>
-                </section>
-                <!-- Card: private roles (Master only) -->
-                <section class="ap-card ap-card-teal" id="apRolesCard" data-master-only>
-                    <div class="ap-card-head">
-                        <h3 class="ap-card-title">🛡️ Hlutverk &amp; Stjórnendur</h3>
-                        <span class="ap-lore-priv">🔒 Aðeins Master sér</span>
-                    </div>
-                    <ul class="ap-role-list" id="apRoleList"><li class="ap-lore-empty">Hleð meðlimum…</li></ul>
-                    <span class="ap-save-status" id="apRoleSt"></span>
-                </section>
-                <!-- Card 5: DM daily card writer -->
-                <section class="ap-card ap-card-teal" id="apLegalCard" data-master-only>
-                    <div class="ap-card-head"><h3 class="ap-card-title">⚖️ Lög &amp; Sanngirni (PINCH skrá)</h3><span class="ap-lore-priv">🔒 Aðeins Master sér</span></div>
-                    <p style="margin:.1rem 0 .5rem;font-size:.78rem;color:#94a3b8"><b style="color:#34d399">Staðfest 21. des 2026</b> · allt heiðarlegt, löglegt &amp; sanngjarnt · skráð í <code>LEGAL-COMPLIANCE.md</code></p>
-                    <ul style="list-style:none;margin:0 0 .55rem;padding:0;display:grid;gap:.28rem;font-size:.8rem;color:#e2e8f0">
-                        <li>✅ Engin vörumerki — þemu &amp; safngripir eru frumsamin virðingarverk</li>
-                        <li>✅ <code>Í Beinni</code>: aðeins hlekkir (engin innfelling) + streymari tekinn út strax</li>
-                        <li>✅ <code>skilmalar.html</code>: GDPR/Persónuvernd, 13+, engar vefkökur, DSA tilkynningar, ELO án fjárhættu</li>
-                        <li>✅ Fréttir: fyrirsögn + eigin samantekt + hlekkur á heimild</li>
-                        <li>✅ Páskaegg &amp; lyklaraðir án vörumerkja þriðja aðila</li>
-                        <li>✅ GDPR eyðing: <code>🗑️ Eyða aðganginum mínum</code> + eyðing innan 30 daga</li>
-                        <li>✅ Samstarf/Kynning alltaf merkt (Neytendastofa)</li>
-                        <li>✅ Málfrelsi + ólöglegt efni fjarlægt eftir tilkynningu</li>
-                    </ul>
-                    <a href="skilmalar.html" target="_blank" rel="noopener" style="font-size:.8rem;color:#38bdf8;font-weight:700">Opna Skilmála ↗</a>
-                </section>
+                        <div class="ap-field">
+                            <label class="ap-label" for="apOccasionSelect">Þema fyrir sérstakt tilefni <span class="ap-hint">16 þemu</span></label>
+                            <select id="apOccasionSelect" class="ap-select"></select>
+                        </div>
+                        <div class="ap-actions">
+                            <span class="ap-save-status" id="apThemeSaveStatus"></span>
+                            <button type="button" class="ap-save-btn" id="apSaveThemeBtn" onclick="saveAdminThemeSettings()">Vista þemastillingu</button>
+                        </div>
+                    </section>
+                    <section class="ap-card ap-card-teal" data-master-only>
+                        <div class="ap-card-head">
+                            <h3 class="ap-card-title">🪟 Gluggaviðburðir í My Crib</h3>
+                            <span class="ap-card-tag">My Crib</span>
+                        </div>
+                        <label class="ap-switch-row">
+                            <span class="ap-switch-text">
+                                <span class="ap-switch-title">Virkja handahófskennda viðburði</span>
+                                <span class="ap-switch-sub">Sjaldgæfir skuggar og veðurviðburðir utan glugga</span>
+                            </span>
+                            <span class="ap-switch">
+                                <input type="checkbox" id="apWinEventsToggle">
+                                <span class="ap-switch-track"></span>
+                            </span>
+                        </label>
+                        <div class="ap-field">
+                            <label class="ap-label" for="apWinEventMode">Hvaða viðburðir mega birtast</label>
+                            <select id="apWinEventMode" class="ap-select">
+                                <option value="auto">Sjálfvirkt (Árstíð / Jólasveinar)</option>
+                                <option value="yule_lads">Aðeins Jólasveinar</option>
+                                <option value="aurora">Aðeins Norðurljós</option>
+                                <option value="fireworks">Aðeins Áramótaflugeldar</option>
+                                <option value="off">Slökkt</option>
+                            </select>
+                        </div>
+                        <div class="ap-label" style="margin-top:10px">Líkur eftir tegund viðburðar <span class="ap-hint">(0% = aldrei · 100% = alltaf)</span></div>
+                        <div class="ap-chance-list" id="apWinChanceList"></div>
+                        <div class="ap-cal-pill" id="apYuleCalendarReadout">🎅 Athugar íslenskt dagatal…</div>
+                        <div class="ap-actions">
+                            <span class="ap-save-status" id="apWinSaveStatus"></span>
+                            <button type="button" class="ap-save-btn ap-save-teal" id="apSaveWinBtn" onclick="saveAdminWindowSettings()">Vista gluggastillingar</button>
+                            <button type="button" class="ap-quick-btn" id="apPreviewWinBtn" onclick="adminPreviewWindowEvent()">Prófa viðburð í My Crib</button>
+                        </div>
+                    </section>
+                </div>
+                <!-- Right column -->
+                <div class="ap-col">
+                    <section class="ap-card" id="apStorageCard" data-master-only>
+                        <div class="ap-card-head">
+                            <h3 class="ap-card-title">💾 Geymsla &amp; gagnagrunnur</h3>
+                            <span class="ap-card-tag">Supabase Free</span>
+                            <button type="button" class="ap-quick-btn ap-su-refresh" onclick="loadAdminStorageUsage()" title="Endurhlaða">↻ Endurhlaða</button>
+                        </div>
+                        <div class="ap-su-row"><div class="ap-su-lbl"><span>Skráageymsla</span><strong id="apSuStorageTxt">–</strong></div><div class="ap-su-bar"><i id="apSuStorageBar"></i></div><small class="ap-su-sub" id="apSuStorageSub">–</small></div>
+                        <div class="ap-su-row"><div class="ap-su-lbl"><span>Gagnagrunnur</span><strong id="apSuDbTxt">–</strong></div><div class="ap-su-bar"><i id="apSuDbBar"></i></div></div>
+                        <small class="ap-su-sub" id="apSuChecked">Hleður…</small>
+                    </section>
+                    <section class="ap-card ap-card-teal" id="apRolesCard" data-master-only>
+                        <div class="ap-card-head">
+                            <h3 class="ap-card-title">🛡️ Hlutverk &amp; Stjórnendur</h3>
+                            <span class="ap-lore-priv">🔒 Aðeins Master sér</span>
+                        </div>
+                        <ul class="ap-role-list" id="apRoleList"><li class="ap-lore-empty">Hleð meðlimum…</li></ul>
+                        <span class="ap-save-status" id="apRoleSt"></span>
+                    </section>
+                    <section class="ap-card ap-card-gold" id="apDisputesCard">
+                        <div class="ap-card-head">
+                            <h3 class="ap-card-title">⚔️ Deilur í hólmum</h3>
+                            <span class="ap-card-tag" id="apDisputesCountTag">0 í skoðun</span>
+                        </div>
+                        <div class="ap-dispute-list" id="apDisputesList">
+                            <div class="ap-dispute-empty">Hleður deilum…</div>
+                        </div>
+                        <div class="ap-beh-summary-wrap">
+                            <div class="ap-beh-summary-head">
+                                <span class="ap-save-status" id="apDisputesStatus">Aðeins sýnilegt Master &amp; Moderator</span>
+                                <button type="button" class="ap-quick-btn" id="apBehSummaryToggle" onclick="toggleAdminBehaviorSummary()">📊 Hegðunaryfirlit (leynilegt)</button>
+                            </div>
+                            <ul class="ap-beh-summary-list" id="apBehSummaryList" hidden></ul>
+                        </div>
+                    </section>
+                    <section class="ap-card" id="apNoticeCard" data-master-only style="align-self:start;padding:.72rem .85rem;gap:.45rem">
+                        <div class="ap-card-head" style="margin-bottom:0">
+                            <h3 class="ap-card-title">📣 Tilkynningaborði</h3>
+                            <label style="display:inline-flex;align-items:center;gap:.45rem;cursor:pointer;font-size:.76rem;color:#94a3b8">
+                                <span>Sýna</span>
+                                <span class="ap-switch"><input type="checkbox" id="apNoticeToggle"><span class="ap-switch-track"></span></span>
+                            </label>
+                        </div>
+                        <div style="display:flex;gap:.45rem;align-items:center">
+                            <input type="text" id="apNoticeText" class="ap-input" maxlength="240" placeholder="1-línu tilkynning neðst á vefnum…" style="flex:1;min-width:0;padding:.4rem .6rem;font-size:.8rem" aria-label="Texti tilkynningar">
+                            <button type="button" class="ap-save-btn" id="apSaveNoticeBtn" onclick="saveAdminNoticeSettings()" style="padding:.4rem .72rem;font-size:.78rem;white-space:nowrap">Vista</button>
+                        </div>
+                        <div style="display:flex;justify-content:space-between;align-items:center;font-size:.72rem;color:#64748b">
+                            <span class="ap-save-status" id="apNoticeSaveStatus"></span>
+                            <span class="ap-hint" id="apNoticeCharCount">0 / 240</span>
+                        </div>
+                    </section>
+                    <section class="ap-card ap-card-teal" id="apLegalCard" data-master-only>
+                        <div class="ap-card-head"><h3 class="ap-card-title">⚖️ Lög &amp; Sanngirni (PINCH skrá)</h3><span class="ap-lore-priv">🔒 Aðeins Master sér</span></div>
+                        <p style="margin:.1rem 0 .5rem;font-size:.78rem;color:#94a3b8"><b style="color:#34d399">Staðfest 21. des 2026</b> · allt heiðarlegt, löglegt &amp; sanngjarnt · skráð í <code>LEGAL-COMPLIANCE.md</code></p>
+                        <ul style="list-style:none;margin:0 0 .55rem;padding:0;display:grid;gap:.28rem;font-size:.8rem;color:#e2e8f0">
+                            <li>✅ Engin vörumerki — þemu &amp; safngripir eru frumsamin virðingarverk</li>
+                            <li>✅ <code>Í Beinni</code>: aðeins hlekkir (engin innfelling) + streymari tekinn út strax</li>
+                            <li>✅ <code>skilmalar.html</code>: GDPR/Persónuvernd, 13+, engar vefkökur, DSA tilkynningar, ELO án fjárhættu</li>
+                            <li>✅ Fréttir: fyrirsögn + eigin samantekt + hlekkur á heimild</li>
+                            <li>✅ Páskaegg &amp; lyklaraðir án vörumerkja þriðja aðila</li>
+                            <li>✅ GDPR eyðing: <code>🗑️ Eyða aðganginum mínum</code> + eyðing innan 30 daga</li>
+                            <li>✅ Samstarf/Kynning alltaf merkt (Neytendastofa)</li>
+                            <li>✅ Málfrelsi + ólöglegt efni fjarlægt eftir tilkynningu</li>
+                        </ul>
+                        <a href="skilmalar.html" target="_blank" rel="noopener" style="font-size:.8rem;color:#38bdf8;font-weight:700">Opna Skilmála ↗</a>
+                    </section>
+                </div>
             </div>
             <div class="ap-body" id="apPaneDm" role="tabpanel" aria-labelledby="apTabDm" hidden>
                 <section class="ap-card ap-card-violet" id="apDmCard">
