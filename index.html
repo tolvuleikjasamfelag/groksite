@@ -2472,29 +2472,22 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                     </div>
                 </section>
 
-                <!-- Card 4: Site-Wide Notice Banner -->
-                <section class="ap-card" data-master-only>
-                    <div class="ap-card-head">
+                <!-- Card 4: Site-Wide Notice Banner (compact) -->
+                <section class="ap-card" id="apNoticeCard" data-master-only style="align-self:start;padding:.72rem .85rem;gap:.45rem">
+                    <div class="ap-card-head" style="margin-bottom:0">
                         <h3 class="ap-card-title">📣 Tilkynningaborði</h3>
-                        <span class="ap-card-tag">1-línu borði</span>
+                        <label style="display:inline-flex;align-items:center;gap:.45rem;cursor:pointer;font-size:.76rem;color:#94a3b8">
+                            <span>Sýna</span>
+                            <span class="ap-switch"><input type="checkbox" id="apNoticeToggle"><span class="ap-switch-track"></span></span>
+                        </label>
                     </div>
-                    <label class="ap-switch-row">
-                        <span class="ap-switch-text">
-                            <span class="ap-switch-title">Sýna tilkynningaborða</span>
-                            <span class="ap-switch-sub">Fljótandi borði neðst án þess að hækka forsíðu</span>
-                        </span>
-                        <span class="ap-switch">
-                            <input type="checkbox" id="apNoticeToggle">
-                            <span class="ap-switch-track"></span>
-                        </span>
-                    </label>
-                    <div class="ap-field">
-                        <label class="ap-label" for="apNoticeText">Texti tilkynningar <span class="ap-hint" id="apNoticeCharCount">0 / 240</span></label>
-                        <input type="text" id="apNoticeText" class="ap-input" maxlength="240" placeholder="t.d. Nýtt mót hefst á föstudag kl. 20:00 — skráning opin!">
+                    <div style="display:flex;gap:.45rem;align-items:center">
+                        <input type="text" id="apNoticeText" class="ap-input" maxlength="240" placeholder="1-línu tilkynning neðst á vefnum…" style="flex:1;min-width:0;padding:.4rem .6rem;font-size:.8rem" aria-label="Texti tilkynningar">
+                        <button type="button" class="ap-save-btn" id="apSaveNoticeBtn" onclick="saveAdminNoticeSettings()" style="padding:.4rem .72rem;font-size:.78rem;white-space:nowrap">Vista</button>
                     </div>
-                    <div class="ap-actions">
+                    <div style="display:flex;justify-content:space-between;align-items:center;font-size:.72rem;color:#64748b">
                         <span class="ap-save-status" id="apNoticeSaveStatus"></span>
-                        <button type="button" class="ap-save-btn" id="apSaveNoticeBtn" onclick="saveAdminNoticeSettings()">Vista tilkynningu</button>
+                        <span class="ap-hint" id="apNoticeCharCount">0 / 240</span>
                     </div>
                 </section>
                 <!-- Card: private roles (Master only) -->
