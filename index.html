@@ -2263,6 +2263,50 @@ footer{padding-top:.35rem!important;padding-bottom:.35rem!important}
 #viewHub #deals .mk-filter{padding-left:.28rem;padding-right:.28rem}
 }
 </style>
+
+<style id="bday-lore-style">
+/* 🎂 Eldri frændi birthday lore + 4-choice Spil dagsins + tribute wall posters (additive only) */
+.dm-card.dm-multi{width:min(560px,100%)}
+.dm-choices.dm-choices-multi .dm-ch{min-height:64px;text-align:left;display:flex;flex-direction:column;justify-content:center;gap:.15rem;padding:.6rem .7rem}
+.dm-ch .dm-letter{display:inline-grid;place-items:center;width:1.35rem;height:1.35rem;border-radius:6px;background:rgba(251,191,36,.22);color:#fcd34d;font-size:.72rem;font-weight:900;margin-bottom:.1rem}
+.dm-bday-badge{display:inline-block;margin:.45rem 0 0;font-size:.64rem;font-weight:800;letter-spacing:.04em;padding:.16rem .55rem;border-radius:999px;background:rgba(244,114,182,.16);border:1px solid rgba(244,114,182,.5);color:#f9a8d4}
+.dm-bday-wait{margin:.6rem 0 0;text-align:center;font-size:.78rem;color:#fcd34d}
+.ap-dm-extra{margin-top:.55rem;border:1px dashed rgba(167,139,250,.4);border-radius:10px;padding:.45rem .65rem}
+.ap-dm-extra summary{cursor:pointer;font-size:.78rem;font-weight:800;color:#c4b5fd}
+.ap-dm-extra .ap-dm-2{margin-top:.45rem}
+.ap-dm-lore-badge{display:inline-block;margin-top:.25rem;font-size:.66rem;font-weight:800;padding:.12rem .5rem;border-radius:999px;background:rgba(244,114,182,.16);border:1px solid rgba(244,114,182,.5);color:#f9a8d4}
+.ap-dm-lore-badge.draft{background:rgba(148,163,184,.14);border-color:rgba(148,163,184,.45);color:#cbd5e1;margin-left:.3rem}
+.ap-dm-draft .acts button.lore{border-color:rgba(251,191,36,.55);color:#fcd34d}
+.bday-pick{margin-top:.7rem;padding:.6rem .7rem;border-radius:12px;border:1px solid rgba(244,114,182,.35);background:rgba(244,114,182,.06)}
+.bday-pick label.t{display:block;font-size:.82rem;color:var(--text-muted,#94a3b8);margin-bottom:.35rem}
+.bday-pick .row{display:flex;gap:.4rem;align-items:center;flex-wrap:wrap}
+.bday-pick select{font:inherit;font-size:.84rem;padding:.35rem .5rem;border-radius:8px;border:1px solid rgba(148,163,184,.4);background:rgba(15,23,42,.6);color:inherit}
+.bday-pick button{font:inherit;font-size:.76rem;font-weight:700;padding:.32rem .6rem;border-radius:8px;border:1px solid rgba(148,163,184,.4);background:transparent;color:inherit;cursor:pointer}
+.bday-pick small{display:block;margin-top:.35rem;font-size:.7rem;color:var(--text-muted,#94a3b8)}
+.bday-pick .st{font-size:.72rem;color:#6ee7b7;margin-left:.2rem}
+#bdayGiftModal{z-index:420;padding:1rem}
+.bday-gift{position:relative;width:min(520px,100%);max-height:calc(100vh - 2rem);overflow:auto;box-sizing:border-box;border-radius:20px;padding:1.1rem 1.15rem 1rem;color:var(--text,#f8fafc);background:radial-gradient(120% 70% at 50% 0%,rgba(244,114,182,.22),transparent 60%),linear-gradient(180deg,#1e1b2e,#111827);border:1px solid rgba(251,191,36,.45);box-shadow:0 20px 60px rgba(0,0,0,.6);text-align:center}
+.bday-gift h3{margin:.2rem 0 .5rem;font-size:1.2rem;font-weight:900;line-height:1.25}
+.bday-gift .opener{margin:0 0 .6rem;font-size:.95rem;font-weight:800;color:#fcd34d;line-height:1.4}
+.bday-gift .story{margin:0 0 .7rem;font-size:.88rem;line-height:1.55;text-align:left}
+.bday-gift .poster-wrap{width:min(230px,70%);margin:.2rem auto .5rem;aspect-ratio:2/3;border-radius:6px;overflow:hidden;box-shadow:0 10px 26px rgba(0,0,0,.55),0 0 0 3px #f5e6c8,0 0 0 5px #8c572b}
+.bday-gift .poster-wrap svg{width:100%;height:100%;display:block}
+.bday-gift .poster-name{font-size:.8rem;font-weight:800;color:#fde68a;margin:0 0 .7rem}
+.bday-gift .pv-row{display:flex;gap:.35rem;justify-content:center;flex-wrap:wrap;margin:.2rem 0 .6rem}
+.bday-gift .pv-row button{font:inherit;font-size:.72rem;font-weight:800;padding:.28rem .55rem;border-radius:999px;border:1px solid rgba(148,163,184,.4);background:rgba(255,255,255,.05);color:inherit;cursor:pointer}
+.bday-gift .pv-row button.on{border-color:#fbbf24;background:rgba(251,191,36,.2);color:#fcd34d}
+.bday-gift .acts{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap}
+.bday-gift .acts button{font:inherit;font-weight:800;font-size:.84rem;padding:.5rem 1rem;border-radius:999px;cursor:pointer;border:1px solid rgba(148,163,184,.4);background:transparent;color:inherit}
+.bday-gift .acts button.primary{background:linear-gradient(90deg,#f59e0b,#fbbf24);color:#1f1300;border-color:transparent}
+.bday-gift .pv-note{font-size:.68rem;color:#94a3b8;margin:.55rem 0 0}
+.crib-wall-poster{position:absolute;left:0;top:0;width:100px;height:150px;transform-origin:0 0;z-index:2;pointer-events:none;box-sizing:border-box;padding:2.5px;background:linear-gradient(145deg,#f8ecd2,#d9c39a);border-radius:2px;box-shadow:0 4px 9px rgba(20,10,3,.42),0 1px 0 rgba(255,255,255,.35) inset}
+.crib-wall-poster svg{width:100%;height:100%;display:block}
+.crib-wall-poster::after{content:"";position:absolute;left:50%;top:-3px;width:12px;height:6px;margin-left:-6px;background:rgba(255,250,230,.55);border:1px solid rgba(120,90,40,.25);transform:rotate(-3deg)}
+.crib-stage.is-edit-mode .crib-wall-poster{pointer-events:auto;cursor:pointer}
+.crib-stage.is-edit-mode .crib-wall-poster.is-selected{box-shadow:0 0 0 3px #fbbf24,0 0 14px rgba(251,191,36,.9)}
+.crib-edit-pill.poster-pill img,.crib-edit-pill.poster-pill svg{width:14px;height:20px;vertical-align:middle}
+.crib-poster-down{margin-left:.3rem;font-size:.68rem!important;padding:.18rem .45rem!important}
+</style>
 </head>
 <body>
     <header><div class="container" style="display:flex;align-items:center;justify-content:space-between;width:100%;">
@@ -4079,7 +4123,11 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             try {
                 if (!sb || dmPreviewCard || isVisitorMode) return;
                 if (typeof previewAsMember !== 'undefined' && previewAsMember && typeof isRealStaffNow === 'function' && isRealStaffNow()) return;
-                const k = ans && ans.k; if (k !== 'A' && k !== 'B' && k !== 'D') return;
+                const k = ans && ans.k; if (k !== 'A' && k !== 'B' && k !== 'D' && k !== 'C') return;
+                /* 3–4 vala spil: gagnagrunnurinn telur aðeins A/B/D (D = Örlög á 2-vala spilum). C/D svör á fjölvala spilum eru ekki talin hér svo tölfræðin raskist ekki. */
+                if (k === 'C') return;
+                const qc = (dmQueue && dmQueue[dmIdx] && dmQueue[dmIdx].id === id) ? dmQueue[dmIdx] : null;
+                if (k === 'D' && qc && typeof dmCardChoices === 'function' && dmCardChoices(qc).length > 2) return;
                 const c = (dmQueue && dmQueue[dmIdx] && dmQueue[dmIdx].id === id) ? dmQueue[dmIdx] : (id === 'dm-00' ? DM_CARD0 : {});
                 sb.rpc('record_dm_card_answer', { p_card_id: String(id), p_choice: k, p_title: String(c.title || '').slice(0, 160), p_label_a: String((c.choiceA && c.choiceA.label) || '').slice(0, 160), p_label_b: String((c.choiceB && c.choiceB.label) || '').slice(0, 160) }).then(() => {}, () => {});
             } catch (e) {}
@@ -6055,7 +6103,9 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                 const previewGroup = el('g', { id: 'cribHoverPreview', 'pointer-events': 'none' }, svg);
                 const heldLabel = PIECE_LABELS[selectedPiece] || selectedPiece;
 
-                if (selectedPiece === 'profileFrame') {
+                if (typeof window.isCribPosterPiece === 'function' && window.isCribPosterPiece(selectedPiece) && typeof window.renderCribPosterEditGrid === 'function') {
+                    window.renderCribPosterEditGrid(svg, layout, previewGroup, hintEl);
+                } else if (selectedPiece === 'profileFrame') {
                     if (hintEl) hintEl.textContent = 'Heldur á: ' + heldLabel + ' — smelltu á veggreit (Esc hættir við)';
                     // Draw valid clickable cells on BW, LW, RW
                     const addWallCell = (wall, col, row, strokeColor) => {
@@ -6209,6 +6259,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
 
                 // 3. Movable 2x2 Wall Profile Picture
                 positionWallFrame(layout, pos.profileFrame);
+                if (typeof window.renderCribPosters === 'function') { try { window.renderCribPosters(); } catch (e) {} }
 
                 // 4. Dynamic TV-Under Console + Cables
                 positionTvUnderConsole(pos.tvTable);
@@ -6254,7 +6305,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             }
 
             function selectCribEditPiece(piece){
-                if (!['bed', 'desk', 'tvTable', 'profileFrame', 'rug'].includes(piece)) return;
+                if (!['bed', 'desk', 'tvTable', 'profileFrame', 'rug'].includes(piece) && !(typeof window.isCribPosterPiece === 'function' && window.isCribPosterPiece(piece))) return;
                 selectedPiece = (selectedPiece === piece) ? null : piece;
                 renderCribV2();
             }
@@ -6317,6 +6368,10 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                 }
             }
 
+            window.__cribWallApi = {
+                getRoomLayout, setGeometry, getWallQuad, solveHomography3d, isBackWallCellValid, isSideWallCellValid, isLightSwitchWallCell, getFurniturePositions,
+                renderCribV2: () => renderCribV2(), getSelected: () => selectedPiece, setSelected: v => { selectedPiece = v; }, isEditMode: () => Boolean(editMode)
+            };
             window.renderCribV2 = renderCribV2;
             window.syncCribV2OnOpen = syncCribV2OnOpen;
             window.chooseCribStarterRoom = chooseCribStarterRoom;
@@ -9138,5 +9193,748 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
 <script>(function(){var n=document.getElementById('cookieNote'),seen=false;try{seen=localStorage.getItem('tls_cookie_notice_seen')==='1'}catch(e){}if(!seen)n.hidden=false;document.getElementById('cookieNoteOk').onclick=function(){try{localStorage.setItem('tls_cookie_notice_seen','1')}catch(e){}n.remove();try{if(window.noteCookieNoticeSeen)noteCookieNoticeSeen()}catch(e){}}})();</script>
 <div id="memberPreviewBar" hidden style="position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:99999;display:flex;align-items:center;gap:.5rem;padding:.4rem .5rem .4rem .85rem;border-radius:999px;background:rgba(15,23,42,.95);color:#f8fafc;border:1.5px solid rgba(250,204,21,.75);box-shadow:0 8px 24px rgba(0,0,0,.5);font:600 .85rem system-ui,sans-serif"><span>👁️ Skoðar sem meðlimur</span><button type="button" onclick="setPreviewAsMember(false)" style="border:0;border-radius:999px;padding:.3rem .75rem;background:#facc15;color:#111827;font-weight:700;cursor:pointer">Til baka í Master ↩</button></div>
 <style>#memberPreviewBar[hidden]{display:none!important}</style>
+
+<script id="bday-lore-script">
+(function(){
+'use strict';
+/* 🎂 Eldri frændi — afmælis-lore, 4-vala Spil dagsins og 4 frumsamin veggspjöld í My Crib.
+   Allt geymt í crib_state.placed_items.prefs (enginn nýr tafla). Spjaldið er aðeins drög þar til Master birtir það. */
+
+/* ---------- Poster art (frumsamin retro virðingarverk, engin vörumerki) ---------- */
+const POSTERS = {
+  poster_fps: { id: 'poster_fps', genre: 'fps', title: 'Bomba á B · 2004', short: '🎯 Bomba á B', box: 'CD-ROM kassinn' },
+  poster_platformer: { id: 'poster_platformer', genre: 'platformer', title: 'Skýjakastalinn', short: '⭐ Skýjakastalinn', box: 'hylkjakassinn' },
+  poster_rts: { id: 'poster_rts', genre: 'rts', title: 'Kastalavirki 1999', short: '🏰 Kastalavirki 1999', box: 'stóri PC-kassinn' },
+  poster_sports: { id: 'poster_sports', genre: 'sports', title: "Völlurinn '04", short: "⚽ Völlurinn '04", box: 'DVD-hulstrið' }
+};
+const POSTER_IDS = Object.keys(POSTERS);
+const GENRE_POSTER = { fps: 'poster_fps', platformer: 'poster_platformer', rts: 'poster_rts', sports: 'poster_sports' };
+const CHOICE_GENRE = { A: 'fps', B: 'platformer', C: 'rts', D: 'sports' };
+const F = 'font-family="Verdana,DejaVu Sans,sans-serif"';
+
+function artFps(){
+  let smoke = '';
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300" role="img" aria-label="Bomba á B · 2004 veggspjald">'
+  + '<defs><linearGradient id="pfSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b3a2a"/><stop offset=".45" stop-color="#b8792f"/><stop offset=".75" stop-color="#e9b45a"/><stop offset="1" stop-color="#c98a3c"/></linearGradient>'
+  + '<linearGradient id="pfGnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a97a3e"/><stop offset="1" stop-color="#5e3f1f"/></linearGradient>'
+  + '<radialGradient id="pfSun"><stop offset="0" stop-color="#fff3c4"/><stop offset=".6" stop-color="#ffd27a" stop-opacity=".8"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient></defs>'
+  + '<rect width="200" height="300" fill="#2a2b22"/>'
+  + '<rect x="6" y="6" width="188" height="288" fill="url(#pfSky)"/>'
+  + '<circle cx="138" cy="92" r="46" fill="url(#pfSun)"/><circle cx="138" cy="92" r="20" fill="#ffe9a8"/>'
+  /* distant dunes */
+  + '<path d="M6 150 Q40 132 78 148 T140 142 T194 150 V170 H6Z" fill="#8a5a2b" opacity=".75"/>'
+  /* courtyard walls */
+  + '<rect x="6" y="118" width="52" height="92" fill="#9c6b38"/><rect x="142" y="112" width="52" height="98" fill="#8d5f30"/>'
+  + '<path d="M6 118 h8 v-6 h8 v6 h8 v-6 h8 v6 h8 v-6 h8 v6 h4 v92 H6Z" fill="#a8743d"/>'
+  + '<rect x="20" y="140" width="12" height="22" fill="#3a2614"/><rect x="160" y="134" width="12" height="24" fill="#33210f"/>'
+  /* archway */
+  + '<path d="M52 210 V150 Q52 112 100 112 Q148 112 148 150 V210 Z" fill="#7a5128"/>'
+  + '<path d="M64 210 V154 Q64 126 100 126 Q136 126 136 154 V210 Z" fill="#2b1d10"/>'
+  + '<path d="M64 154 Q64 126 100 126 Q136 126 136 154" fill="none" stroke="#c8975a" stroke-width="2"/>'
+  + '<g stroke="#6b4520" stroke-width="1" opacity=".7"><path d="M52 160 H64 M52 176 H64 M52 192 H64 M136 160 H148 M136 176 H148 M136 192 H148 M70 118 V126 M100 112 V126 M130 118 V126"/></g>'
+  /* ground */
+  + '<rect x="6" y="208" width="188" height="50" fill="url(#pfGnd)"/>'
+  + '<path d="M64 210 L136 210 L170 258 L30 258 Z" fill="#d6a35a" opacity=".35"/>'
+  /* crates */
+  + '<g stroke="#3b2610" stroke-width="1.5"><rect x="30" y="196" width="26" height="24" fill="#8a5a2a"/><rect x="40" y="176" width="22" height="20" fill="#9a6630"/><rect x="146" y="192" width="28" height="26" fill="#7d5126"/></g>'
+  + '<path d="M30 196 L56 220 M56 196 L30 220 M146 192 L174 218 M174 192 L146 218" stroke="#3b2610" stroke-width="1.2"/>'
+  /* bomb at site B */
+  + '<rect x="88" y="222" width="26" height="16" rx="2" fill="#3f4a2e" stroke="#1c2214" stroke-width="1.5"/>'
+  + '<rect x="92" y="226" width="8" height="5" fill="#9be36b"/><rect x="103" y="226" width="7" height="5" fill="#1c2214"/>'
+  + '<path d="M114 224 q8 -6 4 -12" stroke="#e5e7eb" stroke-width="1.2" fill="none"/><circle cx="118" cy="211" r="2" fill="#f87171"/>'
+  + '<text x="101" y="252" text-anchor="middle" ' + F + ' font-size="11" font-weight="900" fill="#f4d58a" opacity=".9">B</text>'
+  /* tactical figure silhouette with visor */
+  + '<g fill="#1b1a14"><circle cx="70" cy="196" r="7"/><path d="M60 204 h20 l4 26 h-7 l-2 -14 -1 14 h-8 l-1 -14 -2 14 h-7z"/></g>'
+  + '<rect x="65" y="194" width="11" height="3" fill="#f6b73c"/>'
+  /* crosshair */
+  + '<g stroke="#f4f1e1" stroke-width="1.6" opacity=".85" fill="none"><circle cx="101" cy="170" r="15"/><path d="M101 148 V160 M101 180 V192 M79 170 H91 M111 170 H123"/></g><circle cx="101" cy="170" r="1.6" fill="#f87171"/>'
+  /* corner badges */
+  + '<rect x="12" y="12" width="34" height="16" rx="2" fill="#111827" stroke="#cbd5e1" stroke-width="1"/><text x="29" y="23.5" text-anchor="middle" ' + F + ' font-size="9" font-weight="900" fill="#e5e7eb">PC</text>'
+  + '<rect x="140" y="12" width="48" height="16" rx="2" fill="#d1d5db" stroke="#374151" stroke-width="1"/><text x="164" y="23.5" text-anchor="middle" ' + F + ' font-size="8.5" font-weight="900" fill="#111827">CD-ROM</text>'
+  /* title band */
+  + '<rect x="6" y="258" width="188" height="36" fill="#1f2418"/>'
+  + '<rect x="6" y="258" width="188" height="3" fill="#d99a3c"/>'
+  + '<text x="100" y="280" text-anchor="middle" ' + F + ' font-size="19" font-weight="900" fill="#f2c46a" letter-spacing=".5">BOMBA Á B</text>'
+  + '<text x="100" y="291" text-anchor="middle" ' + F + ' font-size="8" font-weight="700" fill="#a3b18a" letter-spacing="3">TAKTÍSK AÐGERÐ · 2004</text>'
+  + '<rect x="6" y="6" width="188" height="288" fill="none" stroke="#0f110b" stroke-width="3"/>'
+  + '</svg>';
+}
+function artPlatformer(){
+  const brick = (x, y, w) => { let s = '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="12" fill="#c2410c" stroke="#5b1d06" stroke-width="1.2"/>'; for (let i = 8; i < w; i += 8) s += '<path d="M' + (x + i) + ' ' + y + ' v12" stroke="#5b1d06" stroke-width="1"/>'; s += '<path d="M' + x + ' ' + (y + 6) + ' h' + w + '" stroke="#5b1d06" stroke-width="1"/>'; return s; };
+  const cloud = (x, y, s) => '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')" fill="#ffffff"><ellipse cx="0" cy="0" rx="16" ry="8"/><circle cx="-6" cy="-5" r="7"/><circle cx="5" cy="-7" r="9"/></g>';
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300" role="img" aria-label="Skýjakastalinn veggspjald">'
+  + '<defs><linearGradient id="ppSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3aa0f0"/><stop offset="1" stop-color="#a8e0ff"/></linearGradient>'
+  + '<radialGradient id="ppStar"><stop offset="0" stop-color="#fff7c2"/><stop offset="1" stop-color="#facc15" stop-opacity="0"/></radialGradient></defs>'
+  + '<rect width="200" height="300" fill="#1d4f86"/>'
+  + '<rect x="6" y="6" width="188" height="288" fill="url(#ppSky)"/>'
+  + cloud(40, 60, 1.1) + cloud(150, 44, .8) + cloud(120, 100, .6) + cloud(30, 130, .7)
+  /* floating cloud island base */
+  + '<g fill="#ffffff" opacity=".95"><ellipse cx="100" cy="236" rx="86" ry="16"/><circle cx="50" cy="228" r="14"/><circle cx="140" cy="226" r="16"/></g>'
+  /* castle on clouds */
+  + '<g stroke="#4b3b6b" stroke-width="1.5"><rect x="118" y="150" width="50" height="70" fill="#e9e2f5"/><rect x="112" y="126" width="18" height="94" fill="#f3eefb"/><rect x="156" y="126" width="18" height="94" fill="#f3eefb"/></g>'
+  + '<path d="M110 126 L121 104 L132 126 Z" fill="#dc2626" stroke="#4b3b6b" stroke-width="1.2"/><path d="M154 126 L165 104 L176 126 Z" fill="#dc2626" stroke="#4b3b6b" stroke-width="1.2"/>'
+  + '<path d="M121 104 V92" stroke="#4b3b6b" stroke-width="1.2"/><path d="M121 92 l12 4 -12 4z" fill="#facc15"/>'
+  + '<path d="M134 220 v-22 q9 -12 18 0 v22z" fill="#3b2a55"/>'
+  + '<rect x="118" y="160" width="6" height="10" fill="#3b2a55"/><rect x="162" y="160" width="6" height="10" fill="#3b2a55"/><rect x="140" y="164" width="7" height="11" fill="#3b2a55"/>'
+  + '<g stroke="#b9aed1" stroke-width=".8"><path d="M118 170 H168 M118 185 H168 M118 200 H168 M130 126 V220 M143 150 V220 M156 126 V220"/></g>'
+  /* flagpole */
+  + '<path d="M104 222 V150" stroke="#e5e7eb" stroke-width="2"/><circle cx="104" cy="149" r="2.5" fill="#22c55e"/><path d="M104 153 l-16 5 16 5z" fill="#16a34a"/>'
+  /* brick islands */
+  + brick(18, 176, 48) + brick(70, 150, 32) + brick(22, 118, 32)
+  /* question block */
+  + '<rect x="78" y="112" width="14" height="14" fill="#f59e0b" stroke="#78350f" stroke-width="1.2"/><text x="85" y="123" text-anchor="middle" ' + F + ' font-size="10" font-weight="900" fill="#fff7d6">?</text>'
+  /* coins */
+  + '<g fill="#fde047" stroke="#a16207" stroke-width="1"><ellipse cx="40" cy="100" rx="4" ry="5.5"/><ellipse cx="54" cy="94" rx="4" ry="5.5"/><ellipse cx="68" cy="100" rx="4" ry="5.5"/></g>'
+  /* star glint */
+  + '<circle cx="160" cy="70" r="22" fill="url(#ppStar)"/><path d="M160 56 l4 9 10 1 -7.5 6.5 2.3 9.5 -8.8 -5.3 -8.8 5.3 2.3 -9.5 -7.5 -6.5 10 -1z" fill="#fde047" stroke="#a16207" stroke-width="1"/>'
+  /* pixel adventurer jumping toward castle: red cap, blue overalls */
+  + '<g transform="translate(58 150)">'
+  + '<rect x="6" y="0" width="14" height="5" fill="#dc2626"/><rect x="4" y="4" width="20" height="3" fill="#dc2626"/>'
+  + '<rect x="6" y="7" width="13" height="8" fill="#f6c79a"/><rect x="15" y="9" width="2.5" height="3" fill="#1f1300"/>'
+  + '<rect x="4" y="15" width="16" height="10" fill="#dc2626"/><rect x="7" y="18" width="11" height="9" fill="#2563eb"/>'
+  + '<rect x="0" y="14" width="5" height="8" fill="#f6c79a"/><rect x="20" y="10" width="5" height="8" fill="#f6c79a"/>'
+  + '<rect x="5" y="26" width="6" height="7" fill="#2563eb"/><rect x="13" y="25" width="6" height="6" fill="#2563eb"/>'
+  + '<rect x="2" y="32" width="9" height="4" fill="#5b2d0c"/><rect x="14" y="30" width="9" height="4" fill="#5b2d0c"/>'
+  + '</g>'
+  /* title band */
+  + '<rect x="6" y="252" width="188" height="42" fill="#1e3a8a"/>'
+  + '<rect x="6" y="252" width="188" height="3" fill="#facc15"/>'
+  + '<text x="100" y="277" text-anchor="middle" ' + F + ' font-size="18" font-weight="900" fill="#ffffff" stroke="#0b1d4d" stroke-width=".6">Skýjakastalinn</text>'
+  + '<text x="100" y="289" text-anchor="middle" ' + F + ' font-size="7.5" font-weight="700" fill="#fde68a" letter-spacing="2.5">STÖKK- OG ÆVINTÝRALEIKUR</text>'
+  + '<rect x="6" y="6" width="188" height="288" fill="none" stroke="#12315e" stroke-width="3"/>'
+  + '</svg>';
+}
+function artRts(){
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300" role="img" aria-label="Kastalavirki 1999 veggspjald">'
+  + '<defs><linearGradient id="prSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b1230"/><stop offset=".45" stop-color="#9f1d2f"/><stop offset=".8" stop-color="#f08a2c"/><stop offset="1" stop-color="#f7c55a"/></linearGradient>'
+  + '<linearGradient id="prParch" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1dca6"/><stop offset="1" stop-color="#d9b877"/></linearGradient>'
+  + '<radialGradient id="prSun"><stop offset="0" stop-color="#fff1b8"/><stop offset="1" stop-color="#fbbf24" stop-opacity="0"/></radialGradient></defs>'
+  + '<rect width="200" height="300" fill="url(#prParch)"/>'
+  + '<rect x="10" y="10" width="180" height="226" fill="url(#prSky)"/>'
+  + '<circle cx="128" cy="150" r="40" fill="url(#prSun)"/><circle cx="128" cy="150" r="17" fill="#ffe7a1"/>'
+  /* hills */
+  + '<path d="M10 176 Q50 150 90 172 T190 166 V236 H10Z" fill="#5a2333" opacity=".85"/>'
+  + '<path d="M10 206 Q60 176 104 196 Q150 214 190 192 V236 H10Z" fill="#2f3a22"/>'
+  /* fortress on hill */
+  + '<g stroke="#1f140c" stroke-width="1.4" fill="#8b8378">'
+  + '<rect x="62" y="128" width="70" height="66"/>'
+  + '<rect x="52" y="104" width="20" height="90"/><rect x="122" y="104" width="20" height="90"/>'
+  + '<rect x="86" y="92" width="24" height="50"/>'
+  + '</g>'
+  + '<g fill="#8b8378" stroke="#1f140c" stroke-width="1.2"><path d="M52 104 v-6 h5 v6 h5 v-6 h5 v6 h5 v-6 h0 v0"/><path d="M50 104 h24 v-6 h-4 v-4 h-4 v4 h-4 v-4 h-4 v4 h-4 v4 h-4z"/><path d="M120 104 h24 v-6 h-4 v-4 h-4 v4 h-4 v-4 h-4 v4 h-4z"/><path d="M84 92 h28 v-6 h-5 v-4 h-5 v4 h-4 v-4 h-5 v4 h-4z"/><path d="M62 128 h70 v-6 h-5 v-4 h-5 v4 h-5 v-4 h-5 v4 h-5 v-4 h-5 v4 h-5 v-4 h-5 v4 h-5 v4 h-5 v4 h-5z"/></g>'
+  + '<g fill="#2a1d12"><rect x="59" y="120" width="5" height="12"/><rect x="129" y="120" width="5" height="12"/><rect x="95" y="104" width="5" height="12"/><path d="M90 194 v-18 q7 -9 14 0 v18z"/></g>'
+  + '<g stroke="#5f594f" stroke-width=".8" opacity=".8"><path d="M62 142 H132 M62 156 H132 M62 170 H132 M62 184 H132 M76 128 V194 M90 134 V176 M104 134 V176 M118 128 V194 M52 130 H72 M52 150 H72 M122 130 H142 M122 150 H142"/></g>'
+  /* banners */
+  + '<path d="M98 76 V62" stroke="#1f140c" stroke-width="1.2"/><path d="M98 62 l14 4 -14 4z" fill="#b91c1c"/>'
+  + '<path d="M62 92 V82" stroke="#1f140c" stroke-width="1.2"/><path d="M62 82 l10 3 -10 3z" fill="#b91c1c"/>'
+  /* trebuchet silhouette */
+  + '<g stroke="#140c06" stroke-width="2.6" fill="none" stroke-linecap="round"><path d="M20 206 L34 184 L48 206 M26 206 L42 206 M34 184 L62 160 M34 184 L24 196"/><path d="M62 160 q6 8 2 16"/></g>'
+  + '<circle cx="24" cy="197" r="3.5" fill="#140c06"/>'
+  /* crossed halberds + shield emblem */
+  + '<g stroke="#e7d3a1" stroke-width="2.4" stroke-linecap="round"><path d="M70 30 L130 78 M130 30 L70 78"/></g>'
+  + '<g fill="#e7d3a1"><path d="M66 26 l8 -2 -2 9z"/><path d="M134 26 l-8 -2 2 9z"/></g>'
+  + '<path d="M100 34 l18 6 v14 q0 14 -18 22 q-18 -8 -18 -22 v-14z" fill="#7f1d1d" stroke="#f1d48a" stroke-width="2"/>'
+  + '<path d="M100 40 v30 M88 52 h24" stroke="#f1d48a" stroke-width="2.4"/>'
+  /* title */
+  + '<rect x="10" y="236" width="180" height="54" fill="url(#prParch)"/>'
+  + '<path d="M18 242 H182 M18 284 H182" stroke="#7f1d1d" stroke-width="1.2"/>'
+  + '<text x="100" y="266" text-anchor="middle" font-family="Georgia,DejaVu Serif,serif" font-size="19" font-weight="900" fill="#7f1d1d">Kastalavirki</text>'
+  + '<text x="100" y="281" text-anchor="middle" font-family="Georgia,DejaVu Serif,serif" font-size="12" font-weight="700" fill="#5b3a12" letter-spacing="4">· 1999 ·</text>'
+  + '<rect x="6" y="6" width="188" height="288" fill="none" stroke="#5b3a12" stroke-width="3"/>'
+  + '<rect x="10" y="10" width="180" height="280" fill="none" stroke="#b89150" stroke-width="1"/>'
+  + '</svg>';
+}
+function artSports(){
+  let crowd = '';
+  for (let i = 0; i < 60; i++) { const x = 10 + (i * 37) % 180, y = 118 + ((i * 13) % 22); crowd += '<circle cx="' + x + '" cy="' + y + '" r="1.6" fill="' + (i % 3 ? '#93c5fd' : '#fde68a') + '" opacity=".8"/>'; }
+  let stripes = '';
+  for (let i = 0; i < 6; i++) stripes += '<path d="M' + (14 + i * 30) + ' 150 L' + (4 + i * 36) + ' 236 H' + (22 + i * 36) + ' L' + (26 + i * 30) + ' 150Z" fill="#ffffff" opacity=".06"/>';
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300" role="img" aria-label="Völlurinn 04 veggspjald">'
+  + '<defs><linearGradient id="psSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#020617"/><stop offset=".6" stop-color="#0b1f4d"/><stop offset="1" stop-color="#12306b"/></linearGradient>'
+  + '<linearGradient id="psPitch" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#15803d"/><stop offset="1" stop-color="#064e3b"/></linearGradient>'
+  + '<radialGradient id="psBeam"><stop offset="0" stop-color="#ffffff" stop-opacity=".55"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>'
+  + '<radialGradient id="psBall" cx=".35" cy=".3"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#cbd5e1"/></radialGradient></defs>'
+  + '<rect width="200" height="300" fill="#0b1f4d"/>'
+  + '<rect x="6" y="6" width="188" height="288" fill="url(#psSky)"/>'
+  /* broadcast stripes */
+  + '<path d="M6 6 H70 L30 110 H6Z" fill="#f5c542" opacity=".9"/><path d="M76 6 H92 L52 110 H36Z" fill="#f5c542" opacity=".55"/>'
+  + '<path d="M194 6 H150 L186 80 H194Z" fill="#1d4ed8" opacity=".8"/>'
+  /* floodlights */
+  + '<g stroke="#94a3b8" stroke-width="2"><path d="M30 112 V62 M170 112 V62"/></g>'
+  + '<g fill="#e2e8f0" stroke="#475569" stroke-width="1"><rect x="16" y="50" width="28" height="14" rx="2"/><rect x="156" y="50" width="28" height="14" rx="2"/></g>'
+  + '<g fill="#fef9c3"><circle cx="22" cy="57" r="2"/><circle cx="30" cy="57" r="2"/><circle cx="38" cy="57" r="2"/><circle cx="162" cy="57" r="2"/><circle cx="170" cy="57" r="2"/><circle cx="178" cy="57" r="2"/></g>'
+  + '<path d="M16 64 L4 236 H110 Z" fill="url(#psBeam)" opacity=".55"/><path d="M184 64 L196 236 H90 Z" fill="url(#psBeam)" opacity=".55"/>'
+  /* stands */
+  + '<path d="M6 112 H194 V146 H6Z" fill="#0f172a"/>' + crowd
+  + '<rect x="6" y="142" width="188" height="6" fill="#1e3a8a"/>'
+  /* pitch */
+  + '<path d="M6 148 H194 V240 H6Z" fill="url(#psPitch)"/>' + stripes
+  + '<g stroke="#ecfdf5" stroke-width="1.4" fill="none" opacity=".85"><path d="M10 152 H190 V236 H10Z"/><path d="M100 152 V236"/><ellipse cx="100" cy="194" rx="22" ry="9"/><path d="M10 170 H40 V218 H10 M190 170 H160 V218 H190"/></g>'
+  /* goal */
+  + '<g stroke="#f8fafc" stroke-width="2" fill="none"><path d="M62 176 V150 H138 V176"/></g><g stroke="#f8fafc" stroke-width=".5" opacity=".5"><path d="M70 150 V176 M80 150 V176 M90 150 V176 M100 150 V176 M110 150 V176 M120 150 V176 M130 150 V176 M62 158 H138 M62 166 H138"/></g>'
+  /* ball streak */
+  + '<path d="M22 232 Q70 214 118 196" stroke="#fde68a" stroke-width="5" fill="none" opacity=".35" stroke-linecap="round"/>'
+  + '<path d="M40 226 Q80 212 112 200" stroke="#ffffff" stroke-width="2" fill="none" opacity=".6" stroke-linecap="round"/>'
+  + '<g transform="translate(132 190)"><circle r="17" fill="url(#psBall)" stroke="#0f172a" stroke-width="1.4"/><path d="M0 -7 L6.5 -2.3 L4 5.5 H-4 L-6.5 -2.3Z" fill="#0f172a"/><path d="M0 -7 V-16 M6.5 -2.3 L15 -6 M4 5.5 L9 14 M-4 5.5 L-9 14 M-6.5 -2.3 L-15 -6" stroke="#0f172a" stroke-width="1.3"/></g>'
+  /* title band */
+  + '<rect x="6" y="240" width="188" height="54" fill="#0b1f4d"/>'
+  + '<rect x="6" y="240" width="188" height="4" fill="#f5c542"/>'
+  + '<text x="100" y="272" text-anchor="middle" ' + F + ' font-size="22" font-weight="900" font-style="italic" fill="#ffffff">Völlurinn <tspan fill="#f5c542">\u201904</tspan></text>'
+  + '<text x="100" y="287" text-anchor="middle" ' + F + ' font-size="7.5" font-weight="700" fill="#93c5fd" letter-spacing="3">FÓTBOLTI · MEISTARAKEPPNI</text>'
+  + '<rect x="6" y="6" width="188" height="288" fill="none" stroke="#020617" stroke-width="3"/>'
+  + '</svg>';
+}
+const POSTER_ART = { poster_fps: artFps, poster_platformer: artPlatformer, poster_rts: artRts, poster_sports: artSports };
+function posterSvg(id){ return (POSTER_ART[id] || artFps)(); }
+window.cribPosterSvg = posterSvg;
+
+/* ---------- prefs helpers ---------- */
+function prefs(){ try { const p = cribStateCache && cribStateCache.placed_items; const pr = p && p.prefs; return (pr && typeof pr === 'object' && !Array.isArray(pr)) ? pr : {}; } catch (e) { return {}; } }
+function lsGet(k){ try { return localStorage.getItem(k); } catch (e) { return null; } }
+function lsSet(k, v){ try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} }
+function lsJson(k){ try { return JSON.parse(lsGet(k) || 'null'); } catch (e) { return null; } }
+function signedIn(){ try { return Boolean(currentUser && !isVisitorMode); } catch (e) { return false; } }
+function savePrefs(patch){
+  const pi = Object.assign({}, (cribStateCache && cribStateCache.placed_items) || {});
+  pi.prefs = Object.assign({}, prefs(), patch);
+  cribStateCache.placed_items = pi;
+  if (signedIn() && typeof syncMemberPrefs === 'function') syncMemberPrefs(patch, true);
+  else if (signedIn() && typeof saveCribState === 'function') saveCribState();
+}
+const LS_BDAY = 'tls_birthday_md', LS_GIFT = 'tls_uncle_bday_gift', LS_UNLOCK = 'tls_crib_unlocked_items', LS_POSTERS = 'tls_crib_wall_posters';
+
+function validMd(md){ if (typeof md !== 'string' || !/^\d\d-\d\d$/.test(md)) return false; const m = +md.slice(0, 2), d = +md.slice(3); if (m < 1 || m > 12) return false; const max = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][m - 1]; return d >= 1 && d <= max; }
+function getBirthdayMd(){ const r = prefs().birthday_md; if (validMd(r)) return r; if (signedIn() && r === null) return null; const l = lsGet(LS_BDAY); return validMd(l) ? l : null; }
+function setBirthdayMd(md){
+  if (md !== null && !validMd(md)) return false;
+  lsSet(LS_BDAY, md);
+  if (signedIn()) savePrefs({ birthday_md: md });
+  return true;
+}
+window.setBirthdayMd = setBirthdayMd; window.getBirthdayMd = getBirthdayMd;
+
+function getGift(){ const r = prefs().uncle_bday_gift; if (r && typeof r === 'object') return r; if (signedIn() && cribPrefsLoadedSafe()) return null; const l = lsJson(LS_GIFT); return (l && typeof l === 'object') ? l : null; }
+function cribPrefsLoadedSafe(){ try { return Boolean(currentUser && cribPrefsLoadedFor === currentUser.id); } catch (e) { return false; } }
+function setGift(g){ lsSet(LS_GIFT, g ? JSON.stringify(g) : null); if (signedIn()) savePrefs({ uncle_bday_gift: g }); }
+function unlockedItems(){
+  const out = [];
+  const add = x => { if (POSTER_IDS.indexOf(x) >= 0 && out.indexOf(x) < 0) out.push(x); };
+  const r = prefs().unlocked_items; if (Array.isArray(r)) r.forEach(add);
+  if (!signedIn() || !cribPrefsLoadedSafe()) { const l = lsJson(LS_UNLOCK); if (Array.isArray(l)) l.forEach(add); }
+  return out;
+}
+function unlockItem(id){
+  if (POSTER_IDS.indexOf(id) < 0) return;
+  const cur = unlockedItems(); if (cur.indexOf(id) < 0) cur.push(id);
+  const l = lsJson(LS_UNLOCK); const ll = Array.isArray(l) ? l.slice() : []; if (ll.indexOf(id) < 0) ll.push(id); lsSet(LS_UNLOCK, JSON.stringify(ll));
+  if (signedIn()) { const r = prefs().unlocked_items; const merged = Array.isArray(r) ? r.slice() : []; if (merged.indexOf(id) < 0) merged.push(id); savePrefs({ unlocked_items: merged }); }
+}
+window.cribUnlockedItems = unlockedItems;
+
+/* ---------- dates (Atlantic/Reykjavik) ---------- */
+function todayRk(){ try { return dmToday(); } catch (e) { return new Date().toISOString().slice(0, 10); } }
+function dayNum(iso){ return Math.floor(Date.parse(iso + 'T00:00:00Z') / 864e5); }
+function addDays(iso, n){ return new Date((dayNum(iso) + n) * 864e5).toISOString().slice(0, 10); }
+function isLeap(y){ return (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0; }
+function birthdayInYear(md, y){ let m = md.slice(0, 2), d = md.slice(3); if (m === '02' && d === '29' && !isLeap(y)) d = '28'; return y + '-' + m + '-' + d; }
+/* Days until the birthday occurrence relevant today: negative if it passed within the last 3 days? We compute next occurrence and previous. */
+function birthdayWindow(md, today){
+  if (!validMd(md)) return null;
+  const y = +today.slice(0, 4);
+  const cands = [birthdayInYear(md, y - 1), birthdayInYear(md, y), birthdayInYear(md, y + 1)];
+  for (const b of cands) { const diff = dayNum(b) - dayNum(today); if (diff >= 0 && diff <= 3) return { date: b, days: diff }; }
+  return null;
+}
+window.bdayWindowFor = birthdayWindow;
+
+/* ---------- Eldri frændi card ---------- */
+const UNCLE_ID = 'draft-eldri-fraendi-bday';
+const SEED_MARK = 'seed-eldri-fraendi-done';
+const UNCLE_CONFIRM = 'Eldri frændi kinkaði kolli með leyndardómsfullu brosi: „Gott að vita... sjáumst á afmælinu!“';
+const UNCLE_CARD = {
+  icon: '🎂',
+  title: 'Afmælisspurning frá eldri frænda',
+  prompt: 'Eldri frændi þinn kíkir við nokkrum dögum fyrir afmælið, hallar sér upp að dyrastafnum og spyr kæruleysislega hvaða leiki þú sért mest í þessa dagana — eins og hann sé bara forvitinn, þótt þið vitið bæði að afmælið þitt er eftir 3 daga.',
+  choiceA: { label: 'Fyrstu persónu skotleikir', outcome: UNCLE_CONFIRM, alignment: 'good' },
+  choiceB: { label: 'Stökk- og ævintýraleikir', outcome: UNCLE_CONFIRM, alignment: 'good' },
+  choiceC: { label: 'Miðalda- og hernaðarleikir', outcome: UNCLE_CONFIRM, alignment: 'good' },
+  choiceD: { label: 'Fótbolta- og íþróttaleikir', outcome: UNCLE_CONFIRM, alignment: 'good' },
+  trigger_type: 'birthday_3d',
+  gift_reward: { A: 'poster_fps', B: 'poster_platformer', C: 'poster_rts', D: 'poster_sports' },
+  lore_label: '🎂 Afmælis-lore · 3 dögum fyrir afmæli'
+};
+window.UNCLE_BDAY_CARD = UNCLE_CARD;
+function isUncleCard(c){ return Boolean(c && typeof c === 'object' && (c.trigger_type === 'birthday_3d' || c.id === UNCLE_ID)); }
+function liveUncleCard(){ try { const cc = siteSettingsState && siteSettingsState.dm_custom_card; return (isUncleCard(cc) && dmValid(cc)) ? cc : null; } catch (e) { return null; } }
+window.liveUncleCard = liveUncleCard;
+
+function choiceObj(c, k){ if (!c) return null; const direct = c['choice' + k]; if (direct && String(direct.label || '').trim()) return direct; if (Array.isArray(c.choices)) { const i = 'ABCD'.indexOf(k); const x = c.choices[i]; if (x && String((x.label != null ? x.label : x) || '').trim()) return typeof x === 'string' ? { label: x } : x; } return null; }
+function cardChoices(c){ return ['A', 'B', 'C', 'D'].map(k => ({ k, ch: choiceObj(c, k) })).filter(x => x.ch); }
+window.dmCardChoices = cardChoices;
+
+/* ---------- Spil dagsins: render choices (wrap) ---------- */
+const _dmRender = dmRender;
+dmRender = function(answer){
+  const c = dmQueue[dmIdx];
+  const list = cardChoices(c);
+  const uncle = isUncleCard(c);
+  if (list.length <= 2 && !uncle) { _dmRender(answer); const card = document.getElementById('dmCardBody'); if (card) card.classList.remove('dm-multi'); return; }
+  const el = document.getElementById('dmCardBody'); if (!el) return;
+  dmArmed = null;
+  const n = dmQueue.length;
+  const head = '<button type="button" class="dm-close" aria-label="Loka" onclick="closeDmCard()">×</button><div class="dm-top"><span>🎲 LEIKJASTJÓRNANDI · SPIL DAGSINS</span>' + (n > 1 ? '<span class="dm-prog">' + (dmIdx + 1) + ' / ' + n + '</span>' : '') + '</div><div class="dm-date">' + esc(dmDateLabel()) + (dmPreviewCard ? ' · forskoðun' : '') + '</div>';
+  let ans = answer || (dmPreviewCard ? null : dmLocal().answers[c.id]);
+  if (!ans && uncle && !dmPreviewCard) { const g = getGift(); if (g && g.card_id === c.id) ans = { label: (choiceObj(c, g.choice) || {}).label || '', outcome: UNCLE_CONFIRM }; }
+  let html = head + '<div style="text-align:center"><span class="dm-star">⭐ FRÁ LEIKJASTJÓRNANDA</span>' + (uncle ? '<br><span class="dm-bday-badge">🎂 Afmælis-lore · eldri frændi</span>' : '') + '</div><div class="dm-emblem" aria-hidden="true">' + esc(c.icon || '🎲') + '</div><h3 class="dm-title">' + esc(c.title) + '</h3><p class="dm-prompt">' + esc(c.prompt) + '</p>';
+  if (ans) {
+    html += '<div class="dm-result" role="status"><b>' + esc(ans.label) + '</b><p>' + esc(ans.outcome) + '</p></div>';
+    if (uncle && !dmPreviewCard) { const g = getGift(); if (g && !g.delivered) html += '<p class="dm-bday-wait">🎁 Gjöfin frá eldri frænda kemur ' + esc(isDate(g.deliver_on) && g.deliver_on === g.answered_date ? 'á afmælisdaginn' : 'eftir nokkra daga') + '.</p>'; }
+    html += '<p class="dm-foot">✓ Svarað</p>';
+  } else {
+    html += '<div class="dm-choices dm-choices-multi" id="dmChoices">' + list.map(x => '<button type="button" class="dm-ch" data-dm="' + x.k + '"><span class="dm-letter">' + x.k + '</span>' + esc(x.ch.label) + '<span class="dm-cue">Smelltu aftur til að staðfesta</span></button>').join('') + '</div><p class="dm-hint">Veldu einu sinni, smelltu svo aftur til að staðfesta.</p>';
+  }
+  el.innerHTML = html;
+  el.classList.add('dm-multi');
+};
+function isDate(s){ return typeof s === 'string' && /^\d{4}-\d\d-\d\d$/.test(s); }
+
+const _dmChoose = dmChoose;
+dmChoose = function(k, btn){
+  const c = dmQueue[dmIdx];
+  const list = cardChoices(c);
+  if (!c || (list.length <= 2 && !isUncleCard(c))) return _dmChoose(k, btn);
+  const hit = list.find(x => x.k === k); if (!hit) return;
+  const ans = { k, label: hit.ch.label, outcome: hit.ch.outcome || '', alignment: hit.ch.alignment === 'evil' ? 'evil' : 'good' };
+  dmBusy = false;
+  if (!dmPreviewCard) {
+    dmSave(c.id, ans);
+    if (isUncleCard(c)) recordUncleAnswer(c, k);
+  } else if (isUncleCard(c)) {
+    ans.outcome = UNCLE_CONFIRM;
+  }
+  dmRender(ans);
+  dmUpdateDot();
+  if (isUncleCard(c) && !dmPreviewCard) setTimeout(maybeDeliverUncleGift, 50);
+};
+
+function recordUncleAnswer(c, k){
+  const today = todayRk();
+  const md = getBirthdayMd();
+  const win = md ? birthdayWindow(md, today) : null;
+  const genre = CHOICE_GENRE[k] || 'fps';
+  const deliver = win ? win.date : addDays(today, 3);
+  const g = { year: +(deliver.slice(0, 4)), choice: k, genre, poster_id: GENRE_POSTER[genre], answered_at: new Date().toISOString(), answered_date: today, deliver_on: deliver, timing: win ? 'birthday' : 'plus3', delivered: false, card_id: c.id };
+  setGift(g);
+}
+window.recordUncleAnswer = recordUncleAnswer;
+
+/* Queue: the published Eldri frændi card is personal lore — only logged-in members who have not answered it yet (or answered) see it via Spil dagsins. */
+const _dmBuildQueue = dmBuildQueue;
+dmBuildQueue = function(){
+  const q = _dmBuildQueue();
+  return q;
+};
+
+/* ---------- Gift delivery ---------- */
+const STORIES = {
+  fps: 'Þú tekur við þungum CD-ROM kassa frá eldri frænda. Plastfilman brakir þegar þú rífur hana utan af og nýja-plasts-lyktin fyllir herbergið. Inni er þykkur, glansandi leiðarvísir, silfraður diskur og lítill miði með uppsetningarlykli. Og þegar þú lyftir diskabakkanum liggur þar samanbrotið veggspjald — <b>Bomba á B · 2004</b> — með rykugum eyðimerkurgarði, bogagöngum og skotmarki yfir sprengjusvæðinu.',
+  platformer: 'Eldri frændi réttir þér lítinn, litríkan hylkjakassa. Þú opnar flipann og finnur gráa leikjahylkið, þungt og traust í lófanum, ásamt litlum myndskreyttum bæklingi. Á botni kassans, snyrtilega samanbrotið, liggur veggspjald — <b>Skýjakastalinn</b> — með svífandi skýjaeyjum, múrsteinum, gylltri stjörnu og litlum ævintýramanni á stökki í átt að kastalanum.',
+  rts: 'Stóri PC-kassinn frá eldri frænda er stærri en þú bjóst við. Þú smellir upp lokinu og finnur tvöfaldan geisladisk í bakka, þykka handbók með kortum og einingum og lykt af prentsvertu. Undir handbókinni leynist samanbrotið veggspjald — <b>Kastalavirki 1999</b> — steinkastali á hæð í kvöldsólinni, krosslagðir atgeirar og valslöngva í skuggamynd.',
+  sports: 'Eldri frændi brosir út að eyrum þegar þú opnar DVD-hulstrið. Smellurinn í plastinu, gljáandi diskurinn og litli leikmannabæklingurinn — allt á sínum stað. Innan á lokinu er svo samanbrotið veggspjald — <b>Völlurinn \u201904</b> — flóðlýstur grænn völlur undir næturhimni og fótbolti á fleygiferð í átt að markinu.'
+};
+let giftPreview = null; /* { genre, mode } */
+
+function ensureGiftModal(){
+  let m = document.getElementById('bdayGiftModal');
+  if (!m) { m = document.createElement('div'); m.className = 'modal-overlay'; m.id = 'bdayGiftModal'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-label', 'Gjöf frá eldri frænda'); m.onclick = e => { if (e.target === m) closeBdayGift(); }; m.innerHTML = '<div class="bday-gift" id="bdayGiftBody"></div>'; document.body.appendChild(m); }
+  return m;
+}
+function isActualBirthdayToday(){ const md = getBirthdayMd(); return Boolean(md && todayRk().slice(5) === md); }
+function renderGift(){
+  const m = ensureGiftModal();
+  const body = document.getElementById('bdayGiftBody');
+  const g = giftPreview ? null : getGift();
+  const genre = giftPreview ? giftPreview.genre : ((g && GENRE_POSTER[g.genre]) ? g.genre : 'fps');
+  const pid = GENRE_POSTER[genre];
+  const onTime = giftPreview ? giftPreview.mode === 'ontime' : isActualBirthdayToday();
+  const opener = onTime ? '🎂 Til hamingju með afmælið! Eldri frændi þinn stóð við orð sín...' : 'Heyrðu — eldri frændi þinn steingleymdi afmælisgjöfinni þinni, en betra er seint en aldrei!';
+  let html = '<button type="button" class="dm-close" aria-label="Loka" onclick="closeBdayGift()">×</button>';
+  html += '<div class="dm-top" style="justify-content:center"><span>' + (onTime ? '🎂 AFMÆLISGJÖF FRÁ ELDRI FRÆNDA' : '🎁 GJÖF FRÁ ELDRI FRÆNDA') + '</span></div>';
+  html += '<h3>' + (onTime ? '🎂 Til hamingju með afmælið!' : '🎁 Eldri frændi kíkti aftur við með gjöf...') + '</h3>';
+  html += '<p class="opener">' + esc(opener) + '</p>';
+  if (giftPreview) {
+    html += '<div class="pv-row" aria-label="Forskoðun"><button type="button" data-mode="ontime" class="' + (onTime ? 'on' : '') + '" onclick="setBdayGiftPreviewMode(\'ontime\')">🎂 Á afmælisdaginn</button><button type="button" data-mode="late" class="' + (!onTime ? 'on' : '') + '" onclick="setBdayGiftPreviewMode(\'late\')">🎁 Seint en aldrei</button></div>';
+    html += '<div class="pv-row" aria-label="Veldu veggspjald">' + POSTER_IDS.map(id => '<button type="button" data-poster="' + id + '" class="' + (id === pid ? 'on' : '') + '" onclick="setBdayGiftPreviewPoster(\'' + id + '\')">' + esc(POSTERS[id].short) + '</button>').join('') + '</div>';
+  }
+  html += '<p class="story">' + STORIES[genre] + ' Nú geturðu hengt veggspjaldið upp á vegg í My Crib!</p>';
+  html += '<div class="poster-wrap">' + posterSvg(pid) + '</div><p class="poster-name">🖼️ ' + esc(POSTERS[pid].title) + ' · veggspjald</p>';
+  html += '<div class="acts"><button type="button" class="primary" onclick="hangBdayPosterInCrib()">Hengja upp í My Crib</button><button type="button" onclick="closeBdayGift()">Loka</button></div>';
+  if (giftPreview) html += '<p class="pv-note">👁️ Forskoðun — ekkert vistast og ekkert opnast.</p>';
+  body.innerHTML = html;
+  m.classList.add('active');
+}
+function closeBdayGift(){ const m = document.getElementById('bdayGiftModal'); if (m) m.classList.remove('active'); giftPreview = null; }
+window.closeBdayGift = closeBdayGift;
+function setBdayGiftPreviewMode(mode){ if (!giftPreview) return; giftPreview.mode = mode === 'late' ? 'late' : 'ontime'; renderGift(); }
+function setBdayGiftPreviewPoster(id){ if (!giftPreview || POSTER_IDS.indexOf(id) < 0) return; giftPreview.genre = POSTERS[id].genre; renderGift(); }
+window.setBdayGiftPreviewMode = setBdayGiftPreviewMode; window.setBdayGiftPreviewPoster = setBdayGiftPreviewPoster;
+function previewBdayGift(genre, mode){ giftPreview = { genre: GENRE_POSTER[genre] ? genre : 'fps', mode: mode === 'late' ? 'late' : 'ontime' }; renderGift(); }
+window.previewBdayGift = previewBdayGift;
+
+let pendingHangPoster = null;
+function hangBdayPosterInCrib(){
+  const g = giftPreview ? null : getGift();
+  const pid = giftPreview ? GENRE_POSTER[giftPreview.genre] : (g && g.poster_id);
+  const preview = Boolean(giftPreview);
+  closeBdayGift();
+  try { closeDmCard(); } catch (e) {}
+  try { if (document.getElementById('adminPanelModal')?.classList.contains('active')) closeAdminPanel(); } catch (e) {}
+  try { closeProfileModal(); } catch (e) {}
+  if (typeof openGamingcrib === 'function') openGamingcrib();
+  if (preview) return; /* preview never unlocks */
+  if (pid && POSTER_IDS.indexOf(pid) >= 0) {
+    pendingHangPoster = pid;
+    try { if (typeof toggleCribEditMode === 'function') toggleCribEditMode(true); } catch (e) {}
+    try { if (typeof selectCribEditPiece === 'function') selectCribEditPiece(pid); } catch (e) {}
+  }
+}
+window.hangBdayPosterInCrib = hangBdayPosterInCrib;
+
+function giftDue(){
+  const g = getGift();
+  if (!g || g.delivered || !isDate(g.deliver_on)) return false;
+  return todayRk() >= g.deliver_on;
+}
+function maybeDeliverUncleGift(){
+  if (!giftDue()) return false;
+  if (document.getElementById('bdayGiftModal')?.classList.contains('active')) return false;
+  const g = Object.assign({}, getGift());
+  renderGift();
+  g.delivered = true; g.delivered_at = new Date().toISOString();
+  setGift(g);
+  unlockItem(g.poster_id);
+  try { if (typeof window.renderCribV2 === 'function') window.renderCribV2(); } catch (e) {}
+  return true;
+}
+window.maybeDeliverUncleGift = maybeDeliverUncleGift;
+
+/* Show the published Eldri frændi card to logged-in members who have not answered yet. */
+function maybeShowUncleCard(){
+  const live = liveUncleCard();
+  if (!live || !signedIn()) return false;
+  if (getGift()) return false;
+  const today = todayRk();
+  if (lsGet('tls_uncle_card_seen_' + today) === '1') return false;
+  if (document.querySelector('.modal-overlay.active')) return false;
+  lsSet('tls_uncle_card_seen_' + today, '1');
+  dmPreviewCard = null;
+  dmQueue = [Object.assign({}, live, { id: dmCustomId(live), custom: true })]; dmIdx = 0;
+  dmRender();
+  document.getElementById('dmCardModal').classList.add('active');
+  return true;
+}
+function checkUncleLore(){
+  try {
+    if (maybeDeliverUncleGift()) return;
+    maybeShowUncleCard();
+  } catch (e) {}
+}
+window.checkUncleLore = checkUncleLore;
+
+/* If the live card is the Eldri frændi card, opening Spil dagsins shows it (dmBuildQueue already returns the live custom card). */
+const _dmUpdateDot = dmUpdateDot;
+dmUpdateDot = function(){
+  _dmUpdateDot();
+  try {
+    const live = liveUncleCard();
+    const btn = document.getElementById('dmOpenBtn');
+    if (live && btn && signedIn()) { btn.hidden = false; const dot = document.getElementById('dmDot'); const g = getGift(); if (dot) dot.hidden = Boolean(g); }
+  } catch (e) {}
+};
+
+/* ---------- Admin: editor fields for C/D, drafts list, preview buttons, seed ---------- */
+function installAdminFields(){
+  const dest = document.getElementById('apDmDest'); if (!dest || document.getElementById('apDmCL')) return;
+  const wrap = dest.closest('.ap-field') || dest.parentElement;
+  const d = document.createElement('details'); d.className = 'ap-dm-extra'; d.id = 'apDmExtraChoices';
+  d.innerHTML = '<summary>➕ Valkostir C og D (valfrjálst · 3–4 vala spil)</summary><div class="ap-dm-2">'
+    + '<div class="ap-field"><label class="ap-label" for="apDmCL">Valkostur C</label><input id="apDmCL" class="ap-input" maxlength="60"></div>'
+    + '<div class="ap-field"><label class="ap-label" for="apDmCO">Niðurstaða C</label><input id="apDmCO" class="ap-input" maxlength="240"></div>'
+    + '<div class="ap-field"><label class="ap-label" for="apDmDL">Valkostur D</label><input id="apDmDL" class="ap-input" maxlength="60"></div>'
+    + '<div class="ap-field"><label class="ap-label" for="apDmDO">Niðurstaða D</label><input id="apDmDO" class="ap-input" maxlength="240"></div>'
+    + '</div><p class="ap-dm-note" style="margin:.35rem 0 0">Ef C eða D er útfyllt hverfur 🎲 Örlög af spilinu svo D rekist ekki á teninginn.</p>';
+  wrap.parentElement.insertBefore(d, wrap);
+}
+let formMeta = null; /* lore metadata of the draft/card currently loaded in the form */
+const _dmFormCard = dmFormCard;
+dmFormCard = function(){
+  const card = _dmFormCard();
+  const v = id => String(document.getElementById(id)?.value || '').trim();
+  const c = v('apDmCL'), dd = v('apDmDL');
+  if (c) card.choiceC = { label: c, outcome: v('apDmCO'), alignment: 'good' };
+  if (dd) card.choiceD = { label: dd, outcome: v('apDmDO'), alignment: 'good' };
+  if (card.choiceC || card.choiceD) delete card.destiny;
+  if (formMeta && dmEditingDraftId && dmDrafts.some(d => d && d.id === dmEditingDraftId && isUncleCard(d))) Object.keys(formMeta).forEach(k => { card[k] = formMeta[k]; });
+  return card;
+};
+function fillExtra(c){
+  installAdminFields();
+  const set = (id, val) => { const el = document.getElementById(id); if (el) el.value = val || ''; };
+  const C = choiceObj(c, 'C'), D = choiceObj(c, 'D');
+  set('apDmCL', C && C.label); set('apDmCO', C && C.outcome); set('apDmDL', D && D.label); set('apDmDO', D && D.outcome);
+  const det = document.getElementById('apDmExtraChoices'); if (det && (C || D)) det.open = true;
+  formMeta = null;
+  if (c && isUncleCard(c)) { formMeta = {}; ['trigger_type', 'gift_reward', 'lore_label'].forEach(k => { if (c[k] != null) formMeta[k] = c[k]; }); if (!formMeta.trigger_type) formMeta.trigger_type = 'birthday_3d'; }
+}
+const _dmFillForm = dmFillForm;
+dmFillForm = function(c){ _dmFillForm(c); fillExtra(c); };
+const _dmLoadHistory = dmLoadHistory;
+dmLoadHistory = function(i){ _dmLoadHistory(i); try { fillExtra(dmHistCache[i]); } catch (e) {} };
+const _dmSyncAdmin = dmSyncAdmin;
+dmSyncAdmin = function(){
+  _dmSyncAdmin();
+  installAdminFields();
+  try { const cc = siteSettingsState.dm_custom_card; if (dmValid(cc) && !dmEditingDraftId) fillExtra(cc); } catch (e) {}
+};
+
+function visibleDrafts(){ return dmDrafts.filter(d => d && d.id && !d.seed_marker); }
+const _dmRenderDrafts = dmRenderDrafts;
+dmRenderDrafts = function(){
+  const list = document.getElementById('apDmDraftList'); if (!list) return;
+  const vis = visibleDrafts();
+  const cnt = document.getElementById('apDmDraftCount'); if (cnt) cnt.textContent = vis.length + ' drög';
+  if (!vis.length) { list.innerHTML = '<li class="ap-dm-note">Engin drög vistuð. Skrifaðu spil hér að ofan og smelltu á 💾 Vista í drög.</li>'; return; }
+  list.innerHTML = dmDrafts.map((d, i) => {
+    if (!d || d.seed_marker) return '';
+    const n = cardChoices(d).length;
+    const lore = isUncleCard(d);
+    return '<li class="ap-dm-row ap-dm-draft"' + (lore ? ' data-lore="uncle"' : '') + '><span class="t">' + esc(d.icon || '🎲') + ' <b>' + esc(d.title || '') + '</b>'
+      + (n > 2 ? ' <span class="ap-dm-lore-badge draft">' + n + ' valkostir</span>' : '')
+      + (lore ? '<br><span class="ap-dm-lore-badge">🎂 Afmælis-lore · 3 dögum fyrir afmæli</span> <span class="ap-dm-lore-badge draft">📝 Drög · ekki í loftinu</span>' : '')
+      + '<span class="p">' + esc(d.prompt || '') + '</span>'
+      + (n > 2 ? '<span class="p">' + cardChoices(d).map(x => x.k + ': ' + esc(x.ch.label)).join(' · ') + '</span>' : '')
+      + '</span><span class="acts">'
+      + (lore ? '<button type="button" class="lore" onclick="previewUncleCard()">👁️ Prófa 4-vala spil</button><button type="button" class="lore" onclick="previewBdayGift(\'fps\',\'ontime\')">🎁 Prófa afmælisgjöf</button>' : '')
+      + '<button type="button" onclick="dmEditDraft(' + i + ')">✏️ Breyta</button><button type="button" onclick="dmPublishDraft(' + i + ')">🚀 Birta núna</button><button type="button" class="x" aria-label="Eyða drögum" onclick="dmDeleteDraft(' + i + ')">🗑️ Eyða</button></span></li>';
+  }).join('');
+};
+function previewUncleCard(){
+  const d = dmDrafts.find(x => isUncleCard(x)) || UNCLE_CARD;
+  const card = Object.assign({}, d); delete card.saved;
+  openDmPreview(card);
+}
+window.previewUncleCard = previewUncleCard;
+
+let seeding = false;
+async function seedUncleDraft(){
+  if (seeding || !dmDraftsLoaded) return;
+  if (dmDrafts.some(d => d && (d.id === UNCLE_ID || d.seed_marker === SEED_MARK || isUncleCard(d)))) return;
+  if (dmDrafts.length >= 39) return;
+  seeding = true;
+  try { await dmWriteDrafts(dmDrafts.concat([Object.assign({}, UNCLE_CARD, { id: UNCLE_ID, saved: dmToday() }), { id: SEED_MARK, seed_marker: SEED_MARK }])); } catch (e) {}
+  seeding = false;
+}
+const _dmLoadDrafts = dmLoadDrafts;
+dmLoadDrafts = async function(){ await _dmLoadDrafts(); await seedUncleDraft(); };
+const _dmDeleteDraft = dmDeleteDraft;
+dmDeleteDraft = function(i){
+  const d = dmDrafts[i];
+  if (d && isUncleCard(d) && !dmDrafts.some(x => x && x.seed_marker === SEED_MARK)) {
+    if (dmEditingDraftId === d.id) dmSetEditing(null);
+    dmWriteDrafts(dmDrafts.filter(x => x.id !== d.id).concat([{ id: SEED_MARK, seed_marker: SEED_MARK }]), document.getElementById('apDmStatus'));
+    return;
+  }
+  return _dmDeleteDraft(i);
+};
+/* Keep lore metadata when Master edits and re-saves the draft (dmFormCard already carries formMeta). */
+
+/* Stats: show C/D labels if present; don't break on unknown keys */
+const _dmRenderStats = dmRenderStats;
+dmRenderStats = function(){
+  _dmRenderStats();
+};
+
+/* ---------- Birthday picker in profile (day + month only) ---------- */
+const MONTHS = ['Janúar', 'Febrúar', 'Mars', 'Apríl', 'Maí', 'Júní', 'Júlí', 'Ágúst', 'September', 'Október', 'Nóvember', 'Desember'];
+function renderBdayPicker(){
+  const st = document.getElementById('profileSaveStatus'); if (!st || document.getElementById('bdayPicker')) return;
+  const box = document.createElement('div'); box.className = 'bday-pick'; box.id = 'bdayPicker';
+  const md = getBirthdayMd();
+  const m0 = md ? +md.slice(0, 2) : 0, d0 = md ? +md.slice(3) : 0;
+  let days = '<option value="">Dagur</option>'; for (let i = 1; i <= 31; i++) days += '<option value="' + i + '"' + (i === d0 ? ' selected' : '') + '>' + i + '</option>';
+  let mos = '<option value="">Mánuður</option>'; MONTHS.forEach((n, i) => { mos += '<option value="' + (i + 1) + '"' + (i + 1 === m0 ? ' selected' : '') + '>' + n + '</option>'; });
+  box.innerHTML = '<label class="t" for="bdayDay">🎂 Afmælisdagur (dagur &amp; mánuður)</label><div class="row"><select id="bdayDay" aria-label="Afmælisdagur — dagur">' + days + '</select><select id="bdayMonth" aria-label="Afmælisdagur — mánuður">' + mos + '</select><button type="button" id="bdayClear">Hreinsa</button><span class="st" id="bdaySt"></span></div><small>Valfrjálst · ekkert fæðingarár. Aðeins dagur og mánuður eru geymd svo eldri frændi viti hvenær afmælið er.</small>';
+  st.parentElement.insertBefore(box, st);
+  const save = () => {
+    const d = +document.getElementById('bdayDay').value, m = +document.getElementById('bdayMonth').value;
+    const s = document.getElementById('bdaySt');
+    if (!d || !m) { if (s) s.textContent = ''; return; }
+    const md2 = String(m).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+    if (!validMd(md2)) { if (s) { s.textContent = 'Þessi dagur er ekki til í mánuðinum'; s.style.color = '#f87171'; } return; }
+    setBirthdayMd(md2); if (s) { s.style.color = ''; s.textContent = 'Vistað ✓'; }
+  };
+  document.getElementById('bdayDay').onchange = save;
+  document.getElementById('bdayMonth').onchange = save;
+  document.getElementById('bdayClear').onclick = () => { setBirthdayMd(null); document.getElementById('bdayDay').value = ''; document.getElementById('bdayMonth').value = ''; const s = document.getElementById('bdaySt'); if (s) s.textContent = 'Hreinsað ✓'; };
+}
+const _openProfileById = openProfileById;
+openProfileById = function(id){
+  _openProfileById(id);
+  try { if (currentUser && currentUser.id === id) renderBdayPicker(); } catch (e) {}
+};
+
+/* ---------- My Crib wall posters ---------- */
+const SPAN_C = 2, SPAN_R = 3;
+function api(){ return window.__cribWallApi; }
+function posterPlacements(layout){
+  const all = prefs().wall_posters || lsJson(LS_POSTERS) || {};
+  const src = (all && typeof all === 'object' && all[layout] && typeof all[layout] === 'object') ? all[layout] : {};
+  const out = {};
+  POSTER_IDS.forEach(id => { const p = src[id]; if (p && ['BW', 'LW', 'RW'].indexOf(p.wall) >= 0) out[id] = { wall: p.wall, col: Number(p.col) || 0, row: Number(p.row) || 0 }; });
+  return out;
+}
+function savePosterPlacements(layout, map){
+  if (isVisitorMode) return;
+  const pi = Object.assign({}, cribStateCache.placed_items || {});
+  const all = Object.assign({}, (prefs().wall_posters && typeof prefs().wall_posters === 'object') ? prefs().wall_posters : (lsJson(LS_POSTERS) || {}));
+  all[layout] = map;
+  pi.prefs = Object.assign({}, prefs(), { wall_posters: all });
+  cribStateCache.placed_items = pi;
+  lsSet(LS_POSTERS, JSON.stringify(all));
+  if (signedIn() && typeof saveCribState === 'function') saveCribState();
+}
+function cellsOf(wall, col, row, sc, sr){ const out = []; for (let dc = 0; dc < sc; dc++) for (let dr = 0; dr < sr; dr++) out.push(wall + ':' + (col + dc) + ':' + (row + dr)); return out; }
+function posterPatchValid(layout, wall, col, row, movingId){
+  const a = api(); if (!a) return false;
+  a.setGeometry(layout);
+  for (let dc = 0; dc < SPAN_C; dc++) for (let dr = 0; dr < SPAN_R; dr++) {
+    const c = col + dc, r = row + dr;
+    if (wall === 'BW') { if (!a.isBackWallCellValid(layout, c, r)) return false; }
+    else if (!a.isSideWallCellValid(layout, wall, c, r)) return false;
+    if (a.isLightSwitchWallCell(layout, wall, c, r)) return false;
+  }
+  const q = a.getWallQuad(wall, col, row, SPAN_C, SPAN_R);
+  if (!q.every(([x, y]) => x >= 2 && x <= 1278 && y >= -32 && y <= 718)) return false;
+  const mine = cellsOf(wall, col, row, SPAN_C, SPAN_R);
+  const pf = a.getFurniturePositions(layout).profileFrame;
+  if (pf && cellsOf(pf.wall, pf.col, pf.row, 2, 2).some(k => mine.indexOf(k) >= 0)) return false;
+  const placed = posterPlacements(layout);
+  for (const id of POSTER_IDS) { if (id === movingId || !placed[id]) continue; const p = placed[id]; if (cellsOf(p.wall, p.col, p.row, SPAN_C, SPAN_R).some(k => mine.indexOf(k) >= 0)) return false; }
+  return true;
+}
+window.cribPosterPatchValid = posterPatchValid;
+window.isCribPosterPiece = id => POSTER_IDS.indexOf(id) >= 0;
+
+function renderPosters(){
+  const a = api(); const stage = document.getElementById('cribStage'); if (!a || !stage) return;
+  const layout = a.getRoomLayout(); a.setGeometry(layout);
+  const unlocked = unlockedItems();
+  const placed = posterPlacements(layout);
+  const sel = a.getSelected();
+  POSTER_IDS.forEach(id => {
+    let el = document.getElementById('cribPoster_' + id);
+    const p = placed[id];
+    const show = Boolean(p) && unlocked.indexOf(id) >= 0 && posterPatchValid(layout, p.wall, p.col, p.row, id);
+    if (!show) { if (el) el.remove(); return; }
+    if (!el) {
+      el = document.createElement('div'); el.id = 'cribPoster_' + id; el.className = 'crib-wall-poster'; el.dataset.poster = id; el.title = POSTERS[id].title + ' (veggspjald)';
+      el.innerHTML = posterSvg(id);
+      const overlay = document.getElementById('cribEditOverlaySvg');
+      if (overlay) stage.insertBefore(el, overlay); else stage.appendChild(el);
+    }
+    const sw = stage.clientWidth || 1280, sh = stage.clientHeight || 720;
+    const q = a.getWallQuad(p.wall, p.col, p.row, SPAN_C, SPAN_R).map(([x, y]) => [x * sw / 1280, y * sh / 720]);
+    el.style.transform = a.solveHomography3d(100, 150, q);
+    el.classList.toggle('is-selected', a.isEditMode() && sel === id);
+  });
+  renderShelf(unlocked, placed, sel);
+}
+window.renderCribPosters = renderPosters;
+
+function renderShelf(unlocked, placed, sel){
+  const row = document.querySelector('#cribEditBar .crib-edit-sec .crib-edit-row [data-piece="profileFrame"]');
+  if (!row) return;
+  const holder = row.parentElement;
+  POSTER_IDS.forEach(id => {
+    let btn = holder.querySelector('[data-piece="' + id + '"]');
+    const show = unlocked.indexOf(id) >= 0 && !isVisitorMode;
+    if (!show) { if (btn) btn.remove(); const dn = holder.querySelector('[data-down="' + id + '"]'); if (dn) dn.remove(); return; }
+    if (!btn) {
+      btn = document.createElement('button'); btn.type = 'button'; btn.className = 'crib-edit-pill poster-pill'; btn.dataset.piece = id;
+      btn.title = 'Hengja upp veggspjaldið ' + POSTERS[id].title + ' á vegg';
+      btn.innerHTML = '<span style="display:inline-block;width:11px;height:16px;vertical-align:-3px;margin-right:4px;border-radius:1px;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.5)">' + posterSvg(id) + '</span>' + esc(POSTERS[id].title);
+      btn.onclick = () => selectCribEditPiece(id);
+      holder.appendChild(btn);
+    }
+    btn.classList.toggle('active', sel === id);
+    btn.textContent = btn.textContent; /* keep */
+    let down = holder.querySelector('[data-down="' + id + '"]');
+    if (placed[id]) {
+      if (!down) { down = document.createElement('button'); down.type = 'button'; down.className = 'crib-edit-pill crib-poster-down'; down.dataset.down = id; down.textContent = '↩ Taka niður'; down.title = 'Taka ' + POSTERS[id].title + ' niður af vegg'; down.onclick = () => takeDownPoster(id); holder.appendChild(down); }
+    } else if (down) down.remove();
+  });
+}
+function takeDownPoster(id){
+  const a = api(); if (!a || isVisitorMode) return;
+  const layout = a.getRoomLayout();
+  const map = posterPlacements(layout); delete map[id];
+  savePosterPlacements(layout, map);
+  if (a.getSelected() === id) a.setSelected(null);
+  a.renderCribV2();
+}
+window.takeDownCribPoster = takeDownPoster;
+
+window.renderCribPosterEditGrid = function(svg, layout, previewGroup, hintEl){
+  const a = api(); if (!a) return;
+  const id = a.getSelected();
+  if (hintEl) hintEl.textContent = 'Heldur á: 🖼️ ' + POSTERS[id].title + ' — smelltu á veggreit (Esc hættir við)';
+  const NS = 'http://www.w3.org/2000/svg';
+  const poly = (parent, q, attrs) => { const p = document.createElementNS(NS, 'polygon'); p.setAttribute('points', q.map(([x, y]) => x.toFixed(1) + ',' + y.toFixed(1)).join(' ')); Object.keys(attrs).forEach(k => p.setAttribute(k, attrs[k])); parent.appendChild(p); return p; };
+  const addCell = (wall, col, row, stroke) => {
+    const cell = poly(svg, a.getWallQuad(wall, col, row, 1, 1), { class: 'grid-hit', fill: 'rgba(130, 235, 190, 0.06)', stroke, 'stroke-width': '1', 'stroke-opacity': '0.55' });
+    cell.addEventListener('mouseenter', () => {
+      previewGroup.innerHTML = '';
+      const ok = posterPatchValid(layout, wall, col, row, id);
+      poly(previewGroup, a.getWallQuad(wall, col, row, SPAN_C, SPAN_R), { fill: ok ? 'rgba(34, 197, 94, 0.34)' : 'rgba(239, 68, 68, 0.36)', stroke: ok ? '#4ade80' : '#f87171', 'stroke-width': '2.4' });
+    });
+    cell.addEventListener('mouseleave', () => { previewGroup.innerHTML = ''; });
+    cell.addEventListener('click', e => {
+      e.stopPropagation();
+      if (!posterPatchValid(layout, wall, col, row, id)) return;
+      const map = posterPlacements(layout); map[id] = { wall, col, row };
+      savePosterPlacements(layout, map);
+      a.setSelected(null);
+      a.renderCribV2();
+    });
+  };
+  for (let r = 0; r < 9; r++) for (let c = 0; c < 20; c++) if (a.isBackWallCellValid(layout, c, r)) addCell('BW', c, r, '#4ade80');
+  for (const wall of ['LW', 'RW']) for (let r = 0; r < 9; r++) for (let c = 0; c < 4; c++) if (a.isSideWallCellValid(layout, wall, c, r)) addCell(wall, c, r, wall === 'LW' ? '#60a5fa' : '#c084fc');
+  const cur = posterPlacements(layout)[id];
+  if (cur) poly(svg, a.getWallQuad(cur.wall, cur.col, cur.row, SPAN_C, SPAN_R), { fill: 'rgba(251,191,36,0.16)', stroke: '#fbbf24', 'stroke-width': '2.2', 'pointer-events': 'none' });
+};
+
+document.addEventListener('click', e => {
+  const a = api(); if (!a) return;
+  const p = e.target.closest && e.target.closest('.crib-wall-poster');
+  if (p && a.isEditMode() && !isVisitorMode) { e.stopPropagation(); selectCribEditPiece(p.dataset.poster); }
+}, true);
+
+/* ---------- hooks after load ---------- */
+function boot(){
+  installAdminFields();
+  try {
+    const _apply = applySiteSettingsRow;
+    applySiteSettingsRow = function(row){ _apply(row); setTimeout(checkUncleLore, 300); };
+  } catch (e) {}
+  try {
+    const _hyd = hydrateMemberPrefsFromCrib;
+    hydrateMemberPrefsFromCrib = function(h){ _hyd(h); setTimeout(checkUncleLore, 300); };
+  } catch (e) {}
+  setTimeout(checkUncleLore, 2500);
+  if (typeof ResizeObserver !== 'undefined') { const st = document.getElementById('cribStage'); if (st) new ResizeObserver(() => { try { renderPosters(); } catch (e) {} }).observe(st); }
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();
+</script>
 </body>
 </html>
