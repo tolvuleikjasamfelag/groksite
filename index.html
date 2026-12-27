@@ -1572,7 +1572,14 @@ body:not(.is-member) #viewHub{display:none!important}
         .crib-snow{position:absolute;inset:0;pointer-events:none;overflow:hidden}
         .crib-snow[hidden]{display:none}
         .crib-flake{position:absolute;top:-8%;width:3px;height:3px;border-radius:50%;background:rgba(255,255,255,.92);box-shadow:0 0 3px rgba(255,255,255,.7);animation:cribSnowFall var(--d,4.5s) linear infinite;animation-delay:var(--dl,0s);left:var(--x,50%)}
-        @keyframes cribSnowFall{0%{transform:translate3d(0,0,0);opacity:0}12%{opacity:.95}90%{opacity:.9}100%{transform:translate3d(var(--dx,6px),230px,0);opacity:0}}
+        @keyframes cribSnowFall{0%{transform:translate3d(0,0,0);opacity:0}12%{opacity:.95}90%{opacity:.9}100%{transform:translate3d(var(--dx,6px),120cqh,0);opacity:0}}
+        .crib-snow.crib-snow-light{opacity:.55}
+        .crib-snow.crib-snow-light .crib-flake:nth-child(even){display:none}
+        /* Rain clipped inside the same window pane on both layouts */
+        .crib-rain{position:absolute;inset:0;pointer-events:none;overflow:hidden;background:linear-gradient(180deg,rgba(30,45,65,.22),rgba(65,82,105,.12))}
+        .crib-rain[hidden]{display:none}
+        .crib-raindrop{position:absolute;top:-12%;left:var(--x,50%);width:var(--w,1.5px);height:clamp(6px,var(--h,7cqh),18px);border-radius:2px;background:linear-gradient(180deg,rgba(190,220,255,0),rgba(215,235,255,.88));box-shadow:0 0 1px rgba(30,60,100,.25);pointer-events:none;transform:rotate(10deg);animation:cribRainFall var(--d,.8s) linear infinite;animation-delay:var(--dl,0s)}
+        @keyframes cribRainFall{0%{transform:translate3d(0,0,0) rotate(10deg);opacity:0}8%{opacity:.95}90%{opacity:.85}100%{transform:translate3d(-21cqh,120cqh,0) rotate(10deg);opacity:0}}
 
         /* Random window event layer */
         .crib-win-event{position:absolute;inset:0;pointer-events:none}
@@ -1767,7 +1774,9 @@ body:not(.is-member) #viewHub{display:none!important}
         @media(max-width:720px){.crib-intro{position:fixed;inset:0;z-index:1200;padding:.75rem;background:rgba(10,7,5,.78);backdrop-filter:none}.crib-intro-card{width:min(380px,100%);padding:.95rem .9rem 1rem;border-radius:16px}.crib-intro-card h3{font-size:1.12rem}.crib-intro-lore{font-size:.86rem;margin-bottom:.7rem}.crib-intro-list{gap:.38rem;margin-bottom:.85rem}.crib-intro-list li{padding:.4rem .6rem;font-size:.84rem}.crib-intro-go{width:100%;min-height:44px}}
 
         @media (prefers-reduced-motion:reduce){
-          .crib-flake,.crib-bulb,.crib-yule-shadow,.crib-aurora,.crib-fw-burst{animation:none!important}
+          .crib-flake,.crib-raindrop,.crib-bulb,.crib-yule-shadow,.crib-aurora,.crib-fw-burst{animation:none!important}
+          .crib-flake{top:var(--y,40%)}
+          .crib-raindrop{top:var(--y,40%);left:var(--rx,50%);transform:rotate(10deg);opacity:.75}
           .crib-tv-console.is-appearing{animation-duration:.01ms!important}
         }
         @media (max-width:640px){
@@ -2927,13 +2936,54 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
             <div class="crib-sky-stars" aria-hidden="true"></div>
             <svg class="crib-horizon" id="cribHorizon" viewBox="0 0 100 48" preserveAspectRatio="none" aria-hidden="true"><path class="crib-esja" d="M0 48L0 21 6 19 10 15 16 12.6 22 11.2 30 10.2 40 9.5 50 9.2 58 9.6 64 9 72 9.4 78 10.8 84 13.2 90 16.5 96 19 100 20 100 48Z"/><path class="crib-esja-snow" d="M10 15.6 16 13.2 22 11.8 30 10.8 40 10.1 50 9.8 58 10.2 64 9.6 72 10 78 11.4 84 13.8"/><path class="crib-esja-snow" style="opacity:.35" d="M26 11 27 15M56 9.9 55.5 13.8M74 9.8 75 14"/><rect class="crib-water" x="0" y="24" width="100" height="5"/><path class="crib-city" d="M0 48L0 32.6 3 30 6 32.6 6 48ZM6.5 48L6.5 34.6 9 32 11.5 34.6 11.5 48ZM12 48L12 32.1 15.25 29.5 18.5 32.1 18.5 48ZM19 48L19 34.1 21.5 31.5 24 34.1 24 48ZM24.5 48L24.5 33.1 27.5 30.5 30.5 33.1 30.5 48ZM30.5 48L30.5 35.1 33 32.5 35.5 35.1 35.5 48ZM55 48L55 35.1 57.5 32.5 60 35.1 60 48ZM60.5 48L60.5 32.6 63.5 30 66.5 32.6 66.5 48ZM67 48L67 34.1 69.5 31.5 72 34.1 72 48ZM72.5 48L72.5 32.1 75.75 29.5 79 32.1 79 48ZM79.5 48L79.5 33.6 82.5 31 85.5 33.6 85.5 48ZM86 48L86 33.1 89.5 30.5 93 33.1 93 48ZM93.5 48L93.5 34.1 96.75 31.5 100 34.1 100 48Z"/><path class="crib-city" d="M37 48L37 37.5 38.1 37.5 38.1 34 39.2 34 39.2 30.5 40.3 30.5 40.3 27 41.4 27 41.4 23.5 42.5 23.5 42.5 20 43.6 20 43.6 9.5 45 3.6 46.4 9.5 46.4 20 47.5 20 47.5 23.5 48.6 23.5 48.6 27 49.7 27 49.7 30.5 50.8 30.5 50.8 34 51.9 34 51.9 37.5 53 37.5 53 48Z"/><path class="crib-church-edge" d="M37 48L37 37.5 38.1 37.5 38.1 34 39.2 34 39.2 30.5 40.3 30.5 40.3 27 41.4 27 41.4 23.5 42.5 23.5 42.5 20 43.6 20 43.6 9.5 45 3.6 46.4 9.5 46.4 20 47.5 20 47.5 23.5 48.6 23.5 48.6 27 49.7 27 49.7 30.5 50.8 30.5 50.8 34 51.9 34 51.9 37.5 53 37.5 53 48Z"/><rect class="crib-city" x="44.8" y=".4" width=".45" height="3.6"/><rect class="crib-city" x="44.25" y="1.3" width="1.55" height=".45"/><rect class="crib-city-glow" x="44.65" y="11" width=".7" height="6"/><rect class="crib-city-glow" x="44.2" y="34" width="1.6" height="5" rx=".8"/><rect class="crib-city-glow" x="1.4" y="34.2" width="1.2" height="1.5"/><rect class="crib-city-glow" x="9.4" y="36.2" width="1.2" height="1.5"/><rect class="crib-city-glow" x="13.65" y="33.7" width="1.2" height="1.5"/><rect class="crib-city-glow" x="21.9" y="35.7" width="1.2" height="1.5"/><rect class="crib-city-glow" x="25.9" y="34.7" width="1.2" height="1.5"/><rect class="crib-city-glow" x="33.4" y="36.7" width="1.2" height="1.5"/><rect class="crib-city-glow" x="55.9" y="36.7" width="1.2" height="1.5"/><rect class="crib-city-glow" x="63.9" y="34.2" width="1.2" height="1.5"/><rect class="crib-city-glow" x="67.9" y="35.7" width="1.2" height="1.5"/><rect class="crib-city-glow" x="76.15" y="33.7" width="1.2" height="1.5"/><rect class="crib-city-glow" x="80.9" y="35.2" width="1.2" height="1.5"/><rect class="crib-city-glow" x="89.9" y="34.7" width="1.2" height="1.5"/><rect class="crib-city-glow" x="95.15" y="35.7" width="1.2" height="1.5"/></svg>
             <div class="crib-snow" id="cribSnowLayer" hidden aria-hidden="true">
-              <span class="crib-flake" style="--x:8%;--d:4.2s;--dl:-.6s;--dx:7px"></span>
-              <span class="crib-flake" style="--x:21%;--d:5.1s;--dl:-2.1s;--dx:-5px"></span>
-              <span class="crib-flake" style="--x:35%;--d:3.9s;--dl:-1.3s;--dx:6px"></span>
-              <span class="crib-flake" style="--x:49%;--d:4.8s;--dl:-3.2s;--dx:-4px"></span>
-              <span class="crib-flake" style="--x:63%;--d:4.1s;--dl:-.9s;--dx:8px"></span>
-              <span class="crib-flake" style="--x:78%;--d:5.4s;--dl:-2.6s;--dx:-6px"></span>
-              <span class="crib-flake" style="--x:90%;--d:4.5s;--dl:-1.8s;--dx:5px"></span>
+              <span class="crib-flake" style="--x:8%;--d:4.2s;--dl:-.6s;--dx:7px;--y:37%"></span>
+              <span class="crib-flake" style="--x:21%;--d:5.1s;--dl:-2.1s;--dx:-5px;--y:70%"></span>
+              <span class="crib-flake" style="--x:35%;--d:3.9s;--dl:-1.3s;--dx:6px;--y:9%"></span>
+              <span class="crib-flake" style="--x:49%;--d:4.8s;--dl:-3.2s;--dx:-4px;--y:42%"></span>
+              <span class="crib-flake" style="--x:63%;--d:4.1s;--dl:-.9s;--dx:8px;--y:75%"></span>
+              <span class="crib-flake" style="--x:78%;--d:5.4s;--dl:-2.6s;--dx:-6px;--y:13%"></span>
+              <span class="crib-flake" style="--x:90%;--d:4.5s;--dl:-1.8s;--dx:5px;--y:47%"></span>
+              <span class="crib-flake" style="--x:3%;--d:4.0s;--dl:-0.20s;--dx:3px;width:2px;height:2px;--y:80%"></span>
+              <span class="crib-flake" style="--x:40%;--d:4.7s;--dl:-4.18s;--dx:-4px;width:2.5px;height:2.5px;--y:18%"></span>
+              <span class="crib-flake" style="--x:77%;--d:5.4s;--dl:-3.94s;--dx:5px;width:3px;height:3px;--y:51%"></span>
+              <span class="crib-flake" style="--x:20%;--d:4.4s;--dl:-2.57s;--dx:-6px;width:3.5px;height:3.5px;--y:85%"></span>
+              <span class="crib-flake" style="--x:57%;--d:5.1s;--dl:-2.16s;--dx:7px;width:4px;height:4px;--y:23%"></span>
+              <span class="crib-flake" style="--x:94%;--d:4.1s;--dl:-1.15s;--dx:-8px;width:2px;height:2px;--y:56%"></span>
+              <span class="crib-flake" style="--x:37%;--d:4.8s;--dl:-0.57s;--dx:3px;width:2.5px;height:2.5px;--y:89%"></span>
+              <span class="crib-flake" style="--x:74%;--d:5.5s;--dl:-5.28s;--dx:-4px;width:3px;height:3px;--y:28%"></span>
+              <span class="crib-flake" style="--x:17%;--d:4.5s;--dl:-3.66s;--dx:5px;width:3.5px;height:3.5px;--y:61%"></span>
+              <span class="crib-flake" style="--x:54%;--d:5.2s;--dl:-3.40s;--dx:-6px;width:4px;height:4px;--y:94%"></span>
+              <span class="crib-flake" style="--x:91%;--d:4.2s;--dl:-2.14s;--dx:7px;width:2px;height:2px;--y:32%"></span>
+              <span class="crib-flake" style="--x:34%;--d:4.9s;--dl:-1.71s;--dx:-8px;width:2.5px;height:2.5px;--y:66%"></span>
+              <span class="crib-flake" style="--x:71%;--d:5.6s;--dl:-1.06s;--dx:3px;width:3px;height:3px;--y:4%"></span>
+            </div>
+            <div class="crib-rain" id="cribRainLayer" hidden aria-hidden="true">
+              <span class="crib-raindrop" style="--x:5.6%;--rx:5.0%;--d:0.640s;--dl:-0.012s;--h:5.0cqh;--w:1.10px;--y:4.7%"></span>
+              <span class="crib-raindrop" style="--x:32.1%;--rx:30.2%;--d:0.855s;--dl:-0.049s;--h:6.8cqh;--w:1.45px;--y:8.2%"></span>
+              <span class="crib-raindrop" style="--x:58.6%;--rx:55.4%;--d:1.070s;--dl:-0.103s;--h:8.6cqh;--w:1.80px;--y:11.7%"></span>
+              <span class="crib-raindrop" style="--x:85.1%;--rx:80.6%;--d:0.812s;--dl:-0.109s;--h:6.2cqh;--w:1.10px;--y:15.1%"></span>
+              <span class="crib-raindrop" style="--x:18.0%;--rx:12.2%;--d:1.027s;--dl:-0.178s;--h:8.0cqh;--w:1.45px;--y:18.6%"></span>
+              <span class="crib-raindrop" style="--x:44.5%;--rx:37.4%;--d:0.769s;--dl:-0.163s;--h:5.6cqh;--w:1.80px;--y:22.0%"></span>
+              <span class="crib-raindrop" style="--x:71.0%;--rx:62.6%;--d:0.984s;--dl:-0.246s;--h:7.4cqh;--w:1.10px;--y:25.5%"></span>
+              <span class="crib-raindrop" style="--x:97.4%;--rx:87.8%;--d:0.726s;--dl:-0.209s;--h:5.0cqh;--w:1.45px;--y:29.0%"></span>
+              <span class="crib-raindrop" style="--x:30.3%;--rx:19.4%;--d:0.941s;--dl:-0.308s;--h:6.8cqh;--w:1.80px;--y:32.4%"></span>
+              <span class="crib-raindrop" style="--x:56.8%;--rx:44.6%;--d:0.683s;--dl:-0.250s;--h:8.6cqh;--w:1.10px;--y:35.9%"></span>
+              <span class="crib-raindrop" style="--x:83.3%;--rx:69.8%;--d:0.898s;--dl:-0.363s;--h:6.2cqh;--w:1.45px;--y:39.3%"></span>
+              <span class="crib-raindrop" style="--x:109.8%;--rx:95.0%;--d:0.640s;--dl:-0.283s;--h:8.0cqh;--w:1.80px;--y:42.8%"></span>
+              <span class="crib-raindrop" style="--x:42.7%;--rx:26.6%;--d:0.855s;--dl:-0.411s;--h:5.6cqh;--w:1.10px;--y:46.3%"></span>
+              <span class="crib-raindrop" style="--x:69.1%;--rx:51.8%;--d:1.070s;--dl:-0.556s;--h:7.4cqh;--w:1.45px;--y:49.7%"></span>
+              <span class="crib-raindrop" style="--x:95.6%;--rx:77.0%;--d:0.812s;--dl:-0.453s;--h:5.0cqh;--w:1.80px;--y:53.2%"></span>
+              <span class="crib-raindrop" style="--x:28.5%;--rx:8.6%;--d:1.027s;--dl:-0.612s;--h:6.8cqh;--w:1.10px;--y:56.7%"></span>
+              <span class="crib-raindrop" style="--x:55.0%;--rx:33.8%;--d:0.769s;--dl:-0.488s;--h:8.6cqh;--w:1.45px;--y:60.1%"></span>
+              <span class="crib-raindrop" style="--x:81.5%;--rx:59.0%;--d:0.984s;--dl:-0.662s;--h:6.2cqh;--w:1.80px;--y:63.6%"></span>
+              <span class="crib-raindrop" style="--x:108.0%;--rx:84.2%;--d:0.726s;--dl:-0.517s;--h:8.0cqh;--w:1.10px;--y:67.0%"></span>
+              <span class="crib-raindrop" style="--x:40.8%;--rx:15.8%;--d:0.941s;--dl:-0.706s;--h:5.6cqh;--w:1.45px;--y:70.5%"></span>
+              <span class="crib-raindrop" style="--x:67.3%;--rx:41.0%;--d:0.683s;--dl:-0.539s;--h:7.4cqh;--w:1.80px;--y:74.0%"></span>
+              <span class="crib-raindrop" style="--x:93.8%;--rx:66.2%;--d:0.898s;--dl:-0.743s;--h:5.0cqh;--w:1.10px;--y:77.4%"></span>
+              <span class="crib-raindrop" style="--x:120.3%;--rx:91.4%;--d:0.640s;--dl:-0.554s;--h:6.8cqh;--w:1.45px;--y:80.9%"></span>
+              <span class="crib-raindrop" style="--x:53.2%;--rx:23.0%;--d:0.855s;--dl:-0.773s;--h:8.6cqh;--w:1.80px;--y:84.3%"></span>
+              <span class="crib-raindrop" style="--x:79.7%;--rx:48.2%;--d:1.070s;--dl:-1.008s;--h:6.2cqh;--w:1.10px;--y:87.8%"></span>
+              <span class="crib-raindrop" style="--x:106.2%;--rx:73.4%;--d:0.812s;--dl:-0.796s;--h:8.0cqh;--w:1.45px;--y:91.3%"></span>
             </div>
             <div class="crib-win-event" id="cribWinEvent" hidden></div>
 
@@ -4903,25 +4953,62 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
             if (elevDeg >= 4) return 'day';
             return trueSolarMin < 720 ? 'morning' : 'evening';
         }
+        let cribWeatherSeq = 0, cribWeatherRegion = null;
+        const cribWeatherPending = new Map();
         async function loadCribReykjavikWeather(){
             const snowEl = document.getElementById('cribSnowLayer');
-            const applyWeather = w => {
-                if (!w) return;
-                const snowCodes = [71, 73, 75, 77, 85, 86];
-                if (snowEl) snowEl.hidden = snowCodes.indexOf(w.code) < 0;
+            const rainEl = document.getElementById('cribRainLayer');
+            const key = cribRegionKey();
+            const reg = CRIB_REGIONS[key];
+            const ck = 'tls_wx_' + key;
+            const seq = ++cribWeatherSeq;
+            const isCurrent = () => seq === cribWeatherSeq && cribRegionKey() === key;
+            const clearWeather = () => {
+                if (snowEl) { snowEl.hidden = true; snowEl.classList.remove('crib-snow-light'); }
+                if (rainEl) rainEl.hidden = true;
             };
+            const applyWeather = w => {
+                if (!w || !isCurrent()) return;
+                const snowCodes = [71, 73, 75, 77, 85, 86];
+                const rainCodes = [51, 53, 55, 61, 63, 65, 80, 81, 82, 95, 96, 99];
+                const mixedCodes = [56, 57, 66, 67];
+                const mixed = mixedCodes.indexOf(w.code) >= 0;
+                if (snowEl) {
+                    snowEl.hidden = !(mixed || snowCodes.indexOf(w.code) >= 0);
+                    snowEl.classList.toggle('crib-snow-light', mixed);
+                }
+                if (rainEl) rainEl.hidden = !(mixed || rainCodes.indexOf(w.code) >= 0);
+            };
+            if (!reg) { cribWeatherRegion = null; clearWeather(); return; }
+            if (cribWeatherRegion !== key) clearWeather();
+            cribWeatherRegion = key;
             try {
-                const reg = CRIB_REGIONS[cribRegionKey()]; const ck = 'tls_wx_' + cribRegionKey(); const cached = JSON.parse(sessionStorage.getItem(ck) || 'null');
-                if (cached && Date.now() - cached.ts < 900000) { applyWeather(cached); return; }
+                const cached = JSON.parse(sessionStorage.getItem(ck) || 'null');
+                if (cached && typeof cached.code === 'number' && Number.isFinite(cached.code) && Date.now() - cached.ts >= 0 && Date.now() - cached.ts < 900000) { applyWeather(cached); return; }
             } catch (e) {}
             try {
-                const res = await fetch('https://api.open-meteo.com/v1/forecast?latitude=' + reg[1] + '&longitude=' + reg[2] + '&current=temperature_2m,weather_code&timezone=Atlantic%2FReykjavik');
-                if (!res.ok) return;
-                const d = await res.json();
-                const w = { temp: Number(d?.current?.temperature_2m), code: Number(d?.current?.weather_code), ts: Date.now() };
-                try { sessionStorage.setItem(ck, JSON.stringify(w)); } catch (e) {}
-                applyWeather(w);
-            } catch (e) {}
+                let pending = cribWeatherPending.get(key);
+                if (!pending) {
+                    pending = (async () => {
+                        try {
+                            const res = await fetch('https://api.open-meteo.com/v1/forecast?latitude=' + reg[1] + '&longitude=' + reg[2] + '&current=temperature_2m,weather_code&timezone=Atlantic%2FReykjavik');
+                            if (!res.ok) return null;
+                            const d = await res.json();
+                            if (typeof d?.current?.weather_code !== 'number' || !Number.isFinite(d.current.weather_code)) return null;
+                            const w = { temp: Number(d.current.temperature_2m), code: d.current.weather_code, ts: Date.now() };
+                            try { sessionStorage.setItem(ck, JSON.stringify(w)); } catch (e) {}
+                            return w;
+                        } finally {
+                            cribWeatherPending.delete(key);
+                        }
+                    })();
+                    cribWeatherPending.set(key, pending);
+                }
+                const w = await pending;
+                if (isCurrent()) { if (w) applyWeather(w); else clearWeather(); }
+            } catch (e) {
+                if (isCurrent()) clearWeather();
+            }
         }
         const YL_PROPS = {
             12: ['ylTilt', 1, 1, '<rect x="23" y="70" width="3" height="10"/><rect x="34" y="70" width="3" height="10"/>'],
