@@ -45,6 +45,13 @@
           "url": "https://www.youtube.com/@lellzario"
         }
       ]
+    },
+    {
+      "name": "manello_",
+      "platform": "twitch",
+      "handle": "manello_",
+      "url": "https://www.twitch.tv/manello_",
+      "enabled": true
     }
   ]
 }
