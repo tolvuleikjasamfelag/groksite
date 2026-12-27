@@ -1725,6 +1725,18 @@ body:not(.is-member) #viewHub{display:none!important}
         .crib-starter-sub{font-size:.82rem;color:#d6b892}
         .crib-starter-cta{display:inline-flex;align-items:center;justify-content:center;padding:.32rem .82rem;border-radius:999px;background:linear-gradient(180deg,#e09f45,#b87926);color:#1d1208;font-size:.82rem;font-weight:800;white-space:nowrap}
         @media(max-width:720px){.crib-starter-grid{grid-template-columns:1fr}.crib-edit-divider{display:none}.crib-edit-bar{border-radius:14px;padding:.5rem .6rem}}
+        /* One-time My Crib welcome card (right after the starter room is picked) */
+        .crib-intro{position:absolute;inset:0;z-index:36;display:flex;align-items:center;justify-content:center;padding:1rem;background:rgba(16,11,8,.72);backdrop-filter:blur(5px);pointer-events:auto}
+        .crib-intro[hidden]{display:none}
+        .crib-intro-card{width:min(520px,94%);max-height:100%;box-sizing:border-box;padding:1.15rem 1.35rem 1.2rem;border-radius:18px;background:linear-gradient(180deg,#2e1f14,#1f140d);border:2px solid rgba(212,155,75,.6);box-shadow:0 18px 44px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,228,176,.18);color:#f7e8d0;text-align:center}
+        .crib-intro-card h3{margin:0 0 .4rem;font-size:clamp(1.15rem,2.1vw,1.5rem);font-weight:800;color:#ffe6b5;letter-spacing:.01em}
+        .crib-intro-lore{margin:0 0 .85rem;font-size:clamp(.84rem,1.2vw,.96rem);line-height:1.4;color:#e6cfa9}
+        .crib-intro-list{list-style:none;margin:0 0 1rem;padding:0;display:flex;flex-direction:column;gap:.42rem;text-align:left}
+        .crib-intro-list li{padding:.42rem .7rem;border-radius:10px;background:rgba(255,228,176,.06);border:1px solid rgba(212,155,75,.22);font-size:clamp(.82rem,1.1vw,.93rem);line-height:1.35;color:#f1dfc2}
+        .crib-intro-list strong{color:#ffe6b5}
+        .crib-intro-go{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:.5rem 1.4rem;border-radius:999px;border:1.5px solid #f6c26b;background:linear-gradient(180deg,#e09f45,#b87926);color:#1d1208;font-family:inherit;font-size:.95rem;font-weight:800;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.4)}
+        .crib-intro-go:hover,.crib-intro-go:focus-visible{filter:brightness(1.08);outline:2px solid rgba(251,191,36,.55);outline-offset:2px}
+        @media(max-width:720px){.crib-intro{position:fixed;inset:0;z-index:1200;padding:.75rem;background:rgba(10,7,5,.78);backdrop-filter:none}.crib-intro-card{width:min(380px,100%);padding:.95rem .9rem 1rem;border-radius:16px}.crib-intro-card h3{font-size:1.12rem}.crib-intro-lore{font-size:.86rem;margin-bottom:.7rem}.crib-intro-list{gap:.38rem;margin-bottom:.85rem}.crib-intro-list li{padding:.4rem .6rem;font-size:.84rem}.crib-intro-go{width:100%;min-height:44px}}
 
         @media (prefers-reduced-motion:reduce){
           .crib-flake,.crib-bulb,.crib-yule-shadow,.crib-aurora,.crib-fw-burst{animation:none!important}
@@ -3164,6 +3176,20 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
               </button>
             </div>
           </div>
+          <!-- One-time My Crib welcome card (shown right after the starter room is picked) -->
+          <div class="crib-intro" id="cribIntroCard" role="dialog" aria-modal="true" aria-labelledby="cribIntroTitle" aria-describedby="cribIntroLore" hidden onclick="if(event.target===this)dismissCribIntro()">
+            <div class="crib-intro-card">
+              <h3 id="cribIntroTitle">📦 Velkomin(n) í nýja herbergið þitt!</h3>
+              <p class="crib-intro-lore" id="cribIntroLore">Þú varst rétt að flytja inn með fjölskyldunni og fékkst næststærsta barnaherbergið — gerðu það að þínu eigin.</p>
+              <ul class="crib-intro-list">
+                <li>📦 <strong>Flutningakassinn</strong> — smelltu á hann til að taka upp úr honum.</li>
+                <li>🛠️ <strong>Raða</strong> — færðu og skreyttu með hlutum í herberginu.</li>
+                <li>🪟 <strong>Glugginn</strong> — veldu landshluta fyrir lifandi veður og útsýni.</li>
+                <li>💡 <strong>Ljós &amp; hlutir</strong> — kveiktu á ljósum og prófaðu að smella á hluti í herberginu.</li>
+              </ul>
+              <button type="button" class="crib-intro-go" id="cribIntroGoBtn" onclick="dismissCribIntro()">Áfram í herbergið!</button>
+            </div>
+          </div>
           <div class="crib-starter-picker crib-load-gate" id="cribLoadGate" role="status" aria-live="polite" hidden>
             <div class="crib-starter-head"><h3 id="cribLoadGateText">Sæki herbergið þitt…</h3></div>
             <button type="button" class="crib-starter-cta" id="cribLoadGateRetry" onclick="retryCribStateLoad()" hidden>Reyna aftur</button>
@@ -4002,6 +4028,12 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                 const cn = document.getElementById('cookieNote'); if (cn) cn.hidden = true;
             } else if (foreign) lsSet('tls_cookie_notice_seen', null);
 
+            /* My Crib one-time welcome card: seen on the account or in this browser → seen everywhere */
+            if (prefs.crib_intro_seen === true || lsGet('tls_crib_intro_seen') === '1') {
+                prefs.crib_intro_seen = true; lsSet('tls_crib_intro_seen', '1'); lsSet('tls_crib_intro_pending', null);
+                const ic = document.getElementById('cribIntroCard'); if (ic) ic.hidden = true;
+            } else if (foreign) { lsSet('tls_crib_intro_seen', null); lsSet('tls_crib_intro_pending', null); }
+
             /* Birthday / gift / unlocked posters: mirror remote prefs into the local cache; upload local-only values */
             try {
                 if (typeof prefs.birthday_md === 'string' || prefs.birthday_md === null) lsSet('tls_birthday_md', prefs.birthday_md);
@@ -4092,7 +4124,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
         document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flushCribPrefsNow(); });
 
         /* 🚪 Sign-out safety: flush pending crib_state saves first, then clear this user's local cache (never touches crib_state rows). */
-        const USER_CACHE_LS_KEYS = ['tls_member_theme', 'tls_admin_theme', 'tls_32bit_unlocked', 'tls_crib_lights_on', 'tls_crib_region', 'tls_crib_rug', 'tls_crib_shoe', 'tls_crib_v2_box_stage', 'tls_crib_v2_layout', 'tls_crib_v2_furniture', 'tls_dm_card0_done', 'tls_dm_last_alignment', 'tg_dm_daily_v1', 'tls_shoe_spooked_day', 'tg_easter_eggs_v1', 'tls_first_visit_at', 'tls_augn_manual', 'tls_prefs_owner', 'hub_theme'];
+        const USER_CACHE_LS_KEYS = ['tls_member_theme', 'tls_admin_theme', 'tls_32bit_unlocked', 'tls_crib_lights_on', 'tls_crib_region', 'tls_crib_rug', 'tls_crib_shoe', 'tls_crib_v2_box_stage', 'tls_crib_v2_layout', 'tls_crib_v2_furniture', 'tls_dm_card0_done', 'tls_dm_last_alignment', 'tg_dm_daily_v1', 'tls_shoe_spooked_day', 'tg_easter_eggs_v1', 'tls_first_visit_at', 'tls_augn_manual', 'tls_prefs_owner', 'hub_theme', 'tls_crib_intro_seen', 'tls_crib_intro_pending'];
         async function flushCribStateBeforeSignOut(){
             if (cribPrefsSaveTimer) { clearTimeout(cribPrefsSaveTimer); cribPrefsSaveTimer = null; }
             if (!sb || !currentUser) return true;
@@ -6433,6 +6465,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                 const picker = document.getElementById('cribStarterPicker');
                 const waiting = (typeof cribPrefsPendingForUser === 'function') && cribPrefsPendingForUser();
                 if (picker) picker.hidden = isVisitorMode || waiting || hasChosenV2Room();
+                syncCribIntroCard(waiting);
                 if (typeof updateCribLoadGate === 'function') updateCribLoadGate();
                 if (waiting) ensureMemberPrefsLoaded();
                 renderCribV2();
@@ -6447,7 +6480,46 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                 const picker = document.getElementById('cribStarterPicker');
                 if (picker) picker.hidden = true;
                 renderCribV2();
+                /* First-ever room pick → offer the one-time welcome card (never for members who already chose before) */
+                if (!cribIntroSeen()) { cribIntroPending = true; try { localStorage.setItem(CRIB_INTRO_PENDING_LS, '1'); } catch (e) {} }
+                syncCribIntroCard(false);
             }
+
+            const CRIB_INTRO_SEEN_LS = 'tls_crib_intro_seen', CRIB_INTRO_PENDING_LS = 'tls_crib_intro_pending';
+            let cribIntroPending = false;
+            function cribIntroSeen(){
+                try { const pr = (typeof cribPrefsLocal === 'function') ? cribPrefsLocal() : null; if (pr && pr.crib_intro_seen === true) return true; } catch (e) {}
+                try { if (localStorage.getItem(CRIB_INTRO_SEEN_LS) === '1') return true; } catch (e) {}
+                return false;
+            }
+            function cribIntroIsPending(){
+                if (cribIntroPending) return true;
+                try { return localStorage.getItem(CRIB_INTRO_PENDING_LS) === '1'; } catch (e) { return false; }
+            }
+            function syncCribIntroCard(waiting){
+                const card = document.getElementById('cribIntroCard');
+                if (!card) return;
+                const visitor = (typeof isVisitorMode !== 'undefined') && isVisitorMode;
+                const show = !visitor && !waiting && cribIntroIsPending() && !cribIntroSeen() && hasChosenV2Room();
+                const wasHidden = card.hidden;
+                card.hidden = !show;
+                if (show && wasHidden) { const b = document.getElementById('cribIntroGoBtn'); if (b) setTimeout(() => { try { b.focus({ preventScroll: true }); } catch (e) {} }, 30); }
+            }
+            function dismissCribIntro(){
+                const card = document.getElementById('cribIntroCard');
+                if (!card || card.hidden) return false;
+                card.hidden = true;
+                cribIntroPending = false;
+                try { localStorage.setItem(CRIB_INTRO_SEEN_LS, '1'); localStorage.removeItem(CRIB_INTRO_PENDING_LS); } catch (e) {}
+                if (typeof syncMemberPrefs === 'function') syncMemberPrefs({ crib_intro_seen: true }, true);
+                return true;
+            }
+            document.addEventListener('keydown', e => {
+                if (e.key !== 'Escape') return;
+                const card = document.getElementById('cribIntroCard');
+                if (card && !card.hidden) { e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); dismissCribIntro(); }
+            }, true);
+            window.dismissCribIntro = dismissCribIntro;
 
             function setCribRoomLayout(layout, persist){
                 if (isVisitorMode) return;
