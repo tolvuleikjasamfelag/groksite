@@ -3631,25 +3631,49 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             try { const l = localStorage.getItem('tls_crib_region'); if (l && CRIB_REGIONS[l]) return l; } catch (e) {}
             return 'reykjavik';
         }
-        const CRIB_CHANDELIERS = {
-            'classic-dome': { name: 'Klassísk kúpla', svg: '<svg viewBox="0 0 60 80"><defs><radialGradient id="cdLit" cx="50%" cy="85%" r="70%"><stop offset="0" stop-color="#fff6d8"/><stop offset=".6" stop-color="#ffd98a"/><stop offset="1" stop-color="#e9a94e"/></radialGradient><radialGradient id="cdHalo"><stop offset="0" stop-color="rgba(255,214,130,.75)"/><stop offset="1" stop-color="rgba(255,214,130,0)"/></radialGradient></defs><ellipse class="cd-glow" cx="30" cy="70" rx="30" ry="16" fill="url(#cdHalo)"/><rect x="22" y="0" width="16" height="4" rx="1.5" fill="#8a6a44" stroke="#3d2c1c" stroke-width=".8"/><rect x="29.2" y="4" width="1.6" height="38" fill="#2b2119"/><rect x="25" y="41" width="10" height="5" rx="1.5" fill="#b88a4a" stroke="#5a3e22" stroke-width=".8"/><path class="cd-shade" d="M10 66C10 52 19 45 30 45S50 52 50 66Z" fill="#d6dbe0" stroke="#4a3a2a" stroke-width="1.1"/><rect x="8.5" y="65" width="43" height="3" rx="1.5" fill="#a8783e" stroke="#4a3a2a" stroke-width=".8"/><path d="M17 58Q21 50 28 48" stroke="rgba(255,255,255,.7)" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>' },
-            'bare-bulb': { name: 'Ber ljósapera', svg: "<svg viewBox=\"0 0 60 80\" aria-hidden=\"true\"><defs><radialGradient id=\"cdBareHalo\"><stop offset=\"0\" stop-color=\"rgba(255,232,170,.9)\"/><stop offset=\".4\" stop-color=\"rgba(255,211,128,.55)\"/><stop offset=\".72\" stop-color=\"rgba(255,194,105,.2)\"/><stop offset=\"1\" stop-color=\"rgba(255,194,105,0)\"/></radialGradient><radialGradient id=\"cdBareLit\" cx=\"50%\" cy=\"60%\" r=\"55%\"><stop offset=\"0\" stop-color=\"#fffef2\"/><stop offset=\".48\" stop-color=\"#fff3c4\"/><stop offset=\".82\" stop-color=\"#ffe39f\"/><stop offset=\"1\" stop-color=\"#efbd68\"/></radialGradient></defs><circle class=\"cd-glow\" cx=\"30\" cy=\"63\" r=\"29\" fill=\"url(#cdBareHalo)\"/><rect x=\"22\" y=\"0\" width=\"16\" height=\"4\" rx=\"1.5\" fill=\"#8a6a44\" stroke=\"#3d2c1c\" stroke-width=\".8\"/><rect x=\"29.2\" y=\"4\" width=\"1.6\" height=\"38\" fill=\"#2b2119\"/><path class=\"cd-bulb\" d=\"M25.3 48.5V50.8C25.3 53.6 18.8 55.7 18.8 63.8C18.8 71.2 23.6 76.6 30 76.6S41.2 71.2 41.2 63.8C41.2 55.7 34.7 53.6 34.7 50.8V48.5Z\" stroke-width=\"1.1\" stroke-linejoin=\"round\"/><path class=\"cd-support\" d=\"M27.6 49.5V59.8L26.1 65.2M32.4 49.5V59.8L33.9 65.2\" fill=\"none\" stroke-width=\".75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path class=\"cd-filament\" d=\"M26.1 65.2L27.3 61.9 28.6 65 30 61.5 31.4 65 32.7 61.9 33.9 65.2\" fill=\"none\" stroke-width=\"1.15\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M22.1 65.5C21.5 61.7 23.2 58.8 25.4 57.1\" stroke=\"rgba(255,255,255,.85)\" stroke-width=\"1.5\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M27.2 40.8H32.8L34.2 43H25.8Z\" fill=\"#8a6a44\" stroke=\"#4a3a2a\" stroke-width=\".8\" stroke-linejoin=\"round\"/><rect x=\"24.5\" y=\"42.6\" width=\"11\" height=\"7.2\" rx=\"1.4\" fill=\"#b88a4a\" stroke=\"#4a3a2a\" stroke-width=\".9\"/><path d=\"M25.2 45H34.8M25.2 47.4H34.8\" stroke=\"#5a3e22\" stroke-width=\".85\"/><path d=\"M26.2 43.7V48.6\" stroke=\"rgba(255,236,190,.65)\" stroke-width=\".8\" stroke-linecap=\"round\"/></svg>" }
+        /* My Crib ceiling lamp: one fixed base, with an interchangeable lampshade painted above it.
+           To add a lampshade, register an entry here using the same 0 0 60 80 coordinates. */
+        const CRIB_LAMPSHADES = {
+            'bare': { name: 'Ber ljósapera', svg: '' },
+            'shade': { name: 'Loftljós með skermi', defs: '<radialGradient id="cdLit" cx="50%" cy="85%" r="70%"><stop offset="0" stop-color="#fff6d8"/><stop offset=".6" stop-color="#ffd98a"/><stop offset="1" stop-color="#e9a94e"/></radialGradient>', svg:
+                '<path class="cd-shade" d="M10 69C10 53.5 19 44 30 44S50 53.5 50 69Z" fill="#d6dbe0" stroke="#4a3a2a" stroke-width="1.1"/><rect x="8.5" y="68" width="43" height="3" rx="1.5" fill="#a8783e" stroke="#4a3a2a" stroke-width=".8"/><path d="M17 60Q21 51 28 48" stroke="rgba(255,255,255,.7)" stroke-width="1.6" fill="none" stroke-linecap="round"/>' }
         };
+        const CRIB_LAMP_BASE_DEFS = '<radialGradient id="cdBareHalo"><stop offset="0" stop-color="rgba(255,232,170,.9)"/><stop offset=".4" stop-color="rgba(255,211,128,.55)"/><stop offset=".72" stop-color="rgba(255,194,105,.2)"/><stop offset="1" stop-color="rgba(255,194,105,0)"/></radialGradient><radialGradient id="cdBareLit" cx="50%" cy="60%" r="55%"><stop offset="0" stop-color="#fffef2"/><stop offset=".48" stop-color="#fff3c4"/><stop offset=".82" stop-color="#ffe39f"/><stop offset="1" stop-color="#efbd68"/></radialGradient>';
+        const CRIB_LAMP_BASE_SVG = '<circle class="cd-glow" cx="30" cy="63" r="29" fill="url(#cdBareHalo)"/><rect x="22" y="0" width="16" height="4" rx="1.5" fill="#8a6a44" stroke="#3d2c1c" stroke-width=".8"/><rect x="29.2" y="4" width="1.6" height="38" fill="#2b2119"/><path class="cd-bulb" d="M25.3 48.5V50.8C25.3 53.6 18.8 55.7 18.8 63.8C18.8 71.2 23.6 76.6 30 76.6S41.2 71.2 41.2 63.8C41.2 55.7 34.7 53.6 34.7 50.8V48.5Z" stroke-width="1.1" stroke-linejoin="round"/><path class="cd-support" d="M27.6 49.5V59.8L26.1 65.2M32.4 49.5V59.8L33.9 65.2" fill="none" stroke-width=".75" stroke-linecap="round" stroke-linejoin="round"/><path class="cd-filament" d="M26.1 65.2L27.3 61.9 28.6 65 30 61.5 31.4 65 32.7 61.9 33.9 65.2" fill="none" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M22.1 65.5C21.5 61.7 23.2 58.8 25.4 57.1" stroke="rgba(255,255,255,.85)" stroke-width="1.5" fill="none" stroke-linecap="round"/><path d="M27.2 40.8H32.8L34.2 43H25.8Z" fill="#8a6a44" stroke="#4a3a2a" stroke-width=".8" stroke-linejoin="round"/><rect x="24.5" y="42.6" width="11" height="7.2" rx="1.4" fill="#b88a4a" stroke="#4a3a2a" stroke-width=".9"/><path d="M25.2 45H34.8M25.2 47.4H34.8" stroke="#5a3e22" stroke-width=".85"/><path d="M26.2 43.7V48.6" stroke="rgba(255,236,190,.65)" stroke-width=".8" stroke-linecap="round"/>';
+        function isCribLampshade(v){
+            return typeof v === 'string' && Object.prototype.hasOwnProperty.call(CRIB_LAMPSHADES, v);
+        }
+        function renderCribCeilingLamp(ch, lamp){
+            const k = isCribLampshade(lamp) ? lamp : 'shade';
+            let layer = ch.querySelector('.cd-shade-layer');
+            if (!layer) {
+                const defs = Object.keys(CRIB_LAMPSHADES).map(id => CRIB_LAMPSHADES[id].defs || '').join('');
+                ch.innerHTML = '<svg viewBox="0 0 60 80" aria-hidden="true"><defs>' + CRIB_LAMP_BASE_DEFS + defs + '</defs>'
+                    + '<g class="cd-base-layer">' + CRIB_LAMP_BASE_SVG + '</g>'
+                    + '<g class="cd-shade-layer"></g></svg>';
+                layer = ch.querySelector('.cd-shade-layer');
+            }
+            if (layer.getAttribute('data-lampshade') !== k) {
+                layer.innerHTML = CRIB_LAMPSHADES[k].svg;
+                layer.setAttribute('data-lampshade', k);
+            }
+            ch.setAttribute('data-chandelier', k === 'bare' ? 'bare-bulb' : (k === 'shade' ? 'classic-dome' : k));
+        }
         function getCribCeilingLamp(){
             const pr = cribPrefsLocal();
-            if (pr.ceiling_lamp === 'shade' || pr.ceiling_lamp === 'bare') return pr.ceiling_lamp;
+            if (isCribLampshade(pr.ceiling_lamp)) return pr.ceiling_lamp;
             if (!isVisitorMode) {
                 try {
                     /* Once the account is loaded, its saved room is authoritative. */
                     if (currentUser && (cribPrefsLoadedFor === currentUser.id || cribPrefsOwnerMismatch())) return 'shade';
                     const l = localStorage.getItem('tls_crib_ceiling_lamp');
-                    if (l === 'shade' || l === 'bare') return l;
+                    if (isCribLampshade(l)) return l;
                 } catch (e) {}
             }
             return 'shade';
         }
         function setCribCeilingLamp(val){
-            if (isVisitorMode || (val !== 'shade' && val !== 'bare')) return;
+            if (isVisitorMode || !isCribLampshade(val)) return;
             if (getCribCeilingLamp() === val) { applyCribLighting(); return; }
             const pi = Object.assign({}, cribStateCache.placed_items || {});
             pi.prefs = Object.assign({}, cribPrefsLocal(), { ceiling_lamp: val });
@@ -3709,8 +3733,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             const ch = document.getElementById('cribChandelier');
             if (ch) {
                 const lamp = getCribCeilingLamp();
-                const k = lamp === 'bare' ? 'bare-bulb' : 'classic-dome';
-                if (ch.getAttribute('data-chandelier') !== k || !ch.firstChild) { ch.innerHTML = CRIB_CHANDELIERS[k].svg; ch.setAttribute('data-chandelier', k); }
+                renderCribCeilingLamp(ch, lamp);
                 ch.setAttribute('data-ceiling-lamp', lamp);
                 ch.classList.toggle('is-on', on);
                 document.querySelectorAll('#cribLampChoice [data-ceiling-lamp]').forEach(b => {
@@ -4103,7 +4126,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             else if (foreign) lsSet('tls_crib_shoe', null);
 
             /* Ceiling lamp: account choice wins; rooms without a choice keep the existing lampshade */
-            const lampOk = v => v === 'shade' || v === 'bare';
+            const lampOk = isCribLampshade;
             if (lampOk(prefs.ceiling_lamp)) lsSet('tls_crib_ceiling_lamp', prefs.ceiling_lamp);
             else {
                 const ll = lsGet('tls_crib_ceiling_lamp');
