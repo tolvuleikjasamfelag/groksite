@@ -8718,7 +8718,52 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
             if (e.key === 'Escape' && e.target.closest('#forumEditForm')) { e.preventDefault(); e.stopPropagation(); cancelForumEdit(); }
         });
 
+        // Unsent "Skrifaðu svar" drafts, keyed by thread id. Kept in memory and in
+        // sessionStorage so a re-render (auth refresh on tab focus, votes, timers, ...)
+        // never wipes what the user typed. Cleared once the reply is posted.
+        const forumReplyDrafts = new Map();
+        const FORUM_REPLY_DRAFT_PREFIX = 'tls_forum_reply_draft:';
+        function forumReplyDraftStoreKey(threadId){
+            const uid = (typeof currentUser !== 'undefined' && currentUser && currentUser.id) ? currentUser.id : 'anon';
+            return FORUM_REPLY_DRAFT_PREFIX + uid + ':' + String(threadId);
+        }
+        function forumReplyThreadIdOf(el){
+            return el && el.id && el.id.indexOf('forumReplyInput-') === 0 ? el.id.slice('forumReplyInput-'.length) : '';
+        }
+        function saveForumReplyDraft(threadId, value){
+            if (!threadId) return;
+            const key = forumReplyDraftStoreKey(threadId);
+            if (value) forumReplyDrafts.set(key, value); else forumReplyDrafts.delete(key);
+            try { if (value) sessionStorage.setItem(key, value); else sessionStorage.removeItem(key); } catch (e) {}
+        }
+        function getForumReplyDraft(threadId){
+            const key = forumReplyDraftStoreKey(threadId);
+            if (forumReplyDrafts.has(key)) return forumReplyDrafts.get(key);
+            try { const v = sessionStorage.getItem(key); if (v) { forumReplyDrafts.set(key, v); return v; } } catch (e) {}
+            return '';
+        }
+        function clearForumReplyDraft(threadId){ saveForumReplyDraft(threadId, ''); }
+        function captureForumReplyDrafts(){
+            document.querySelectorAll('#forumList .forum-reply-form textarea').forEach(ta => {
+                const id = forumReplyThreadIdOf(ta);
+                // Only record non-empty text here; clearing is handled by the input
+                // listener (user erased it) or after a successful post.
+                if (id && ta.value) saveForumReplyDraft(id, ta.value);
+            });
+        }
+        function restoreForumReplyDrafts(){
+            document.querySelectorAll('#forumList .forum-reply-form textarea').forEach(ta => {
+                const id = forumReplyThreadIdOf(ta);
+                const draft = id ? getForumReplyDraft(id) : '';
+                if (draft && !ta.value) ta.value = draft;
+            });
+        }
+        document.getElementById('forumList')?.addEventListener('input', e => {
+            const ta = e.target;
+            if (ta && ta.matches && ta.matches('.forum-reply-form textarea')) saveForumReplyDraft(forumReplyThreadIdOf(ta), ta.value);
+        });
         function renderForums(){
+            captureForumReplyDrafts();
             const active = document.activeElement;
             const activeEdit = active && active.closest && active.closest('#forumEditForm') ? active : null;
             const focusId = activeEdit ? activeEdit.id : '';
@@ -8729,14 +8774,17 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
             const reply = document.querySelector('#forumList .forum-thread.is-open .forum-reply-form textarea');
             const replyId = reply ? reply.id : '';
             const replyValue = reply ? reply.value : '';
-            const preserveReply = Boolean(forumEdit || forumEditPreserveReply);
             const replyFocused = Boolean(reply && active === reply);
+            let replySelStart = null, replySelEnd = null;
+            if (replyFocused) { try { replySelStart = reply.selectionStart; replySelEnd = reply.selectionEnd; } catch (e) {} }
             renderForumsContent();
-            if (preserveReply && replyId) {
+            restoreForumReplyDrafts();
+            if (replyId) {
                 const nextReply = document.getElementById(replyId);
-                if (nextReply) {
-                    nextReply.value = replyValue;
-                    if (replyFocused) nextReply.focus({ preventScroll: true });
+                if (nextReply && replyValue && !nextReply.value) nextReply.value = replyValue;
+                if (nextReply && replyFocused && !nextReply.disabled) {
+                    nextReply.focus({ preventScroll: true });
+                    if (replySelStart !== null) { try { nextReply.setSelectionRange(replySelStart, replySelEnd); } catch (e) {} }
                 }
             }
             if (focusId) {
@@ -9256,6 +9304,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                     .single();
                 if (error) throw error;
                 if (inp) inp.value = '';
+                clearForumReplyDraft(threadId);
                 if (st) st.textContent = '';
                 if (data) {
                     forumRepliesCache.push(data);
@@ -9592,12 +9641,25 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                 if (st) st.textContent = 'Innskráningarvilla: ' + authErr;
             }
 
+            let authLoadedUserId;
             sb.auth.onAuthStateChange(async (_event, session) => {
+                const nextUserId = session?.user?.id || null;
+                // Supabase re-emits SIGNED_IN (and TOKEN_REFRESHED) for the same user when the
+                // tab becomes visible again. Reloading everything then re-renders Þræðir and
+                // used to wipe the reply box, so skip the reload when the user is unchanged.
+                if (nextUserId && authLoadedUserId === nextUserId
+                    && (_event === 'SIGNED_IN' || _event === 'TOKEN_REFRESHED' || _event === 'INITIAL_SESSION' || _event === 'USER_UPDATED')) {
+                    currentUser = session.user;
+                    document.body.classList.add('is-member');
+                    updateAuthUI();
+                    return;
+                }
                 currentUser = session?.user || null;
                 document.body.classList.toggle('is-member', Boolean(currentUser));
                 if (!currentUser) { currentProfile = null; currentIsMod = false; closeAdminPanel(); }
                 updateAuthUI();
                 await Promise.all([loadProfiles(), loadDuels(), loadDuelAds(), loadForums()]);
+                authLoadedUserId = currentUser?.id || null;
             });
 
             const { data: { session } } = await sb.auth.getSession();
@@ -9605,6 +9667,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                 document.body.classList.toggle('is-member', Boolean(currentUser));
             updateAuthUI();
             await Promise.all([loadProfiles(), loadDuels(), loadDuelAds(), loadForums()]);
+            authLoadedUserId = currentUser?.id || null;
         }
         const HUB_THEMES=['puffin-viking','retro-98','bliss-xp','retro-8bit','holiday-1989','retro-16bit','retro-64','retro-ps1','retro-32bit','retro-dc','linux-term','ps2-menu','noble-3310','xbox-og','wow-forever','cs-16','cs-source'];
         const SEASONAL_THEMES = [
