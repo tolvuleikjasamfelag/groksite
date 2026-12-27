@@ -7550,7 +7550,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                     + (av
                         ? '<img class="member-avatar" src="' + esc(av) + '" alt="" loading="lazy" decoding="async" data-avatar-fb="' + esc(initialOf(m)) + '">'
                         : '<div class="member-avatar-fallback">' + esc(initialOf(m)) + '</div>')
-                    + '<span class="member-name">' + esc(handleOf(m)) + (isMe ? ' <small>(Þú)</small>' : '') + '</span>' + duelBadgeHtml(m)
+                    + '<span class="member-name">' + esc(displayNameOf(m)) + (isMe ? ' <small>(Þú)</small>' : '') + '</span>' + duelBadgeHtml(m)
                     + '<span class="elo-pill">' + esc(m.elo ?? 1000) + ' ELO</span>'
                     + '</div>';
             }).join('');
