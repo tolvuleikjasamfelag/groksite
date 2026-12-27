@@ -2479,7 +2479,7 @@ footer{padding-top:.35rem!important;padding-bottom:.35rem!important}
                     <option value="Vélbúnaður">Vélbúnaður</option>
                     <option value="Ábendingar">Ábendingar</option>
                 </select>
-                <span id="forumLiveBadge" class="forum-live-badge" hidden><span class="forum-live-dot" aria-hidden="true"></span>Í Beinni beiðni · Aðeins fyrir stjórnanda</span>
+                <span id="forumLiveBadge" class="forum-live-badge" hidden><span class="forum-live-dot" aria-hidden="true"></span>Í Beinni beiðni · Aðeins fyrir stjórnanda og Moderator</span>
                 <input type="text" id="forumTitleInput" class="hub-input" style="margin:0" maxlength="140" placeholder="Titill þráðar (3–140 stafir)">
             </div>
             <textarea id="forumBodyInput" class="hub-input" maxlength="4000" placeholder="Skrifaðu þráðinn þinn hér..."></textarea>
@@ -8769,17 +8769,21 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
             const newBtn = document.getElementById('forumNewBtn');
             if (newBtn) newBtn.disabled = graceMs > 0;
             if (graceMs > 0) { const cb = document.getElementById('forumComposer'); if (cb) cb.hidden = true; }
-            const forumAdmin = forumIsAdmin();
-            if (forumActiveCategory === FORUM_LIVE_CAT && !forumAdmin) forumActiveCategory = 'Allt';
+            const forumStaff = isStaffNow();
+            const forumLiveRequests = forumThreadsCache.filter(t => t.category === FORUM_LIVE_CAT
+                && (forumStaff || (currentUser && t.author_id === currentUser.id)));
+            const showLiveTab = forumStaff || forumLiveRequests.length > 0;
+            if (forumActiveCategory === FORUM_LIVE_CAT && !showLiveTab) forumActiveCategory = 'Allt';
             const fbIntro = document.getElementById('forumFeedbackIntro');
             if (fbIntro) fbIntro.hidden = forumActiveCategory !== FORUM_FEEDBACK_CAT;
             if (catsEl) {
                 catsEl.innerHTML = FORUM_CATEGORIES.map(c =>
                     '<button type="button" role="tab" aria-selected="' + (forumActiveCategory === c ? 'true' : 'false') + '" class="forum-pill' + (forumActiveCategory === c ? ' active' : '') + '" data-forum-cat="' + esc(c) + '">' + esc(c) + '</button>'
-                ).join('') + (forumAdmin ? (() => {
-                    const n = forumThreadsCache.filter(t => t.category === FORUM_LIVE_CAT).length;
+                ).join('') + (showLiveTab ? (() => {
+                    const n = forumLiveRequests.length;
                     const on = forumActiveCategory === FORUM_LIVE_CAT;
-                    return '<button type="button" role="tab" aria-selected="' + on + '" class="forum-pill forum-pill-live' + (on ? ' active' : '') + '" data-forum-cat="' + esc(FORUM_LIVE_CAT) + '" title="Aðeins sýnilegt stjórnanda"><span class="forum-live-dot" aria-hidden="true"></span>' + esc(FORUM_LIVE_CAT) + (n > 0 ? ' (' + n + ')' : '') + '</button>';
+                    const tip = forumStaff ? 'Aðeins sýnilegt sendanda, Master og Moderator' : 'Aðeins sýnilegt þér og stjórnanda';
+                    return '<button type="button" role="tab" aria-selected="' + on + '" class="forum-pill forum-pill-live' + (on ? ' active' : '') + '" data-forum-cat="' + esc(FORUM_LIVE_CAT) + '" title="' + esc(tip) + '"><span class="forum-live-dot" aria-hidden="true"></span>' + esc(FORUM_LIVE_CAT) + (n > 0 ? ' (' + n + ')' : '') + '</button>';
                 })() : '');
             }
             if (sortEl) {
@@ -8790,6 +8794,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
             const filtered = (forumActiveCategory === 'Allt'
                 ? forumThreadsCache.filter(t => t.category !== FORUM_LIVE_CAT)
                 : forumThreadsCache.filter(t => t.category === forumActiveCategory))
+                .filter(t => t.category !== FORUM_LIVE_CAT || forumStaff || (currentUser && t.author_id === currentUser.id))
                 .filter(t => !needle || [t.title, t.body, t.category, forumAuthorName(t.author_id)].some(v => String(v || '').toLowerCase().includes(needle)));
             const byNewest = (a, b) => {
                 if (Boolean(b.pinned) !== Boolean(a.pinned)) return b.pinned ? 1 : -1;
@@ -8816,7 +8821,10 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                 const myVote = forumMyVote(t.id);
                 const replies = forumRepliesCache.filter(r => r.thread_id === t.id);
                 const isOpen = forumExpandedId === t.id && (forumExpandedLane || 'all') === (lane || 'all');
-                const canDel = Boolean(currentUser && (currentUser.id === t.author_id || isAdmin));
+                const isLive = t.category === FORUM_LIVE_CAT;
+                const liveStaff = isLive && isStaffNow();
+                const canModerateThread = Boolean(currentUser && (currentUser.id === t.author_id || (isLive ? isAdminNow() : isAdmin)));
+                const canDel = Boolean(currentUser && (currentUser.id === t.author_id || (isLive ? isAdminNow() : isAdmin) || (t.category === FORUM_LIVE_CAT && isStaffNow())));
                 const canDelImg = Boolean(t.image_path && currentUser && (currentUser.id === t.author_id || isAdmin || (typeof isModNow === 'function' && isModNow())));
                 const authorName = forumAuthorName(t.author_id);
                 const snippet = t.body.length > 160 ? t.body.slice(0, 157) + '...' : t.body;
@@ -8824,7 +8832,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                 if (isOpen) {
                     const repliesHtml = replies.length
                         ? replies.map(r => {
-                            const rCanDel = Boolean(currentUser && (currentUser.id === r.author_id || isAdmin));
+                            const rCanDel = Boolean(currentUser && (currentUser.id === r.author_id || (isLive ? isAdminNow() : isAdmin) || liveStaff));
                             const rVotes = forumReplyVotesCache.filter(v => v.reply_id === r.id);
                             const rMine = Boolean(currentUser && rVotes.some(v => v.user_id === currentUser.id));
                             const isLiveAdminReply = t.category === FORUM_LIVE_CAT && r.author_id && r.author_id !== t.author_id;
@@ -8874,8 +8882,8 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                     + '<div class="forum-actions">'
                     + '<button type="button" class="forum-act-btn" data-forum-open="' + esc(t.id) + '" data-forum-lane="' + esc(lane || 'all') + '">' + (isOpen ? 'Fela þráð' : 'Opna &amp; svara (' + replies.length + ')') + '</button>'
                     + (isOpen && canEditForumThread(t) && !(forumEdit && forumEdit.id === t.id) ? '<button type="button" class="forum-act-btn forum-edit-btn" data-forum-edit="' + esc(t.id) + '"' + lockAttr + '>✏️ Breyta</button>' : '')
-                    + (isAdmin ? '<button type="button" class="forum-act-btn" data-forum-pin="' + esc(t.id) + '">' + (t.pinned ? 'Losa' : '📌 Festa') + '</button>' : '')
-                    + (canDel ? '<button type="button" class="forum-act-btn" onclick="event.stopPropagation();toggleForumSpoiler(\'' + esc(t.id) + '\')">' + (t.is_spoiler ? '✓ Ekki spoiler' : '⚠️ Spoiler') + '</button>' : '')
+                    + ((isLive ? isAdminNow() : isAdmin) ? '<button type="button" class="forum-act-btn" data-forum-pin="' + esc(t.id) + '">' + (t.pinned ? 'Losa' : '📌 Festa') + '</button>' : '')
+                    + (canModerateThread ? '<button type="button" class="forum-act-btn" onclick="event.stopPropagation();toggleForumSpoiler(\'' + esc(t.id) + '\')">' + (t.is_spoiler ? '✓ Ekki spoiler' : '⚠️ Spoiler') + '</button>' : '')
                     + (canDelImg ? '<button type="button" class="forum-act-btn danger" data-forum-del-image="' + esc(t.id) + '">🗑️ Eyða mynd</button>' : '')
                     + (canDel ? '<button type="button" class="forum-act-btn danger" data-forum-del-thread="' + esc(t.id) + '">Eyða</button>' : '')
                     + '</div>'
@@ -9162,6 +9170,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                     if (st) st.textContent = 'Beiðni send til stjórnanda!';
                     showForumNotice('Beiðni send til stjórnanda!');
                     if (data) forumThreadsCache.unshift(data);
+                    renderForums();
                     setTimeout(() => { if (st) st.textContent = ''; toggleForumComposer(false); renderForums(); }, 1800);
                 } else {
                 toggleForumComposer(false);
