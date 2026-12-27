@@ -1469,8 +1469,8 @@ body:not(.is-member) #viewHub{display:none!important}
         .crib-chandelier.is-on .cd-support{stroke:#b9823e}
         .crib-stage[data-light-mode="night-off"] .crib-chandelier:not(.is-on) .cd-bulb{fill:rgba(151,158,174,.78);stroke:#3c3540}
         .crib-stage[data-light-mode="night-off"] .crib-chandelier:not(.is-on) .cd-filament{stroke:#66616b}
-        .crib-stage.is-edit-mode .crib-chandelier{pointer-events:auto;cursor:pointer;z-index:19}
-        .crib-stage.is-edit-mode .crib-chandelier:hover svg,.crib-stage.is-edit-mode .crib-chandelier:focus-visible svg{filter:drop-shadow(0 0 4px rgba(251,191,36,.95))}
+        .crib-stage.is-items-open .crib-chandelier{pointer-events:auto;cursor:pointer;z-index:19}
+        .crib-stage.is-items-open .crib-chandelier:hover svg,.crib-stage.is-items-open .crib-chandelier:focus-visible svg{filter:drop-shadow(0 0 4px rgba(251,191,36,.95))}
         .crib-chandelier:focus-visible{outline:1.5px dashed #fde68a;outline-offset:2px;border-radius:8px}
         .crib-lamp-choice[hidden]{display:none}
         .crib-lamp-choice{display:inline-flex;align-items:center;gap:.4rem;min-width:0}
@@ -1718,7 +1718,7 @@ body:not(.is-member) #viewHub{display:none!important}
         .crib-edit-cancel{background:rgba(239,68,68,.18);color:#fecaca;border:1px solid rgba(248,113,113,.45);border-radius:999px;padding:.14rem .52rem;font-size:.7rem;font-weight:700;cursor:pointer;font-family:inherit}
         .crib-edit-cancel:hover{background:rgba(239,68,68,.32)}
         .crib-edit-cancel[hidden]{display:none}
-        .crib-stage.is-edit-mode .crib-edit-bar{display:flex}
+        .crib-stage.is-items-open .crib-edit-bar{display:flex}
         .crib-edit-sec{display:flex;flex-direction:column;gap:.32rem;min-width:0}
         .crib-edit-sec-title{font-size:.66rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#d6a96a;text-align:left;padding-left:.15rem}
         .crib-edit-row{display:flex;align-items:center;gap:.38rem;flex-wrap:wrap}
@@ -2229,7 +2229,7 @@ body:not(.is-member) #viewHub{display:none!important}
 footer{padding-top:.35rem!important;padding-bottom:.35rem!important}
 }
 </style>
-<style id="mobile-trim">@media(max-width:720px){.modal-overlay,#gamingcribModal{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(10,14,22,.92)}#gamingcribModal{overflow-y:auto;padding:.5rem}.crib-bar{padding:.5rem .65rem;gap:.45rem}.crib-bar-left{width:100%}.crib-bar-right{width:100%;gap:.4rem;justify-content:space-between;flex-wrap:nowrap}.crib-bar-right .crib-region-select{flex:1 1 auto;min-width:0;max-width:none;min-height:36px;font-size:.78rem}.crib-bar button,.crib-edit-bar button,.crib-edit-bar select{min-height:36px;touch-action:manipulation}.crib-shell:has(.crib-starter-picker:not([hidden])){max-height:92dvh;overflow-y:auto}.crib-stage:has(> .crib-starter-picker:not([hidden])){aspect-ratio:auto;overflow:visible}.crib-stage:has(> .crib-starter-picker:not([hidden])) > :not(.crib-starter-picker){display:none!important}.crib-starter-picker{position:relative;inset:auto;overflow:visible;justify-content:flex-start;padding:.85rem .8rem 1rem;gap:.75rem;backdrop-filter:none;background:#16100c}.crib-starter-head h3{font-size:1.12rem}.crib-starter-head p{font-size:.8rem;line-height:1.35}.crib-starter-grid{grid-template-columns:1fr;gap:.75rem;width:100%}.crib-starter-card{padding:.55rem;gap:.5rem}.crib-starter-meta{flex-wrap:nowrap;gap:.5rem}.crib-starter-name{font-size:1rem}.crib-starter-sub{display:block;font-size:.76rem}.crib-starter-cta{font-size:.8rem;padding:.34rem .82rem}.crib-shell:has(.crib-stage.is-edit-mode){overflow:visible;border-bottom:none;border-bottom-left-radius:0;border-bottom-right-radius:0;margin-bottom:245px}.crib-stage.is-edit-mode{overflow:visible}.crib-stage.is-edit-mode .crib-edit-svg{overflow:hidden}.crib-stage.is-edit-mode .crib-edit-bar{position:absolute;top:100%;left:-2px;right:-2px;bottom:auto;transform:none;width:calc(100% + 4px);border-radius:0 0 16px 16px;border:2px solid #c69148;border-top:1px solid rgba(217,164,86,.45);background:#1c1512;backdrop-filter:none;padding:.65rem .75rem .75rem;gap:.55rem;box-shadow:0 18px 36px rgba(0,0,0,.65)}.crib-edit-top{gap:.45rem;padding-bottom:.45rem}.crib-edit-head{gap:.4rem;width:100%}.crib-edit-hint{white-space:normal;line-height:1.25;font-size:.74rem}.crib-edit-actions{width:100%;justify-content:flex-end;margin-left:0}.crib-edit-cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem .65rem}.crib-edit-cats .crib-edit-sec:last-child{grid-column:1 / -1}.crib-edit-divider{display:none}.crib-edit-asset-lbl{width:100%;flex-direction:column;align-items:flex-start;gap:.25rem}.crib-edit-bar .crib-region-select{max-width:100%;width:100%;font-size:.78rem}.crib-edit-pill{width:100%;justify-content:center}.spoiler-wrap .spoiler-inner{min-height:8.6rem}.spoiler-cover{padding:.75rem .65rem;gap:.35rem}.spoiler-cover button{min-height:36px;padding:.4rem 1rem;touch-action:manipulation}}@media(max-width:720px),(prefers-reduced-motion:reduce){.st-track{will-change:auto}}</style>
+<style id="mobile-trim">@media(max-width:720px){.modal-overlay,#gamingcribModal{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(10,14,22,.92)}#gamingcribModal{overflow-y:auto;padding:.5rem}.crib-bar{padding:.5rem .65rem;gap:.45rem}.crib-bar-left{width:100%}.crib-bar-right{width:100%;gap:.4rem;justify-content:space-between;flex-wrap:nowrap}.crib-bar-right .crib-region-select{flex:1 1 auto;min-width:0;max-width:none;min-height:36px;font-size:.78rem}.crib-bar button,.crib-edit-bar button,.crib-edit-bar select{min-height:36px;touch-action:manipulation}.crib-shell:has(.crib-starter-picker:not([hidden])){max-height:92dvh;overflow-y:auto}.crib-stage:has(> .crib-starter-picker:not([hidden])){aspect-ratio:auto;overflow:visible}.crib-stage:has(> .crib-starter-picker:not([hidden])) > :not(.crib-starter-picker){display:none!important}.crib-starter-picker{position:relative;inset:auto;overflow:visible;justify-content:flex-start;padding:.85rem .8rem 1rem;gap:.75rem;backdrop-filter:none;background:#16100c}.crib-starter-head h3{font-size:1.12rem}.crib-starter-head p{font-size:.8rem;line-height:1.35}.crib-starter-grid{grid-template-columns:1fr;gap:.75rem;width:100%}.crib-starter-card{padding:.55rem;gap:.5rem}.crib-starter-meta{flex-wrap:nowrap;gap:.5rem}.crib-starter-name{font-size:1rem}.crib-starter-sub{display:block;font-size:.76rem}.crib-starter-cta{font-size:.8rem;padding:.34rem .82rem}.crib-shell:has(.crib-stage.is-items-open){overflow:visible;border-bottom:none;border-bottom-left-radius:0;border-bottom-right-radius:0;margin-bottom:245px}.crib-stage.is-items-open{overflow:visible}.crib-stage.is-items-open .crib-edit-svg{overflow:hidden}.crib-stage.is-items-open .crib-edit-bar{position:absolute;top:100%;left:-2px;right:-2px;bottom:auto;transform:none;width:calc(100% + 4px);border-radius:0 0 16px 16px;border:2px solid #c69148;border-top:1px solid rgba(217,164,86,.45);background:#1c1512;backdrop-filter:none;padding:.65rem .75rem .75rem;gap:.55rem;box-shadow:0 18px 36px rgba(0,0,0,.65)}.crib-edit-top{gap:.45rem;padding-bottom:.45rem}.crib-edit-head{gap:.4rem;width:100%}.crib-edit-hint{white-space:normal;line-height:1.25;font-size:.74rem}.crib-edit-actions{width:100%;justify-content:flex-end;margin-left:0}.crib-edit-cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem .65rem}.crib-edit-cats .crib-edit-sec:last-child{grid-column:1 / -1}.crib-edit-divider{display:none}.crib-edit-asset-lbl{width:100%;flex-direction:column;align-items:flex-start;gap:.25rem}.crib-edit-bar .crib-region-select{max-width:100%;width:100%;font-size:.78rem}.crib-edit-pill{width:100%;justify-content:center}.spoiler-wrap .spoiler-inner{min-height:8.6rem}.spoiler-cover{padding:.75rem .65rem;gap:.35rem}.spoiler-cover button{min-height:36px;padding:.4rem 1rem;touch-action:manipulation}}@media(max-width:720px),(prefers-reduced-motion:reduce){.st-track{will-change:auto}}</style>
 
 <style id="thread-images-highlights">
 /* Raunheimar Highlights: preview-only teasers of the most popular Þræðir */
@@ -2374,6 +2374,29 @@ footer{padding-top:.35rem!important;padding-bottom:.35rem!important}
 .forum-act-btn.forum-edit-btn{color:var(--text)}
 @media(max-width:1100px){.forum-list.is-split .forum-edit-top{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){.forum-edit-top{grid-template-columns:minmax(0,1fr)}.forum-edit-form .hub-input{font-size:16px}}
+</style>
+<style id="crib-direct-move-styles">
+.crib-edit-btn{display:inline-flex;align-items:center;justify-content:center;gap:.35rem}
+.crib-edit-btn[hidden]{display:none}
+.crib-edit-btn-icon{width:15px;height:15px;flex:none}
+#gamingcribModal:not(.crib-visitor) .crib-stage.is-owner .crib-furn-piece,
+#gamingcribModal:not(.crib-visitor) .crib-stage.is-owner .crib-wall-frame,
+#gamingcribModal:not(.crib-visitor) .crib-stage.is-owner .crib-wall-poster{pointer-events:auto;cursor:pointer}
+#gamingcribModal:not(.crib-visitor) .crib-stage.is-owner .crib-furn-piece{transition:filter .16s ease}
+#gamingcribModal:not(.crib-visitor) .crib-stage.is-owner .crib-furn-piece:hover{filter:drop-shadow(0 0 6px rgba(251,191,36,.75))}
+#gamingcribModal:not(.crib-visitor) .crib-stage.is-owner .crib-wall-frame:hover .crib-frame,
+#gamingcribModal:not(.crib-visitor) .crib-stage.is-owner .crib-wall-poster:hover{box-shadow:0 0 0 2px rgba(251,191,36,.85),0 0 10px rgba(251,191,36,.6)}
+#gamingcribModal.crib-visitor .crib-stage .crib-furn-piece,
+#gamingcribModal.crib-visitor .crib-stage .crib-wall-frame,
+#gamingcribModal.crib-visitor .crib-stage .crib-wall-poster{pointer-events:none!important;cursor:default!important}
+#cribRoomSvg .crib-furn-piece [filter="url(#softShadow)"]{pointer-events:none}
+.crib-stage.is-holding-item .crib-switch{z-index:20}
+.crib-direct-move{position:absolute;left:50%;bottom:3%;transform:translateX(-50%);z-index:23;display:flex;align-items:center;justify-content:center;gap:.55rem;width:max-content;max-width:94%;box-sizing:border-box;padding:.4rem .55rem .4rem .8rem;border-radius:14px;background:rgba(24,15,9,.93);border:1px solid rgba(217,164,86,.65);box-shadow:0 6px 20px rgba(0,0,0,.4);color:#fff1d6;font-size:.78rem;font-weight:600;pointer-events:auto}
+.crib-direct-move[hidden]{display:none}
+@media(max-width:720px){
+ .crib-direct-move{bottom:2%;flex-wrap:wrap;gap:.25rem .4rem;width:96%;padding:.3rem .4rem;font-size:.65rem;line-height:1.2;border-radius:10px;text-align:center}
+ .crib-direct-move button{min-height:28px;padding:.15rem .4rem;font-size:.65rem;touch-action:manipulation}
+}
 </style>
 </head>
 <body>
@@ -2822,7 +2845,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             <span class="crib-bar-owner" id="cribOwner"></span>
           </div>
           <div class="crib-bar-right">
-            <button type="button" id="cribEditToggleBtn" class="crib-edit-btn" onclick="toggleCribEditMode()" title="Raða húsgögnum og velja hluti">🛠️ Raða</button>
+            <button type="button" id="cribEditToggleBtn" class="crib-edit-btn" onclick="toggleCribEditMode()" title="Teppi, veggmyndir, skór og loftljós" aria-controls="cribEditBar" aria-expanded="false"><svg class="crib-edit-btn-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.5 10 4l7 3.5v8.5H3Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M3 7.5h14M8 10.5h4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>Hlutir</button>
             <select id="cribRegionSelect" class="crib-region-select" aria-label="Svæði utan glugga" onchange="setCribRegion(this.value, true)"><option value="reykjavik">📍 Höfuðborgarsvæðið</option><option value="akureyri">📍 Akureyri</option><option value="sudurnesjabaer">📍 Suðurnesjabær</option><option value="reykjanesbaer">📍 Reykjanesbær</option><option value="sudurland">📍 Suðurland</option><option value="sudausturland">📍 Suðausturland</option><option value="austfirdir">📍 Austfirðir</option><option value="nordurland">📍 Norðurland</option><option value="vestfirdir">📍 Vestfirðir</option><option value="snaefellsnes">📍 Snæfellsnes</option><option value="vesturland">📍 Vesturland</option><option value="sveit">📍 Sveit</option></select>
             <span class="crib-region-pill" id="cribRegionPill" hidden></span>
             <button type="button" class="crib-close" onclick="closeGamingcrib()" aria-label="Loka My Crib">Loka ×</button>
@@ -3147,6 +3170,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                 <span class="crib-edit-badge">Hlutir</span>
                 <span class="crib-edit-hint" id="cribEditHint">Smelltu á hlut í herberginu til að færa hann</span>
                 <button type="button" class="crib-edit-cancel" id="cribEditCancelBtn" onclick="cancelCribHolding()" hidden>✕ Hætta við</button>
+                <button type="button" class="crib-edit-pill" id="cribEditUnpackBtn" onclick="unpackSelectedCribBox()" hidden>📦 Taka upp úr kassanum</button>
               </div>
               <div class="crib-edit-actions">
                 <button type="button" class="crib-edit-act" onclick="resetCribFurniture()">↺ Endurstilla</button>
@@ -3188,6 +3212,12 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             </div>
           </div>
 
+          <div class="crib-direct-move" id="cribDirectMoveBar" role="status" aria-live="polite" hidden>
+            <span id="cribDirectMoveHint"></span>
+            <button type="button" class="crib-edit-pill" id="cribDirectUnpackBtn" onclick="unpackSelectedCribBox()" hidden>📦 Taka upp úr kassanum</button>
+            <button type="button" class="crib-edit-cancel" onclick="cancelCribHolding()" aria-label="Hætta við að færa">✕ Hætta við</button>
+          </div>
+
           <!-- Permanent One-Time Starter Room Picker Overlay (big room previews) -->
           <div class="crib-starter-picker" id="cribStarterPicker" role="dialog" aria-label="Veldu herbergið þitt" hidden>
             <div class="crib-starter-head">
@@ -3217,10 +3247,10 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
               <h3 id="cribIntroTitle">📦 Velkomin(n) í nýja herbergið þitt!</h3>
               <p class="crib-intro-lore" id="cribIntroLore">Þú varst rétt að flytja inn með fjölskyldunni og fékkst næststærsta barnaherbergið — gerðu það að þínu eigin.</p>
               <ul class="crib-intro-list">
-                <li>📦 <strong>Flutningakassinn</strong> — smelltu á hann til að taka upp úr honum.</li>
-                <li>🛠️ <strong>Raða</strong> — færðu og skreyttu með hlutum í herberginu.</li>
-                <li>🪟 <strong>Glugginn</strong> — veldu landshluta fyrir lifandi veður og útsýni.</li>
-                <li>💡 <strong>Ljós &amp; hlutir</strong> — kveiktu á ljósum og prófaðu að smella á hluti í herberginu.</li>
+                <li>📦 <strong>Flutningakassinn</strong> — smelltu á hann og veldu „Taka upp úr kassanum“.</li>
+                <li>✋ <strong>Færa hluti</strong> — smelltu beint á húsgögn, prófílmynd eða veggspjöld og veldu nýjan reit. Breytingar vistast sjálfkrafa.</li>
+                <li>🧺 <strong>Hlutir</strong> — opnaðu Hlutir efst fyrir teppi, loftljós og fleiri hluti.</li>
+                <li>🪟 <strong>Ljós &amp; gluggi</strong> — notaðu ljósrofann og veldu landshluta fyrir lifandi veður og útsýni.</li>
               </ul>
               <button type="button" class="crib-intro-go" id="cribIntroGoBtn" onclick="dismissCribIntro()">Áfram í herbergið!</button>
             </div>
@@ -3684,7 +3714,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
         }
         function cribLampCanEdit(){
             const stage = document.getElementById('cribStage');
-            return Boolean(!isVisitorMode && stage && stage.classList.contains('is-edit-mode'));
+            return Boolean(!isVisitorMode && stage && stage.classList.contains('is-items-open'));
         }
         function syncCribLampEditAccess(){
             const ch = document.getElementById('cribChandelier'); if (!ch) return;
@@ -5152,7 +5182,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                 layout1: { WALL_L: 166, WALL_R: 1170, WALL_T: 36, FLOOR_T: 487, BW_COLS: 20, BW_ROWS: 9, FL_ROWS: 7, X_VP: 650, Y_VP: 260, D_CELLS: 13.6 },
                 layout2: { WALL_L: 110, WALL_R: 1114, WALL_T: 36, FLOOR_T: 487, BW_COLS: 20, BW_ROWS: 9, FL_ROWS: 7, X_VP: 630, Y_VP: 260, D_CELLS: 13.6 }
             };
-            const FLOOR_SIZES = { bed: { w: 4, d: 6 }, desk: { w: 4, d: 2 }, tvTable: { w: 3, d: 2 }, rug: { w: 4, d: 3 } };
+            const FLOOR_SIZES = { bed: { w: 4, d: 6 }, desk: { w: 4, d: 2 }, tvTable: { w: 3, d: 2 }, rug: { w: 4, d: 3 }, movingBox: { w: 2, d: 2 } };
             const LETTERS = 'ABCDEFGHIJKLMNOPQRST';
 
             function defaultPositionsFor(layout){
@@ -5232,8 +5262,9 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             }
 
             let editMode = false;
+            let cribTrayOpen = false;
             let selectedPiece = null;
-            const PIECE_LABELS = { bed: '🛏️ Rúm', desk: '🪑 Skrifborð', tvTable: '📺 Sjónvarpsborð', profileFrame: '🖼️ Prófílmynd', rug: '🧶 Teppi' };
+            const PIECE_LABELS = { bed: '🛏️ Rúm', desk: '🪑 Skrifborð', tvTable: '📺 Sjónvarpsborð', profileFrame: '🖼️ Prófílmynd', rug: '🧶 Teppi', movingBox: '📦 Flutningakassi' };
 
             function drawSlot(parent, c0, c1, r0, r1, h, label, accent = '#29d3f2'){
                 if (!editMode || !selectedPiece) return;
@@ -5753,6 +5784,10 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
 
             // Always anchor 2x2 flutningabox next to desk on the side closer to the sloped wall
             function computeMovingBoxPos(layout, pos){
+                const manual = pos.movingBox;
+                if (manual && Number.isInteger(manual.col) && Number.isInteger(manual.row) && !boxOverlapsOther(manual.col, manual.row, pos)) {
+                    return { col: manual.col, row: manual.row };
+                }
                 const d = pos.desk;
                 const slopeRight = (layout !== 'layout2');
                 const candidates = slopeRight
@@ -5908,7 +5943,8 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
             function drawMovingBox(parent, c0, r0, stage){
                 const c1 = c0 + 2, r1 = r0 + 2, h1 = 1.55;
                 const g = el('g', {
-                    class: 'furn-movingbox' + (stage === 'sealed' ? ' crib-box-interactive' : '') + (pendingBoxPop ? ' crib-box-pop' : ''),
+                    class: 'furn-movingbox crib-furn-piece' + (editMode && selectedPiece === 'movingBox' ? ' is-selected' : '') + (stage === 'sealed' ? ' crib-box-interactive' : '') + (pendingBoxPop ? ' crib-box-pop' : ''),
+                    'data-piece': 'movingBox',
                     'data-action': stage === 'sealed' ? 'box-open' : 'box-idle'
                 }, parent);
                 pendingBoxPop = false;
@@ -6285,6 +6321,10 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                 if (!rect) return false;
                 if (rect.col < 0 || rect.col + rect.w > BW_COLS || rect.row < 0 || rect.row + rect.d > FL_ROWS) return false;
                 if (piece === 'rug') return true; // rugs sit under furniture without blocking
+                if (piece !== 'movingBox' && pos.movingBox) {
+                    const b = pos.movingBox;
+                    if (rect.col < b.col + 2 && rect.col + rect.w > b.col && rect.row < b.row + 2 && rect.row + rect.d > b.row) return false;
+                }
                 for (const other of ['bed', 'desk', 'tvTable']) {
                     if (other === piece) continue;
                     const oPos = pos[other];
@@ -6342,6 +6382,10 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                         ? { wall: src.profileFrame.wall, col: Number(src.profileFrame.col) || 0, row: Number(src.profileFrame.row) || 0 }
                         : Object.assign({}, defs.profileFrame)
                 };
+                // A moving box stays beside the desk until the owner places it elsewhere.
+                if (src && src.movingBox && Number.isInteger(Number(src.movingBox.col)) && Number.isInteger(Number(src.movingBox.row))) {
+                    out.movingBox = { col: Number(src.movingBox.col), row: Number(src.movingBox.row) };
+                }
                 // Validate wall frame for current layout
                 setGeometry(layout);
                 if (!isWallPatchValid(layout, out.profileFrame.wall, out.profileFrame.col, out.profileFrame.row)) {
@@ -6414,11 +6458,15 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                 const cancelBtn = document.getElementById('cribEditCancelBtn');
                 if (!svg) return;
                 svg.innerHTML = '';
-                if (!editMode || !selectedPiece) {
+                svg.removeAttribute('data-grid-surface');
+                if (isVisitorMode || !editMode || !selectedPiece) {
                     if (hintEl) hintEl.textContent = 'Smelltu á hlut í herberginu til að færa hann';
                     if (cancelBtn) cancelBtn.hidden = true;
+                    syncDirectMoveBar();
                     return;
                 }
+                const wallSelected = selectedPiece === 'profileFrame' || (typeof window.isCribPosterPiece === 'function' && window.isCribPosterPiece(selectedPiece));
+                svg.setAttribute('data-grid-surface', wallSelected ? 'wall' : 'floor');
                 if (cancelBtn) cancelBtn.hidden = false;
 
                 const previewGroup = el('g', { id: 'cribHoverPreview', 'pointer-events': 'none' }, svg);
@@ -6433,10 +6481,14 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                         const q = getWallQuad(wall, col, row, 1, 1);
                         const cellPoly = poly(svg, q, {
                             class: 'grid-hit',
-                            fill: 'rgba(130, 235, 190, 0.06)',
+                            'data-grid': wall,
+                            'data-col': col,
+                            'data-row': row,
+                            'data-valid': String(isWallPatchValid(layout, wall, col, row)),
+                            fill: 'rgba(130, 235, 190, 0.08)',
                             stroke: strokeColor,
-                            'stroke-width': '1',
-                            'stroke-opacity': '0.55'
+                            'stroke-width': '1.2',
+                            'stroke-opacity': '0.72'
                         });
                         cellPoly.addEventListener('mouseenter', () => {
                             previewGroup.innerHTML = '';
@@ -6451,7 +6503,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                         cellPoly.addEventListener('mouseleave', () => { previewGroup.innerHTML = ''; });
                         cellPoly.addEventListener('click', (e) => {
                             e.stopPropagation();
-                            if (!isWallPatchValid(layout, wall, col, row)) return;
+                            if (isVisitorMode || !editMode || selectedPiece !== 'profileFrame' || !isWallPatchValid(layout, wall, col, row)) return;
                             const nextPos = getFurniturePositions(layout);
                             nextPos.profileFrame = { wall, col, row };
                             selectedPiece = null;
@@ -6484,9 +6536,13 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                             const q = [proj(c, r, 0), proj(c + 1, r, 0), proj(c + 1, r + 1, 0), proj(c, r + 1, 0)];
                             const cellPoly = poly(svg, q, {
                                 class: 'grid-hit',
-                                fill: 'rgba(65, 224, 245, 0.05)',
-                                stroke: 'rgba(65, 224, 245, 0.42)',
-                                'stroke-width': '1'
+                                'data-grid': 'FL',
+                                'data-col': c,
+                                'data-row': r,
+                                'data-valid': String(isFloorPatchValid(selectedPiece, c, r, pos)),
+                                fill: 'rgba(65, 224, 245, 0.07)',
+                                stroke: 'rgba(65, 224, 245, 0.65)',
+                                'stroke-width': '1.2'
                             });
                             cellPoly.addEventListener('mouseenter', () => {
                                 previewGroup.innerHTML = '';
@@ -6502,7 +6558,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                             cellPoly.addEventListener('mouseleave', () => { previewGroup.innerHTML = ''; });
                             cellPoly.addEventListener('click', (e) => {
                                 e.stopPropagation();
-                                if (!isFloorPatchValid(selectedPiece, c, r, pos)) return;
+                                if (isVisitorMode || !editMode || !selectedPiece || !isFloorPatchValid(selectedPiece, c, r, getFurniturePositions(layout))) return;
                                 const rect = getPieceRect(selectedPiece, c, r);
                                 const nextPos = getFurniturePositions(layout);
                                 nextPos[selectedPiece] = { col: rect ? rect.col : c, row: rect ? rect.row : r };
@@ -6520,6 +6576,7 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                     }
                 }
                 svg.appendChild(previewGroup);
+                syncDirectMoveBar();
             }
 
             function renderCribV2(){
@@ -6532,14 +6589,19 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                 const layout = getRoomLayout();
                 setGeometry(layout);
                 stage.setAttribute('data-room-layout', layout);
+                if (isVisitorMode) { editMode = false; cribTrayOpen = false; selectedPiece = null; }
+                if (!cribTrayOpen && !selectedPiece) editMode = false;
                 stage.classList.toggle('is-edit-mode', editMode && !isVisitorMode);
+                stage.classList.toggle('is-items-open', cribTrayOpen && !isVisitorMode);
+                stage.classList.toggle('is-owner', !isVisitorMode && hasChosenV2Room());
                 if (typeof syncCribLampEditAccess === 'function') syncCribLampEditAccess();
                 stage.classList.toggle('is-holding-item', Boolean(editMode && !isVisitorMode && selectedPiece));
 
                 const editBtn = document.getElementById('cribEditToggleBtn');
                 if (editBtn) {
                     editBtn.hidden = Boolean(isVisitorMode);
-                    editBtn.classList.toggle('active', editMode && !isVisitorMode);
+                    editBtn.classList.toggle('active', cribTrayOpen && !isVisitorMode);
+                    editBtn.setAttribute('aria-expanded', String(cribTrayOpen && !isVisitorMode));
                 }
 
                 const pos = getFurniturePositions(layout);
@@ -6667,23 +6729,63 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
 
             function toggleCribEditMode(forceState, silent){
                 if (isVisitorMode && forceState !== false) return;
-                editMode = (typeof forceState === 'boolean') ? forceState : !editMode;
+                cribTrayOpen = (typeof forceState === 'boolean') ? forceState : !cribTrayOpen;
+                editMode = cribTrayOpen;
                 selectedPiece = null;
                 if (!silent) renderCribV2();
             }
 
+            function cribDirectMoveAllowed(){
+                if (isVisitorMode || !hasChosenV2Room()) return false;
+                if (typeof cribPrefsPendingForUser === 'function' && cribPrefsPendingForUser()) return false;
+                for (const id of ['cribStarterPicker', 'cribLoadGate', 'cribIntroCard']) {
+                    const node = document.getElementById(id);
+                    if (node && !node.hidden) return false;
+                }
+                return true;
+            }
+
             function selectCribEditPiece(piece){
-                if (!['bed', 'desk', 'tvTable', 'profileFrame', 'rug'].includes(piece) && !(typeof window.isCribPosterPiece === 'function' && window.isCribPosterPiece(piece))) return;
+                if (isVisitorMode) return;
+                if (!['bed', 'desk', 'tvTable', 'profileFrame', 'rug', 'movingBox'].includes(piece) && !(typeof window.isCribPosterPiece === 'function' && window.isCribPosterPiece(piece))) return;
                 selectedPiece = (selectedPiece === piece) ? null : piece;
+                editMode = Boolean(cribTrayOpen || selectedPiece);
                 renderCribV2();
             }
 
             function cancelCribHolding(){
                 if (!editMode || !selectedPiece) return false;
                 selectedPiece = null;
+                editMode = cribTrayOpen;
                 renderCribV2();
                 return true;
             }
+
+            function syncDirectMoveBar(){
+                const bar = document.getElementById('cribDirectMoveBar');
+                const active = Boolean(editMode && selectedPiece && !isVisitorMode);
+                const unpack = active && selectedPiece === 'movingBox' && getCribBoxStage() === 'sealed';
+                const trayUnpack = document.getElementById('cribEditUnpackBtn');
+                if (trayUnpack) trayUnpack.hidden = !unpack;
+                if (!bar) return;
+                bar.hidden = !(active && !cribTrayOpen);
+                if (bar.hidden) return;
+                const wall = selectedPiece === 'profileFrame' || (typeof window.isCribPosterPiece === 'function' && window.isCribPosterPiece(selectedPiece));
+                const label = PIECE_LABELS[selectedPiece] || '🖼️ Veggspjald';
+                document.getElementById('cribDirectMoveHint').textContent = label + ' — veldu ' + (wall ? 'veggreit' : 'gólfreit') + ' · vistast sjálfkrafa';
+                document.getElementById('cribDirectUnpackBtn').hidden = !unpack;
+            }
+
+            function unpackSelectedCribBox(){
+                if (isVisitorMode || selectedPiece !== 'movingBox' || getCribBoxStage() !== 'sealed') return;
+                selectedPiece = null;
+                editMode = cribTrayOpen;
+                const wasTrayOpen = cribTrayOpen;
+                editMode = false;
+                try { onCribBoxOpen(); }
+                finally { editMode = wasTrayOpen; renderCribV2(); }
+            }
+            window.unpackSelectedCribBox = unpackSelectedCribBox;
 
             function resetCribFurniture(){
                 if (isVisitorMode) return;
@@ -6692,35 +6794,141 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
                 renderCribV2();
             }
 
-            // Click handlers for selecting furniture / wall frame in Edit Mode, box/console 3-step flow, and toggling rug
-            document.addEventListener('click', e => {
-                if (!editMode && !isVisitorMode && e.target.closest) {
-                    const actEl = e.target.closest('[data-action]');
-                    if (actEl) {
-                        const act = actEl.getAttribute('data-action');
-                        if (act === 'box-open') { e.stopPropagation(); onCribBoxOpen(); return; }
-                        if (act === 'console-poof') { e.stopPropagation(); onCribConsolePoof(); return; }
-                        if (act === 'console-plugged') { e.stopPropagation(); onCribPluggedConsoleClick(); return; }
+            // Direct click-to-move: the owner can select any movable item without opening Hlutir.
+            function cribPieceFromElement(t){
+                if (!t || !t.closest) return null;
+                const furn = t.closest('#cribStage .crib-furn-piece');
+                if (furn) return furn.getAttribute('data-piece');
+                if (t.closest('#cribWallFrame')) return 'profileFrame';
+                const poster = t.closest('#cribStage .crib-wall-poster');
+                if (poster) return poster.dataset.poster;
+                return null;
+            }
+
+            function cribUnderlyingPiece(x, y){
+                const stage = document.getElementById('cribStage');
+                const overlay = document.getElementById('cribEditOverlaySvg');
+                if (!stage || !overlay) return null;
+                const previous = overlay.style.visibility;
+                let stack = [];
+                try {
+                    overlay.style.visibility = 'hidden';
+                    stack = document.elementsFromPoint(x, y);
+                } finally {
+                    overlay.style.visibility = previous;
+                }
+                for (const node of stack) {
+                    if (!stage.contains(node)) continue;
+                    return cribPieceFromElement(node);
+                }
+                return null;
+            }
+
+            // Mobile browsers may snap a touch to a nearby clickable element (grid cell,
+            // furniture or the move bar). Remember where the finger actually landed so the
+            // click is handled for that spot instead of the snapped target.
+            let cribTouchTap = null;
+            let cribReplayingTap = false;
+            window.addEventListener('pointerdown', e => {
+                if (e.pointerType === 'touch') cribTouchTap = { id: e.pointerId, x: e.clientX, y: e.clientY, moved: false };
+                else if (e.pointerType === 'mouse') cribTouchTap = null;
+            }, true);
+            window.addEventListener('pointermove', e => {
+                if (cribTouchTap && e.pointerId === cribTouchTap.id && Math.hypot(e.clientX - cribTouchTap.x, e.clientY - cribTouchTap.y) > 14) cribTouchTap.moved = true;
+            }, true);
+            window.addEventListener('pointercancel', e => {
+                if (cribTouchTap && e.pointerId === cribTouchTap.id) cribTouchTap = null;
+            }, true);
+
+            window.addEventListener('click', e => {
+                let t = e.target;
+                if (!t || !t.closest) return;
+                const stage = document.getElementById('cribStage');
+                if (!stage) return;
+                let tapX = e.clientX, tapY = e.clientY;
+                const touchTap = (!cribReplayingTap && cribTouchTap && !cribTouchTap.moved && e.detail !== 0) ? cribTouchTap : null;
+                if (touchTap) {
+                    cribTouchTap = null;
+                    const actual = document.elementFromPoint(touchTap.x, touchTap.y);
+                    if (actual && stage.contains(actual)) {
+                        tapX = touchTap.x; tapY = touchTap.y;
+                        if (actual !== t) {
+                            const actualCell = actual.closest('#cribEditOverlaySvg .grid-hit');
+                            const targetCell = t.closest('#cribEditOverlaySvg .grid-hit');
+                            if (actualCell && actualCell !== targetCell) {
+                                // The finger was on a grid cell but the tap was snapped elsewhere:
+                                // deliver the click to the cell actually touched.
+                                e.preventDefault();
+                                e.stopImmediatePropagation();
+                                cribReplayingTap = true;
+                                try {
+                                    actualCell.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window, clientX: tapX, clientY: tapY, detail: 1 }));
+                                } finally { cribReplayingTap = false; }
+                                return;
+                            }
+                            t = actual;
+                        }
                     }
                 }
-                const furn = e.target.closest && e.target.closest('.crib-furn-piece');
-                if (furn) {
-                    const piece = furn.getAttribute('data-piece');
-                    if (editMode && !isVisitorMode && piece) {
-                        e.stopPropagation();
-                        selectCribEditPiece(piece);
+                if (!stage.contains(t)) return;
+
+                // The light switch always keeps its normal behavior.
+                if (t.closest('#cribLightSwitch')) return;
+                if (t.closest('#cribEditBar, #cribDirectMoveBar, #cribStarterPicker, #cribLoadGate, #cribIntroCard')) return;
+
+                if (isVisitorMode) {
+                    if (cribPieceFromElement(t) || t.closest('#cribEditOverlaySvg')) {
+                        e.stopImmediatePropagation();
+                    }
+                    return;
+                }
+
+                const consume = () => { e.preventDefault(); e.stopImmediatePropagation(); };
+
+                if (editMode && selectedPiece) {
+                    if (t.closest('#cribChandelier') && cribTrayOpen) return;
+                    const cell = t.closest('#cribEditOverlaySvg .grid-hit');
+                    const under = (e.detail !== 0 || tapX !== 0 || tapY !== 0)
+                        ? cribUnderlyingPiece(tapX, tapY)
+                        : cribPieceFromElement(t);
+
+                    if (under && under === selectedPiece) {
+                        consume();
+                        cancelCribHolding();
                         return;
                     }
-                    if (!editMode && !isVisitorMode && piece === 'rug' && typeof setCribRug === 'function' && typeof getCribRug === 'function') {
-                        setCribRug(getCribRug() === 'black-square' ? 'white-circle' : 'black-square', true);
-                        return;
+                    if (cell) {
+                        // A different item can be selected through an occupied/invalid cell.
+                        if (under && under !== selectedPiece && cell.getAttribute('data-valid') === 'false') {
+                            consume();
+                            selectCribEditPiece(under);
+                        }
+                        return; // Existing grid handlers validate, move and auto-save.
                     }
+                    consume();
+                    if (under) selectCribEditPiece(under);
+                    else cancelCribHolding();
+                    return;
                 }
-                if (editMode && !isVisitorMode && e.target.closest && e.target.closest('#cribWallFrame')) {
-                    e.stopPropagation();
-                    selectCribEditPiece('profileFrame');
+
+                const piece = cribPieceFromElement(t);
+                if (!piece) return;
+
+                // Preserve the console's existing unpacking and theme interactions.
+                const action = t.closest('[data-action]');
+                const act = action && action.getAttribute('data-action');
+                if (!cribTrayOpen && (act === 'console-poof' || act === 'console-plugged')) {
+                    consume();
+                    if (!cribDirectMoveAllowed()) return;
+                    if (act === 'console-poof') onCribConsolePoof();
+                    else onCribPluggedConsoleClick();
+                    return;
                 }
-            });
+
+                consume();
+                if (!cribDirectMoveAllowed()) return;
+                selectCribEditPiece(piece);
+            }, true);
 
             // Keep 2x2 Wall Frame homography razor-sharp on resize
             if (typeof ResizeObserver !== 'undefined') {
@@ -10607,7 +10815,7 @@ window.renderCribPosterEditGrid = function(svg, layout, previewGroup, hintEl){
   const NS = 'http://www.w3.org/2000/svg';
   const poly = (parent, q, attrs) => { const p = document.createElementNS(NS, 'polygon'); p.setAttribute('points', q.map(([x, y]) => x.toFixed(1) + ',' + y.toFixed(1)).join(' ')); Object.keys(attrs).forEach(k => p.setAttribute(k, attrs[k])); parent.appendChild(p); return p; };
   const addCell = (wall, col, row, stroke) => {
-    const cell = poly(svg, a.getWallQuad(wall, col, row, 1, 1), { class: 'grid-hit', fill: 'rgba(130, 235, 190, 0.06)', stroke, 'stroke-width': '1', 'stroke-opacity': '0.55' });
+    const cell = poly(svg, a.getWallQuad(wall, col, row, 1, 1), { class: 'grid-hit', 'data-grid': wall, 'data-col': col, 'data-row': row, 'data-valid': String(posterPatchValid(layout, wall, col, row, id)), fill: 'rgba(130, 235, 190, 0.08)', stroke, 'stroke-width': '1.2', 'stroke-opacity': '0.72' });
     cell.addEventListener('mouseenter', () => {
       previewGroup.innerHTML = '';
       const ok = posterPatchValid(layout, wall, col, row, id);
@@ -10616,7 +10824,7 @@ window.renderCribPosterEditGrid = function(svg, layout, previewGroup, hintEl){
     cell.addEventListener('mouseleave', () => { previewGroup.innerHTML = ''; });
     cell.addEventListener('click', e => {
       e.stopPropagation();
-      if (!posterPatchValid(layout, wall, col, row, id)) return;
+      if (isVisitorMode || !a.isEditMode() || a.getSelected() !== id || !posterPatchValid(layout, wall, col, row, id)) return;
       const map = posterPlacements(layout); map[id] = { wall, col, row };
       savePosterPlacements(layout, map);
       a.setSelected(null);
@@ -10629,11 +10837,7 @@ window.renderCribPosterEditGrid = function(svg, layout, previewGroup, hintEl){
   if (cur) poly(svg, a.getWallQuad(cur.wall, cur.col, cur.row, SPAN_C, SPAN_R), { fill: 'rgba(251,191,36,0.16)', stroke: '#fbbf24', 'stroke-width': '2.2', 'pointer-events': 'none' });
 };
 
-document.addEventListener('click', e => {
-  const a = api(); if (!a) return;
-  const p = e.target.closest && e.target.closest('.crib-wall-poster');
-  if (p && a.isEditMode() && !isVisitorMode) { e.stopPropagation(); selectCribEditPiece(p.dataset.poster); }
-}, true);
+// Poster clicks use the unified direct-move handler in the My Crib engine.
 
 /* ---------- hooks after load ---------- */
 function boot(){
