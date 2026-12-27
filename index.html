@@ -2447,7 +2447,7 @@ footer{padding-top:.35rem!important;padding-bottom:.35rem!important}
     <div id="viewRaunheimar" class="mode-view active" role="tabpanel" aria-labelledby="tabRaunheimar"><section id="frettir-vidburdir"><div class="container"><div class="rh-bento">
         <div class="hub-family-panel rh-news"><div id="news" class="fv-block hf-part"><div class="hf-head"><h2>📰 Fréttir</h2><span class="hf-tag">Nýjast</span></div><p class="section-sub">Nýjustu fréttir úr íslenska leikjaheiminum.</p><div id="news-grid" class="grid"></div></div></div>
         <div class="hub-family-panel rh-side">
-        <div id="events" class="fv-block hf-part"><span id="vidburdir"></span><div class="hf-head"><h2>📅 Events</h2><span class="hf-tag">Framundan</span></div><p class="section-sub">Mót, hátíðir, kynningar og fleira framundan.</p><div id="events-grid" class="grid"></div></div>
+        <div id="events" class="fv-block hf-part"><span id="vidburdir"></span><div class="hf-head"><h2>📅 Events</h2><span class="hf-tag">Framundan</span><button type="button" class="mot-public-open" id="motPublicOpen" hidden>🏆 Mót &amp; Úrslit</button></div><p class="section-sub">Mót, hátíðir, kynningar og fleira framundan.</p><div id="events-grid" class="grid"></div></div>
         <div class="hf-divider" role="separator" aria-hidden="true"></div>
         <div id="highlights" class="fv-block hf-part"><div class="hf-head"><h2>⭐ Highlights</h2><span class="hf-tag">Vinsælustu Þræðir · forskoðun</span></div><div id="highlightsList" class="rh-hl rh-hl-preview" aria-live="polite"><div class="rh-hl-empty">Hleður vinsælustu þráðunum…</div></div></div>
         <div class="hf-divider" role="separator" aria-hidden="true"></div>
@@ -2456,6 +2456,13 @@ footer{padding-top:.35rem!important;padding-bottom:.35rem!important}
         <div class="hub-family-panel rh-live" id="i-beinni"><div id="live" class="fv-block hf-part"><div class="hf-head"><h2>🔴 Í Beinni</h2><span class="hf-tag">Ísland</span></div><div id="liveRoot"><div class="live-empty">Athugar hverjir eru í beinni...</div></div><p class="live-opt-note" id="liveOptNote">Viltu bæta við rás? <a href="#" onclick="event.preventDefault();signInWithDiscord()">Loggaðu þig inn</a>.</p></div></div>
     </div></div></section></div>
     <div id="viewHub" class="mode-view" role="tabpanel" aria-labelledby="tabHub" hidden>
+    <nav class="hub-tabs" id="hubTabs" aria-label="HUB flipar">
+        <a class="hub-tab" href="#forums" data-hub-jump="forums">💬 Þræðir</a>
+        <a class="hub-tab" href="#members" data-hub-jump="members">👥 Meðlimir &amp; ELO</a>
+        <a class="hub-tab" href="#holmar" data-hub-jump="holmar">⚔️ Hólmar</a>
+        <a class="hub-tab" href="#deals" data-hub-jump="deals">🛒 Markaður</a>
+        <a class="hub-tab" href="#mot-urslit" data-hub-jump="mot-urslit">🏆 Mót &amp; Úrslit</a>
+    </nav>
     <section id="forums" class="member-only"><div class="container">
         <div class="forum-head">
             <div class="forum-head-left"><h2>💬 Þræðir</h2><span class="hf-tag">Meðlimir</span></div>
@@ -2513,6 +2520,25 @@ footer{padding-top:.35rem!important;padding-bottom:.35rem!important}
     <section id="hub-market"><div class="container">
         <section id="deals" class="member-only hub-family-panel hub-compact"><div class="hf-head"><h2>🛒 Markaður</h2><span class="hf-tag">Leikjatölvur · Skjákort · Örgjörvar</span><div class="mk-filters" role="group" aria-label="Sía Markað eftir flokki"><button type="button" class="mk-filter active" data-mk-cat="all" aria-pressed="true">Allt</button><button type="button" class="mk-filter" data-mk-cat="Leikjatölva" aria-pressed="false">Leikjatölvur</button><button type="button" class="mk-filter" data-mk-cat="Örgjörvi" aria-pressed="false">Örgjörvar</button><button type="button" class="mk-filter" data-mk-cat="Skjákort" aria-pressed="false">Skjákort</button></div></div><p class="section-sub" id="dealsSub">Staðfest verð og verðsamanburður hjá íslenskum verslunum.</p><div class="grid" id="dealsGrid"><div class="card"><p style="color:var(--text-muted);margin:0">Hleður tilboðum...</p></div></div>
         </section>
+    </div></section>
+    <section id="mot-urslit" class="mot-section"><div class="container">
+        <div class="hub-family-panel mot-panel">
+            <div class="hf-head mot-head">
+                <h2>🏆 Mót &amp; Úrslit</h2>
+                <span class="hf-tag">Keppnismót á Íslandi</span>
+                <button type="button" class="btn btn-primary mot-submit-open" id="motSubmitOpen" hidden>➕ Senda inn mót</button>
+            </div>
+            <p class="section-sub mot-sub">Mót í gangi, mót á döfinni með skráningarfresti og úrslit. Tenglar vísa á skráningu, töflu og streymi hjá skipuleggjanda — glhf.is heldur ekki utan um mótið sjálft.</p>
+            <div class="mot-filters" id="motFilters" role="group" aria-label="Sía mót">
+                <button type="button" class="mot-filter active" data-mot-filter="all" aria-pressed="true">Allt <span data-mot-count="all">0</span></button>
+                <button type="button" class="mot-filter" data-mot-filter="live" aria-pressed="false">🔴 Í gangi <span data-mot-count="live">0</span></button>
+                <button type="button" class="mot-filter" data-mot-filter="upcoming" aria-pressed="false">📅 Á döfinni <span data-mot-count="upcoming">0</span></button>
+                <button type="button" class="mot-filter" data-mot-filter="finished" aria-pressed="false">🏆 Úrslit <span data-mot-count="finished">0</span></button>
+            </div>
+            <div id="motSubmitWrap" class="mot-submit-wrap" hidden></div>
+            <div id="motPendingMine" class="mot-pending-mine" hidden></div>
+            <div id="motList" class="mot-list" aria-live="polite"><p class="mot-empty">Hleður mótum...</p></div>
+        </div>
     </div></section>
 
 
@@ -2644,6 +2670,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                 <button type="button" class="ap-tab" id="apTabRoadmap" role="tab" aria-selected="false" onclick="switchAdminTab('roadmap')">🗺️ Staða &amp; Vegvísir</button>
                 <button type="button" class="ap-tab" id="apTabDm" role="tab" aria-selected="false" aria-controls="apPaneDm" onclick="switchAdminTab('dm')">🎲 Spil dagsins</button>
                 <button type="button" class="ap-tab" id="apTabLoreBtn" role="tab" aria-selected="false" onclick="switchAdminTab('lore')">📖 Saga &amp; Lore</button>
+                <button type="button" class="ap-tab" id="apTabMot" role="tab" aria-selected="false" aria-controls="apPaneMot" onclick="switchAdminTab('mot')">🏆 Mót &amp; Úrslit</button>
             </div>
             <div class="ap-body" id="apPaneControl" role="tabpanel">
                 <!-- Left column -->
@@ -2875,6 +2902,20 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                     <div class="ap-dm-btns"><span class="ap-save-status" id="apLoreSt"></span><button type="button" class="ap-save-btn" onclick="saveLoreNote()">✨ Vista í Sögubók</button></div>
                 </section>
                 <div class="ap-lore-grid" id="apLoreGrid"></div>
+            </div>
+            <div class="ap-body" id="apPaneMot" role="tabpanel" aria-labelledby="apTabMot" hidden>
+                <section class="ap-card" id="apMotPendingCard">
+                    <div class="ap-card-head"><h3 class="ap-card-title">⏳ Innsend mót sem bíða samþykkis</h3><span class="ap-card-tag" id="apMotPendingCount">0</span></div>
+                    <div id="apMotPending" class="ap-mot-list"><p class="ap-lore-empty">Engin innsend mót bíða.</p></div>
+                </section>
+                <section class="ap-card ap-card-teal" id="apMotFormCard">
+                    <div class="ap-card-head"><h3 class="ap-card-title" id="apMotFormTitle">➕ Bæta við móti</h3><span class="ap-card-tag">Birtist strax</span></div>
+                    <form id="apMotForm" class="mot-form" novalidate></form>
+                </section>
+                <section class="ap-card" id="apMotListCard">
+                    <div class="ap-card-head"><h3 class="ap-card-title">🏆 Skráð mót</h3><span class="ap-card-tag" id="apMotApprovedCount">0</span></div>
+                    <div id="apMotList" class="ap-mot-list"><p class="ap-lore-empty">Engin mót skráð.</p></div>
+                </section>
             </div>
             <div class="ap-body" id="apPaneRoadmap" role="tabpanel" aria-labelledby="apTabRoadmap" hidden>
                 <div class="ap-rm-progress" data-master-only><div class="ap-card-head"><h3 class="ap-card-title">📍 Staða verkefnisins</h3><span class="ap-card-tag">11 / 19 komið í loftið</span></div><div class="ap-rm-bar" aria-hidden="true"><span style="flex:11;background:#34d399"></span><span style="flex:4;background:#38bdf8"></span><span style="flex:4;background:#c084fc"></span></div><div class="ap-rm-legend"><span><span class="ap-rm-dot" style="background:#34d399"></span>Komið í loftið <b>11</b></span><span><span class="ap-rm-dot" style="background:#38bdf8"></span>Næstu skref <b>4</b></span><span><span class="ap-rm-dot" style="background:#c084fc"></span>Strategize pokinn <b>4</b></span></div></div>
@@ -9917,13 +9958,14 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
             }
         }
         function switchAdminTab(t){
-            const panes = { control: ['apPaneControl', 'apTabControl'], roadmap: ['apPaneRoadmap', 'apTabRoadmap'], dm: ['apPaneDm', 'apTabDm'], lore: ['apTabLore', 'apTabLoreBtn'], crib: ['apPaneCrib', 'apTabCrib'] };
+            const panes = { control: ['apPaneControl', 'apTabControl'], roadmap: ['apPaneRoadmap', 'apTabRoadmap'], dm: ['apPaneDm', 'apTabDm'], lore: ['apTabLore', 'apTabLoreBtn'], crib: ['apPaneCrib', 'apTabCrib'], mot: ['apPaneMot', 'apTabMot'] };
             if (!panes[t]) t = 'control';
             if (t === 'crib' && !isAdminNow()) t = 'control';
             Object.keys(panes).forEach(k => { const on = k === t; const p = document.getElementById(panes[k][0]), b = document.getElementById(panes[k][1]); if (p) p.hidden = !on; if (b) { b.classList.toggle('active', on); b.setAttribute('aria-selected', String(on)); } });
             if (t === 'control' && isAdminNow() && document.getElementById('adminPanelModal')?.classList.contains('active')) loadAdminVisits();
             if (t === 'lore') loadLoreNotes();
             if (t === 'dm' && typeof dmSyncAdmin === 'function') dmSyncAdmin();
+            if (t === 'mot' && typeof loadAdminTournaments === 'function') loadAdminTournaments();
         }
         /* 🛡️ Private roles — public.admin_roles is readable only by Master (RLS); never rendered publicly */
         let roleMembers = [], roleMods = new Set();
@@ -11347,5 +11389,506 @@ function boot(){
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
 </script>
+
+<style id="mot-urslit-styles">
+.hub-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem;width:min(96vw,1200px);margin:.45rem auto .15rem;padding:0 .4rem;box-sizing:border-box}
+.hub-tab{display:inline-flex;align-items:center;gap:.25rem;padding:.32rem .75rem;border-radius:999px;border:1px solid var(--border);background:var(--bg-card);color:var(--text);text-decoration:none;font-size:.82rem;font-weight:700;line-height:1.2;white-space:nowrap}
+.hub-tab:hover,.hub-tab:focus-visible{border-color:var(--accent);outline:none}
+.mot-section{padding-top:.25rem;padding-bottom:.6rem}
+.mot-panel{min-width:0}
+.mot-head{flex-wrap:wrap;row-gap:.35rem}
+.mot-head h2{margin:0}
+.mot-submit-open{margin-left:auto;padding:.32rem .75rem;font-size:.8rem}
+.mot-sub{margin:.2rem 0 .55rem;font-size:.82rem;color:var(--text-muted)}
+.mot-filters{display:flex;flex-wrap:wrap;gap:.35rem;margin:0 0 .65rem}
+.mot-filter{border:1px solid var(--border);background:var(--bg-elevated,var(--bg-card));color:var(--text);border-radius:999px;padding:.22rem .65rem;font:inherit;font-size:.78rem;font-weight:700;cursor:pointer}
+.mot-filter span{opacity:.75;font-weight:600;margin-left:.15rem}
+.mot-filter.active{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 22%,var(--bg-card));color:var(--text)}
+.mot-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
+.mot-card{background:var(--bg-card);color:var(--text);border:1px solid var(--border);border-radius:var(--radius);padding:.75rem .85rem;box-shadow:var(--card-shadow);min-width:0;display:flex;flex-direction:column;gap:.4rem}
+.mot-card-top{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem}
+.mot-badge{display:inline-flex;align-items:center;gap:.25rem;border-radius:999px;padding:.12rem .5rem;font-size:.72rem;font-weight:800;border:1px solid var(--border)}
+.mot-badge-live{color:#fff1f2;border-color:rgba(248,113,113,.6);background:rgba(239,68,68,.18);animation:motPulse 1.6s ease-in-out infinite}
+.mot-badge-upcoming{color:var(--text);border-color:color-mix(in srgb,var(--accent) 55%,var(--border));background:color-mix(in srgb,var(--accent) 14%,transparent)}
+.mot-badge-finished{color:var(--text);border-color:rgba(224,160,48,.55);background:rgba(224,160,48,.14)}
+.mot-badge-pending{color:#fde68a;border-color:rgba(251,191,36,.55);background:rgba(251,191,36,.14)}
+@keyframes motPulse{50%{opacity:.55}}
+@media (prefers-reduced-motion:reduce){.mot-badge-live{animation:none}}
+.mot-game{display:inline-flex;border-radius:999px;padding:.1rem .48rem;font-size:.7rem;font-weight:700;border:1px solid var(--border);color:var(--text-muted)}
+.mot-card h3{margin:0;font-size:1.02rem;line-height:1.25;overflow-wrap:anywhere}
+.mot-meta{margin:0;font-size:.78rem;color:var(--text-muted);overflow-wrap:anywhere}
+.mot-org{font-weight:700;color:var(--text)}
+.mot-signup{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;font-size:.8rem}
+.mot-sign{display:inline-flex;align-items:center;border-radius:999px;padding:.14rem .52rem;font-weight:800;font-size:.76rem;border:1px solid var(--border)}
+.mot-sign-open{color:#bbf7d0;border-color:rgba(74,222,128,.55);background:rgba(34,197,94,.16)}
+.mot-sign-soon{color:#fde68a;border-color:rgba(251,191,36,.5);background:rgba(251,191,36,.12)}
+.mot-sign-closed{color:var(--text-muted);border-color:var(--border);background:color-mix(in srgb,var(--text-muted) 12%,transparent)}
+.mot-actions{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.1rem}
+.mot-link{display:inline-flex;align-items:center;gap:.2rem;border-radius:999px;padding:.28rem .7rem;font-size:.78rem;font-weight:800;text-decoration:none;border:1px solid var(--border);color:var(--text);background:var(--bg-elevated,transparent)}
+.mot-link-live{background:#dc2626;border-color:#ef4444;color:#fff;box-shadow:0 0 0 2px rgba(239,68,68,.25)}
+.mot-link-signup{background:var(--primary-bg);color:var(--primary-text);border:var(--primary-border)}
+.mot-results{margin:0;padding:.45rem .6rem;border-radius:10px;border:1px solid rgba(224,160,48,.4);background:rgba(224,160,48,.1);font-size:.84rem;overflow-wrap:anywhere}
+.mot-notes{margin:0;font-size:.78rem;color:var(--text-muted);overflow-wrap:anywhere}
+.mot-empty{margin:0;color:var(--text-muted);grid-column:1/-1}
+.mot-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem .6rem}
+.mot-form label{display:flex;flex-direction:column;gap:.15rem;font-size:.74rem;font-weight:700;color:var(--text-muted);min-width:0}
+.mot-form .mot-span2{grid-column:1/-1}
+.mot-form input,.mot-form select,.mot-form textarea{width:100%;box-sizing:border-box;padding:.42rem .55rem;border-radius:8px;border:1px solid var(--border);background:var(--input-bg);color:var(--text);font:inherit;font-size:.84rem}
+.mot-form textarea{min-height:58px;resize:vertical}
+.mot-form-actions{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.mot-form-status{font-size:.78rem;color:var(--text-muted)}
+.mot-pending-mine{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem;margin:0 0 .65rem}
+.mot-submit-wrap{margin:0 0 .7rem;padding:.65rem .75rem;border:1px dashed var(--border);border-radius:var(--radius);background:color-mix(in srgb,var(--bg-card) 80%,transparent)}
+.mot-public-open{margin-left:auto;border:1px solid var(--border);background:var(--bg-card);color:var(--text);border-radius:999px;padding:.16rem .55rem;font:inherit;font-size:.72rem;font-weight:800;cursor:pointer;white-space:nowrap}
+.mot-public-open[hidden],.mot-submit-open[hidden]{display:none!important}
+#motPublicModal{position:fixed;inset:0;z-index:1200;background:rgba(2,6,12,.72);display:flex;align-items:flex-start;justify-content:center;padding:1rem .6rem;overflow:auto}
+#motPublicModal[hidden]{display:none!important}
+#motPublicModal .mot-public-dialog{width:min(1100px,100%);position:relative}
+#motPublicModal .mot-public-close{position:absolute;top:.45rem;right:.55rem;z-index:2;border:1px solid var(--border);background:var(--bg-card);color:var(--text);border-radius:999px;width:2rem;height:2rem;cursor:pointer;font-size:1rem}
+.ap-mot-list{display:flex;flex-direction:column;gap:.45rem}
+.ap-mot-row{border:1px solid rgba(148,163,184,.22);border-radius:10px;padding:.5rem .65rem;background:rgba(255,255,255,.03);display:flex;flex-direction:column;gap:.25rem}
+.ap-mot-row strong{font-size:.9rem}
+.ap-mot-row small{color:#94a3b8;font-size:.74rem}
+.ap-mot-actions{display:flex;flex-wrap:wrap;gap:.35rem}
+.ap-mot-actions button{font:inherit;font-size:.74rem;font-weight:700;border-radius:999px;padding:.22rem .6rem;cursor:pointer;border:1px solid rgba(148,163,184,.35);background:rgba(15,23,42,.7);color:#e2e8f0}
+#apPaneMot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:.8rem;align-items:start}
+#apPaneMot[hidden]{display:none!important}
+#apPaneMot #apMotPendingCard{grid-column:1/-1}
+#adminPanelModal .mot-form input,#adminPanelModal .mot-form select,#adminPanelModal .mot-form textarea{background:#08101d;color:#f8fafc;border-color:rgba(148,163,184,.3)}
+#adminPanelModal .mot-form label{color:#cbd5e1}
+@media (max-width:900px){.mot-list,#apPaneMot{grid-template-columns:1fr}.mot-form{grid-template-columns:1fr}}
+@media (max-width:640px){.hub-tab{font-size:.74rem;padding:.28rem .58rem}.mot-submit-open{margin-left:0}}
+</style>
+<div id="motPublicModal" hidden role="dialog" aria-modal="true" aria-labelledby="motPublicTitle">
+    <div class="mot-public-dialog">
+        <button type="button" class="mot-public-close" id="motPublicClose" aria-label="Loka Mót &amp; Úrslit">✕</button>
+        <div id="motPublicSlot"></div>
+    </div>
+</div>
+<script id="mot-urslit-script">
+(function () {
+  const STATUSES = { live: '🔴 Í gangi', upcoming: '📅 Á döfinni', finished: '🏆 Úrslit' };
+  let motRows = [];
+  let motFilter = 'all';
+  let motLoaded = false;
+  let motEditId = null;
+
+  function client() { try { return (typeof sb !== 'undefined' && sb) ? sb : null; } catch (e) { return null; } }
+  function user() { try { return (typeof currentUser !== 'undefined') ? currentUser : null; } catch (e) { return null; } }
+  function staff() { try { return typeof isStaffNow === 'function' && isStaffNow(); } catch (e) { return false; } }
+  function safe(v) { return (typeof esc === 'function') ? esc(v) : String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+  function httpsUrl(v) {
+    const s = String(v || '').trim();
+    if (!s) return null;
+    if (s.length > 400 || !/^https:\/\//i.test(s)) return null;
+    try { const u = new URL(s); if (u.protocol !== 'https:') return null; return u.href; } catch (e) { return null; }
+  }
+  const MOT_MONTHS = ['janúar','febrúar','mars','apríl','maí','júní','júlí','ágúst','september','október','nóvember','desember'];
+  function fmt(iso) {
+    if (!iso) return '';
+    const d = new Date(iso);
+    if (isNaN(d.getTime())) return '';
+    const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Atlantic/Reykjavik', day: 'numeric', month: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(d);
+    const get = t => (parts.find(x => x.type === t) || {}).value || '';
+    const month = MOT_MONTHS[Number(get('month')) - 1] || '';
+    return get('day') + '. ' + month + ' ' + get('year') + ' kl. ' + get('hour') + ':' + get('minute') + ' GMT';
+  }
+  function localToIso(v) {
+    if (!v) return null;
+    const m = String(v).match(/^(\d{4}-\d{2}-\d{2})T(\d{2}:\d{2})/);
+    if (!m) return null;
+    const d = new Date(m[1] + 'T' + m[2] + ':00Z');
+    return isNaN(d.getTime()) ? null : d.toISOString();
+  }
+  function isoToLocal(iso) {
+    if (!iso) return '';
+    const d = new Date(iso);
+    if (isNaN(d.getTime())) return '';
+    const parts = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Atlantic/Reykjavik', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false }).format(d);
+    return parts.replace(' ', 'T').slice(0, 16);
+  }
+
+  function publicRows() {
+    const uid = user() && user().id;
+    return motRows.filter(r => r.is_approved === true || (uid && r.submitted_by === uid && r.is_approved === false));
+  }
+  function approvedRows() { return motRows.filter(r => r.is_approved === true); }
+
+  function signupHtml(t) {
+    if (t.status === 'finished') return '';
+    const has = t.signup_opens_at || t.signup_closes_at || t.signup_url;
+    if (!has) return '';
+    const now = Date.now();
+    const opens = t.signup_opens_at ? new Date(t.signup_opens_at).getTime() : null;
+    const closes = t.signup_closes_at ? new Date(t.signup_closes_at).getTime() : null;
+    if (closes && closes <= now) return '<div class="mot-signup"><span class="mot-sign mot-sign-closed">🔒 Skráningu lokið</span></div>';
+    if (opens && opens > now) return '<div class="mot-signup"><span class="mot-sign mot-sign-soon">⏳ Skráning hefst ' + safe(fmt(t.signup_opens_at)) + '</span></div>';
+    let label = '🟢 Skráning opin';
+    if (closes && closes > now) label += ' til ' + fmt(t.signup_closes_at);
+    const url = httpsUrl(t.signup_url);
+    const cta = url ? '<a class="mot-link mot-link-signup" href="' + safe(url) + '" target="_blank" rel="noopener noreferrer">Skrá sig →</a>' : '';
+    return '<div class="mot-signup"><span class="mot-sign mot-sign-open">' + safe(label) + '</span>' + cta + '</div>';
+  }
+
+  function cardHtml(t, opts) {
+    opts = opts || {};
+    const st = STATUSES[t.status] ? t.status : 'upcoming';
+    const pending = t.is_approved === false;
+    const when = [];
+    if (t.starts_at) when.push(fmt(t.starts_at));
+    if (t.ends_at) when.push('til ' + fmt(t.ends_at));
+    const stream = httpsUrl(t.stream_url);
+    const bracket = httpsUrl(t.bracket_url);
+    let actions = '';
+    if (st === 'live' && stream) actions += '<a class="mot-link mot-link-live" href="' + safe(stream) + '" target="_blank" rel="noopener noreferrer">📺 Í beinni</a>';
+    if (bracket) actions += '<a class="mot-link" href="' + safe(bracket) + '" target="_blank" rel="noopener noreferrer">Tafla / Bracket →</a>';
+    const results = t.results_summary ? '<p class="mot-results"><strong>🏆 Úrslit:</strong> ' + safe(t.results_summary) + '</p>' : '';
+    const notes = t.notes ? '<p class="mot-notes">' + safe(t.notes) + '</p>' : '';
+    return '<article class="mot-card" data-mot-id="' + safe(t.id) + '" data-mot-status="' + safe(st) + '">'
+      + '<div class="mot-card-top"><span class="mot-badge mot-badge-' + st + '">' + STATUSES[st] + '</span>'
+      + (pending ? '<span class="mot-badge mot-badge-pending">⏳ Bíður samþykkis</span>' : '')
+      + '<span class="mot-game">' + safe(t.game) + '</span></div>'
+      + '<h3>' + safe(t.title) + '</h3>'
+      + '<p class="mot-meta"><span class="mot-org">Skipuleggjandi: ' + safe(t.organizer) + '</span>' + (when.length ? ' · ' + safe(when.join(' ')) : '') + '</p>'
+      + signupHtml(t)
+      + results
+      + notes
+      + (actions ? '<div class="mot-actions">' + actions + '</div>' : '')
+      + '</article>';
+  }
+
+  function renderMot() {
+    const list = document.getElementById('motList');
+    if (!list) return;
+    const rows = publicRows();
+    const approved = rows.filter(r => r.is_approved === true);
+    const counts = { all: approved.length, live: 0, upcoming: 0, finished: 0 };
+    approved.forEach(r => { if (counts[r.status] != null) counts[r.status]++; });
+    document.querySelectorAll('[data-mot-count]').forEach(el => { el.textContent = String(counts[el.getAttribute('data-mot-count')] || 0); });
+    document.querySelectorAll('[data-mot-filter]').forEach(btn => {
+      const on = btn.getAttribute('data-mot-filter') === motFilter;
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-pressed', String(on));
+    });
+    const shown = approved.filter(r => motFilter === 'all' || r.status === motFilter)
+      .slice().sort((a, b) => {
+        const order = { live: 0, upcoming: 1, finished: 2 };
+        const d = (order[a.status] ?? 9) - (order[b.status] ?? 9);
+        if (d) return d;
+        return String(a.starts_at || '').localeCompare(String(b.starts_at || ''));
+      });
+    const mine = rows.filter(r => r.is_approved === false);
+    const pendingBox = document.getElementById('motPendingMine');
+    if (pendingBox) {
+      pendingBox.hidden = mine.length === 0;
+      pendingBox.innerHTML = mine.map(t => cardHtml(t)).join('');
+    }
+    const submitBtn = document.getElementById('motSubmitOpen');
+    if (submitBtn) submitBtn.hidden = !user();
+    if (!shown.length) {
+      const msg = motLoaded
+        ? (approved.length ? 'Engin mót í þessum flokki.' : 'Engin mót skráð enn. ' + (user() ? 'Veistu um mót? Sendu það inn og við skoðum það.' : 'Skráðu þig inn til að senda inn mót.'))
+        : 'Hleður mótum...';
+      list.innerHTML = '<p class="mot-empty">' + safe(msg) + '</p>';
+    } else {
+      list.innerHTML = shown.map(t => cardHtml(t)).join('');
+    }
+  }
+
+  function memberFormHtml() {
+    return '<form id="motSubmitForm" class="mot-form" novalidate>'
+      + '<label>Titill<input name="title" maxlength="140" required placeholder="Nafn móts"></label>'
+      + '<label>Leikur<input name="game" maxlength="60" required placeholder="T.d. CS2"></label>'
+      + '<label>Skipuleggjandi<input name="organizer" maxlength="100" required></label>'
+      + '<label>Staða<select name="status"><option value="upcoming">📅 Á döfinni</option><option value="live">🔴 Í gangi</option><option value="finished">🏆 Úrslit</option></select></label>'
+      + '<label>Upphaf (GMT)<input name="starts_at" type="datetime-local"></label>'
+      + '<label>Skráningarfrestur (GMT)<input name="signup_closes_at" type="datetime-local"></label>'
+      + '<label>Skráningarslóð (https)<input name="signup_url" type="url" maxlength="400" placeholder="https://"></label>'
+      + '<label>Tafla / bracket (https)<input name="bracket_url" type="url" maxlength="400" placeholder="https://"></label>'
+      + '<label>Streymi (https)<input name="stream_url" type="url" maxlength="400" placeholder="https://"></label>'
+      + '<label class="mot-span2">Athugasemd<textarea name="notes" maxlength="400" placeholder="Stutt lýsing, staðsetning eða annað sem skiptir máli"></textarea></label>'
+      + '<div class="mot-form-actions"><button type="submit" class="btn btn-primary">Senda inn til samþykktar</button><button type="button" class="btn" id="motSubmitCancel">Hætta við</button><span class="mot-form-status" id="motSubmitStatus" role="status"></span></div>'
+      + '</form>';
+  }
+
+  function readForm(form) {
+    const fd = new FormData(form);
+    const get = k => String(fd.get(k) || '').trim();
+    const urls = {};
+    for (const k of ['signup_url', 'bracket_url', 'stream_url']) {
+      const raw = get(k);
+      if (!raw) { urls[k] = null; continue; }
+      const ok = httpsUrl(raw);
+      if (!ok) return { error: 'Slóðir verða að byrja á https://' };
+      urls[k] = ok;
+    }
+    const title = get('title'), game = get('game'), organizer = get('organizer');
+    if (title.length < 2 || title.length > 140) return { error: 'Titill þarf að vera 2–140 stafir.' };
+    if (game.length < 1 || game.length > 60) return { error: 'Leikur þarf að vera 1–60 stafir.' };
+    if (organizer.length < 1 || organizer.length > 100) return { error: 'Skipuleggjandi þarf að vera 1–100 stafir.' };
+    const status = get('status') || 'upcoming';
+    if (!STATUSES[status]) return { error: 'Ógild staða.' };
+    const notes = get('notes');
+    if (notes.length > 400) return { error: 'Athugasemd má mest vera 400 stafir.' };
+    const results = get('results_summary');
+    if (results.length > 600) return { error: 'Úrslit mega mest vera 600 stafir.' };
+    return {
+      row: {
+        title, game, organizer, status,
+        starts_at: localToIso(get('starts_at')),
+        ends_at: localToIso(get('ends_at')),
+        signup_opens_at: localToIso(get('signup_opens_at')),
+        signup_closes_at: localToIso(get('signup_closes_at')),
+        signup_url: urls.signup_url,
+        bracket_url: urls.bracket_url,
+        stream_url: urls.stream_url,
+        notes: notes || null,
+        results_summary: results || null
+      }
+    };
+  }
+
+  async function loadTournaments() {
+    const c = client();
+    if (!c) { motLoaded = true; renderMot(); return; }
+    const { data, error } = await c.from('tournaments').select('*').order('starts_at', { ascending: true, nullsFirst: false });
+    if (error) {
+      motLoaded = true;
+      const list = document.getElementById('motList');
+      if (list) list.innerHTML = '<p class="mot-empty">Ekki tókst að sækja mót í augnablikinu.</p>';
+      return;
+    }
+    motRows = data || [];
+    motLoaded = true;
+    renderMot();
+    if (staff()) renderAdminTournaments();
+  }
+  window.loadTournaments = loadTournaments;
+
+  function placeSection() {
+    const sec = document.getElementById('mot-urslit');
+    const hub = document.getElementById('viewHub');
+    const slot = document.getElementById('motPublicSlot');
+    const modal = document.getElementById('motPublicModal');
+    const openBtn = document.getElementById('motPublicOpen');
+    if (!sec || !hub || !slot) return;
+    const member = document.body.classList.contains('is-member');
+    if (openBtn) openBtn.hidden = member;
+    if (member) {
+      if (sec.parentElement !== hub) hub.appendChild(sec);
+      if (modal) modal.hidden = true;
+    } else if (sec.parentElement !== slot) {
+      slot.appendChild(sec);
+    }
+  }
+
+  function openPublicMot() {
+    placeSection();
+    const modal = document.getElementById('motPublicModal');
+    if (modal) modal.hidden = false;
+    loadTournaments();
+  }
+  function closePublicMot() {
+    const modal = document.getElementById('motPublicModal');
+    if (modal) modal.hidden = true;
+  }
+
+  function bind() {
+    document.getElementById('motFilters')?.addEventListener('click', e => {
+      const btn = e.target.closest('[data-mot-filter]');
+      if (!btn) return;
+      motFilter = btn.getAttribute('data-mot-filter') || 'all';
+      renderMot();
+    });
+    document.getElementById('motSubmitOpen')?.addEventListener('click', () => {
+      const wrap = document.getElementById('motSubmitWrap');
+      if (!wrap || !user()) return;
+      wrap.hidden = false;
+      wrap.innerHTML = memberFormHtml();
+      wrap.querySelector('input[name="title"]')?.focus();
+    });
+    document.getElementById('motSubmitWrap')?.addEventListener('click', e => {
+      if (e.target && e.target.id === 'motSubmitCancel') {
+        const wrap = document.getElementById('motSubmitWrap');
+        wrap.hidden = true; wrap.innerHTML = '';
+      }
+    });
+    document.getElementById('motSubmitWrap')?.addEventListener('submit', async e => {
+      if (!e.target || e.target.id !== 'motSubmitForm') return;
+      e.preventDefault();
+      const status = document.getElementById('motSubmitStatus');
+      const u = user();
+      const c = client();
+      if (!u || !c) { if (status) status.textContent = 'Skráðu þig inn til að senda inn mót.'; return; }
+      const parsed = readForm(e.target);
+      if (parsed.error) { if (status) status.textContent = parsed.error; return; }
+      if (status) status.textContent = 'Sendi...';
+      const payload = Object.assign({}, parsed.row, { is_approved: false, submitted_by: u.id });
+      const { error } = await c.from('tournaments').insert(payload);
+      if (error) { if (status) status.textContent = 'Ekki tókst að senda inn mótið.'; return; }
+      const wrap = document.getElementById('motSubmitWrap');
+      wrap.hidden = true; wrap.innerHTML = '';
+      await loadTournaments();
+    });
+    document.getElementById('motPublicOpen')?.addEventListener('click', openPublicMot);
+    document.getElementById('motPublicClose')?.addEventListener('click', closePublicMot);
+    document.getElementById('motPublicModal')?.addEventListener('click', e => { if (e.target.id === 'motPublicModal') closePublicMot(); });
+    document.getElementById('hubTabs')?.addEventListener('click', e => {
+      const a = e.target.closest('[data-hub-jump]');
+      if (!a) return;
+      const id = a.getAttribute('data-hub-jump');
+      const el = document.getElementById(id);
+      if (el) { e.preventDefault(); el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closePublicMot(); });
+    new MutationObserver(() => { placeSection(); renderMot(); }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  }
+
+  function adminFormHtml(t) {
+    t = t || {};
+    const v = k => safe(t[k] || '');
+    const st = t.status || 'upcoming';
+    return '<label>Titill<input name="title" maxlength="140" value="' + v('title') + '" required></label>'
+      + '<label>Leikur<input name="game" maxlength="60" value="' + v('game') + '" required></label>'
+      + '<label>Skipuleggjandi<input name="organizer" maxlength="100" value="' + v('organizer') + '" required></label>'
+      + '<label>Staða<select name="status">'
+      + ['upcoming', 'live', 'finished'].map(s => '<option value="' + s + '"' + (st === s ? ' selected' : '') + '>' + STATUSES[s] + '</option>').join('')
+      + '</select></label>'
+      + '<label>Upphaf (GMT)<input name="starts_at" type="datetime-local" value="' + safe(isoToLocal(t.starts_at)) + '"></label>'
+      + '<label>Lok (GMT)<input name="ends_at" type="datetime-local" value="' + safe(isoToLocal(t.ends_at)) + '"></label>'
+      + '<label>Skráning opnar (GMT)<input name="signup_opens_at" type="datetime-local" value="' + safe(isoToLocal(t.signup_opens_at)) + '"></label>'
+      + '<label>Skráningarfrestur (GMT)<input name="signup_closes_at" type="datetime-local" value="' + safe(isoToLocal(t.signup_closes_at)) + '"></label>'
+      + '<label>Skráningarslóð (https)<input name="signup_url" maxlength="400" value="' + v('signup_url') + '" placeholder="https://"></label>'
+      + '<label>Tafla / bracket (https)<input name="bracket_url" maxlength="400" value="' + v('bracket_url') + '" placeholder="https://"></label>'
+      + '<label>Streymi (https)<input name="stream_url" maxlength="400" value="' + v('stream_url') + '" placeholder="https://"></label>'
+      + '<label class="mot-span2">Úrslit<textarea name="results_summary" maxlength="600">' + v('results_summary') + '</textarea></label>'
+      + '<label class="mot-span2">Athugasemd<textarea name="notes" maxlength="400">' + v('notes') + '</textarea></label>'
+      + '<div class="mot-form-actions"><button type="submit" class="btn btn-primary" id="apMotSave">' + (t.id ? 'Vista breytingar' : 'Bæta við móti') + '</button>'
+      + (t.id ? '<button type="button" class="btn" id="apMotCancelEdit">Hætta við</button>' : '')
+      + '<span class="mot-form-status" id="apMotFormStatus" role="status"></span></div>';
+  }
+
+  function renderAdminForm() {
+    const form = document.getElementById('apMotForm');
+    const title = document.getElementById('apMotFormTitle');
+    if (!form) return;
+    const row = motEditId ? motRows.find(r => r.id === motEditId) : null;
+    if (title) title.textContent = row ? '✏️ Breyta móti' : '➕ Bæta við móti';
+    form.innerHTML = adminFormHtml(row || {});
+  }
+
+  function adminRowHtml(t, pending) {
+    const bits = [STATUSES[t.status] || t.status, t.game, 'Skipuleggjandi: ' + t.organizer];
+    if (t.starts_at) bits.push(fmt(t.starts_at));
+    const actions = pending
+      ? '<button type="button" data-mot-approve="' + safe(t.id) + '">✅ Samþykkja</button><button type="button" data-mot-reject="' + safe(t.id) + '">🗑️ Hafna</button>'
+      : '<button type="button" data-mot-edit="' + safe(t.id) + '">✏️ Breyta</button><button type="button" data-mot-delete="' + safe(t.id) + '">🗑️ Eyða</button>';
+    return '<div class="ap-mot-row" data-mot-admin-id="' + safe(t.id) + '"><strong>' + safe(t.title) + '</strong><small>' + safe(bits.join(' · ')) + '</small>'
+      + (t.results_summary ? '<small>🏆 ' + safe(t.results_summary) + '</small>' : '')
+      + '<div class="ap-mot-actions">' + actions + '</div></div>';
+  }
+
+  function renderAdminTournaments() {
+    const pendingEl = document.getElementById('apMotPending');
+    const listEl = document.getElementById('apMotList');
+    if (!pendingEl || !listEl) return;
+    if (!staff()) {
+      pendingEl.innerHTML = '<p class="ap-lore-empty">Aðeins Master og Moderator.</p>';
+      return;
+    }
+    const pending = motRows.filter(r => r.is_approved === false);
+    const approved = motRows.filter(r => r.is_approved === true);
+    const pc = document.getElementById('apMotPendingCount');
+    const ac = document.getElementById('apMotApprovedCount');
+    if (pc) pc.textContent = String(pending.length);
+    if (ac) ac.textContent = String(approved.length);
+    pendingEl.innerHTML = pending.length ? pending.map(t => adminRowHtml(t, true)).join('') : '<p class="ap-lore-empty">Engin innsend mót bíða.</p>';
+    listEl.innerHTML = approved.length ? approved.map(t => adminRowHtml(t, false)).join('') : '<p class="ap-lore-empty">Engin mót skráð.</p>';
+    if (!document.getElementById('apMotForm')?.dataset.ready) renderAdminForm();
+  }
+
+  async function loadAdminTournaments() {
+    if (!staff()) return;
+    await loadTournaments();
+    renderAdminForm();
+    renderAdminTournaments();
+  }
+  window.loadAdminTournaments = loadAdminTournaments;
+
+  function bindAdmin() {
+    const pane = document.getElementById('apPaneMot');
+    if (!pane) return;
+    pane.addEventListener('click', async e => {
+      const approve = e.target.closest('[data-mot-approve]');
+      const reject = e.target.closest('[data-mot-reject]');
+      const edit = e.target.closest('[data-mot-edit]');
+      const del = e.target.closest('[data-mot-delete]');
+      const cancel = e.target.closest('#apMotCancelEdit');
+      const c = client();
+      if (!staff() || !c) return;
+      if (cancel) { motEditId = null; renderAdminForm(); return; }
+      if (edit) { motEditId = edit.getAttribute('data-mot-edit'); renderAdminForm(); document.getElementById('apMotFormCard')?.scrollIntoView({ block: 'nearest' }); return; }
+      if (approve) {
+        const { error } = await c.from('tournaments').update({ is_approved: true }).eq('id', approve.getAttribute('data-mot-approve'));
+        if (error) alert('Ekki tókst að samþykkja mótið.');
+        await loadAdminTournaments();
+        return;
+      }
+      if (reject) {
+        if (!confirm('Hafna þessu innsenda móti og eyða því?')) return;
+        const { error } = await c.from('tournaments').delete().eq('id', reject.getAttribute('data-mot-reject'));
+        if (error) alert('Ekki tókst að hafna mótinu.');
+        await loadAdminTournaments();
+        return;
+      }
+      if (del) {
+        if (!confirm('Eyða þessu móti?')) return;
+        const { error } = await c.from('tournaments').delete().eq('id', del.getAttribute('data-mot-delete'));
+        if (error) alert('Ekki tókst að eyða mótinu.');
+        if (motEditId === del.getAttribute('data-mot-delete')) motEditId = null;
+        await loadAdminTournaments();
+      }
+    });
+    pane.addEventListener('submit', async e => {
+      if (!e.target || e.target.id !== 'apMotForm') return;
+      e.preventDefault();
+      const status = document.getElementById('apMotFormStatus');
+      const c = client();
+      if (!staff() || !c) return;
+      const parsed = readForm(e.target);
+      if (parsed.error) { if (status) status.textContent = parsed.error; return; }
+      if (status) status.textContent = 'Vista...';
+      let error;
+      if (motEditId) {
+        ({ error } = await c.from('tournaments').update(parsed.row).eq('id', motEditId));
+      } else {
+        ({ error } = await c.from('tournaments').insert(Object.assign({}, parsed.row, { is_approved: true })));
+      }
+      if (error) { if (status) status.textContent = 'Ekki tókst að vista mótið.'; return; }
+      motEditId = null;
+      await loadAdminTournaments();
+      if (status) status.textContent = 'Vistað.';
+    });
+  }
+
+  function boot() {
+    bind();
+    bindAdmin();
+    placeSection();
+    renderAdminForm();
+    let tries = 0;
+    const timer = setInterval(() => {
+      tries++;
+      if (client() || tries > 40) {
+        clearInterval(timer);
+        placeSection();
+        loadTournaments();
+      }
+    }, 150);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();
+</script>
+
 </body>
 </html>
