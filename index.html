@@ -8827,9 +8827,13 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                             const rCanDel = Boolean(currentUser && (currentUser.id === r.author_id || isAdmin));
                             const rVotes = forumReplyVotesCache.filter(v => v.reply_id === r.id);
                             const rMine = Boolean(currentUser && rVotes.some(v => v.user_id === currentUser.id));
+                            const isLiveAdminReply = t.category === FORUM_LIVE_CAT && r.author_id && r.author_id !== t.author_id;
+                            const replyAuthorHtml = isLiveAdminReply
+                                ? '<span class="forum-author"><span class="forum-avatar-fb" aria-hidden="true">🛡️</span>Admin</span>'
+                                : (r.author_id ? '<button type="button" class="forum-author forum-author-btn" title="Skoða prófíl" onclick="event.stopPropagation();openProfileById(\'' + esc(r.author_id) + '\')">' + forumAuthorAvatarHtml(r.author_id) + esc(forumAuthorName(r.author_id)) + '</button>' : '<span class="forum-author">' + forumAuthorAvatarHtml(r.author_id) + esc(forumAuthorName(r.author_id)) + '</span>');
                             return '<div class="forum-reply">'
                                 + '<div class="forum-reply-head">'
-                                + (r.author_id ? '<button type="button" class="forum-author forum-author-btn" title="Skoða prófíl" onclick="event.stopPropagation();openProfileById(\'' + esc(r.author_id) + '\')">' + forumAuthorAvatarHtml(r.author_id) + esc(forumAuthorName(r.author_id)) + '</button>' : '<span class="forum-author">' + forumAuthorAvatarHtml(r.author_id) + esc(forumAuthorName(r.author_id)) + '</span>')
+                                + replyAuthorHtml
                                 + '<span style="display:inline-flex;align-items:center;gap:.45rem">' + esc(forumFmtTime(r.created_at))
                                 + (rCanDel ? ' <button type="button" class="forum-act-btn danger" data-forum-del-reply="' + esc(r.id) + '">Eyða</button>' : '')
                                 + '</span></div>'
