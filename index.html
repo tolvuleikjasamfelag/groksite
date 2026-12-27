@@ -8822,9 +8822,9 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                 const replies = forumRepliesCache.filter(r => r.thread_id === t.id);
                 const isOpen = forumExpandedId === t.id && (forumExpandedLane || 'all') === (lane || 'all');
                 const isLive = t.category === FORUM_LIVE_CAT;
-                const liveStaff = isLive && isStaffNow();
+                const modCanDeletePublic = !isLive && isModNow();
                 const canModerateThread = Boolean(currentUser && (currentUser.id === t.author_id || (isLive ? isAdminNow() : isAdmin)));
-                const canDel = Boolean(currentUser && (currentUser.id === t.author_id || (isLive ? isAdminNow() : isAdmin) || (t.category === FORUM_LIVE_CAT && isStaffNow())));
+                const canDel = Boolean(currentUser && (currentUser.id === t.author_id || (isLive ? isAdminNow() : isAdmin) || modCanDeletePublic));
                 const canDelImg = Boolean(t.image_path && currentUser && (currentUser.id === t.author_id || isAdmin || (typeof isModNow === 'function' && isModNow())));
                 const authorName = forumAuthorName(t.author_id);
                 const snippet = t.body.length > 160 ? t.body.slice(0, 157) + '...' : t.body;
@@ -8832,7 +8832,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                 if (isOpen) {
                     const repliesHtml = replies.length
                         ? replies.map(r => {
-                            const rCanDel = Boolean(currentUser && (currentUser.id === r.author_id || (isLive ? isAdminNow() : isAdmin) || liveStaff));
+                            const rCanDel = Boolean(currentUser && (currentUser.id === r.author_id || (isLive ? isAdminNow() : isAdmin) || modCanDeletePublic));
                             const rVotes = forumReplyVotesCache.filter(v => v.reply_id === r.id);
                             const rMine = Boolean(currentUser && rVotes.some(v => v.user_id === currentUser.id));
                             const isLiveAdminReply = t.category === FORUM_LIVE_CAT && r.author_id && r.author_id !== t.author_id;
