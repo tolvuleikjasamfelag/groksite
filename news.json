@@ -1,5 +1,12 @@
 [
   {
+    "date": "27. desember 2026",
+    "badge": "esports.is",
+    "title": "Tölvuleikjasamfélagið opnar nýjan vef",
+    "description": "Tölvuleikjasamfélagið hefur opnað nýjan vef á glhf.is til að sameina íslenska tölvuleikjasamfélagið á einum stað, meðal annars með leikjafréttum, viðburðum, leikjafyrirtækjum og yfirliti yfir streymara í beinni. Vefurinn er öllum opinn, og þeir sem skrá sig inn með Discord fá aðgang að HUB-svæði með umræðum, áskorunum og Elo-stigakerfi.",
+    "link": "https://esports.is/tolvuleikjasamfelagid-opnar-nyjan-vef/"
+  },
+  {
     "date": "22. desember 2026",
     "badge": "Vísir Leikjavísir",
     "title": "Fyrsta stikla Legend of Zelda lítur dagsins ljós",
@@ -61,12 +68,5 @@
     "title": "Tindur keppir á HM í rafíþróttum",
     "description": "Tindur Örvar Örvarsson, keppandi í efótbolta, verður eini íslenski keppandinn á heimsmeistaramótinu í rafíþróttum í Indónesíu.",
     "link": "https://esports.is/tindur-keppir-a-hm-i-rafithrottum/"
-  },
-  {
-    "date": "11. desember 2026",
-    "badge": "Vísir Leikjavísir",
-    "title": "Stiklusúpa: Allt það helsta sem kynnt var á Game Awards",
-    "description": "Samantekt á helstu stiklum, kitlum og nýjum tölvuleikjum sem kynntir voru á verðlaunahátíðinni The Game Awards.",
-    "link": "https://www.visir.is/g/20262976158d/stiklusupa-allt-thad-helsta-sem-kynnt-var-a-game-awards"
   }
 ]
