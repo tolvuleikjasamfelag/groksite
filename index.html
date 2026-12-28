@@ -2814,7 +2814,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                         </div>
                         <div class="ap-visits-chart" id="apVisitsChart" role="list" aria-label="Heimsóknir síðustu 7 daga"></div>
                         <div class="ap-visits-foot">
-                            <small class="ap-su-sub">Nafnlaus talning · engar vafrakökur (1× á lotu)</small>
+                            <small class="ap-su-sub">Nafnlaus talning · engar vafrakökur (1× á lotu · stjórnendur undanskildir)</small>
                             <small class="ap-su-sub" id="apVisitsStatus" role="status"></small>
                         </div>
                     </section>
@@ -10284,7 +10284,6 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
             sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
                 auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
             });
-        setTimeout(recordSiteVisit, 0);
         setTimeout(() => { if (duelBroadcastRaunheimarVisible()) loadPublicDuelBroadcasts(); }, 0);
 
             // Show OAuth error if redirected back with one
@@ -10317,7 +10316,15 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                 authLoadedUserId = currentUser?.id || null;
             });
 
-            const { data: { session } } = await sb.auth.getSession();
+            let session = null;
+            try {
+                ({ data: { session } } = await sb.auth.getSession());
+            } catch (e) {
+                // Session restore failed; count the visit as a logged-out visitor below.
+            }
+            // Count only after the saved login session is restored, so a returning
+            // logged-in staff member's request carries their login and is not counted.
+            recordSiteVisit();
             currentUser = session?.user || null;
                 document.body.classList.toggle('is-member', Boolean(currentUser));
             updateAuthUI();
