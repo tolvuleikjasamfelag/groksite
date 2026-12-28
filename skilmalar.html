@@ -39,7 +39,7 @@ footer{text-align:center;padding:2rem;color:#9aa7bb;font-size:.85rem;border-top:
 </header>
 <main>
   <h1>Skilmálar &amp; Persónuvernd</h1>
-  <p class="date">Síðast uppfært: 27. desember 2026</p>
+  <p class="date">Síðast uppfært: 28. desember 2026</p>
   <p class="intro">Við viljum hafa þetta stutt, skýrt og sanngjarnt. Hér fyrir neðan sérðu hvernig síðan virkar, hvað við gerum (og gerum ekki) við gögnin þín, og hvernig þú nærð í okkur.</p>
   <nav class="jump" aria-label="Efnisyfirlit"><a href="#skilmalar">1. Skilmálar</a><a href="#personuvernd">2. Persónuverndarstefna</a><a href="#sanngirni">3. Sanngirni &amp; heimildir</a></nav>
 
@@ -77,6 +77,13 @@ footer{text-align:center;padding:2rem;color:#9aa7bb;font-size:.85rem;border-top:
       <p>Gögnin eru geymd á öruggan hátt hjá <strong>Supabase í Frankfurt (Þýskalandi, innan EES)</strong>, svo persónuupplýsingar þínar fara ekki út fyrir EES.</p>
       <h3>Vefkökur (cookies)</h3>
       <p>Við notum engar auglýsinga- eða greiningarkökur og fylgjumst ekki með þér. Geymsla í vafranum er aðeins notuð fyrir nauðsynlega virkni (eins og að halda þér innskráðum með Discord og vista þemastillingar) auk tímabundins lotumerkis (<code>sessionStorage</code>) svo nafnlaus dagleg heimsóknartalning tvítelji ekki þegar síðan er endurhlaðin — engar IP-tölur né persónuupplýsingar eru geymdar í þeirri talningu. Þess vegna þarf engan kökuborða eða samþykkisglugga.</p>
+      <h3>Streymi úr Hólmum í Í Beinni</h3>
+      <p>Þegar leikmaður í hólmi byrjar beina útsendingu á Twitch-rás sem þjónninn hefur staðfest að sé til, birtist streymið 5 mínútum síðar í Í Beinni í Raunheimar. Þar sjá allir, líka þeir sem eru ekki innskráðir, nafn Twitch-rásarinnar, Birtinganafn beggja leikmanna og hvaða leikur er spilaður. Streymið birtist í allt að 4 klukkustundir, eða þar til útsendingunni eða hólmnum lýkur. Stjórnendur geta líka tekið það niður fyrr.</p>
+      <p style="margin-top:.5rem">Þjónninn geymir aðeins nauðsynlegar upplýsingar um útsendinguna: auðkenni hólmsins, nafn Twitch-rásarinnar, tímasetningar, niðurstöðu athugunar á rásinni og hvort útsendingin hafi verið tekin niður. Við geymum ekki hvaða stjórnandi tók hana niður. Þessum upplýsingum er eytt þegar hólmnum er eytt.</p>
+      <h3>Beinar tengingar við Twitch</h3>
+      <p>Þegar þú vistar Twitch-hlekk í Hólmum hefur vafrinn þinn beint samband við Twitch (<code>gql.twitch.tv</code>) til að athuga hvort rásin sé til. Þegar þú skoðar Í Beinni sækir vafrinn þinn smámyndir beint frá Twitch (<code>static-cdn.jtvnw.net</code>). Í báðum tilvikum sér Twitch IP-tölu þína. Við athugun á Twitch-hlekk og þegar smámynd hólms er sótt sendir vafrinn hvorki vefkökur né upplýsingar um hvaða síðu þú ert á (referrer). Við aðrar smámyndir í Í Beinni getur Twitch séð lén síðunnar (glhf.is).</p>
+      <h3>Drög að svörum í Þráðum</h3>
+      <p>Ókláruð svör í Þráðum eru vistuð tímabundið í vafranum þínum (<code>sessionStorage</code>, undir <code>tls_forum_reply_draft:...</code>) svo textinn hverfi ekki þegar þú skiptir um flipa. Drögin eyðast sjálfkrafa þegar þú birtir svarið eða lokar flipanum.</p>
       <h3>Veður í My Crib</h3>
       <p>Þegar þú opnar My Crib sækir vafrinn þinn veður frá <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> fyrir það svæði sem er valið fyrir gluggann. Við sendum ekki staðsetningu þína, en Open-Meteo fær, eins og við aðrar nettengingar, IP-tölu vafrans. Veðrið (hitastig, veðurkóði og tími) er vistað tímabundið í <code>sessionStorage</code> fyrir hvert svæði og endurnýtt í allt að 15 mínútur til að fækka fyrirspurnum. Þetta hverfur þegar lotunni lýkur. Engar vefkökur eða rakning fylgja þessu.</p>
       <h3>Réttindi þín</h3>
