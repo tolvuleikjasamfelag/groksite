@@ -2626,6 +2626,10 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
 .duel-stream-editor-actions .btn{padding:.28rem .6rem;font-size:.76rem}
 .duel-stream-error{font-size:.76rem;color:var(--text);margin-top:.3rem;overflow-wrap:anywhere}
 .duel-stream-error:empty{display:none}
+.duel-stream-url-wrap:not([hidden]):has(> [data-duel-stream-warning]){display:contents}
+.duel-stream-warning{flex:1 1 100%;order:3;margin-top:.1rem;padding:.5rem .6rem;border:1px solid #d97706;border-radius:8px;background:color-mix(in srgb,#f59e0b 14%,var(--bg,transparent));color:var(--text);font-size:.8rem;line-height:1.4;overflow-wrap:anywhere}
+.duel-stream-warning-actions{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.4rem}
+.duel-stream-warning-actions .btn{padding:.28rem .6rem;font-size:.78rem}
 .duel-ad.has-stream{display:grid;grid-template-columns:22px auto auto auto 1fr auto;gap:.25rem .35rem;padding:.3rem .4rem}
 .duel-ad.has-stream .duel-ad-av,.duel-ad.has-stream .duel-ad-av-fb{grid-column:1;grid-row:1}
 .duel-ad.has-stream .duel-ad-name{grid-column:2;grid-row:1;max-width:9rem}
@@ -3495,6 +3499,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
             const box = document.getElementById('profileDuelConfirm');
             if (!box) return;
             const prof = profilesCache.find(x => x.id === oppId);
+            clearDuelStreamWarning('profile');
             profileDuelPick = { oppId, game };
             document.querySelectorAll('#profileModal .duel-challenge-pill').forEach(b => b.classList.toggle('active', b === btn));
             box.hidden = false;
@@ -3513,7 +3518,15 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
             document.querySelectorAll('#profileModal .duel-challenge-pill').forEach(b => b.classList.remove('active'));
             profileDuelPick = null;
         }
-        async function sendProfileDuelChallenge(){
+        async function sendProfileDuelChallenge(force){
+            const lockKey = 'profile';
+            if (duelStreamBusy.has(lockKey)) return;
+            duelStreamBusy.add(lockKey);
+            try { return await sendProfileDuelChallengeLocked(force); }
+            finally { duelStreamBusy.delete(lockKey); }
+        }
+
+        async function sendProfileDuelChallengeLocked(force){
             if (!sb || !currentUser) return signInWithDiscord();
             if (!profileDuelPick) return;
             const { oppId, game } = profileDuelPick;
@@ -3524,6 +3537,8 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
             let stream;
             try { stream = readDuelStream('profile'); }
             catch (err) { if (st) st.textContent = err.message; return; }
+            const pick = profileDuelPick;
+            if (!await confirmDuelTwitch('profile', stream, force, st, () => profileDuelPick === pick)) return;
             if (btn) btn.disabled = true;
             if (st) st.textContent = 'Sendir áskorun...';
             try {
@@ -7329,7 +7344,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
             const label = 'Slóð á streymi (valfrjálst) — t.d. twitch.tv/...';
             return '<div class="duel-stream-fields" data-duel-stream-fields="' + esc(key) + '">'
                 + '<label class="duel-stream-toggle"><input type="checkbox" data-duel-stream-check' + (on ? ' checked' : '') + '><span>📺 Verður streymt</span></label>'
-                + '<div class="duel-stream-url-wrap"' + (on ? '' : ' hidden') + '><input type="text" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" class="hub-input duel-stream-url" data-duel-stream-url maxlength="300" placeholder="' + label + '" aria-label="' + label + '" title="' + label + '" value="' + esc(url) + '"></div>'
+                + '<div class="duel-stream-url-wrap"' + (on ? '' : ' hidden') + '><input type="text" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" class="hub-input duel-stream-url" data-duel-stream-url maxlength="300" placeholder="' + label + '" aria-label="' + label + '" title="' + label + '" value="' + esc(url) + '">' + duelStreamWarningHtml(key, data) + '</div>'
                 + '</div>';
         }
 
@@ -7355,7 +7370,191 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
             return { will_stream: true, stream_url: url };
         }
 
+        // Advisory Twitch channel check. Uses the same public Twitch endpoint as scripts/check_live.py.
+        const duelTwitchCache = new Map();
+        const duelTwitchPending = new Map();
+        const duelStreamWarnings = new Map();
+        const duelStreamInputRevisions = new Map();
+        const duelStreamBusy = new Set();
+        const duelTwitchReserved = new Set([
+            'directory','videos','video','clips','clip','settings','subscriptions','inventory','wallet','drops','p','jobs','turbo','prime','store','downloads','download','search','popout','embed','mod','team','teams','collections','products','payments','activate','login','signup','logout','u','broadcast','dashboard','creatorcamp','bits','friends','messages','following','privacy','security','legal','about','sitemap','giftcard','redeem','dmca','safety','support','events','user','users','oauth','auth','api','partner','partners','affiliate','affiliates','help','contact','press','terms','tos','guidelines','communities','esports','storefront','whispers','notifications','account','accounts','verify','password','mobile','apps','extensions','developer','developers','console','admin','studio','browse','categories','discover','gift','checkout','purchase','billing','twitchcon','charity','player','primegaming','prime-gaming','creator','creators','broadcast-summary','subs','followed','tax','reports','appeal','appeals','robots.txt','favicon.ico'
+        ]);
+
+        function duelTwitchChannel(value){
+            if (!value) return null;
+            try {
+                const u = new URL(value);
+                if (!['twitch.tv','www.twitch.tv','m.twitch.tv'].includes(u.hostname.toLowerCase()) || u.port) return null;
+                const parts = u.pathname.split('/').filter(Boolean);
+                if (!parts.length || parts.length > 2) return null;
+                const channel = decodeURIComponent(parts[0]).toLowerCase();
+                if (duelTwitchReserved.has(channel)) return null;
+                if (parts.length === 2 && !['about','videos','clips','schedule','chat','home','collections'].includes(parts[1].toLowerCase())) return null;
+                return channel;
+            } catch (e) { return null; }
+        }
+
+        async function lookupDuelTwitch(channel){
+            const cached = duelTwitchCache.get(channel);
+            if (cached && cached.expires > Date.now()) return cached.result;
+            if (cached) duelTwitchCache.delete(channel);
+            if (duelTwitchPending.has(channel)) return duelTwitchPending.get(channel);
+            const pending = (async () => {
+                const controller = new AbortController();
+                let timer;
+                try {
+                    const timeout = new Promise(resolve => {
+                        timer = setTimeout(() => { controller.abort(); resolve('unknown'); }, 3000);
+                    });
+                    const request = (async () => {
+                        const res = await fetch('https://gql.twitch.tv/gql', {
+                            method: 'POST',
+                            headers: { 'Client-ID': 'kimne78kx3ncx6brgo4mv6wki5h1ko', 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ query: 'query($login: String!) { user(login: $login) { login } }', variables: { login: channel } }),
+                            credentials: 'omit',
+                            referrerPolicy: 'no-referrer',
+                            signal: controller.signal
+                        });
+                        if (!res.ok) return 'unknown';
+                        const data = await res.json();
+                        if (!data || (data.errors && (!Array.isArray(data.errors) || data.errors.length)) || !data.data) return 'unknown';
+                        if (data.data.user === null) return 'missing';
+                        if (data.data.user && typeof data.data.user.login === 'string') return 'found';
+                        return 'unknown';
+                    })();
+                    const result = await Promise.race([request, timeout]);
+                    if (result === 'found' || result === 'missing') {
+                        if (duelTwitchCache.size >= 50) duelTwitchCache.delete(duelTwitchCache.keys().next().value);
+                        duelTwitchCache.set(channel, { result, expires: Date.now() + 5 * 60 * 1000 });
+                    }
+                    return result;
+                } catch (e) {
+                    return 'unknown';
+                } finally {
+                    clearTimeout(timer);
+                }
+            })();
+            duelTwitchPending.set(channel, pending);
+            try { return await pending; }
+            finally { duelTwitchPending.delete(channel); }
+        }
+
+        function duelStreamWarningHtml(key, data){
+            const w = duelStreamWarnings.get(key);
+            if (!w) return '';
+            if (!currentUser || w.user !== currentUser.id || !data || !data.will_stream) return '';
+            let url = null;
+            try { url = normalizeDuelStreamUrl(data.stream_url); } catch (e) { return ''; }
+            if (url !== w.url) return '';
+            return '<div class="duel-stream-warning" role="alert" data-duel-stream-warning>'
+                + '<div>⚠️ Twitch-rásin <strong>„' + esc(w.channel) + '“</strong> fannst ekki. Athugaðu hvort nafnið sé rétt stafað.</div>'
+                + '<div class="duel-stream-warning-actions">'
+                + '<button type="button" class="btn" data-duel-stream-fix>Laga slóð</button>'
+                + '<button type="button" class="btn" data-duel-stream-force>Vista samt</button>'
+                + '</div></div>';
+        }
+
+        function clearDuelStreamWarning(key){
+            duelStreamWarnings.delete(key);
+            const box = duelStreamBox(key);
+            if (box) box.querySelectorAll('[data-duel-stream-warning]').forEach(el => el.remove());
+        }
+
+        function duelStreamSubmitButton(key){
+            if (key === 'challenge') return document.getElementById('createDuelBtn');
+            if (key === 'ad') return document.getElementById('postDuelAdBtn');
+            if (key === 'profile') return document.getElementById('profileDuelSendBtn');
+            if (key.startsWith('edit-')) return Array.from(document.querySelectorAll('[data-duel-stream-save]')).find(el => el.getAttribute('data-duel-stream-save') === key.slice(5)) || null;
+            return null;
+        }
+
+        async function confirmDuelTwitch(key, stream, force, st, stillValid){
+            const channel = stream.will_stream ? duelTwitchChannel(stream.stream_url) : null;
+            if (!channel) { clearDuelStreamWarning(key); return true; }
+            const uid = currentUser && currentUser.id;
+            const warning = duelStreamWarnings.get(key);
+            if (force === true && warning && warning.url === stream.stream_url && warning.user === uid) {
+                clearDuelStreamWarning(key);
+                return true;
+            }
+            const revision = duelStreamInputRevisions.get(key) || 0;
+            const previousStatus = st ? st.textContent : '';
+            const btn = duelStreamSubmitButton(key);
+            if (btn) btn.disabled = true;
+            if (st) st.textContent = 'Athuga Twitch-rás...';
+            let result = 'unknown';
+            try { result = await lookupDuelTwitch(channel); }
+            catch (e) { result = 'unknown'; }
+            finally {
+                if (btn) btn.disabled = false;
+                const currentBtn = duelStreamSubmitButton(key);
+                if (currentBtn) currentBtn.disabled = false;
+            }
+            const currentStatus = key === 'challenge' ? document.getElementById('duelFormStatus')
+                : key === 'ad' ? document.getElementById('duelAdFormStatus')
+                : key === 'profile' ? document.getElementById('profileDuelStatus') : st;
+            if (st && st.textContent === 'Athuga Twitch-rás...') st.textContent = previousStatus === 'Athuga Twitch-rás...' ? '' : previousStatus;
+            if (currentStatus && currentStatus !== st && currentStatus.textContent === 'Athuga Twitch-rás...') currentStatus.textContent = '';
+
+            if (!currentUser || currentUser.id !== uid || (stillValid && !stillValid())) return false;
+            const box = duelStreamBox(key);
+            if (!box) return false;
+            let now = null;
+            try { now = readDuelStream(key); } catch (e) { now = null; }
+            if ((duelStreamInputRevisions.get(key) || 0) !== revision || !now || !now.will_stream || now.stream_url !== stream.stream_url) {
+                clearDuelStreamWarning(key);
+                const message = 'Streymisslóðin breyttist. Vistaðu aftur til að halda áfram.';
+                if (key.startsWith('edit-') && duelStreamEdit) {
+                    duelStreamEdit.error = message;
+                    const err = box.closest('[data-duel-stream-editor]')?.querySelector('.duel-stream-error');
+                    if (err) err.textContent = message;
+                } else if (currentStatus) currentStatus.textContent = message;
+                return false;
+            }
+            if (result === 'missing') {
+                clearDuelStreamWarning(key);
+                duelStreamWarnings.set(key, { url: stream.stream_url, channel, user: uid });
+                const wrap = box.querySelector('.duel-stream-url-wrap');
+                if (wrap) wrap.insertAdjacentHTML('beforeend', duelStreamWarningHtml(key, stream));
+                return false;
+            }
+            clearDuelStreamWarning(key);
+            return true;
+        }
+
+        function duelStreamFieldChanged(e){
+            const t = e.target;
+            if (!t || !t.matches || !t.matches('[data-duel-stream-url],[data-duel-stream-check]')) return;
+            if (e.type === 'change' && t.matches('[data-duel-stream-url]')) return;
+            const box = t.closest('[data-duel-stream-fields]');
+            if (!box) return;
+            const key = box.getAttribute('data-duel-stream-fields');
+            duelStreamInputRevisions.set(key, (duelStreamInputRevisions.get(key) || 0) + 1);
+            clearDuelStreamWarning(key);
+        }
+        document.addEventListener('input', duelStreamFieldChanged);
+        document.addEventListener('change', duelStreamFieldChanged);
+        document.addEventListener('click', e => {
+            if (!e.target || !e.target.closest) return;
+            const fix = e.target.closest('[data-duel-stream-fix]');
+            const force = e.target.closest('[data-duel-stream-force]');
+            if (!fix && !force) return;
+            const box = (fix || force).closest('[data-duel-stream-fields]');
+            if (!box) return;
+            const key = box.getAttribute('data-duel-stream-fields');
+            if (fix) {
+                const input = box.querySelector('[data-duel-stream-url]');
+                if (input) { input.focus(); input.select(); }
+                return;
+            }
+            if (key === 'challenge') createDuel(true);
+            else if (key === 'ad') postDuelAd(true);
+            else if (key === 'profile') sendProfileDuelChallenge(true);
+            else if (key.startsWith('edit-')) saveDuelStream(key.slice(5), true);
+        });
+
         function resetDuelStream(key){
+            clearDuelStreamWarning(key);
             const box = duelStreamBox(key);
             if (!box) return;
             box.querySelector('[data-duel-stream-check]').checked = false;
@@ -7405,7 +7604,15 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
             return html;
         }
 
-        async function saveDuelStream(duelId){
+        async function saveDuelStream(duelId, force){
+            const lockKey = 'edit-' + duelId;
+            if (duelStreamBusy.has(lockKey)) return;
+            duelStreamBusy.add(lockKey);
+            try { return await saveDuelStreamLocked(duelId, force); }
+            finally { duelStreamBusy.delete(lockKey); }
+        }
+
+        async function saveDuelStreamLocked(duelId, force){
             if (!sb || !currentUser || !duelStreamEdit || duelStreamEdit.id !== duelId || duelStreamEdit.saving) return;
             const d = duelsCache.find(x => x.id === duelId);
             if (!canEditDuelStream(d)) { duelStreamEdit = null; renderDuels(); return; }
@@ -7413,6 +7620,9 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
             let stream;
             try { stream = readDuelStream('edit-' + duelId); }
             catch (err) { edit.error = err.message; renderDuels(); return; }
+            const editStatus = duelStreamBox('edit-' + duelId)?.closest('[data-duel-stream-editor]')?.querySelector('.duel-stream-error');
+            if (!await confirmDuelTwitch('edit-' + duelId, stream, force, editStatus, () => duelStreamEdit === edit)) return;
+            if (!canEditDuelStream(duelsCache.find(x => x.id === duelId))) { duelStreamEdit = null; renderDuels(); return; }
             edit.on = stream.will_stream;
             edit.url = stream.stream_url || '';
             edit.error = '';
@@ -7524,6 +7734,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
             if (editBtn) {
                 const d = duelsCache.find(x => x.id === editBtn.getAttribute('data-duel-stream-edit'));
                 if (!canEditDuelStream(d)) return;
+                clearDuelStreamWarning('edit-' + d.id);
                 duelStreamEdit = { id: d.id, user: currentUser.id, on: true, url: d.stream_url || '', error: '', saving: false };
                 renderDuels();
                 const input = duelStreamBox('edit-' + d.id)?.querySelector('[data-duel-stream-url]');
@@ -7979,7 +8190,15 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
             highlightOpponentDuelGames();
         }
 
-        async function createDuel(){
+        async function createDuel(force){
+            const lockKey = 'challenge';
+            if (duelStreamBusy.has(lockKey)) return;
+            duelStreamBusy.add(lockKey);
+            try { return await createDuelLocked(force); }
+            finally { duelStreamBusy.delete(lockKey); }
+        }
+
+        async function createDuelLocked(force){
             if (!sb || !currentUser) return signInWithDiscord();
             const opp = document.getElementById('duelOpponent')?.value || '';
             const game = (document.getElementById('duelGame')?.value || '').trim();
@@ -7993,6 +8212,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
             let stream;
             try { stream = readDuelStream('challenge'); }
             catch (err) { if (st) st.textContent = err.message; return; }
+            if (!await confirmDuelTwitch('challenge', stream, force, st)) return;
             if (btn) btn.disabled = true;
             if (st) st.textContent = 'Sendir áskorun...';
             try {
@@ -8084,7 +8304,15 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
             box.hidden = false;
         }
 
-        async function postDuelAd(){
+        async function postDuelAd(force){
+            const lockKey = 'ad';
+            if (duelStreamBusy.has(lockKey)) return;
+            duelStreamBusy.add(lockKey);
+            try { return await postDuelAdLocked(force); }
+            finally { duelStreamBusy.delete(lockKey); }
+        }
+
+        async function postDuelAdLocked(force){
             if (!sb || !currentUser) return signInWithDiscord();
             const game = (document.getElementById('duelAdGame')?.value || '').trim();
             const note = (document.getElementById('duelAdNote')?.value || '').trim();
@@ -8094,6 +8322,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
             let stream;
             try { stream = readDuelStream('ad'); }
             catch (err) { if (st) st.textContent = err.message; return; }
+            if (!await confirmDuelTwitch('ad', stream, force, st)) return;
             if (btn) btn.disabled = true;
             if (st) st.textContent = 'Auglýsi...';
             try {
