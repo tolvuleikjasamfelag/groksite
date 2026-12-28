@@ -1998,7 +1998,8 @@ body:not(.is-member) #viewHub{display:none!important}
 .ap-master{display:inline-flex;align-items:center;margin-left:.45rem;padding:.12rem .55rem;border-radius:999px;font-size:.66rem;font-weight:900;letter-spacing:.05em;vertical-align:middle;color:#1f1300;background:linear-gradient(90deg,#f59e0b,#fde68a,#f59e0b);box-shadow:0 0 12px rgba(251,191,36,.35)}
 #adminPanelModal [hidden]{display:none!important}
 .ap-mod-badge{display:inline-flex;align-items:center;margin-left:.45rem;padding:.12rem .55rem;border-radius:999px;font-size:.66rem;font-weight:900;letter-spacing:.05em;vertical-align:middle;color:#eff6ff;background:linear-gradient(90deg,#1d4ed8,#3b82f6,#0ea5e9);box-shadow:0 0 12px rgba(59,130,246,.45)}
-#adminPanelModal.is-mod-view #apPaneRoadmap{grid-template-columns:1fr}
+#adminPanelModal.is-mod-view:not(.is-dev-view) #apPaneRoadmap{grid-template-columns:1fr}
+.ap-dev-badge{display:inline-flex;align-items:center;margin-left:.45rem;padding:.12rem .55rem;border-radius:999px;font-size:.66rem;font-weight:900;letter-spacing:.05em;vertical-align:middle;color:#022c22;background:linear-gradient(90deg,#2dd4bf,#34d399);box-shadow:0 0 12px rgba(45,212,191,.4)}
 .duel-confirm-box{margin-top:.55rem;padding:.65rem .75rem;border-radius:10px;border:1px solid rgba(251,191,36,.38);background:rgba(251,191,36,.08);display:flex;flex-direction:column;gap:.45rem}
 .duel-confirm-title{font-size:.84rem;font-weight:700}
 .duel-cancel-row{align-items:center;margin-top:.35rem}
@@ -2043,7 +2044,12 @@ body:not(.is-member) #viewHub{display:none!important}
 .ap-role-row .n small{color:#94a3b8;margin-left:.3rem}
 .ap-role-b{font-size:.64rem;font-weight:800;padding:.12rem .5rem;border-radius:999px;white-space:nowrap}
 .ap-role-b.m{color:#1f1300;background:linear-gradient(90deg,#f59e0b,#fde68a)}
-.ap-role-b.d{color:#5eead4;background:rgba(20,184,166,.16);border:1px solid rgba(45,212,191,.35)}
+.ap-role-b.d{color:#93c5fd;background:rgba(59,130,246,.18);border:1px solid rgba(96,165,250,.4)}
+.ap-role-b.dev{color:#5eead4;background:rgba(20,184,166,.16);border:1px solid rgba(45,212,191,.35)}
+.ap-role-row select{font:inherit;font-size:.72rem;font-weight:700;border-radius:7px;padding:.24rem .4rem;cursor:pointer;border:1px solid rgba(148,163,184,.4);background:#0f172a;color:#e2e8f0;max-width:52%}
+.ap-role-row select:disabled{opacity:.6;cursor:wait}
+.ap-role-row select[data-current-role="developer"]{color:#5eead4;border-color:rgba(45,212,191,.55);background:#0d2b2a}
+.ap-role-row select[data-current-role="moderator"]{color:#93c5fd;border-color:rgba(96,165,250,.55);background:#142544}
 .ap-role-b.u{color:#94a3b8;background:rgba(148,163,184,.12)}
 .ap-role-row button{font:inherit;font-size:.7rem;font-weight:800;border-radius:7px;padding:.22rem .55rem;cursor:pointer;border:1px solid rgba(45,212,191,.4);background:transparent;color:#5eead4;white-space:nowrap}
 .ap-role-row button.off{border-color:rgba(248,113,113,.4);color:#fca5a5}
@@ -2655,7 +2661,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                 <div class="ap-head-left">
                     <div class="ap-badge"><img src="logo.png" alt="Pakó" width="30" height="30" loading="lazy" decoding="async"></div>
                     <div class="ap-title-wrap">
-                        <h2 class="ap-title" id="adminPanelTitle">Stjórnborð stjórnanda <span class="ap-master" id="apMasterBadge" title="Master">👑 Master</span><span class="ap-mod-badge" id="apModBadge" title="Moderator" hidden>🛡️ Moderator</span> <button type="button" id="apPreviewBtn" hidden onclick="setPreviewAsMember(true)" style="font-size:.75rem;padding:.25rem .6rem;border-radius:999px;border:1px solid rgba(148,163,184,.4);background:rgba(15,23,42,.6);color:#e2e8f0;cursor:pointer;vertical-align:middle">👁️ Sjá sem meðlimur</button></h2>
+                        <h2 class="ap-title" id="adminPanelTitle">Stjórnborð stjórnanda <span class="ap-master" id="apMasterBadge" title="Master">👑 Master</span><span class="ap-mod-badge" id="apModBadge" title="Moderator" hidden>🛡️ Moderator</span><span class="ap-dev-badge" id="apDevBadge" title="Developer" hidden>🛠️ Developer</span> <button type="button" id="apPreviewBtn" hidden onclick="setPreviewAsMember(true)" style="font-size:.75rem;padding:.25rem .6rem;border-radius:999px;border:1px solid rgba(148,163,184,.4);background:rgba(15,23,42,.6);color:#e2e8f0;cursor:pointer;vertical-align:middle">👁️ Sjá sem meðlimur</button></h2>
                         <div class="ap-clock" id="apReykjavikClock">Atlantic/Reykjavik · Hleður tíma…</div>
                     </div>
                 </div>
@@ -2795,6 +2801,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                             <h3 class="ap-card-title">🛡️ Hlutverk &amp; Stjórnendur</h3>
                             <span class="ap-lore-priv">🔒 Aðeins Master sér</span>
                         </div>
+                        <p style="margin:0 0 .45rem;font-size:.74rem;color:#94a3b8">Hlutverk eru falin á vefnum. 🛠️ Developer hefur öll réttindi 🛡️ Moderator og sér allan 🗺️ Staða &amp; Vegvísir.</p>
                         <ul class="ap-role-list" id="apRoleList"><li class="ap-lore-empty">Hleð meðlimum…</li></ul>
                         <span class="ap-save-status" id="apRoleSt"></span>
                     </section>
@@ -2918,10 +2925,10 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                 </section>
             </div>
             <div class="ap-body" id="apPaneRoadmap" role="tabpanel" aria-labelledby="apTabRoadmap" hidden>
-                <div class="ap-rm-progress" data-master-only><div class="ap-card-head"><h3 class="ap-card-title">📍 Staða verkefnisins</h3><span class="ap-card-tag">12 / 20 komið í loftið</span></div><div class="ap-rm-bar" aria-hidden="true"><span style="flex:12;background:#34d399"></span><span style="flex:4;background:#38bdf8"></span><span style="flex:4;background:#c084fc"></span></div><div class="ap-rm-legend"><span><span class="ap-rm-dot" style="background:#34d399"></span>Komið í loftið <b>12</b></span><span><span class="ap-rm-dot" style="background:#38bdf8"></span>Næstu skref <b>4</b></span><span><span class="ap-rm-dot" style="background:#c084fc"></span>Strategize pokinn <b>4</b></span></div></div>
-                <section class="ap-card ap-card-teal" data-master-only><div class="ap-card-head"><h3 class="ap-card-title">✅ Komið í loftið</h3><span class="ap-card-tag">Live</span></div><ul class="ap-rm-list"><li><span class="ap-rm-pill ap-rm-live">Live</span><span><code>https://glhf.is</code> í loftinu (opnað 26. des) með <code>Enforce HTTPS</code>, Raunheimum (<code>0px</code> PC scroll) &amp; <code>skilmalar.html</code> (gagnsæ geymslu- og veðurupplýsingagjöf)</span></li><li><span class="ap-rm-pill ap-rm-live">Live</span><span>1-click Discord OAuth með myndasamstillingu, prófílum &amp; <code>Meðlimir &amp; ELO</code> (<code>Birtinganafn</code>)</span></li><li><span class="ap-rm-pill ap-rm-live">Live</span><span><code>Þræðir</code> (3+3 split, upvote, mynd, spoiler-vörn, eigendabreytingar, lokaðar <code>Í Beinni</code> beiðnir með nafnlausum <code>🛡️ Admin</code> svörum &amp; Moderator eyðingarréttindi á opinberum þráðum &amp; ósent <code>Skrifaðu svar</code> helst þegar skipt er um flipa)</span></li><li><span class="ap-rm-pill ap-rm-live">Live</span><span><code>Hólmar</code> (einvígi, ELO, <code>Til í hólm</code>, gagnkvæm afbókun, deilulausnir &amp; <code>📺 Verður streymt</code> / <code>🔴 Hólmur í gangi</code>)</span></li><li><span class="ap-rm-pill ap-rm-live">Live</span><span><code>Mót &amp; Úrslit</code> (keppnismót á Íslandi í <code>🔴 Í gangi</code>, <code>📅 Á döfinni</code> &amp; <code>🏆 Úrslit</code>, innsendingar meðlima, opin yfirlit fyrir gesti &amp; umsjón Master/Moderator í <code>Stjórnborð</code>)</span></li><li><span class="ap-rm-pill ap-rm-live">Live</span><span><code>Markaður</code> (daglegur skanni á leikjatölvum, skjákortum &amp; örgjörvum)</span></li><li><span class="ap-rm-pill ap-rm-live">Live</span><span><code>Í Beinni</code> live-only GitHub Actions skanni (30 mín) &amp; sjálfvirk frétta- og viðburðavakt</span></li><li><span class="ap-rm-pill ap-rm-live">Live</span><span>18 þemu (<code>Pakó</code>, <code>🌙 Augnhvíld</code>, <code>Jólafrí 1989</code>, <code>Noble-3310</code> o.fl.)</span></li><li><span class="ap-rm-pill ap-rm-live">Live</span><span><code>My Crib</code> (2 herbergisskipulög, <code>Hlutir</code> bein færsla á gólf-/veggjaneti, 2 skiptanleg loftljós í lögum, 12 landshlutar, lifandi Open-Meteo veður með snjó &amp; rigningu, jólasveinar, 4 ljósahamir &amp; vetrarsnjór)</span></li><li><span class="ap-rm-pill ap-rm-live">Live</span><span>Handvirkt <code>Spil dagsins</code> með drögum + nafnlausum svarhlutföllum</span></li><li><span class="ap-rm-pill ap-rm-live">Live</span><span><code>Stjórnborð</code> (Master &amp; Moderator réttindi, tilkynningaborði, Supabase geymslumælir &amp; nafnlaus <code>📈 Heimsóknir</code> mælir)</span></li><li><span class="ap-rm-pill ap-rm-live">Live</span><span>Full Supabase samstilling milli síma &amp; PC + RLS á öllum 17 töflum</span></li></ul></section>
+                <div class="ap-rm-progress" data-dev-or-master><div class="ap-card-head"><h3 class="ap-card-title">📍 Staða verkefnisins</h3><span class="ap-card-tag">12 / 20 komið í loftið</span></div><div class="ap-rm-bar" aria-hidden="true"><span style="flex:12;background:#34d399"></span><span style="flex:4;background:#38bdf8"></span><span style="flex:4;background:#c084fc"></span></div><div class="ap-rm-legend"><span><span class="ap-rm-dot" style="background:#34d399"></span>Komið í loftið <b>12</b></span><span><span class="ap-rm-dot" style="background:#38bdf8"></span>Næstu skref <b>4</b></span><span><span class="ap-rm-dot" style="background:#c084fc"></span>Strategize pokinn <b>4</b></span></div></div>
+                <section class="ap-card ap-card-teal" data-dev-or-master><div class="ap-card-head"><h3 class="ap-card-title">✅ Komið í loftið</h3><span class="ap-card-tag">Live</span></div><ul class="ap-rm-list"><li><span class="ap-rm-pill ap-rm-live">Live</span><span><code>https://glhf.is</code> í loftinu (opnað 26. des) með <code>Enforce HTTPS</code>, Raunheimum (<code>0px</code> PC scroll) &amp; <code>skilmalar.html</code> (gagnsæ geymslu- og veðurupplýsingagjöf)</span></li><li><span class="ap-rm-pill ap-rm-live">Live</span><span>1-click Discord OAuth með myndasamstillingu, prófílum &amp; <code>Meðlimir &amp; ELO</code> (<code>Birtinganafn</code>)</span></li><li><span class="ap-rm-pill ap-rm-live">Live</span><span><code>Þræðir</code> (3+3 split, upvote, mynd, spoiler-vörn, eigendabreytingar, lokaðar <code>Í Beinni</code> beiðnir með nafnlausum <code>🛡️ Admin</code> svörum &amp; Moderator eyðingarréttindi á opinberum þráðum &amp; ósent <code>Skrifaðu svar</code> helst þegar skipt er um flipa)</span></li><li><span class="ap-rm-pill ap-rm-live">Live</span><span><code>Hólmar</code> (einvígi, ELO, <code>Til í hólm</code>, gagnkvæm afbókun, deilulausnir &amp; <code>📺 Verður streymt</code> / <code>🔴 Hólmur í gangi</code>)</span></li><li><span class="ap-rm-pill ap-rm-live">Live</span><span><code>Mót &amp; Úrslit</code> (keppnismót á Íslandi í <code>🔴 Í gangi</code>, <code>📅 Á döfinni</code> &amp; <code>🏆 Úrslit</code>, innsendingar meðlima, opin yfirlit fyrir gesti &amp; umsjón Master/Moderator í <code>Stjórnborð</code>)</span></li><li><span class="ap-rm-pill ap-rm-live">Live</span><span><code>Markaður</code> (daglegur skanni á leikjatölvum, skjákortum &amp; örgjörvum)</span></li><li><span class="ap-rm-pill ap-rm-live">Live</span><span><code>Í Beinni</code> live-only GitHub Actions skanni (30 mín) &amp; sjálfvirk frétta- og viðburðavakt</span></li><li><span class="ap-rm-pill ap-rm-live">Live</span><span>18 þemu (<code>Pakó</code>, <code>🌙 Augnhvíld</code>, <code>Jólafrí 1989</code>, <code>Noble-3310</code> o.fl.)</span></li><li><span class="ap-rm-pill ap-rm-live">Live</span><span><code>My Crib</code> (2 herbergisskipulög, <code>Hlutir</code> bein færsla á gólf-/veggjaneti, 2 skiptanleg loftljós í lögum, 12 landshlutar, lifandi Open-Meteo veður með snjó &amp; rigningu, jólasveinar, 4 ljósahamir &amp; vetrarsnjór)</span></li><li><span class="ap-rm-pill ap-rm-live">Live</span><span>Handvirkt <code>Spil dagsins</code> með drögum + nafnlausum svarhlutföllum</span></li><li><span class="ap-rm-pill ap-rm-live">Live</span><span><code>Stjórnborð</code> (Master &amp; Moderator réttindi, tilkynningaborði, Supabase geymslumælir &amp; nafnlaus <code>📈 Heimsóknir</code> mælir)</span></li><li><span class="ap-rm-pill ap-rm-live">Live</span><span>Full Supabase samstilling milli síma &amp; PC + RLS á öllum 17 töflum</span></li></ul></section>
                 <section class="ap-card "><div class="ap-card-head"><h3 class="ap-card-title">🚀 Næstu skref</h3><span class="ap-card-tag">Vegvísir</span></div><ul class="ap-rm-list"><li><span class="ap-rm-pill ap-rm-next">Næst</span><span>Stærri hillur í <code>My Crib</code> + sýningarhólf (hlutir snúa fram) &amp; fleiri loftljósaskermar/herbergishlutir</span></li><li><span class="ap-rm-pill ap-rm-next">Næst</span><span>Miðalda-RTS 1999 heiðursþema (<code>#17</code> veggspjald)</span></li><li><span class="ap-rm-pill ap-rm-next">Næst</span><span>7. janúar 2027 vakt á sjálfvirkri skiptingu úr <code>Jólafrí 1989</code> yfir í <code>Pakó</code></span></li><li><span class="ap-rm-pill ap-rm-next">Næst</span><span>Discord handvirk lokahnykkir (<code>🔐Twitch Chat</code> → <code>Raddir</code>, <code>CSGO</code> → <code>CS2</code>, pinna nýja pósta)</span></li></ul></section>
-                <section class="ap-card ap-card-violet" data-master-only><div class="ap-card-head"><h3 class="ap-card-title">💡 Strategize pokinn</h3><span class="ap-card-tag">Framtíðarsýn</span></div><ul class="ap-rm-list"><li><span class="ap-rm-pill ap-rm-idea">Hugmynd</span><span><strong>„Steam Íslands“</strong> — samfélagslag, prófílar &amp; uppgötvun íslenskra leikja (óháð Steam niðurhali/DRM)</span></li><li><span class="ap-rm-pill ap-rm-idea">Hugmynd</span><span><strong>Samstarf við íslensk leikjafyrirtæki</strong> — playtest, AMA &amp; sérstakir leikjahlutir (leikmenn fyrst)</span></li><li><span class="ap-rm-pill ap-rm-idea">Hugmynd</span><span><strong>Hólmar ókeypis spár &amp; ELO líkur</strong> — meðlimir geta spáð um sigurvegara þegar ELO hefur jafnast (stranglega ókeypis / engin peningaverðlaun)</span></li><li><span class="ap-rm-pill ap-rm-idea">Hugmynd</span><span><strong>Lið &amp; Team ELO</strong> — vinalið og síðar staðfest íslensk rafíþróttalið (með skriflegu leyfi), smellanlegir liðslistar &amp; sér Team ELO tafla</span></li></ul></section>
+                <section class="ap-card ap-card-violet" data-dev-or-master><div class="ap-card-head"><h3 class="ap-card-title">💡 Strategize pokinn</h3><span class="ap-card-tag">Framtíðarsýn</span></div><ul class="ap-rm-list"><li><span class="ap-rm-pill ap-rm-idea">Hugmynd</span><span><strong>„Steam Íslands“</strong> — samfélagslag, prófílar &amp; uppgötvun íslenskra leikja (óháð Steam niðurhali/DRM)</span></li><li><span class="ap-rm-pill ap-rm-idea">Hugmynd</span><span><strong>Samstarf við íslensk leikjafyrirtæki</strong> — playtest, AMA &amp; sérstakir leikjahlutir (leikmenn fyrst)</span></li><li><span class="ap-rm-pill ap-rm-idea">Hugmynd</span><span><strong>Hólmar ókeypis spár &amp; ELO líkur</strong> — meðlimir geta spáð um sigurvegara þegar ELO hefur jafnast (stranglega ókeypis / engin peningaverðlaun)</span></li><li><span class="ap-rm-pill ap-rm-idea">Hugmynd</span><span><strong>Lið &amp; Team ELO</strong> — vinalið og síðar staðfest íslensk rafíþróttalið (með skriflegu leyfi), smellanlegir liðslistar &amp; sér Team ELO tafla</span></li></ul></section>
             </div>
         </div>
     </div>
@@ -3405,6 +3412,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
         let currentUser = null;
         let currentProfile = null;
         let currentIsMod = false;
+        let currentStaffRole = null;
         let profilesCache = [];
         let duelsCache = [];
         let duelReactionsCache = [];
@@ -7207,6 +7215,9 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
             document.body.classList.remove('is-member');
             currentProfile = null;
             currentIsMod = false;
+            currentStaffRole = null;
+            staffRoleRequest++;
+            clearAdminRoles();
             previewAsMember = false;
             try { sessionStorage.removeItem('tls_preview_as_member'); } catch (e) {}
             updateMemberPreviewUI();
@@ -7263,6 +7274,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                 await syncDiscordAvatarIfChanged();
             } else {
                 currentIsMod = false;
+                currentStaffRole = null;
             }
             updateAuthUI();
             syncAdminTheme();
@@ -9476,13 +9488,15 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
         function isRealStaffNow(){ return isRealAdminNow() || isRealModNow(); }
         function isAdminNow(){ return isRealAdminNow() && !previewAsMember; }
         function isModNow(){ return isRealModNow() && !previewAsMember; }
+        function isRealDeveloperNow(){ return isRealModNow() && currentStaffRole === 'developer'; }
+        function isDeveloperNow(){ return isRealDeveloperNow() && !previewAsMember; }
         function updateMemberPreviewUI(){
             const on = isRealStaffNow() && previewAsMember;
             const bar = document.getElementById('memberPreviewBar');
             if (bar) {
                 bar.hidden = !on;
                 const btn = bar.querySelector('button');
-                if (btn) btn.textContent = isRealAdminNow() ? 'Til baka í Master ↩' : 'Til baka í Moderator ↩';
+                if (btn) btn.textContent = isRealAdminNow() ? 'Til baka í Master ↩' : isRealDeveloperNow() ? 'Til baka í Developer ↩' : 'Til baka í Moderator ↩';
             }
             const hb = document.getElementById('apPreviewBtn'); if (hb) hb.hidden = !(isRealStaffNow() && !previewAsMember);
         }
@@ -9496,12 +9510,20 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
             updateMemberPreviewUI();
         }
         function isStaffNow(){ return isAdminNow() || isModNow(); }
+        let staffRoleRequest = 0;
         async function refreshModStatus(){
-            if (!sb || !currentUser || isRealAdminNow()) { currentIsMod = false; return; }
+            const request = ++staffRoleRequest;
+            if (!sb || !currentUser || isRealAdminNow()) { currentIsMod = false; currentStaffRole = null; return; }
+            const uid = currentUser.id;
             try {
-                const { data, error } = await sb.rpc('is_moderator');
-                currentIsMod = !error && data === true;
-            } catch (e) { currentIsMod = false; }
+                const { data, error } = await sb.rpc('get_my_role');
+                if (request !== staffRoleRequest || !currentUser || currentUser.id !== uid) return;
+                currentStaffRole = !error && (data === 'moderator' || data === 'developer') ? data : null;
+                currentIsMod = currentStaffRole !== null;
+            } catch (e) {
+                if (request !== staffRoleRequest) return;
+                currentIsMod = false; currentStaffRole = null;
+            }
         }
         function currentThemeKey(){ return document.documentElement.getAttribute('data' + '-theme') || 'puffin-viking'; }
         const MEMBER_BASE_THEMES = [];
@@ -9598,7 +9620,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
             if (!isAdminNow()) {
                 const un = memberUnlockedThemes();
                 const items = ADMIN_THEMES.filter(e => un.indexOf(e[0]) >= 0 || e[0] === 'augnhvild').map(row).join('');
-                menu.innerHTML = items + (isModNow() ? '<li class="at-occ" role="presentation"><button type="button" class="at-admin-open" data-admin-panel="open">🛡️ Stjórnborð</button><button type="button" class="at-admin-open" onclick="event.stopPropagation();setPreviewAsMember(true)">👁️ Sjá sem meðlimur</button></li>' : '') + (isRealStaffNow() && previewAsMember ? '<li class="at-occ" role="presentation"><button type="button" class="at-admin-open" onclick="event.stopPropagation();setPreviewAsMember(false)">' + (isRealAdminNow() ? '👑 Til baka í Master ↩' : '🛡️ Til baka í Moderator ↩') + '</button></li>' : '');
+                menu.innerHTML = items + (isModNow() ? '<li class="at-occ" role="presentation">' + (isDeveloperNow() ? '<span class="ap-dev-badge" style="margin:0 0 .35rem">🛠️ Developer</span>' : '') + '<button type="button" class="at-admin-open" data-admin-panel="open">' + (isDeveloperNow() ? '🛠️ Stjórnborð' : '🛡️ Stjórnborð') + '</button><button type="button" class="at-admin-open" onclick="event.stopPropagation();setPreviewAsMember(true)">👁️ Sjá sem meðlimur</button></li>' : '') + (isRealStaffNow() && previewAsMember ? '<li class="at-occ" role="presentation"><button type="button" class="at-admin-open" onclick="event.stopPropagation();setPreviewAsMember(false)">' + (isRealAdminNow() ? '👑 Til baka í Master ↩' : isRealDeveloperNow() ? '🛠️ Til baka í Developer ↩' : '🛡️ Til baka í Moderator ↩') + '</button></li>' : '');
                 return;
             }
             menu.innerHTML = ADMIN_THEMES.filter(e => e[0] !== MEMBER_BLISS || blissUnlockedNow()).map(row).join('') + occasionFooterHtml(cur);
@@ -9697,7 +9719,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                 }
                 currentUser = session?.user || null;
                 document.body.classList.toggle('is-member', Boolean(currentUser));
-                if (!currentUser) { currentProfile = null; currentIsMod = false; closeAdminPanel(); }
+                if (!currentUser) { currentProfile = null; currentIsMod = false; currentStaffRole = null; staffRoleRequest++; clearAdminRoles(); closeAdminPanel(); }
                 updateAuthUI();
                 await Promise.all([loadProfiles(), loadDuels(), loadDuelAds(), loadForums()]);
                 authLoadedUserId = currentUser?.id || null;
@@ -9968,32 +9990,60 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
             if (t === 'mot' && typeof loadAdminTournaments === 'function') loadAdminTournaments();
         }
         /* 🛡️ Private roles — public.admin_roles is readable only by Master (RLS); never rendered publicly */
-        let roleMembers = [], roleMods = new Set();
+        let roleMembers = [], roleAssignments = new Map(), roleLoadRequest = 0;
+        const roleSaving = new Set();
+        function clearAdminRoles(){
+            roleLoadRequest++;
+            roleMembers = []; roleAssignments = new Map();
+            const ul = document.getElementById('apRoleList'); if (ul) ul.innerHTML = '<li class="ap-lore-empty">Aðeins Master.</li>';
+        }
         async function loadAdminRoles(){
             const ul = document.getElementById('apRoleList'); if (!ul) return;
-            if (!sb || !isAdminNow()) { ul.innerHTML = '<li class="ap-lore-empty">Aðeins Master.</li>'; return; }
+            if (!sb || !isAdminNow()) { clearAdminRoles(); return; }
+            const request = ++roleLoadRequest;
             const [p, r] = await Promise.all([sb.from('profiles').select('id,display_name,username,is_admin').order('display_name'), sb.from('admin_roles').select('user_id,role')]);
+            if (request !== roleLoadRequest) return;
+            if (!isAdminNow()) { clearAdminRoles(); return; }
             if (p.error || r.error) { ul.innerHTML = '<li class="ap-lore-empty">Villa við að sækja hlutverk.</li>'; return; }
-            roleMembers = p.data || []; roleMods = new Set((r.data || []).map(x => x.user_id)); renderAdminRoles();
+            roleMembers = p.data || []; roleAssignments = new Map((r.data || []).map(x => [x.user_id, x.role])); renderAdminRoles();
         }
         function renderAdminRoles(){
             const ul = document.getElementById('apRoleList'); if (!ul) return;
-            const rank = m => m.is_admin ? 0 : roleMods.has(m.id) ? 1 : 2;
+            if (!isAdminNow()) { clearAdminRoles(); return; }
+            const rank = m => m.is_admin ? 0 : roleAssignments.get(m.id) === 'developer' ? 1 : roleAssignments.get(m.id) === 'moderator' ? 2 : 3;
             const rows = roleMembers.slice().sort((a, b) => rank(a) - rank(b) || String(a.display_name || '').localeCompare(String(b.display_name || ''), 'is'));
             ul.innerHTML = rows.length ? rows.map(m => {
-                const nm = '<span class="n">' + esc(m.display_name || m.username || 'Meðlimur') + (m.username && m.username !== m.display_name ? '<small>@' + esc(m.username) + '</small>' : '') + '</span>';
+                const label = m.display_name || m.username || 'Meðlimur';
+                const nm = '<span class="n">' + esc(label) + (m.username && m.username !== m.display_name ? '<small>@' + esc(m.username) + '</small>' : '') + '</span>';
                 if (m.is_admin) return '<li class="ap-role-row">' + nm + '<span class="ap-role-b m">👑 Master</span></li>';
-                if (roleMods.has(m.id)) return '<li class="ap-role-row">' + nm + '<span class="ap-role-b d">🛡️ Stjórnandi (Mod)</span><button type="button" class="off" onclick="setModRole(\'' + esc(m.id) + '\',false)">Taka af Mod</button></li>';
-                return '<li class="ap-role-row">' + nm + '<span class="ap-role-b u">Meðlimur</span><button type="button" onclick="setModRole(\'' + esc(m.id) + '\',true)">Gera að Mod</button></li>';
+                const role = roleAssignments.get(m.id) || 'member';
+                const options = [['member','Meðlimur'],['moderator','🛡️ Moderator'],['developer','🛠️ Developer']].map(([v, t]) => '<option value="' + v + '"' + (v === role ? ' selected' : '') + '>' + t + '</option>').join('');
+                return '<li class="ap-role-row">' + nm + '<select data-current-role="' + esc(role) + '" data-role-user="' + esc(m.id) + '" aria-label="Hlutverk: ' + esc(label) + '"' + (roleSaving.has(m.id) ? ' disabled' : '') + ' onchange="setStaffRole(this.dataset.roleUser,this.value)">' + options + '</select></li>';
             }).join('') : '<li class="ap-lore-empty">Engir meðlimir.</li>';
         }
-        async function setModRole(id, on){
+        async function setStaffRole(id, role){
             if (!sb || !isAdminNow()) return;
+            const member = roleMembers.find(m => m.id === id);
+            if (!member || member.is_admin || !['member','moderator','developer'].includes(role) || roleSaving.has(id)) { renderAdminRoles(); return; }
+            const previous = roleAssignments.get(id) || 'member';
+            if (previous === role) return;
             const st = document.getElementById('apRoleSt'); if (st) st.textContent = 'Vista…';
-            const { error } = on ? await sb.from('admin_roles').insert({ user_id: id, role: 'moderator', granted_by: currentUser.id }) : await sb.from('admin_roles').delete().eq('user_id', id);
-            if (st) st.textContent = error ? 'Villa við vistun' : 'Vistað ✓';
-            loadAdminRoles();
+            roleSaving.add(id);
+            renderAdminRoles();
+            let failed = false;
+            try {
+                let query;
+                if (role === 'member') query = sb.from('admin_roles').delete().eq('user_id', id);
+                else if (previous === 'member') query = sb.from('admin_roles').insert({ user_id: id, role: role, granted_by: currentUser.id });
+                else query = sb.from('admin_roles').update({ role: role, granted_by: currentUser.id }).eq('user_id', id);
+                const { data, error } = await query.select('user_id,role');
+                failed = Boolean(error || !data || data.length !== 1);
+            } catch (e) { failed = true; }
+            roleSaving.delete(id);
+            if (st) st.textContent = failed ? 'Villa við vistun' : 'Vistað ✓';
+            await loadAdminRoles();
         }
+        async function setModRole(id, on){ return setStaffRole(id, on ? 'moderator' : 'member'); }
         /* 📖 Saga & Lore — admin-only, rows come from public.admin_lore_notes (RLS), never hardcoded */
         const LORE_COLORS = { 'Persónur': '#f472b6', 'Heimur': '#38bdf8', 'Leyndarmál': '#fbbf24', 'Atburðir': '#34d399' };
         const LORE_STATUS = ['Í mótun', 'Virkt í heiminum', 'Langtímaleindarmál'];
@@ -10040,16 +10090,22 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
             if (!modal) return;
             const admin = isAdminNow();
             const mod = isModNow();
+            const dev = isDeveloperNow();
             modal.classList.toggle('is-mod-view', mod);
+            modal.classList.toggle('is-dev-view', dev);
             try { updateMemberPreviewUI(); } catch (e) {}
             const mb = document.getElementById('apMasterBadge');
             const modb = document.getElementById('apModBadge');
             if (mb) mb.hidden = !admin;
-            if (modb) modb.hidden = !mod;
+            if (modb) modb.hidden = !(mod && !dev);
+            const devb = document.getElementById('apDevBadge');
+            if (devb) devb.hidden = !dev;
             modal.querySelectorAll('[data-master-only]').forEach(el => { el.hidden = !admin; });
+            modal.querySelectorAll('[data-dev-or-master]').forEach(el => { el.hidden = !(admin || dev); });
+            if (!admin && (roleMembers.length || roleAssignments.size)) clearAdminRoles();
             if (!admin && typeof clearAdminVisits === 'function') clearAdminVisits();
             const lp = document.getElementById('apLorePrivBadge');
-            if (lp) lp.textContent = admin ? '🔒 Aðeins Master sér' : '🔒 Heimur · Moderator';
+            if (lp) lp.textContent = admin ? '🔒 Aðeins Master sér' : dev ? '🔒 Heimur · Developer' : '🔒 Heimur · Moderator';
             if (mod) loreFilter = 'Heimur';
             const cribPane = document.getElementById('apPaneCrib');
             if (!admin && cribPane && !cribPane.hidden) switchAdminTab('control');
