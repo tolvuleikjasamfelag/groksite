@@ -2654,6 +2654,16 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
 @keyframes duelLivePulse{0%,100%{box-shadow:0 0 0 0 rgba(239,68,68,.65)}50%{box-shadow:0 0 0 5px rgba(239,68,68,0)}}
 @media(prefers-reduced-motion:reduce){.duel-stream-badge.is-live{animation:none}}
 @media(max-width:520px){.duel-stream-fields input.duel-stream-url{font-size:16px;padding:.4rem .55rem}}
+
+.duel-stream-fields > .duel-broadcast-notice{flex:1 1 100%;order:4}
+.duel-broadcast-notice{box-sizing:border-box;margin:.15rem 0 .35rem;padding:.4rem .55rem;border:1px solid var(--border);border-radius:8px;background:color-mix(in srgb,var(--accent,#8b5cf6) 8%,transparent);color:var(--text);font-size:.76rem;line-height:1.4;overflow-wrap:anywhere}
+.duel-broadcast-notice[hidden]{display:none!important}
+.duel-broadcast-countdown{font-weight:800;font-variant-numeric:tabular-nums}
+.duel-broadcast-takedown{font:inherit;font-size:.74rem;font-weight:700;padding:.25rem .55rem;border:1px solid var(--border);border-radius:6px;background:var(--bg-card);color:var(--text);cursor:pointer}
+.duel-broadcast-takedown:disabled{opacity:.6;cursor:wait}
+.live-duel-label{display:inline-flex;align-items:center;padding:.12rem .45rem;border-radius:6px;background:#6d28d9;color:#fff;font-size:.72rem;font-weight:800;line-height:1.4}
+.live-duel-actions{display:flex;flex-wrap:wrap;gap:.35rem}
+.live-duel-offline{font-size:.85rem}
 </style>
     <section id="contact" class="contact-bar"><span class="pako-hat-wrap"><span class="santa-hat santa-hat-contact" aria-hidden="true"><svg viewBox="0 0 100 80" width="100%" height="100%"><defs><linearGradient id="shR2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f04a4c"/><stop offset=".6" stop-color="#d9383a"/><stop offset="1" stop-color="#9e1f24"/></linearGradient></defs><path d="M14 62 C20 34 40 10 62 8 C76 7 88 18 92 34 L84 40 C80 28 72 22 64 24 C70 36 76 48 86 60 Z" fill="url(#shR2)"/><path d="M30 40 C38 24 50 14 60 12" stroke="#ff8a8a" stroke-width="3" fill="none" opacity=".6" stroke-linecap="round"/><circle cx="88" cy="40" r="9" fill="#fff"/><circle cx="85" cy="37" r="3" fill="#fff" opacity=".9"/><path d="M8 66 q6 -8 12 -2 q6 -7 12 -1 q6 -7 12 -1 q6 -7 12 -1 q6 -7 12 -1 q6 -7 12 0 q5 -4 8 2 q2 10 -6 12 q-6 6 -12 1 q-6 6 -12 1 q-6 6 -12 1 q-6 6 -12 1 q-6 6 -12 1 q-6 5 -11 -2 q-6 -4 -4 -12 z" fill="#fff" stroke="#e3e8ef" stroke-width="1"/></svg></span><picture><source srcset="pako.webp?v=3" type="image/webp"><img class="contact-pako" src="pako.png?v=3" alt="" aria-hidden="true" draggable="false" width="214" height="234" loading="lazy" decoding="async"></picture></span><p>Samstarf, kynning eða þátttaka? Ekki hika við að senda línu.</p><a class="contact-pill" id="contactOpenBtn" href="mailto:tolvuleikjasamfelag@gmail.com" role="button" aria-haspopup="dialog" aria-controls="contactModal">Hafa samband</a></section>
     <footer>Tölvuleikjasamfélagið · Ísland · <a href="https://discord.gg/JgtWAFTYpH" target="_blank" rel="noopener noreferrer" id="discordLink">Discord samfélagið</a> · <a href="skilmalar.html">Skilmálar &amp; Persónuvernd</a></footer>
@@ -2942,7 +2952,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
             </div>
             <div class="ap-body" id="apPaneRoadmap" role="tabpanel" aria-labelledby="apTabRoadmap" hidden>
                 <div class="ap-rm-progress" data-dev-or-master><div class="ap-card-head"><h3 class="ap-card-title">📍 Staða verkefnisins</h3><span class="ap-card-tag">12 / 20 komið í loftið</span></div><div class="ap-rm-bar" aria-hidden="true"><span style="flex:12;background:#34d399"></span><span style="flex:4;background:#38bdf8"></span><span style="flex:4;background:#c084fc"></span></div><div class="ap-rm-legend"><span><span class="ap-rm-dot" style="background:#34d399"></span>Komið í loftið <b>12</b></span><span><span class="ap-rm-dot" style="background:#38bdf8"></span>Næstu skref <b>4</b></span><span><span class="ap-rm-dot" style="background:#c084fc"></span>Strategize pokinn <b>4</b></span></div></div>
-                <section class="ap-card ap-card-teal" data-dev-or-master><div class="ap-card-head"><h3 class="ap-card-title">✅ Komið í loftið</h3><span class="ap-card-tag">Live</span></div><ul class="ap-rm-list"><li><span class="ap-rm-pill ap-rm-live">Live</span><span><code>https://glhf.is</code> í loftinu (opnað 26. des) með <code>Enforce HTTPS</code>, Raunheimum (<code>0px</code> PC scroll) &amp; <code>skilmalar.html</code> (gagnsæ geymslu- og veðurupplýsingagjöf)</span></li><li><span class="ap-rm-pill ap-rm-live">Live</span><span>1-click Discord OAuth með myndasamstillingu, prófílum &amp; <code>Meðlimir &amp; ELO</code> (<code>Birtinganafn</code>)</span></li><li><span class="ap-rm-pill ap-rm-live">Live</span><span><code>Þræðir</code> (3+3 split, upvote, mynd, spoiler-vörn, eigendabreytingar, lokaðar <code>Í Beinni</code> beiðnir með nafnlausum <code>🛡️ Admin</code> svörum &amp; Moderator eyðingarréttindi á opinberum þráðum &amp; ósent <code>Skrifaðu svar</code> helst þegar skipt er um flipa)</span></li><li><span class="ap-rm-pill ap-rm-live">Live</span><span><code>Hólmar</code> (einvígi, ELO, <code>Til í hólm</code>, gagnkvæm afbókun, deilulausnir &amp; <code>📺 Verður streymt</code> / <code>🔴 Hólmur í gangi</code>)</span></li><li><span class="ap-rm-pill ap-rm-live">Live</span><span><code>Mót &amp; Úrslit</code> (keppnismót á Íslandi í <code>🔴 Í gangi</code>, <code>📅 Á döfinni</code> &amp; <code>🏆 Úrslit</code>, innsendingar meðlima, opin yfirlit fyrir gesti &amp; umsjón Master/Moderator í <code>Stjórnborð</code>)</span></li><li><span class="ap-rm-pill ap-rm-live">Live</span><span><code>Markaður</code> (daglegur skanni á leikjatölvum, skjákortum &amp; örgjörvum)</span></li><li><span class="ap-rm-pill ap-rm-live">Live</span><span><code>Í Beinni</code> live-only GitHub Actions skanni (30 mín) &amp; sjálfvirk frétta- og viðburðavakt</span></li><li><span class="ap-rm-pill ap-rm-live">Live</span><span>18 þemu (<code>Pakó</code>, <code>🌙 Augnhvíld</code>, <code>Jólafrí 1989</code>, <code>Noble-3310</code> o.fl.)</span></li><li><span class="ap-rm-pill ap-rm-live">Live</span><span><code>My Crib</code> (2 herbergisskipulög, <code>Hlutir</code> bein færsla á gólf-/veggjaneti, 2 skiptanleg loftljós í lögum, 12 landshlutar, lifandi Open-Meteo veður með snjó &amp; rigningu, jólasveinar, 4 ljósahamir &amp; vetrarsnjór)</span></li><li><span class="ap-rm-pill ap-rm-live">Live</span><span>Handvirkt <code>Spil dagsins</code> með drögum + nafnlausum svarhlutföllum</span></li><li><span class="ap-rm-pill ap-rm-live">Live</span><span><code>Stjórnborð</code> (Master &amp; Moderator réttindi, tilkynningaborði, Supabase geymslumælir &amp; nafnlaus <code>📈 Heimsóknir</code> mælir)</span></li><li><span class="ap-rm-pill ap-rm-live">Live</span><span>Full Supabase samstilling milli síma &amp; PC + RLS á öllum 17 töflum</span></li></ul></section>
+                <section class="ap-card ap-card-teal" data-dev-or-master><div class="ap-card-head"><h3 class="ap-card-title">✅ Komið í loftið</h3><span class="ap-card-tag">Live</span></div><ul class="ap-rm-list"><li><span class="ap-rm-pill ap-rm-live">Live</span><span><code>https://glhf.is</code> í loftinu (opnað 26. des) með <code>Enforce HTTPS</code>, Raunheimum (<code>0px</code> PC scroll) &amp; <code>skilmalar.html</code> (gagnsæ geymslu- og veðurupplýsingagjöf)</span></li><li><span class="ap-rm-pill ap-rm-live">Live</span><span>1-click Discord OAuth með myndasamstillingu, prófílum &amp; <code>Meðlimir &amp; ELO</code> (<code>Birtinganafn</code>)</span></li><li><span class="ap-rm-pill ap-rm-live">Live</span><span><code>Þræðir</code> (3+3 split, upvote, mynd, spoiler-vörn, eigendabreytingar, lokaðar <code>Í Beinni</code> beiðnir með nafnlausum <code>🛡️ Admin</code> svörum &amp; Moderator eyðingarréttindi á opinberum þráðum &amp; ósent <code>Skrifaðu svar</code> helst þegar skipt er um flipa)</span></li><li><span class="ap-rm-pill ap-rm-live">Live</span><span><code>Hólmar</code> (einvígi, ELO, <code>Til í hólm</code>, gagnkvæm afbókun, deilulausnir &amp; <code>📺 Verður streymt</code> / <code>🔴 Hólmur í gangi</code>)</span></li><li><span class="ap-rm-pill ap-rm-live">Live</span><span><code>Mót &amp; Úrslit</code> (keppnismót á Íslandi í <code>🔴 Í gangi</code>, <code>📅 Á döfinni</code> &amp; <code>🏆 Úrslit</code>, innsendingar meðlima, opin yfirlit fyrir gesti &amp; umsjón Master/Moderator í <code>Stjórnborð</code>)</span></li><li><span class="ap-rm-pill ap-rm-live">Live</span><span><code>Markaður</code> (daglegur skanni á leikjatölvum, skjákortum &amp; örgjörvum)</span></li><li><span class="ap-rm-pill ap-rm-live">Live</span><span><code>Í Beinni</code> live-only GitHub Actions skanni (15 mín) &amp; sjálfvirk frétta- og viðburðavakt</span></li><li><span class="ap-rm-pill ap-rm-live">Live</span><span>18 þemu (<code>Pakó</code>, <code>🌙 Augnhvíld</code>, <code>Jólafrí 1989</code>, <code>Noble-3310</code> o.fl.)</span></li><li><span class="ap-rm-pill ap-rm-live">Live</span><span><code>My Crib</code> (2 herbergisskipulög, <code>Hlutir</code> bein færsla á gólf-/veggjaneti, 2 skiptanleg loftljós í lögum, 12 landshlutar, lifandi Open-Meteo veður með snjó &amp; rigningu, jólasveinar, 4 ljósahamir &amp; vetrarsnjór)</span></li><li><span class="ap-rm-pill ap-rm-live">Live</span><span>Handvirkt <code>Spil dagsins</code> með drögum + nafnlausum svarhlutföllum</span></li><li><span class="ap-rm-pill ap-rm-live">Live</span><span><code>Stjórnborð</code> (Master &amp; Moderator réttindi, tilkynningaborði, Supabase geymslumælir &amp; nafnlaus <code>📈 Heimsóknir</code> mælir)</span></li><li><span class="ap-rm-pill ap-rm-live">Live</span><span>Full Supabase samstilling milli síma &amp; PC + RLS á öllum 17 töflum</span></li></ul></section>
                 <section class="ap-card "><div class="ap-card-head"><h3 class="ap-card-title">🚀 Næstu skref</h3><span class="ap-card-tag">Vegvísir</span></div><ul class="ap-rm-list"><li><span class="ap-rm-pill ap-rm-next">Næst</span><span>Stærri hillur í <code>My Crib</code> + sýningarhólf (hlutir snúa fram) &amp; fleiri loftljósaskermar/herbergishlutir</span></li><li><span class="ap-rm-pill ap-rm-next">Næst</span><span>Miðalda-RTS 1999 heiðursþema (<code>#17</code> veggspjald)</span></li><li><span class="ap-rm-pill ap-rm-next">Næst</span><span>7. janúar 2027 vakt á sjálfvirkri skiptingu úr <code>Jólafrí 1989</code> yfir í <code>Pakó</code></span></li><li><span class="ap-rm-pill ap-rm-next">Næst</span><span>Discord handvirk lokahnykkir (<code>🔐Twitch Chat</code> → <code>Raddir</code>, <code>CSGO</code> → <code>CS2</code>, pinna nýja pósta)</span></li></ul></section>
                 <section class="ap-card ap-card-violet" data-dev-or-master><div class="ap-card-head"><h3 class="ap-card-title">💡 Strategize pokinn</h3><span class="ap-card-tag">Framtíðarsýn</span></div><ul class="ap-rm-list"><li><span class="ap-rm-pill ap-rm-idea">Hugmynd</span><span><strong>„Steam Íslands“</strong> — samfélagslag, prófílar &amp; uppgötvun íslenskra leikja (óháð Steam niðurhali/DRM)</span></li><li><span class="ap-rm-pill ap-rm-idea">Hugmynd</span><span><strong>Samstarf við íslensk leikjafyrirtæki</strong> — playtest, AMA &amp; sérstakir leikjahlutir (leikmenn fyrst)</span></li><li><span class="ap-rm-pill ap-rm-idea">Hugmynd</span><span><strong>Hólmar ókeypis spár &amp; ELO líkur</strong> — meðlimir geta spáð um sigurvegara þegar ELO hefur jafnast (stranglega ókeypis / engin peningaverðlaun)</span></li><li><span class="ap-rm-pill ap-rm-idea">Hugmynd</span><span><strong>Lið &amp; Team ELO</strong> — vinalið og síðar staðfest íslensk rafíþróttalið (með skriflegu leyfi), smellanlegir liðslistar &amp; sér Team ELO tafla</span></li></ul></section>
             </div>
@@ -7260,6 +7270,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
         const DISCORD_ICON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="flex:none"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>';
         function updateAuthUI(){
             try { updateMemberPreviewUI(); } catch (e) {}
+            try { syncDuelBroadcastAuth(); } catch (e) {}
             (function(){const n=document.getElementById('liveOptNote');if(n)n.innerHTML=currentUser?'Viltu bæta við rás? <a href="#forums" onclick="event.preventDefault();openLiveRequestComposer()">Requestaðu hér</a>.':'Viltu bæta við rás? <a href="#" onclick="event.preventDefault();signInWithDiscord()">Loggaðu þig inn</a>.';})();
             const btn = document.getElementById('authHeaderBtn');
             updateHeroBtn();
@@ -7298,6 +7309,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
             if (currentUser) {
                 currentProfile = profilesCache.find(p => p.id === currentUser.id) || null;
                 await refreshModStatus();
+                syncDuelBroadcastAuth();
                 await syncDiscordAvatarIfChanged();
             } else {
                 currentIsMod = false;
@@ -7338,6 +7350,327 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
             return safe;
         }
 
+        const DUEL_BROADCAST_WARNING = '⚠️ 5 mínútum eftir að þú ýtir á „🔴 Hefja beinútsendingu“ birtist Twitch-streymið þitt í Í Beinni í Raunheimar, ásamt birtingarnöfnum leikmanna og leiknum. Notaðu tímann til að undirbúa þig.';
+        const duelBroadcastState = new Map();
+        let duelBroadcastStatusRequest = 0;
+        let curatedLiveStreams = [];
+        let curatedLiveLoaded = false;
+        let publicDuelBroadcasts = [];
+        let staffDuelBroadcasts = [];
+        let duelBroadcastPublicRequest = 0;
+        let duelBroadcastLastLoad = 0;
+        let duelBroadcastLoading = false;
+        let duelBroadcastStaffKey = '';
+        let liveHubSignature = '';
+        const duelBroadcastTakingDown = new Set();
+        const duelBroadcastPreviews = new Map();
+
+        function duelBroadcastRemaining(id){
+            const b = duelBroadcastState.get(id);
+            if (!b) return 0;
+            return Math.max(0, Math.ceil((b.deadline - performance.now()) / 1000));
+        }
+        function duelBroadcastTime(seconds){
+            return Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0');
+        }
+        function duelBroadcastStatusText(id){
+            const b = duelBroadcastState.get(id);
+            if (!b) return '';
+            const remaining = duelBroadcastRemaining(id);
+            if (b.state === 'blocked') return 'Þetta streymi var tekið niður úr Í Beinni og ekki er hægt að hefja það aftur í þessum hólmi.';
+            if (b.state === 'expired') return 'Streymið birtist ekki lengur í Í Beinni því 4 klukkustundir eru liðnar. Ljúktu beinni útsendingu og byrjaðu aftur ef þú vilt sýna það á ný.';
+            if (b.state === 'missing') return 'Þetta streymi birtist ekki í Í Beinni því Twitch-rásin fannst ekki.';
+            if (b.state === 'ineligible') return 'Þetta streymi birtist ekki í Í Beinni. Þar birtast aðeins streymi af Twitch-rásum.';
+            if (b.state === 'unknown') return 'Ekki hefur enn tekist að staðfesta Twitch-rásina. Streymið birtist ekki í Í Beinni fyrr en hún hefur verið staðfest og 5 mínútur eru liðnar.';
+            if (remaining > 0) return '⏳ Birtist í Í Beinni í Raunheimar eftir ' + duelBroadcastTime(remaining);
+            if (b.state === 'countdown') return 'Streymið er að birtast í Í Beinni…';
+            return '🔴 Streymið birtist nú í Í Beinni í Raunheimar.';
+        }
+        function duelBroadcastCardHtml(d, editable){
+            const b = duelBroadcastState.get(d.id);
+            if (b && b.state === 'blocked') return '<div class="duel-broadcast-notice" role="status">' + esc(duelBroadcastStatusText(d.id)) + '</div>';
+            if (d.status !== 'accepted') return '';
+            let html = '';
+            if (d.stream_live === true && b) {
+                html += '<div class="duel-broadcast-notice duel-broadcast-countdown" data-duel-broadcast-status="' + esc(d.id) + '">' + esc(duelBroadcastStatusText(d.id)) + '</div>';
+                if (editable && b.state === 'countdown') html += '<div class="duel-broadcast-notice">' + esc(DUEL_BROADCAST_WARNING) + '</div>';
+            } else if (editable && d.will_stream === true && d.stream_live !== true) {
+                html += '<div class="duel-broadcast-notice" data-duel-broadcast-start-notice>' + esc(DUEL_BROADCAST_WARNING) + '</div>';
+            }
+            return html;
+        }
+
+        async function loadDuelBroadcastStatus(){
+            if (!sb) return;
+            const request = ++duelBroadcastStatusRequest;
+            const ids = duelsCache.filter(d => d.will_stream === true || d.stream_live === true || duelBroadcastState.has(d.id)).map(d => d.id).slice(0,100);
+            if (!ids.length) { duelBroadcastState.clear(); return; }
+            try {
+                const { data, error } = await sb.rpc('get_duel_broadcast_status', { p_ids: ids });
+                if (error || request !== duelBroadcastStatusRequest) return;
+                const before = JSON.stringify(Array.from(duelBroadcastState, ([id,b]) => [id,b.state,duelBroadcastTime(duelBroadcastRemaining(id))]));
+                duelBroadcastState.clear();
+                for (const row of (Array.isArray(data) ? data : [])) {
+                    duelBroadcastState.set(row.duel_id, { state: row.state, deadline: performance.now() + Math.max(0,Number(row.remaining_seconds)||0)*1000 });
+                }
+                const after = JSON.stringify(Array.from(duelBroadcastState, ([id,b]) => [id,b.state,duelBroadcastTime(duelBroadcastRemaining(id))]));
+                if (before !== after && !duelStreamEdit && !duelLiveSaving.size) renderDuels();
+                else updateDuelBroadcastCountdowns();
+            } catch (e) { /* Keep the existing duel cards usable. */ }
+        }
+
+        async function verifyDuelBroadcast(id){
+            if (!sb) return;
+            try {
+                await sb.functions.invoke('verify-duel-broadcast', { body: { duel_id: id } });
+            } catch (e) { /* Unverified channels stay off the front page. */ }
+            await loadDuelBroadcastStatus();
+        }
+
+        function updateDuelBroadcastCountdowns(){
+            document.querySelectorAll('[data-duel-broadcast-status]').forEach(el => {
+                const id = el.getAttribute('data-duel-broadcast-status');
+                const text = duelBroadcastStatusText(id);
+                if (el.textContent !== text) el.textContent = text;
+            });
+        }
+
+        function liveChannelKey(ch){
+            if (!ch) return '';
+            if (String(ch.platform || '').toLowerCase() === 'twitch') {
+                const h = String(ch.handle || '').trim().toLowerCase();
+                if (h) return 'twitch:' + h;
+            }
+            try {
+                const u = new URL(ch.url);
+                if (['twitch.tv','www.twitch.tv','m.twitch.tv'].includes(u.hostname.toLowerCase())) {
+                    const h = u.pathname.split('/').filter(Boolean)[0];
+                    if (h) return 'twitch:' + h.toLowerCase();
+                }
+            } catch (e) {}
+            return String(ch.platform || '').toLowerCase() + ':' + String(ch.handle || ch.url || '').toLowerCase();
+        }
+
+        function combinedLiveStreams(){
+            const combined = curatedLiveStreams.map(ch => ({ ...ch }));
+            const seen = new Map(combined.map((ch,i) => [liveChannelKey(ch),i]));
+            for (const d of publicDuelBroadcasts) {
+                const channel = String(d && d.channel || '').toLowerCase();
+                if (!/^[a-z0-9_]{1,25}$/.test(channel)) continue;
+                const key = 'twitch:' + channel;
+                const players = String(d.challenger_name || 'Meðlimur') + ' vs ' + String(d.opponent_name || 'Meðlimur');
+                const duel = { channel, players, game: String(d.game || '') };
+                if (seen.has(key)) {
+                    const existing = combined[seen.get(key)];
+                    if (!existing.duel) existing.duel = duel;
+                    continue;
+                }
+                seen.set(key,combined.length);
+                combined.push({
+                    name: players,
+                    platform: 'twitch',
+                    handle: channel,
+                    url: 'https://www.twitch.tv/' + channel,
+                    title: 'Hólmur · ' + duel.game,
+                    game: duel.game,
+                    duel,
+                    duelOnly: true
+                });
+            }
+            return combined;
+        }
+
+        function renderCombinedLive(force){
+            if (!curatedLiveLoaded) return;
+            const staff = typeof isStaffNow === 'function' && isStaffNow();
+            const items = combinedLiveStreams();
+            const signature = JSON.stringify([items,staff ? staffDuelBroadcasts : [],liveUpdatedAt]);
+            if (!force && signature === liveHubSignature) return;
+            liveHubSignature = signature;
+            const previous = liveStreamsCache[activeLiveIdx];
+            const previousKey = previous ? liveChannelKey(previous) : '';
+            renderLiveHub(items);
+            if (previousKey) {
+                const idx = liveStreamsCache.findIndex(ch => liveChannelKey(ch) === previousKey);
+                if (idx > 0) renderLiveStage(idx);
+            }
+        }
+
+        function duelBroadcastStaffControls(ch){
+            if (!ch || !ch.duel || typeof isStaffNow !== 'function' || !isStaffNow()) return '';
+            const matches = staffDuelBroadcasts.filter(d => d.channel === ch.duel.channel && d.state === 'visible');
+            if (!matches.length) return '';
+            return '<div class="live-duel-actions">' + matches.map(d =>
+                '<button type="button" class="duel-broadcast-takedown" data-duel-broadcast-takedown="' + esc(d.duel_id) + '">Taka niður úr Í Beinni</button>'
+            ).join('') + '</div>';
+        }
+
+        async function loadPublicDuelBroadcasts(){
+            if (!sb || document.visibilityState !== 'visible') return;
+            if (duelBroadcastLoading) return;
+            duelBroadcastLoading = true;
+            duelBroadcastLastLoad = Date.now();
+            const request = ++duelBroadcastPublicRequest;
+            try {
+                let { data, error } = await sb.rpc('get_live_duel_streams');
+                if (error) throw error;
+                if (data && data.needs_verification) {
+                    try {
+                        await sb.functions.invoke('verify-duel-broadcast', { body: {} });
+                        const again = await sb.rpc('get_live_duel_streams');
+                        if (!again.error) data = again.data;
+                    } catch (e) {}
+                }
+                if (request !== duelBroadcastPublicRequest) return;
+                publicDuelBroadcasts = data && Array.isArray(data.streams) ? data.streams : [];
+                if (publicDuelBroadcasts.length && typeof isStaffNow === 'function' && isStaffNow()) {
+                    const staff = await sb.rpc('get_staff_duel_broadcasts');
+                    staffDuelBroadcasts = !staff.error && Array.isArray(staff.data) ? staff.data : [];
+                } else {
+                    staffDuelBroadcasts = [];
+                }
+            } catch (e) {
+                publicDuelBroadcasts = [];
+                staffDuelBroadcasts = [];
+            } finally {
+                duelBroadcastLoading = false;
+                renderCombinedLive(false);
+            }
+        }
+
+        function duelBroadcastRaunheimarVisible(){
+            const view = document.getElementById('viewRaunheimar');
+            return document.visibilityState === 'visible' && (!view || !view.hidden);
+        }
+
+        async function takeDownDuelBroadcast(id){
+            if (!sb || !currentUser || !isStaffNow() || duelBroadcastTakingDown.has(id)) return;
+            if (!confirm('Taka þetta streymi niður úr Í Beinni? Leikmennirnir geta ekki hafið það aftur í þessum hólmi.')) return;
+            duelBroadcastTakingDown.add(id);
+            document.querySelectorAll('[data-duel-broadcast-takedown]').forEach(b => {
+                if (b.getAttribute('data-duel-broadcast-takedown') === id) b.disabled = true;
+            });
+            try {
+                const { error } = await sb.rpc('take_down_duel_broadcast', { p_duel_id: id });
+                if (error) throw error;
+                const d = duelsCache.find(x => x.id === id);
+                if (d) d.stream_live = false;
+                duelBroadcastState.set(id,{ state:'blocked', deadline:0 });
+                staffDuelBroadcasts = staffDuelBroadcasts.filter(x => x.duel_id !== id);
+                duelStreamRevision++;
+                renderDuels();
+                // Wait for any in-flight refresh before fetching the authoritative list.
+                while (duelBroadcastLoading) await new Promise(r => setTimeout(r,50));
+                await loadPublicDuelBroadcasts();
+            } catch (err) {
+                alert('Ekki tókst að taka streymið niður: ' + ((err && err.message) || err));
+            } finally {
+                duelBroadcastTakingDown.delete(id);
+                renderCombinedLive(true);
+                if (!duelStreamEdit) renderDuels();
+            }
+        }
+
+        document.addEventListener('click', e => {
+            const btn = e.target && e.target.closest ? e.target.closest('[data-duel-broadcast-takedown]') : null;
+            if (btn) takeDownDuelBroadcast(btn.getAttribute('data-duel-broadcast-takedown'));
+        });
+
+        async function getDuelBroadcastPreview(channel){
+            const cached = duelBroadcastPreviews.get(channel);
+            if (cached && cached.expires > Date.now()) return cached.promise;
+            if (cached) cached.promise.then(url => { if (url) setTimeout(() => URL.revokeObjectURL(url),1000); });
+            const promise = (async () => {
+                const controller = new AbortController();
+                const timer = setTimeout(() => controller.abort(),5000);
+                try {
+                    const url = 'https://static-cdn.jtvnw.net/previews-ttv/live_user_' + encodeURIComponent(channel) + '-1280x720.jpg?t=' + Math.floor(Date.now()/60000);
+                    const res = await fetch(url,{ credentials:'omit', referrerPolicy:'no-referrer', signal:controller.signal });
+                    if (!res.ok || /404_preview/i.test(res.url) || !(res.headers.get('content-type') || '').startsWith('image/')) return '';
+                    const blob = await res.blob();
+                    return blob.size ? URL.createObjectURL(blob) : '';
+                } catch (e) { return ''; }
+                finally { clearTimeout(timer); }
+            })();
+            duelBroadcastPreviews.set(channel,{ expires:Date.now()+60000,promise });
+            if (duelBroadcastPreviews.size > 20) {
+                const first = duelBroadcastPreviews.keys().next().value;
+                const old = duelBroadcastPreviews.get(first);
+                duelBroadcastPreviews.delete(first);
+                old.promise.then(url => { if (url) setTimeout(() => URL.revokeObjectURL(url),1000); });
+            }
+            return promise;
+        }
+
+        function loadDuelBroadcastPreview(ch){
+            if (!ch || !ch.duelOnly) return;
+            const stage = document.getElementById('liveStage');
+            const wrap = stage && stage.querySelector('.live-video-wrap');
+            if (!wrap) return;
+            getDuelBroadcastPreview(ch.duel.channel).then(url => {
+                if (!wrap.isConnected) return;
+                const fallback = wrap.querySelector('.live-thumb-fallback');
+                const offline = () => {
+                    wrap.querySelectorAll('img').forEach(img => img.remove());
+                    if (fallback) {
+                        fallback.textContent = 'Forskoðun ekki tiltæk — rásin gæti verið ótengd';
+                        fallback.classList.add('live-duel-offline');
+                    }
+                    wrap.querySelectorAll('.live-badge-big').forEach(b => b.remove());
+                    stage.querySelectorAll('.live-info .live-badge').forEach(b => b.remove());
+                };
+                if (!url) { offline(); return; }
+                const img = document.createElement('img');
+                img.className = 'live-thumb';
+                img.alt = 'Skjáskot úr beinni útsendingu ' + ch.name;
+                img.decoding = 'async';
+                img.onerror = offline;
+                img.src = url;
+                wrap.insertBefore(img,wrap.querySelector('.live-vignette'));
+            });
+        }
+
+        setInterval(() => {
+            if (document.visibilityState !== 'visible') return;
+            let finished = false;
+            for (const [id,b] of duelBroadcastState) {
+                if (b.state === 'countdown' && duelBroadcastRemaining(id) === 0 && !b.finished) {
+                    b.finished = true;
+                    finished = true;
+                }
+            }
+            if (document.querySelector('[data-duel-broadcast-status]')) updateDuelBroadcastCountdowns();
+            if (finished) {
+                loadDuelBroadcastStatus();
+                if (duelBroadcastRaunheimarVisible()) loadPublicDuelBroadcasts();
+            }
+        },1000);
+
+        setInterval(() => {
+            if (!duelBroadcastRaunheimarVisible()) return;
+            if (Date.now() - duelBroadcastLastLoad >= 59000) loadPublicDuelBroadcasts();
+        },15000);
+
+        document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState !== 'visible') return;
+            if (duelBroadcastRaunheimarVisible() && Date.now() - duelBroadcastLastLoad > 5000) loadPublicDuelBroadcasts();
+            if (duelBroadcastState.size) loadDuelBroadcastStatus();
+        });
+        document.getElementById('tabRaunheimar')?.addEventListener('click', () => {
+            setTimeout(() => {
+                if (duelBroadcastRaunheimarVisible() && Date.now() - duelBroadcastLastLoad > 5000) loadPublicDuelBroadcasts();
+            },0);
+        });
+
+        function syncDuelBroadcastAuth(){
+            const key = (currentUser ? currentUser.id : '') + ':' + (typeof isStaffNow === 'function' && isStaffNow() ? 'staff' : 'member');
+            if (key === duelBroadcastStaffKey) return;
+            duelBroadcastStaffKey = key;
+            staffDuelBroadcasts = [];
+            renderCombinedLive(false);
+            if (duelBroadcastRaunheimarVisible() && publicDuelBroadcasts.length && key.endsWith(':staff')) loadPublicDuelBroadcasts();
+        }
+
         function duelStreamFieldsHtml(key, data){
             const on = Boolean(data && data.will_stream);
             const url = data && data.stream_url ? data.stream_url : '';
@@ -7345,6 +7678,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
             return '<div class="duel-stream-fields" data-duel-stream-fields="' + esc(key) + '">'
                 + '<label class="duel-stream-toggle"><input type="checkbox" data-duel-stream-check' + (on ? ' checked' : '') + '><span>📺 Verður streymt</span></label>'
                 + '<div class="duel-stream-url-wrap"' + (on ? '' : ' hidden') + '><input type="text" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" class="hub-input duel-stream-url" data-duel-stream-url maxlength="300" placeholder="' + label + '" aria-label="' + label + '" title="' + label + '" value="' + esc(url) + '">' + duelStreamWarningHtml(key, data) + '</div>'
+                + '<div class="duel-broadcast-notice" data-duel-broadcast-notice' + (on ? '' : ' hidden') + '>' + esc(DUEL_BROADCAST_WARNING) + '</div>'
                 + '</div>';
         }
 
@@ -7586,14 +7920,18 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
             if (!badge && !editable) return '';
             const editing = editable && duelStreamEdit && duelStreamEdit.id === d.id && duelStreamEdit.user === currentUser.id;
             let html = '<div class="duel-stream-row">' + badge;
-            if (editable && !editing && d.status === 'accepted' && d.will_stream === true) {
+            if (editable && !editing && d.status === 'accepted' && d.will_stream === true && duelBroadcastState.get(d.id)?.state !== 'blocked') {
                 const live = d.stream_live === true;
                 html += '<button type="button" class="duel-live-toggle' + (live ? ' is-live' : '') + '" data-duel-live-toggle="' + esc(d.id) + '"' + (duelLiveSaving.has(d.id) ? ' disabled' : '') + '>' + (live ? '⏹ Ljúka beinni' : '🔴 Hefja beinútsendingu') + '</button>';
+            }
+            if (typeof isStaffNow === 'function' && isStaffNow() && d.status === 'accepted' && d.stream_live === true && duelBroadcastState.get(d.id)?.state !== 'blocked') {
+                html += '<button type="button" class="duel-broadcast-takedown" data-duel-broadcast-takedown="' + esc(d.id) + '">Taka niður úr Í Beinni</button>';
             }
             if (editable && !editing) {
                 html += '<button type="button" class="duel-stream-edit" data-duel-stream-edit="' + esc(d.id) + '">' + (d.will_stream ? 'Breyta streymi' : '📺 Tilkynna streymi') + '</button>';
             }
             html += '</div>';
+            html += duelBroadcastCardHtml(d, editable);
             if (editing) {
                 html += '<div class="duel-stream-editor" data-duel-stream-editor="' + esc(d.id) + '">'
                     + duelStreamFieldsHtml('edit-' + d.id, { will_stream: duelStreamEdit.on, stream_url: duelStreamEdit.url })
@@ -7640,6 +7978,9 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                 duelStreamRevision++;
                 if (current) Object.assign(current, { will_stream: data[0].will_stream, stream_url: data[0].stream_url, stream_live: data[0].stream_live });
                 if (duelStreamEdit === edit) duelStreamEdit = null;
+                if (data[0].stream_live && duelTwitchChannel(data[0].stream_url)) verifyDuelBroadcast(duelId);
+                else loadDuelBroadcastStatus();
+                if (duelBroadcastRaunheimarVisible()) loadPublicDuelBroadcasts();
             } catch (err) {
                 edit.saving = false;
                 edit.error = 'Villa: ' + ((err && err.message) || err);
@@ -7671,12 +8012,16 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                 duelStreamRevision++;
                 const current = duelsCache.find(x => x.id === duelId);
                 if (current) current.stream_live = data[0].stream_live;
+                if (data[0].stream_live && current && duelTwitchChannel(current.stream_url)) await verifyDuelBroadcast(duelId);
+                else await loadDuelBroadcastStatus();
+                if (duelBroadcastRaunheimarVisible()) loadPublicDuelBroadcasts();
             } catch (err) {
                 alert('Ekki tókst að breyta beinni útsendingu: ' + ((err && err.message) || err));
             } finally {
                 duelLiveSaving.delete(duelId);
                 duelStreamRevision++;
                 renderDuels();
+                loadDuelBroadcastStatus();
             }
         }
 
@@ -7702,9 +8047,11 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                     .limit(30);
                 if (error || !data) return;
                 if (revision !== duelStreamRevision || snapshot !== duelsCache || duelStreamEdit || duelLiveSaving.size) return;
+                loadDuelBroadcastStatus();
                 if (JSON.stringify(data) === JSON.stringify(duelsCache)) return;
                 duelsCache = data;
                 renderDuels();
+                loadDuelBroadcastStatus();
             } catch (e) {
                 // Keep the current view; the next refresh will try again.
             } finally {
@@ -7720,6 +8067,8 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
             const box = t.closest('[data-duel-stream-fields]');
             if (!box) return;
             box.querySelector('.duel-stream-url-wrap').hidden = !t.checked;
+            const notice = box.querySelector('[data-duel-broadcast-notice]');
+            if (notice) notice.hidden = !t.checked;
             if (duelStreamEdit && box.getAttribute('data-duel-stream-fields') === 'edit-' + duelStreamEdit.id) duelStreamEdit.on = t.checked;
         });
         document.addEventListener('input', e => {
@@ -7783,6 +8132,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                 duelReactionsCache = [];
             }
             renderDuels();
+            loadDuelBroadcastStatus();
             loadDuelAds();
             const ap = document.getElementById('adminPanelModal');
             if (ap && ap.classList.contains('active') && isStaffNow()) renderAdminDuelDisputes();
@@ -9747,7 +10097,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
             try { if (previewAsMember) sessionStorage.setItem('tls_preview_as_member', '1'); else sessionStorage.removeItem('tls_preview_as_member'); } catch (e) {}
             if (previewAsMember) { try { closeAdminPanel(); } catch (e) {} }
             try { closeAdminThemeMenu(); } catch (e) {}
-            [applyDefaultThemeForViewer, syncAdminTheme, updateAuthUI, renderMembers, renderDuels, renderForums, renderAdminThemeMenu].forEach(f => { try { f(); } catch (e) { console.warn(e); } });
+            [applyDefaultThemeForViewer, syncAdminTheme, updateAuthUI, renderMembers, renderDuels, renderForums, renderAdminThemeMenu, syncDuelBroadcastAuth].forEach(f => { try { f(); } catch (e) { console.warn(e); } });
             updateMemberPreviewUI();
         }
         function isStaffNow(){ return isAdminNow() || isModNow(); }
@@ -9935,6 +10285,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                 auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
             });
         setTimeout(recordSiteVisit, 0);
+        setTimeout(() => { if (duelBroadcastRaunheimarVisible()) loadPublicDuelBroadcasts(); }, 0);
 
             // Show OAuth error if redirected back with one
             const params = new URLSearchParams(window.location.search);
@@ -10818,7 +11169,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
             activeLiveIdx = liveStreamsCache[idx] ? idx : 0;
             const plat = String(ch.platform || '').toLowerCase();
             const platLabel = livePlatLabel(plat);
-            const thumbUrl = buildLiveThumb(ch);
+            const thumbUrl = ch.duelOnly ? '' : buildLiveThumb(ch);
             const extUrl = safeUrl(ch.url);
             const viewersTxt = formatViewers(ch.viewers);
             const label = esc(ch.name || ch.handle);
@@ -10837,17 +11188,20 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                 + '  <div class="live-info-top">'
                 + '    <div class="live-info-left">'
                 + '      <span class="live-badge"><span class="live-pulse-dot" aria-hidden="true"></span>Í BEINNI</span>'
+                + (ch.duel ? '<span class="live-duel-label">⚔️ Hólmur</span>' : '')
                 + '      <span class="live-streamer-name">' + esc(ch.name || ch.handle) + '</span>'
                 + '    </div>'
                 + (extUrl ? '<a class="live-open-btn" href="' + esc(extUrl) + '" target="_blank" rel="noopener noreferrer">Opna á ' + esc(platLabel) + ' ↗</a>' : '')
                 + '  </div>'
-                + (ch.title ? '<p class="live-title">' + esc(ch.title) + '</p>' : '')
+                + (ch.duel ? '<p class="live-title">' + esc((ch.duelOnly ? '' : ch.duel.players + ' · ') + 'Hólmur · ' + ch.duel.game) + '</p>' + duelBroadcastStaffControls(ch)
+                    : (ch.title ? '<p class="live-title">' + esc(ch.title) + '</p>' : ''))
                 + '  <div class="live-meta-row">'
                 + (ch.game ? '<span class="live-tag">' + esc(ch.game) + '</span>' : '')
                 + (viewersTxt ? '<span>' + esc(viewersTxt) + '</span>' : '')
                 + '  </div>'
                 + '</div>';
 
+            loadDuelBroadcastPreview(ch);
             document.querySelectorAll('#liveChannels .live-ch-btn').forEach((btn, i) => {
                 const isActive = i === activeLiveIdx;
                 btn.classList.toggle('is-active', isActive);
@@ -10865,13 +11219,13 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
             if (!root) return;
             liveStreamsCache = Array.isArray(items) ? items : [];
             if (!liveStreamsCache.length) {
-                root.innerHTML = '<div class="live-empty">Enginn í beinni akkúrat núna — rásir birtast sjálfkrafa um leið og streymi hefst (athugað á 30 mínútna fresti).</div>';
+                root.innerHTML = '<div class="live-empty">Enginn í beinni akkúrat núna — rásir birtast sjálfkrafa um leið og streymi hefst (athugað á 15 mínútna fresti).</div>';
                 return;
             }
             const listHtml = liveStreamsCache.map((ch, idx) => {
                 const plat = livePlatLabel(ch.platform);
                 const viewersTxt = formatViewers(ch.viewers);
-                const sub = ch.game || ch.title || '';
+                const sub = ch.duel ? '⚔️ Hólmur · ' + ch.duel.players + ' · ' + ch.duel.game : (ch.game || ch.title || '');
                 return '<button type="button" class="live-ch-btn' + (idx === 0 ? ' is-active' : '') + '" aria-pressed="' + (idx === 0 ? 'true' : 'false') + '" onclick="selectLiveChannel(' + idx + ')">'
                     + '<span class="live-ch-main">'
                     + '  <span class="live-pulse-dot" aria-hidden="true"></span>'
@@ -10904,9 +11258,14 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                 const res = await fetch('live.json', { cache: 'default' });
                 if (!res.ok) throw new Error(res.status);
                 const data = await res.json();
-                liveUpdatedAt = data?.updated_at || ''; renderLiveHub(Array.isArray(data?.live) ? data.live : []);
+                liveUpdatedAt = data?.updated_at || '';
+                curatedLiveStreams = Array.isArray(data?.live) ? data.live : [];
+                curatedLiveLoaded = true;
+                renderCombinedLive(true);
             } catch (e) {
-                renderLiveHub([]);
+                curatedLiveStreams = [];
+                curatedLiveLoaded = true;
+                renderCombinedLive(true);
             }
         }
         loadLiveStreams();
