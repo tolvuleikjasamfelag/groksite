@@ -1,6 +1,18 @@
 {
-  "updated_at": "2026-12-29T15:22:00Z",
+  "updated_at": "2026-12-29T16:17:13Z",
   "live": [
+    {
+      "name": "JOISPOI",
+      "platform": "twitch",
+      "handle": "joispoi24",
+      "url": "https://www.twitch.tv/joispoi24",
+      "title": "🍺TODAY IS THE DAY!!! FACEIT LEVEL.1 SPEEDRUN 🍺 - !upgrader",
+      "game": "Counter-Strike",
+      "viewers": 127,
+      "video_id": null,
+      "thumbnail": "https://static-cdn.jtvnw.net/previews-ttv/live_user_joispoi24-1280x720.jpg",
+      "confirmed_at": "2026-12-29T16:17:13Z"
+    },
     {
       "name": "DiddiDidrix",
       "platform": "twitch",
@@ -11,19 +23,7 @@
       "viewers": 3,
       "video_id": null,
       "thumbnail": "https://static-cdn.jtvnw.net/previews-ttv/live_user_diddididrix-1280x720.jpg",
-      "confirmed_at": "2026-12-29T15:22:00Z"
-    },
-    {
-      "name": "JOISPOI",
-      "platform": "twitch",
-      "handle": "joispoi24",
-      "url": "https://www.twitch.tv/joispoi24",
-      "title": "🍺TODAY IS THE DAY!!! FACEIT LEVEL.1 SPEEDRUN 🍺 - !upgrader",
-      "game": "Counter-Strike",
-      "viewers": 0,
-      "video_id": null,
-      "thumbnail": "https://static-cdn.jtvnw.net/previews-ttv/live_user_joispoi24-1280x720.jpg",
-      "confirmed_at": "2026-12-29T15:22:00Z"
+      "confirmed_at": "2026-12-29T16:17:13Z"
     }
   ]
 }
