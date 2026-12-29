@@ -227,6 +227,13 @@
       "handle": "plortedo",
       "url": "https://www.twitch.tv/plortedo",
       "enabled": true
+    },
+    {
+      "name": "EggertUnnar",
+      "platform": "twitch",
+      "handle": "eggertunnar",
+      "url": "https://www.twitch.tv/eggertunnar",
+      "enabled": true
     }
   ]
 }
