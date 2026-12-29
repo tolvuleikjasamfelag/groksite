@@ -4,6 +4,23 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tölvuleikjasamfélagið</title>
+    <meta name="description" content="Hvað er að gerast í íslenska leikjaheiminum í dag?">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="is_IS">
+    <meta property="og:site_name" content="Tölvuleikjasamfélagið">
+    <meta property="og:title" content="Tölvuleikjasamfélagið">
+    <meta property="og:description" content="Hvað er að gerast í íslenska leikjaheiminum í dag?">
+    <meta property="og:url" content="https://glhf.is/">
+    <meta property="og:image" content="https://glhf.is/og-pako.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Pakó lundinn hjá Tölvuleikjasamfélaginu">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Tölvuleikjasamfélagið">
+    <meta name="twitter:description" content="Hvað er að gerast í íslenska leikjaheiminum í dag?">
+    <meta name="twitter:image" content="https://glhf.is/og-pako.jpg">
+    <meta name="twitter:image:alt" content="Pakó lundinn hjá Tölvuleikjasamfélaginu">
     <link rel="icon" type="image/png" href="favicon.png">
     <link rel="preload" as="image" href="scroll-closed.webp" type="image/webp" fetchpriority="high">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -2776,6 +2793,183 @@ footer{padding-top:.35rem!important;padding-bottom:.35rem!important}
   @media(max-width:420px){#notifBell{width:36px;height:36px}}
   @media(max-width:640px) and (min-width:400px){#notifBell{width:44px;height:44px}}
 </style>
+<style id="first-impression">
+/* ===== First impression — theme variables only ===== */
+.fi-tagline{margin:.1rem auto .15rem;padding:0 1rem;text-align:center;max-width:44rem;box-sizing:border-box;position:relative;z-index:1}
+.fi-tagline span{display:inline-block;padding:.18rem .8rem;border-radius:var(--radius-pill);background:color-mix(in srgb,var(--bg-card) 82%,transparent);color:var(--text);border:1px solid color-mix(in srgb,var(--border) 70%,transparent);font-family:var(--heading-font);font-weight:700;font-size:.92rem;line-height:1.3}
+@media (max-width:600px){.fi-tagline{padding:0 .75rem}.fi-tagline span{font-size:.84rem;padding:.2rem .7rem;border-radius:var(--radius)}}
+@media (min-width:1024px) and (min-height:760px){body.mode-raunheimar .fi-tagline{margin:0 auto}.fi-tagline span{font-size:.86rem;padding:.08rem .75rem}}
+
+/* News cards: one stretched link */
+#viewRaunheimar #news-grid .card.fi-news{position:relative;cursor:pointer}
+#viewRaunheimar #news-grid .card.fi-news>a.fi-news-link{position:static}
+#viewRaunheimar #news-grid .card.fi-news>a.fi-news-link::after{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit}
+#viewRaunheimar #news-grid .card.fi-news>a.fi-news-link:focus{outline:none}
+#viewRaunheimar #news-grid .card.fi-news:has(>a.fi-news-link:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
+#viewRaunheimar #news-grid .card.fi-news:hover h3{text-decoration:underline;text-underline-offset:2px}
+/* a:hover filter would make the link a stacking context and drop its stretched ::after behind the card text */
+#viewRaunheimar #news-grid .card.fi-news>a.fi-news-link:hover,#viewRaunheimar #events-grid .card>a:hover,#viewRaunheimar .st-set .card>a:hover{filter:none}
+.fi-more-news{display:none}
+@media (max-width:960px){
+#viewRaunheimar #news-grid:not(.fi-open)>.card:nth-child(n+4){display:none!important}
+.fi-more-news:not([hidden]){display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;margin-top:.55rem;padding:.45rem .8rem;font:inherit;font-weight:800;font-size:.88rem;cursor:pointer;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--bg-elevated);color:var(--text)}
+.fi-more-news:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.rh-bento>.fi-split{min-width:0}
+#viewRaunheimar #events-grid .card:has(>a),#viewRaunheimar .st-set .card:has(>a){position:relative}
+#viewRaunheimar #events-grid .card>a,#viewRaunheimar .st-set .card>a{position:static}
+#viewRaunheimar #events-grid .card>a::after,#viewRaunheimar .st-set .card>a::after{content:"";position:absolute;inset:0;z-index:1}
+#viewRaunheimar #events-grid .card:has(>a:focus-visible),#viewRaunheimar .st-set .card:has(>a:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
+/* Invisible thumb-sized hit areas */
+.mot-public-open,.leikjanet-btn,#liveOptNote a,footer a,.cookie-note a,#live .sa-lb-btn{position:relative}
+.mot-public-open::after,.leikjanet-btn::after,#liveOptNote a::after,footer a::after,.cookie-note a::after,#live .sa-lb-btn::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%)}
+#live .sp-btn::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,40px);transform:translate(-50%,-50%)}
+#live .sp-btn:not(#liveRoot .im-cell>.sp-btn):not(.ib-spot-slot>.sp-btn){position:relative}
+#liveOptNote a,footer a,.cookie-note a{display:inline-block}
+footer{padding-top:10px;padding-bottom:12px}
+}
+
+/* Footer welcome */
+footer .fi-welcome{display:block;margin:0 auto .15rem;max-width:60rem;font-weight:600;color:inherit}
+
+/* Discord note benefit line */
+.discord-note .fi-benefit{font-weight:700;padding:.4rem .6rem;border-left:3px solid var(--accent);border-radius:var(--radius-sm);background:color-mix(in srgb,var(--accent) 12%,var(--bg-card))}
+
+/* Slim privacy notice */
+#cookieNote.cookie-note{display:flex;align-items:center;gap:.6rem;max-width:560px;padding:.5rem .6rem .5rem .8rem;font-size:.82rem;line-height:1.35}
+#cookieNote.cookie-note[hidden]{display:none}
+#cookieNote.cookie-note::after{display:none}
+#cookieNote.cookie-note p{margin:0;flex:1 1 auto;min-width:0}
+#cookieNote.cookie-note strong{display:inline;margin:0;color:inherit}
+#cookieNote.cookie-note .btn{float:none;flex:0 0 auto;padding:.35rem .7rem;font-size:.78rem;white-space:nowrap}
+@media (max-width:600px){#cookieNote.cookie-note{font-size:.78rem;gap:.5rem;bottom:8px;left:8px;right:8px}#cookieNote.cookie-note .btn{min-height:44px}}
+
+/* Locked HUB */
+body:not(.is-member) #tabHub.fi-jolt{animation:fiJolt .55s cubic-bezier(.36,.07,.19,.97) both}
+@keyframes fiJolt{0%{transform:none}12%{transform:translate(-4px,1px) rotate(-3deg)}26%{transform:translate(4px,-1px) rotate(3deg)}40%{transform:translate(-3px,2px) rotate(-2deg)}55%{transform:translate(3px,0) rotate(1.6deg)}70%{transform:translate(-2px,1px) rotate(-1deg)}85%{transform:translate(1px,0) rotate(.5deg)}100%{transform:none}}
+body.fi-hub-open .mode-switch{z-index:410}
+body.fi-hub-open #tabHub{box-shadow:0 0 0 2px var(--accent),0 0 18px color-mix(in srgb,var(--accent) 55%,transparent)!important}
+.fi-hub{position:fixed;inset:0;z-index:400;pointer-events:none}
+.fi-hub[hidden]{display:none}
+.fi-hub-catch{position:absolute;inset:0;pointer-events:auto;background:transparent}
+.fi-hub-stage{position:absolute;left:0;right:0;bottom:0;top:var(--fi-top,200px);overflow:hidden;background:var(--bg);opacity:0;transition:opacity .35s ease;pointer-events:auto}
+.fi-hub.is-blur .fi-hub-stage{opacity:1}
+.fi-hub-fake{width:min(92vw,1320px);margin:0 auto;padding:.7rem 0;filter:blur(5px);opacity:.85;user-select:none}
+.fi-hub-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem;margin-bottom:.7rem}
+.fi-hub-tabs span{padding:.35rem .8rem;border-radius:var(--radius-pill);border:1px solid var(--border);background:var(--bg-card);color:var(--text);font-weight:700;font-size:.85rem}
+.fi-hub-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:.8rem}
+.fi-hub-panel{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:.8rem;color:var(--text)}
+.fi-hub-panel b{display:block;font-size:1.05rem;margin-bottom:.5rem}
+.fi-hub-row{height:2.6rem;margin:.4rem 0;border-radius:var(--radius-sm);background:var(--bg-elevated);border:1px solid var(--border);position:relative}
+.fi-hub-row::before{content:"";position:absolute;left:.7rem;top:.7rem;width:45%;height:.55rem;border-radius:4px;background:var(--text-muted);opacity:.6}
+.fi-hub-row::after{content:"";position:absolute;left:.7rem;top:1.6rem;width:70%;height:.4rem;border-radius:4px;background:var(--border)}
+.fi-hub-row:nth-child(3)::before{background:var(--accent);width:30%}
+.fi-hub-stage::after{content:"";position:absolute;inset:0;background:color-mix(in srgb,var(--bg) 35%,transparent)}
+@media (max-width:760px){.fi-hub-grid{grid-template-columns:1fr}}
+.fi-hub-bridge{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.fi-hub-bridge .fi-beam{fill:color-mix(in srgb,var(--accent) 22%,transparent);stroke:color-mix(in srgb,var(--accent) 60%,transparent);stroke-width:1.5;stroke-linejoin:round;opacity:0;transform-box:fill-box;transform-origin:50% 0;transform:scaleY(0)}
+.fi-hub.is-blur .fi-hub-bridge .fi-beam{opacity:1;transform:none;transition:transform .35s cubic-bezier(.2,.9,.3,1),opacity .2s ease}
+.fi-hub-bridge .fi-trail{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round;stroke-dasharray:5 8;opacity:0;transition:opacity .25s ease}
+.fi-hub.is-blur .fi-hub-bridge .fi-trail{opacity:.95;animation:fiDash .8s linear infinite}
+@keyframes fiDash{to{stroke-dashoffset:-13}}
+.fi-hub-win::before{content:"";position:absolute;top:-11px;left:calc(var(--fi-ox,50%) - 9px);width:18px;height:18px;box-sizing:border-box;background:var(--bg-card);border-left:3px solid var(--accent);border-top:3px solid var(--accent);transform:rotate(45deg);border-radius:3px 0 0 0}
+.fi-hub-win{position:absolute;left:var(--fi-x,0px);top:var(--fi-y,0px);width:min(400px,calc(100vw - 24px));box-sizing:border-box;padding:1.1rem 1.15rem 1rem;text-align:center;background:var(--bg-card);color:var(--text);border:1px solid var(--border);border-top:3px solid var(--accent);border-radius:var(--radius);box-shadow:0 18px 44px color-mix(in srgb,var(--bg) 70%,transparent),var(--card-shadow);pointer-events:auto;opacity:0;transform-origin:var(--fi-ox,50%) var(--fi-oy,0px);transform:translate(var(--fi-dx,0px),var(--fi-dy,0px)) scale(.12)}
+.fi-hub.is-open .fi-hub-win{opacity:1;transform:none;transition:transform .5s cubic-bezier(.2,1.25,.4,1),opacity .22s ease}
+.fi-hub-win h3{margin:0 0 .4rem;font-size:1.15rem;line-height:1.25;color:var(--text)}
+.fi-hub-win p{margin:0 0 .85rem;font-size:.94rem;line-height:1.5;color:var(--text)}
+.fi-hub-win .fi-hub-go{width:100%;justify-content:center;gap:.5rem;min-height:46px;font-size:.98rem}
+.fi-hub-win .fi-hub-close{margin-top:.55rem;min-height:44px;width:100%;justify-content:center}
+.fi-hub-win .btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.fi-hub-win .status-msg:empty{display:none}
+.hub-crack-bug.fi-bug{width:18px;height:18px;z-index:420;transition:none;filter:drop-shadow(0 0 1.5px var(--text)) drop-shadow(0 0 3px var(--accent))}
+.hub-crack-bug.fi-bug.fi-small{width:14px;height:14px}
+@media (prefers-reduced-motion:reduce){
+body:not(.is-member) #tabHub.fi-jolt{animation:none}
+.fi-hub-stage,.fi-hub-win,.fi-hub.is-open .fi-hub-win,.fi-hub-bridge path,.fi-hub.is-blur .fi-hub-bridge path{transition:none!important;animation:none!important}
+.fi-hub-win{transform:none}
+}
+/* ===== Í Beinni ranked mosaic ===== */
+#liveRoot .im-wrap{gap:.4rem}
+#liveRoot .im-grid,#liveRoot .im-grid[data-im-n]{grid-template-columns:repeat(12,minmax(0,1fr));gap:.4rem;align-items:stretch}
+#liveRoot .im-grid[data-im-n]>.im-cell{grid-column:span 6}
+#liveRoot .im-grid[data-im-n]>.im-cell:first-child{grid-column:1/-1}
+#liveRoot .im-grid[data-im-n="2"]>.im-cell:first-child{grid-column:span 7}
+#liveRoot .im-grid[data-im-n="2"]>.im-cell:nth-child(2){grid-column:span 5}
+#liveRoot .im-grid[data-im-n="4"]>.im-cell:nth-child(4){grid-column:1/-1}
+#liveRoot .im-grid[data-im-n="6"]>.im-cell:nth-child(n+4){grid-column:span 4}
+#liveRoot .im-grid[data-im-n="5"]>.im-cell:nth-child(n+4) .im-media{aspect-ratio:5/2}
+#liveRoot .im-grid[data-im-n="6"]>.im-cell:nth-child(n+4) .im-media{aspect-ratio:16/10}
+#liveRoot .im-grid[data-im-n]>.im-cell .im-media{aspect-ratio:16/9}
+#liveRoot .im-grid[data-im-n]>.im-cell:first-child .im-media{aspect-ratio:2/1}
+#liveRoot .im-grid[data-im-n="1"]>.im-cell:first-child .im-media{aspect-ratio:16/9}
+#liveRoot .im-grid[data-im-n="2"]>.im-cell .im-media{aspect-ratio:auto;height:clamp(6.5rem,34cqw,13rem)}
+#liveRoot .im-grid[data-im-n]>.im-cell .im-body{flex:1 0 auto;justify-content:flex-start;gap:0;min-height:0;padding:.25rem .4rem .3rem}
+#liveRoot .im-grid[data-im-n]>.im-cell .im-name{font-size:.8rem;line-height:1.2}
+#liveRoot .im-grid[data-im-n]>.im-cell .im-game{font-size:.7rem;line-height:1.25}
+#liveRoot .im-grid[data-im-n]>.im-cell:first-child .im-name{font-size:.95rem}
+#liveRoot .im-grid[data-im-n]>.im-cell:first-child .im-game{font-size:.76rem}
+#liveRoot .im-desc{display:block;font-size:.68rem;line-height:1.25;color:var(--text);opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#liveRoot .im-desc[hidden]{display:none}
+#liveRoot .im-grid[data-im-n]>.im-cell:first-child .im-desc{font-size:.74rem}
+#liveRoot .im-grid[data-im-n]>.im-cell:nth-child(n+4) .im-name{font-size:.72rem}
+#liveRoot .im-grid[data-im-n]>.im-cell:nth-child(n+4) .im-game,#liveRoot .im-grid[data-im-n]>.im-cell:nth-child(n+4) .im-desc{font-size:.64rem}
+#liveRoot .im-grid[data-im-n]>.im-cell:nth-child(n+4) .im-plat{display:none}
+#liveRoot .im-grid[data-im-n]>.im-cell:nth-child(n+4) .im-live{top:.2rem;left:.2rem;font-size:.58rem;padding:.04rem .28rem}
+#liveRoot .im-grid[data-im-n]>.im-cell:nth-child(n+4)>.sp-btn{right:.2rem;bottom:calc(var(--sp-below,2.7rem) + .2rem);min-height:1.2rem;padding:.02rem .3rem;font-size:.6rem}
+#liveRoot .im-grid[data-im-n]>.im-cell:nth-child(n+4):has(>.sp-btn) .sp-new,#liveRoot .im-grid[data-im-n]>.im-cell:nth-child(n+4):has(>.sp-btn) .im-duel{max-width:calc(100% - 2.6rem);font-size:.5rem;left:.2rem;bottom:.2rem}
+#liveRoot .im-grid[data-im-n]>.im-cell:nth-child(n+4) .im-title{display:none}
+#liveRoot .im-grid[data-im-n]>.im-cell:nth-child(n+4) .sp-new,#liveRoot .im-grid[data-im-n]>.im-cell:nth-child(n+4):has(>.sp-btn) .sp-new{top:.2rem;bottom:auto;left:auto;right:.2rem;max-width:calc(100% - 2.7rem);font-size:.5rem;padding:.04rem .22rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+#liveRoot .im-grid[data-im-n]>.im-cell:nth-child(n+4) .sp-new[hidden]{display:none}
+#liveRoot .im-grid[data-im-n]>.im-cell>.sa-chips{padding:0 .4rem .25rem;gap:.15rem}
+#liveRoot .im-grid[data-im-n]>.im-cell:nth-child(n+4)>.sa-chips .sa-chip{min-height:1rem;min-width:1.15rem;padding:0 .2rem;font-size:.6rem}
+#liveRoot .im-grid[data-im-n="4"]>.im-cell:nth-child(4)>.im-tile{flex-direction:row;align-items:stretch}
+#liveRoot .im-grid[data-im-n="4"]>.im-cell:nth-child(4) .im-media{flex:0 0 34%;width:34%;aspect-ratio:16/9}
+#liveRoot .im-grid[data-im-n="4"]>.im-cell:nth-child(4) .im-body{flex:1 1 auto;justify-content:center;padding-right:3rem}
+#liveRoot .im-grid[data-im-n="4"]>.im-cell:nth-child(4)>.sp-btn{top:.35rem;bottom:auto;right:.35rem}
+#liveRoot .im-grid[data-im-n="4"]>.im-cell:nth-child(4):has(>.sp-btn) .sp-new,#liveRoot .im-grid[data-im-n="4"]>.im-cell:nth-child(4):has(>.sp-btn) .im-duel{max-width:calc(100% - .4rem)}
+#liveRoot .im-grid[data-im-n="4"]>.im-cell:nth-child(4)>.sa-chips{padding:.15rem .4rem .2rem}
+#liveRoot>.ib-spot.is-beside{display:none}
+@media (min-width:1024px) and (min-height:760px){
+body.mode-raunheimar #liveRoot .im-grid[data-im-n]{grid-auto-rows:minmax(0,1fr)}
+body.mode-raunheimar #liveRoot .im-grid[data-im-n="3"]{grid-template-rows:minmax(0,1.35fr) minmax(0,1fr)}
+body.mode-raunheimar #liveRoot .im-grid[data-im-n="4"]{grid-template-rows:minmax(0,1.45fr) minmax(0,1.1fr) auto}
+body.mode-raunheimar #liveRoot .im-grid[data-im-n="5"],body.mode-raunheimar #liveRoot .im-grid[data-im-n="6"]{grid-template-rows:minmax(0,1.35fr) minmax(0,1.05fr) minmax(0,.85fr)}
+body.mode-raunheimar #liveRoot .im-grid[data-im-n]>.im-cell .im-media{flex:1 1 0;min-height:2.4rem;height:auto;aspect-ratio:auto}
+body.mode-raunheimar #liveRoot .im-grid[data-im-n]>.im-cell .im-body{flex:0 0 auto;min-height:0;justify-content:flex-start}
+body.mode-raunheimar #liveRoot .im-grid[data-im-n]>.im-cell:has(>.sa-chips) .im-body{padding-bottom:.15rem}
+body.mode-raunheimar #liveRoot .im-grid[data-im-n="4"]>.im-cell:nth-child(4) .im-media{flex:0 0 32%;width:32%;height:3.6rem;min-height:3.6rem}
+body.mode-raunheimar #liveRoot .im-grid[data-im-n="4"]>.im-cell:nth-child(4) .im-body{flex:1 1 auto;justify-content:center}
+body.mode-raunheimar #liveRoot:has(>.ib-spot.is-beside:not([hidden])) .im-wrap{flex:0 0 auto}
+body.mode-raunheimar #liveRoot:has(>.ib-spot.is-beside:not([hidden])) .im-grid[data-im-n="1"]>.im-cell .im-media{flex:0 0 auto;aspect-ratio:16/9}
+body.mode-raunheimar #liveRoot>.ib-spot.is-beside{display:flex;flex:1 1 0;min-height:0;overflow:hidden;margin-top:.45rem;padding-top:.45rem}
+body.mode-raunheimar #liveRoot>.ib-spot.is-beside[hidden]{display:none!important}
+}
+@media (min-width:1024px) and (max-width:1180px) and (min-height:760px){
+body.mode-raunheimar #liveRoot .im-grid[data-im-n],body.mode-raunheimar #liveRoot .im-grid[data-im-n="3"],body.mode-raunheimar #liveRoot .im-grid[data-im-n="4"],body.mode-raunheimar #liveRoot .im-grid[data-im-n="5"],body.mode-raunheimar #liveRoot .im-grid[data-im-n="6"]{grid-template-rows:minmax(0,1fr);grid-auto-flow:column;grid-template-columns:minmax(0,1.5fr);grid-auto-columns:minmax(0,1fr)}
+body.mode-raunheimar #liveRoot .im-grid[data-im-n="1"]{grid-template-columns:minmax(0,1fr)}
+body.mode-raunheimar #liveRoot .im-grid[data-im-n="5"]{grid-template-columns:minmax(0,1.5fr) repeat(2,minmax(0,1.1fr)) repeat(2,minmax(0,.9fr))}
+body.mode-raunheimar #liveRoot .im-grid[data-im-n="6"]{grid-template-columns:minmax(0,1.5fr) repeat(2,minmax(0,1.1fr)) repeat(3,minmax(0,.85fr))}
+body.mode-raunheimar #liveRoot .im-grid[data-im-n]>.im-cell,body.mode-raunheimar #liveRoot .im-grid[data-im-n]>.im-cell:first-child,body.mode-raunheimar #liveRoot .im-grid[data-im-n]>.im-cell:nth-child(n){grid-column:auto}
+body.mode-raunheimar #liveRoot .im-grid[data-im-n]>.im-cell>.im-tile,body.mode-raunheimar #liveRoot .im-grid[data-im-n="4"]>.im-cell:nth-child(4)>.im-tile{flex-direction:row}
+body.mode-raunheimar #liveRoot .im-grid[data-im-n]>.im-cell .im-media,body.mode-raunheimar #liveRoot .im-grid[data-im-n="4"]>.im-cell:nth-child(4) .im-media{flex:0 0 44%;width:44%;height:100%;min-height:0;aspect-ratio:auto}
+body.mode-raunheimar #liveRoot .im-grid[data-im-n]>.im-cell .im-body,body.mode-raunheimar #liveRoot .im-grid[data-im-n="4"]>.im-cell:nth-child(4) .im-body{flex:1 1 auto;min-width:0;justify-content:flex-start;padding:.25rem .3rem .2rem}
+body.mode-raunheimar #liveRoot .im-grid[data-im-n]>.im-cell .im-name,body.mode-raunheimar #liveRoot .im-grid[data-im-n]>.im-cell:first-child .im-name{font-size:.72rem}
+body.mode-raunheimar #liveRoot .im-grid[data-im-n]>.im-cell .im-game,body.mode-raunheimar #liveRoot .im-grid[data-im-n]>.im-cell:first-child .im-game{font-size:.64rem}
+body.mode-raunheimar #liveRoot .im-grid[data-im-n]>.im-cell .im-desc{display:none}
+body.mode-raunheimar #liveRoot .im-grid[data-im-n]>.im-cell.is-duel .im-name{-webkit-line-clamp:2}
+body.mode-raunheimar #liveRoot .im-grid[data-im-n]>.im-cell>.sp-btn,body.mode-raunheimar #liveRoot .im-grid[data-im-n="4"]>.im-cell:nth-child(4)>.sp-btn{top:auto;right:.2rem;bottom:.2rem;min-height:1.15rem;padding:.02rem .28rem;font-size:.6rem}
+body.mode-raunheimar #liveRoot .im-plat{display:none}
+body.mode-raunheimar #liveRoot .im-grid[data-im-n]>.im-cell .im-live{top:.15rem;left:.15rem;font-size:.56rem;padding:.03rem .22rem}
+body.mode-raunheimar #liveRoot .im-grid[data-im-n]>.im-cell .im-duel,body.mode-raunheimar #liveRoot .im-grid[data-im-n]>.im-cell:has(>.sp-btn) .im-duel{top:auto;left:.15rem;right:auto;bottom:.15rem;max-width:calc(100% - .3rem);font-size:.5rem;padding:.03rem .22rem}
+body.mode-raunheimar #liveRoot .im-grid[data-im-n]>.im-cell .sp-new,body.mode-raunheimar #liveRoot .im-grid[data-im-n]>.im-cell:has(>.sp-btn) .sp-new{top:auto;bottom:.15rem;left:.15rem;right:auto;max-width:calc(100% - .3rem);font-size:.48rem;padding:.03rem .2rem}
+body.mode-raunheimar #liveRoot .im-grid[data-im-n]>.im-cell>.sa-chips,body.mode-raunheimar #liveRoot .im-grid[data-im-n="4"]>.im-cell:nth-child(4)>.sa-chips{display:flex;position:absolute;left:calc(44% + .3rem);bottom:.2rem;max-width:calc(56% - 2.6rem);padding:0;gap:.12rem;background:transparent;overflow:hidden}
+body.mode-raunheimar #liveRoot .im-grid[data-im-n]>.im-cell>.sa-chips .sa-chip{min-height:1.1rem;min-width:1.15rem;padding:0 .18rem;font-size:.6rem}
+body.mode-raunheimar #liveRoot .im-grid[data-im-n]>.im-cell:has(>.sa-chips) .im-body,body.mode-raunheimar #liveRoot .im-grid[data-im-n]>.im-cell:has(>.sp-btn) .im-body{padding-bottom:1.5rem}
+}
+@container (min-width:560px){
+#liveRoot .im-grid[data-im-n="1"]>.im-cell:first-child .im-media{aspect-ratio:21/9}
+#liveRoot .im-grid[data-im-n]>.im-cell:first-child .im-media{aspect-ratio:21/9}
+}
+</style>
 </head>
 <body>
     <header><div class="container" style="display:flex;align-items:center;justify-content:space-between;width:100%;">
@@ -2813,6 +3007,7 @@ footer{padding-top:.35rem!important;padding-bottom:.35rem!important}
         <button type="button" class="hscroll-bottom" id="hscrollBottom" aria-label="Rúlla borða upp" tabindex="-1"></button></div></div>
     </div>
     <script>(function(){var w=document.getElementById('heroScroll'),t=document.getElementById('hscrollToggle'),b=document.getElementById('hscrollBottom'),body=document.getElementById('hscrollBody');function set(o){w.classList.toggle('open',o);t.setAttribute('aria-expanded',o?'true':'false');t.setAttribute('aria-label',o?'Rúlla borða upp':'Opna borðann með Pakó');if(b)b.tabIndex=-1;}t.addEventListener('click',function(){set(!w.classList.contains('open'))});if(b)b.addEventListener('click',function(){set(false)});body.addEventListener('click',function(e){if(w.classList.contains('open'))set(false)});var fine=window.matchMedia('(hover: hover) and (pointer: fine)');w.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse'&&fine.matches&&w.classList.contains('open')){w.classList.add('snap');set(false);setTimeout(function(){w.classList.remove('snap')},240);}});})();</script>
+    <p class="fi-tagline" id="siteTagline"><span>Hvað er að gerast í íslenska leikjaheiminum í dag?</span></p>
     <div class="mode-switch" role="tablist" aria-label="Svæði"><button type="button" role="tab" id="tabRaunheimar" class="mode-btn active" aria-selected="true" aria-controls="viewRaunheimar">Raunheimar</button><button type="button" role="tab" id="tabHub" class="mode-btn" aria-selected="false" aria-controls="viewHub">HUB</button></div>
     <div id="viewRaunheimar" class="mode-view active" role="tabpanel" aria-labelledby="tabRaunheimar"><section id="frettir-vidburdir"><div class="container"><div class="rh-bento">
         <div class="hub-family-panel rh-news"><div id="news" class="fv-block hf-part"><div class="hf-head"><h2>📰 Fréttir</h2><span class="hf-tag">Nýjast</span></div><p class="section-sub">Nýjustu fréttir úr íslenska leikjaheiminum.</p><div id="news-grid" class="grid"></div></div></div>
@@ -2825,6 +3020,33 @@ footer{padding-top:.35rem!important;padding-bottom:.35rem!important}
         </div>
         <div class="hub-family-panel rh-live" id="i-beinni"><div id="live" class="fv-block hf-part"><div class="hf-head"><h2>🔴 Í Beinni</h2><span class="hf-tag">Ísland</span></div><div id="liveRoot"><div class="live-empty">Athugar hverjir eru í beinni...</div></div><p class="live-opt-note" id="liveOptNote">Streymir þú? <a href="#" data-sa-optin>Kveiktu á „Ég er streymari“</a></p></div></div>
     </div></div></section></div>
+<script id="fi-order">(function(){
+  /* Phone order: Highlights, Í Beinni, Fréttir, Events, then the rest. */
+  var bento=document.querySelector('.rh-bento');
+  if(bento){
+    var news=bento.querySelector('.rh-news'),side=bento.querySelector('.rh-side'),live=bento.querySelector('.rh-live');
+    var hl=document.getElementById('highlights'),studios=document.getElementById('studios');
+    var divs=Array.prototype.slice.call(side.querySelectorAll(':scope>.hf-divider'));
+    var mq=matchMedia('(max-width:960px)');
+    var hlP=document.createElement('div'),stP=document.createElement('div');
+    hlP.className='hub-family-panel fi-split fi-hl';stP.className='hub-family-panel fi-split fi-st';
+    var split=false;
+    var apply=function(){
+      if(mq.matches&&!split){
+        split=true;hlP.appendChild(hl);stP.appendChild(studios);
+        divs.forEach(function(d){d.hidden=true});
+        bento.append(hlP,live,news,side,stP);
+      }else if(!mq.matches&&split){
+        split=false;divs.forEach(function(d){d.hidden=false});
+        divs[0].after(hl);divs[1].after(studios);
+        hlP.remove();stP.remove();
+        bento.append(news,side,live);
+      }
+    };
+    apply();
+    if(mq.addEventListener)mq.addEventListener('change',apply);else mq.addListener(apply);
+  }
+})();</script>
     <div id="viewHub" class="mode-view" role="tabpanel" aria-labelledby="tabHub" hidden>
     <nav class="hub-tabs" id="hubTabs" aria-label="HUB flipar">
         <a class="hub-tab" href="#forums" data-hub-jump="forums">💬 Þræðir</a>
@@ -2916,7 +3138,7 @@ footer{padding-top:.35rem!important;padding-bottom:.35rem!important}
 <script>(function(){var tr=document.getElementById('tabRaunheimar'),th=document.getElementById('tabHub'),vr=document.getElementById('viewRaunheimar'),vh=document.getElementById('viewHub'),B=document.body;function mem(){return B.classList.contains('is-member')}function go(h,push){if(h&&!mem())h=false;B.classList.toggle('mode-raunheimar',!h);B.classList.toggle('mode-hub',!!h);vr.hidden=h;vh.hidden=!h;vr.classList.toggle('active',!h);vh.classList.toggle('active',h);tr.classList.toggle('active',!h);th.classList.toggle('active',h);tr.setAttribute('aria-selected',h?'false':'true');th.setAttribute('aria-selected',h?'true':'false');if(push)history.replaceState(null,'',h?'#hub':location.pathname+location.search);}
 var bugs=0,RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;var SVG='<svg viewBox="0 0 14 14"><g stroke="#2b2118" stroke-width=".8" stroke-linecap="round"><path class="lg" d="M4 5L1.5 3.5M4 7H1M4 9L1.5 10.5"/><path class="lg lg2" d="M10 5l2.5-1.5M10 7h3M10 9l2.5 1.5"/><path d="M6 3L5 1M8 3l1-2" stroke-width=".6"/></g><ellipse cx="7" cy="8" rx="3.2" ry="4.2" fill="#3a2a17"/><circle cx="7" cy="3.6" r="1.6" fill="#1f1810"/><path d="M7 4.6V12" stroke="#120d08" stroke-width=".5"/><ellipse cx="6" cy="6.8" rx=".8" ry="1.4" fill="#8a5a22" opacity=".45"/></svg>';
 function bug(){th.classList.remove('clack');void th.offsetWidth;th.classList.add('clack');setTimeout(function(){th.classList.remove('clack')},200);if(RM||bugs>=3)return;bugs++;var r=th.getBoundingClientRect(),el=document.createElement('div');el.className='hub-crack-bug';el.innerHTML=SVG;document.body.appendChild(el);var x0=r.left+r.width*.58,y0=r.bottom-6,dir=Math.random()<.5?-1:1,dx=dir*(40+Math.random()*100),dy=60+Math.random()*90,cx=dir*(20+Math.random()*60),t0=null,D=1400+Math.random()*400,px=x0,py=y0;function f(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/D),q=p<.35?p:p<.45?.35+(p-.35)*.2:.37+(p-.45)*(.63/.55);var e=q*q*(3-2*q),x=x0+cx*Math.sin(Math.PI*e)+dx*e,y=y0+dy*e+Math.sin(e*18)*1.5,ang=Math.atan2(y-py,x-px)*57.3+90;if(p>0)el.style.transform='translate('+(x-6)+'px,'+(y-6)+'px) rotate('+ang+'deg)';px=x;py=y;el.style.opacity=p<.1?p*10:p>.75?(1-p)*4:1;if(p<1)requestAnimationFrame(f);else{el.remove();bugs--;}}el.style.transform='translate('+(x0-6)+'px,'+(y0-6)+'px)';requestAnimationFrame(f);}
-tr.addEventListener('click',function(){go(false,true)});th.addEventListener('click',function(e){if(!mem()){e.preventDefault();bug();return;}go(true,true)});var hubIds=['hub','highlights-samfelag','holmar','deals','members'];function fromHash(){var id=location.hash.slice(1);if(hubIds.indexOf(id)>=0)go(mem(),false);else if(id==='frettir-vidburdir'||id==='news'||id==='events'||id==='highlights'||id==='studios'||id==='i-beinni'||id==='live')go(false,false);}B.classList.add('mode-raunheimar');fromHash();window.addEventListener('hashchange',fromHash);window.showHubMode=function(){go(true,false)};new MutationObserver(function(){if(!mem()&&!vh.hidden)go(false,false);else if(mem()&&hubIds.indexOf(location.hash.slice(1))>=0&&vh.hidden)go(true,false);}).observe(B,{attributes:true,attributeFilter:['class']});})();</script>
+tr.addEventListener('click',function(){go(false,true)});th.addEventListener('click',function(e){if(!mem()){e.preventDefault();bug();if(window.fiHubLocked)window.fiHubLocked(SVG);return;}go(true,true)});var hubIds=['hub','highlights-samfelag','holmar','deals','members'];function fromHash(){var id=location.hash.slice(1);if(hubIds.indexOf(id)>=0)go(mem(),false);else if(id==='frettir-vidburdir'||id==='news'||id==='events'||id==='highlights'||id==='studios'||id==='i-beinni'||id==='live')go(false,false);}B.classList.add('mode-raunheimar');fromHash();window.addEventListener('hashchange',fromHash);window.showHubMode=function(){go(true,false)};new MutationObserver(function(){if(!mem()&&!vh.hidden)go(false,false);else if(mem()&&hubIds.indexOf(location.hash.slice(1))>=0&&vh.hidden)go(true,false);}).observe(B,{attributes:true,attributeFilter:['class']});})();</script>
 
     <div class="modal-overlay" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="contactModalTitle" hidden>
       <div class="modal contact-modal-card">
@@ -3027,7 +3249,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
 .live-duel-offline{font-size:.85rem}
 </style>
     <section id="contact" class="contact-bar"><span class="pako-hat-wrap"><span class="santa-hat santa-hat-contact" aria-hidden="true"><svg viewBox="0 0 100 80" width="100%" height="100%"><defs><linearGradient id="shR2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f04a4c"/><stop offset=".6" stop-color="#d9383a"/><stop offset="1" stop-color="#9e1f24"/></linearGradient></defs><path d="M14 62 C20 34 40 10 62 8 C76 7 88 18 92 34 L84 40 C80 28 72 22 64 24 C70 36 76 48 86 60 Z" fill="url(#shR2)"/><path d="M30 40 C38 24 50 14 60 12" stroke="#ff8a8a" stroke-width="3" fill="none" opacity=".6" stroke-linecap="round"/><circle cx="88" cy="40" r="9" fill="#fff"/><circle cx="85" cy="37" r="3" fill="#fff" opacity=".9"/><path d="M8 66 q6 -8 12 -2 q6 -7 12 -1 q6 -7 12 -1 q6 -7 12 -1 q6 -7 12 -1 q6 -7 12 0 q5 -4 8 2 q2 10 -6 12 q-6 6 -12 1 q-6 6 -12 1 q-6 6 -12 1 q-6 6 -12 1 q-6 6 -12 1 q-6 5 -11 -2 q-6 -4 -4 -12 z" fill="#fff" stroke="#e3e8ef" stroke-width="1"/></svg></span><picture><source srcset="pako.webp?v=3" type="image/webp"><img class="contact-pako" src="pako.png?v=3" alt="" aria-hidden="true" draggable="false" width="214" height="234" loading="lazy" decoding="async"></picture></span><p>Samstarf, kynning eða þátttaka? Ekki hika við að senda línu.</p><a class="contact-pill" id="contactOpenBtn" href="mailto:tolvuleikjasamfelag@gmail.com" role="button" aria-haspopup="dialog" aria-controls="contactModal">Hafa samband</a></section>
-    <footer>Tölvuleikjasamfélagið · Ísland · <a href="https://discord.gg/JgtWAFTYpH" target="_blank" rel="noopener noreferrer" id="discordLink">Discord samfélagið</a> · <a href="skilmalar.html">Skilmálar &amp; Persónuvernd</a></footer>
+    <footer><span class="fi-welcome">Óháður samkomustaður fyrir íslensku tölvuleikjasenuna. Enginn þarf að skrá sig til að skoða.</span>Tölvuleikjasamfélagið · Ísland · <a href="https://discord.gg/JgtWAFTYpH" target="_blank" rel="noopener noreferrer" id="discordLink">Discord samfélagið</a> · <a href="skilmalar.html">Skilmálar &amp; Persónuvernd</a></footer>
     <div class="modal-overlay" id="profileModal" onclick="if(event.target===this)closeProfileModal()"></div>
 
     <div class="modal-overlay" id="dmCardModal" role="dialog" aria-modal="true" aria-label="Spil dagsins" onclick="if(event.target===this)closeDmCard()">
@@ -7793,6 +8015,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
         let liveHubSignature = '';
         let liveHubLayout = '';
         const IM_SETTLE_MS = 10000;
+        const IM_SLOTS = 6;
         let imFirstShownAt = 0;
         let imListOpen = false;
         const duelBroadcastTakingDown = new Set();
@@ -7885,7 +8108,17 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
         }
 
         function combinedLiveStreams(){
-            const combined = ibEffectiveCuratedLive().map(ch => ({ ...ch }));
+            const combined = [];
+            const fiSeen = new Set();
+            for (const raw of ibEffectiveCuratedLive()) {
+                if (!raw || typeof raw !== 'object') continue;
+                const k = liveChannelKey(raw);
+                const who = (typeof spKeyFor === 'function' && ibStreamersDef) ? spKeyFor(raw) : '';
+                const nm = String(raw.name || '').trim().toLowerCase();
+                if (fiSeen.has(k) || (who && fiSeen.has('w:' + who)) || (nm && fiSeen.has('n:' + nm))) continue;
+                fiSeen.add(k); if (who) fiSeen.add('w:' + who); if (nm) fiSeen.add('n:' + nm);
+                combined.push({ ...raw });
+            }
             const seen = new Map(combined.map((ch,i) => [liveChannelKey(ch),i]));
             for (const d of publicDuelBroadcasts) {
                 const channel = String(d && d.channel || '').toLowerCase();
@@ -7893,6 +8126,17 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                 const key = 'twitch:' + channel;
                 const players = String(d.challenger_name || 'Meðlimur') + ' vs ' + String(d.opponent_name || 'Meðlimur');
                 const duel = { channel, players, game: String(d.game || '') };
+                if (!seen.has(key) && typeof spKeyFor === 'function' && ibStreamersDef) {
+                    const who = spKeyFor({ platform: 'twitch', handle: channel, duelOnly: true });
+                    const same = who ? combined.findIndex(c => spKeyFor(c) === who) : -1;
+                    if (same >= 0) {
+                        const old = combined[same];
+                        seen.delete(liveChannelKey(old));
+                        combined[same] = { name: old.name, platform: 'twitch', handle: channel, url: 'https://www.twitch.tv/' + channel, title: 'Hólmur · ' + duel.game, game: duel.game, duel, duelOnly: true };
+                        seen.set(key, same);
+                        continue;
+                    }
+                }
                 if (seen.has(key)) {
                     const existing = combined[seen.get(key)];
                     if (!existing.duel) existing.duel = duel;
@@ -11617,7 +11861,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
         applyDefaultThemeForViewer();
         fetchSiteSettings();
         (function(){const ts=document.getElementById('themeSelect');if(ts)ts.addEventListener('change',e=>{applyTheme(e.target.value)})})();
-        async function loadNews(){const grid=document.getElementById('news-grid');if(!grid)return;try{const res=await fetch('news.json',{cache:'default'});if(!res.ok)throw new Error(res.status);const months={janúar:1,febrúar:2,mars:3,apríl:4,maí:5,júní:6,júlí:7,ágúst:8,september:9,október:10,nóvember:11,desember:12};const parseDate=d=>{const m=(d||'').toLowerCase().match(/(\d{1,2})\.\s*([a-zþðáéíóúýö]+)\s+(\d{4})/);return m?(+m[3]*10000+(months[m[2]]||0)*100+ +m[1]):0};const items=(await res.json()).sort((a,b)=>parseDate(b.date)-parseDate(a.date));grid.innerHTML=items.slice(0,6).map(n=>`<div class="card"><div><div style="display:flex;justify-content:space-between;align-items:center;gap:.4rem;margin-bottom:.35rem"><span class="badge">${n.badge||'Fréttir'}</span><span style="font-size:.72rem;color:var(--text-muted);white-space:nowrap">${n.date||''}</span></div><h3>${n.title}</h3><p>${n.description||''}</p></div>${n.link?`<a href="${n.link}" target="_blank" rel="noopener noreferrer" style="color:var(--accent-soft);font-size:.8rem;font-weight:600;text-decoration:none">Lesa meira →</a>`:''}</div>`).join('')}catch(e){grid.innerHTML='<div class="card"><p>Ekki tókst að hlaða fréttum.</p></div>'}}
+        async function loadNews(){const grid=document.getElementById('news-grid');if(!grid)return;try{const res=await fetch('news.json',{cache:'default'});if(!res.ok)throw new Error(res.status);const months={janúar:1,febrúar:2,mars:3,apríl:4,maí:5,júní:6,júlí:7,ágúst:8,september:9,október:10,nóvember:11,desember:12};const parseDate=d=>{const m=(d||'').toLowerCase().match(/(\d{1,2})\.\s*([a-zþðáéíóúýö]+)\s+(\d{4})/);return m?(+m[3]*10000+(months[m[2]]||0)*100+ +m[1]):0};const items=(await res.json()).sort((a,b)=>parseDate(b.date)-parseDate(a.date));grid.innerHTML=items.slice(0,6).map(n=>`<div class="card${n.link?' fi-news':''}"><div><div style="display:flex;justify-content:space-between;align-items:center;gap:.4rem;margin-bottom:.35rem"><span class="badge">${n.badge||'Fréttir'}</span><span style="font-size:.72rem;color:var(--text-muted);white-space:nowrap">${n.date||''}</span></div><h3>${n.title}</h3><p>${n.description||''}</p></div>${n.link?`<a class="fi-news-link" href="${n.link}" target="_blank" rel="noopener noreferrer" aria-label="Lesa meira: ${String(n.title||'').replace(/<[^>]*>/g,'').replace(/"/g,'&quot;')} (opnast í nýjum flipa)" style="color:var(--accent-soft);font-size:.8rem;font-weight:600;text-decoration:none">Lesa meira →</a>`:''}</div>`).join('')}catch(e){grid.innerHTML='<div class="card"><p>Ekki tókst að hlaða fréttum.</p></div>'}}
         loadNews();
         bindForumImagePick();
         if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => { const wait = () => { if (sb) loadRaunheimarHighlights(); else setTimeout(wait, 80); }; wait(); }); else { const wait = () => { if (sb) loadRaunheimarHighlights(); else setTimeout(wait, 80); }; wait(); }
@@ -11755,23 +11999,8 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                 if (ranked.every(ch => before.get(liveChannelKey(ch)) === !!ch.duel)) return imKeepOrder(prev, ranked);
                 return ranked;
             }
-            // The browser Twitch check and Hólmar streams land right after the first paint; rank fresh during that moment.
-            if (now - imFirstShownAt < IM_SETTLE_MS || prev.length < 2 || ranked.length < 2) return ranked;
-            const slots = Math.min(4, ranked.length);
-            const top = ranked.slice(0, slots);
-            const topBy = new Map(top.map(ch => [liveChannelKey(ch), ch]));
-            const prevShown = prev.slice(0, Math.min(4, prev.length));
-            const survivors = prevShown.filter(ch => topBy.has(liveChannelKey(ch))).map(ch => topBy.get(liveChannelKey(ch)));
-            const kept = new Set(survivors.map(liveChannelKey));
-            const newcomers = top.filter(ch => !kept.has(liveChannelKey(ch)));
-            let shown;
-            if (prevShown.length === slots && !newcomers.some(ch => ch.duel) && !prevShown.some(ch => ch.duel && !kept.has(liveChannelKey(ch)))) {
-                const queue = newcomers.slice();
-                shown = prevShown.map(ch => topBy.get(liveChannelKey(ch)) || queue.shift());
-            } else {
-                shown = survivors.filter(ch => ch.duel).concat(newcomers.filter(ch => ch.duel), survivors.filter(ch => !ch.duel), newcomers.filter(ch => !ch.duel));
-            }
-            return shown.concat(ranked.slice(slots));
+            // Changed set: always rank fresh so the top-ranked stream leads the mosaic.
+            return ranked;
         }
 
         function imShort(s, max){
@@ -11805,6 +12034,11 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
             el.hidden = !txt;
         }
 
+        function imDesc(ch, info){
+            if (ch.duelOnly) return 'Hólmur í beinni';
+            const t = imShort(ch.title, 70);
+            return t && t !== info.game ? t : '';
+        }
         function imCreateTile(ch){
             const info = imInfo(ch);
             const holder = document.createElement('div');
@@ -11820,6 +12054,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                 + '<span class="im-body" aria-hidden="true">'
                 + '<span class="im-name">' + esc((ch.duel ? '⚔️ ' : '') + info.name) + '</span>'
                 + '<span class="im-game"' + (info.game ? '' : ' hidden') + '>' + esc(info.game) + '</span>'
+                + '<span class="im-desc"' + (imDesc(ch, info) ? '' : ' hidden') + '>' + esc(imDesc(ch, info)) + '</span>'
                 + '</span>'
                 + imLinkClose(ch) + imStaff(ch) + spBtnFor(ch) + '</div>';
             const cell = holder.firstElementChild;
@@ -11866,6 +12101,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
             live.classList.toggle('is-bare', !info.compact);
             if (cell.classList.contains('is-solo-off')) live.hidden = !info.compact;
             imSetText(cell.querySelector('.im-game'), info.game);
+            imSetText(cell.querySelector('.im-desc'), imDesc(ch, info));
             const t = cell.querySelector('.im-title');
             const ts = t.firstElementChild;
             if (ts.textContent !== info.title) ts.textContent = info.title;
@@ -11910,7 +12146,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
 
         function imRenderMosaic(root, switching){
             const list = liveStreamsCache;
-            if (list.length <= 4) imListOpen = false;
+            if (list.length <= IM_SLOTS) imListOpen = false;
             let wrap = document.getElementById('liveMosaic');
             if (!wrap) {
                 root.innerHTML = '';
@@ -12030,7 +12266,8 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
             if (!root) return;
             liveStreamsCache = Array.isArray(items) ? items : [];
             spRanked = spSig();
-            if (liveStreamsCache.length < 5) { spNewKey = ''; spStopNew(); }
+            if (document.getElementById('saFoot')) saPaintFoot();
+            if (liveStreamsCache.length <= IM_SLOTS) { spNewKey = ''; spStopNew(); }
             if (!liveStreamsCache.length) {
                 imListOpen = false; imUpdateHeader(0);
                 root.innerHTML = '<div class="live-empty">Enginn í beinni akkúrat núna — rásir birtast sjálfkrafa um leið og streymi hefst (athugað á 15 mínútna fresti).</div>';
@@ -12038,40 +12275,8 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                 return;
             }
             imUpdateHeader(liveStreamsCache.length);
-            if (liveStreamsCache.length > 1) {
-                activeLiveIdx = 0;
-                imRenderMosaic(root, false);
-                mountIbSpotlight();
-                return;
-            }
-            imListOpen = false;
-            const listHtml = liveStreamsCache.map((ch, idx) => {
-                const plat = livePlatLabel(ch.platform);
-                const viewersTxt = formatViewers(ch.viewers);
-                const sub = ch.duel ? '⚔️ Hólmur · ' + ch.duel.players + ' · ' + ch.duel.game : (ch.game || ch.title || '');
-                return '<button type="button" class="live-ch-btn' + (idx === 0 ? ' is-active' : '') + '" aria-pressed="' + (idx === 0 ? 'true' : 'false') + '" onclick="selectLiveChannel(' + idx + ')">'
-                    + '<span class="live-ch-main">'
-                    + '  <span class="live-pulse-dot" aria-hidden="true"></span>'
-                    + '  <span class="live-ch-text">'
-                    + '    <span class="live-ch-name">' + esc(ch.name || ch.handle) + '</span>'
-                    + (sub ? '<span class="live-ch-sub">' + esc(sub) + '</span>' : '')
-                    + '  </span>'
-                    + '</span>'
-                    + '<span class="live-ch-right">'
-                    + '  <span class="live-plat">' + esc(plat) + '</span>'
-                    + (viewersTxt ? '<span class="live-viewers">' + esc(viewersTxt) + '</span>' : '')
-                    + '</span>'
-                    + '</button>';
-            }).join('');
-
-            root.innerHTML = '<div class="live-hub">'
-                + '<div class="live-stage" id="liveStage"></div>'
-                + '<aside class="live-sidebar" aria-label="Rásir í beinni">'
-                + '  <div class="live-sidebar-head"><span>Í beinni núna</span><span>' + esc(String(liveStreamsCache.length)) + '</span></div>'
-                + '  <div class="live-channels" id="liveChannels">' + listHtml + '</div>'
-                + '</aside>'
-                + '</div>';
-            renderLiveStage(0);
+            activeLiveIdx = 0;
+            imRenderMosaic(root, false);
             mountIbSpotlight();
         }
 
@@ -12262,6 +12467,9 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
             if (!spot || !ibSpotItems.length) return;
             ibSpotIdx = ((i % ibSpotItems.length) + ibSpotItems.length) % ibSpotItems.length;
             const slot = spot.querySelector('.ib-spot-slot');
+            ibSpotAvoidLive();
+            if (!ibSpotItems.length) { spot.remove(); return; }
+            if (ibSpotIdx >= ibSpotItems.length) ibSpotIdx = 0;
             const paint = () => { if (slot) slot.innerHTML = ibSpotCardHtml(ibSpotItems[ibSpotIdx]); if (spot.getAttribute('data-ib-mode') === 'beside') ibSpotFitBeside(); };
             const card = slot && slot.firstElementChild;
             if (animate && card && !ibSpotReducedMotion()) {
@@ -12309,7 +12517,12 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
             const spot = document.getElementById('ibSpot');
             if (!spot || spot.getAttribute('data-ib-mode') !== 'beside') return;
             const side = spot.closest('.live-sidebar');
-            if (!side) return;
+            if (!side) {
+                spot.hidden = false;
+                if (getComputedStyle(spot).display === 'none') return;
+                spot.hidden = ibSpotBesideClipped(spot);
+                return;
+            }
             spot.hidden = false;
             spot.classList.remove('is-tight');
             const sideStyle = getComputedStyle(side);
@@ -12325,6 +12538,24 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
             spot.hidden = ibSpotBesideClipped(spot);
         }
 
+        function ibSpotAvoidLive(){
+            const live = liveStreamsCache || [];
+            const ai = ibSpotItems.findIndex(it => it.type === 'afrek');
+            if (ai >= 0) { const a = saBoardItem(); if (a) ibSpotItems[ai] = a; }
+            if (!live.length) return;
+            const keys = new Set(live.flatMap(ch => [liveChannelKey(ch), spKeyFor(ch)]).filter(Boolean));
+            const names = new Set(live.map(ch => String(ch.name || '').trim().toLowerCase()).filter(Boolean));
+            const isLive = s => keys.has(s.key) || names.has(String(s.name || '').trim().toLowerCase());
+            const free = (spSpotPool || []).filter(s => !isLive(s));
+            for (let i = ibSpotItems.length - 1; i >= 0; i--) {
+                const it = ibSpotItems[i];
+                if (it.type === 'streamer' && isLive({ key: it.spKey, name: it.title })) {
+                    const s = spPickStreamer(free);
+                    if (s) ibSpotItems[i] = spSpotItem(s); else ibSpotItems.splice(i, 1);
+                }
+            }
+            if (ibSpotIdx >= ibSpotItems.length) ibSpotIdx = 0;
+        }
         function mountIbSpotlight(){
             const root = document.getElementById('liveRoot');
             if (!root || !ibSpotLoaded) return;
@@ -12336,10 +12567,10 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
             if (!liveStreamsCache.length) {
                 root.innerHTML = ibSpotHtml('solo');
             } else {
-                if (liveStreamsCache.length > 3) return;
-                const side = root.querySelector('.live-sidebar');
-                if (!side) return;
-                side.insertAdjacentHTML('beforeend', ibSpotHtml('beside'));
+                if (liveStreamsCache.length !== 1) return;
+                ibSpotAvoidLive();
+                if (!ibSpotItems.length) return;
+                root.insertAdjacentHTML('beforeend', ibSpotHtml('beside'));
                 ibSpotFitBeside();
             }
             const spot = document.getElementById('ibSpot');
@@ -12858,20 +13089,20 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
 
         // Fairness for newcomers: with 5+ live, the 4th mosaic slot rotates among streams with 0–1 meðmæli.
         function spCandidates(list){
-            if (list.length < 5 || !spLoaded || !ibStreamersDef || list[3].duel) return [];
-            return list.slice(3).filter(ch => !ch.duel && spCount(ch) <= 1)
+            if (list.length <= IM_SLOTS || !spLoaded || !ibStreamersDef || list[IM_SLOTS - 1].duel) return [];
+            return list.slice(IM_SLOTS - 1).filter(ch => !ch.duel && spCount(ch) <= 1)
                 .sort((a, b) => liveChannelKey(a).localeCompare(liveChannelKey(b)));
         }
         function spShown(list){
-            const shown = list.slice(0, 4);
+            const shown = list.slice(0, IM_SLOTS);
             const cands = spCandidates(list);
             if (!cands.length) { spNewKey = ''; spStopNew(); return { shown, newKey: '' }; }
             let pick = cands.find(ch => liveChannelKey(ch) === spNewKey);
             if (!pick) {
-                pick = cands.find(ch => ch === list[3]) || cands[0];
+                pick = cands.find(ch => ch === list[IM_SLOTS - 1]) || cands[0];
                 spNewKey = liveChannelKey(pick);
             }
-            shown[3] = pick;
+            shown[IM_SLOTS - 1] = pick;
             if (cands.length > 1) spStartNew(); else spStopNew();
             return { shown, newKey: spNewKey };
         }
@@ -12914,7 +13145,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
             if (!item || item.type !== 'streamer' || spSpotPool.length < 2) return;
             const liveKeys = new Set((liveStreamsCache || []).map(spKeyFor));
             const pool = spSpotPool.filter(s => !liveKeys.has(s.key));
-            const s = spPickStreamer(pool.length ? pool : spSpotPool, item.spKey);
+            const s = spPickStreamer(pool, item.spKey);
             if (!s) return;
             ibSpotItems[i] = spSpotItem(s);
             const dot = document.querySelector('#ibSpot [data-ib-dot="' + i + '"]');
@@ -13722,9 +13953,15 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
             });
             return pool;
         }
+        function saIsLive(r){
+            if (!r) return false;
+            const k = 'twitch:' + String(r.handle || '').toLowerCase();
+            const n = String(r.display_name || '').trim().toLowerCase();
+            return (liveStreamsCache || []).some(ch => liveChannelKey(ch) === k || spKeyFor(ch) === k || (n && String(ch.name || '').trim().toLowerCase() === n));
+        }
         function saBoardItem(){
             if (!saBoard.length) return null;
-            const top = cat => saBoard.find(r => r.category === cat && r.place === 1);
+            const top = cat => { const r = saBoard.find(x => x.category === cat && x.place === 1); return r && !saIsLive(r) ? r : null; };
             const lines = [['days', '📅 Flestir dagar', 'd'], ['hours', '⏱️ Flestar klst.', 'klst.'], ['streak', '🔥 Lengsta röð', 'd']]
                 .map(([c, l, u]) => { const r = top(c); return r ? l + ': ' + r.display_name + ' (' + r.value + ' ' + u + ')' : ''; }).filter(Boolean);
             return { type: 'afrek', kind: '🏅 Afrek mánaðarins', title: 'Duglegustu streymarar mánaðarins', lines, action: 'afrek', cta: 'Sjá listann →' };
@@ -13765,7 +14002,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                 : 'Streymir þú? <a href="#" data-sa-optin>Kveiktu á „Ég er streymari“</a>';
             if (note._sa !== want || !note.querySelector('[data-sa-optin]')) { note.innerHTML = want; note._sa = want; }
             const days = saBoard.find(r => r.category === 'days');
-            const hint = days ? '🥇 ' + days.display_name : '';
+            const hint = days ? (saIsLive(days) ? 'Sjá listann →' : '🥇 ' + days.display_name) : '';
             const btn = document.getElementById('saBoardBtn');
             const h = '🏅 Afrek mánaðarins' + (hint ? '<span>' + esc(hint) + '</span>' : '');
             if (btn._sa !== h) { btn.innerHTML = h; btn._sa = h; }
@@ -14083,10 +14320,9 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
         if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', initSupabase); } else { initSupabase(); }
     </script>
 <script>(function(){var hd=document.querySelector('header'),nv=document.querySelector('.section-nav');if(!hd)return;function u(){var hh=Math.round(hd.getBoundingClientRect().height),nh=nv?Math.round(nv.getBoundingClientRect().height):0;document.documentElement.style.setProperty('--header-h',hh+'px');document.documentElement.style.setProperty('--sticky-h',(hh+nh)+'px')}u();window.addEventListener('resize',u);window.addEventListener('load',u);if(window.ResizeObserver){var ro=new ResizeObserver(u);ro.observe(hd);if(nv)ro.observe(nv)}var ts=document.getElementById('themeSelect');if(ts)ts.addEventListener('change',function(){setTimeout(u,0)})})();</script>
-<div class="discord-note-overlay" id="discordLoginNote" hidden><div class="discord-note" role="dialog" aria-modal="true" aria-labelledby="discordNoteTitle" aria-describedby="discordNoteText"><h3 id="discordNoteTitle"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 1-1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg><span>Áður en þú ferð á Discord</span></h3><p id="discordNoteText">Innskráning fer fram í gegnum Discord. Vefurinn fær notandanafn, mynd og netfang þitt frá Discord — netfangið er aldrei sýnt opinberlega.</p><p class="discord-note-more">Nánar í <a href="skilmalar.html" target="_blank" rel="noopener">Skilmálum &amp; persónuvernd</a>.</p><div class="discord-note-actions"><button type="button" class="btn btn-primary" id="discordNoteGo">Halda áfram með Discord</button><button type="button" class="btn" id="discordNoteCancel">Hætta við</button></div></div></div>
+<div class="discord-note-overlay" id="discordLoginNote" hidden><div class="discord-note" role="dialog" aria-modal="true" aria-labelledby="discordNoteTitle" aria-describedby="discordNoteText discordNoteBenefit"><h3 id="discordNoteTitle"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 1-1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg><span>Áður en þú ferð á Discord</span></h3><p id="discordNoteText">Innskráning fer fram í gegnum Discord. Vefurinn fær notandanafn, mynd og netfang þitt frá Discord — netfangið er aldrei sýnt opinberlega.</p><p class="fi-benefit" id="discordNoteBenefit">Innskráð(ur) getur þú skrifað Þræði, skorað á hólm og mælt með streymurum.</p><p class="discord-note-more">Nánar í <a href="skilmalar.html" target="_blank" rel="noopener">Skilmálum &amp; persónuvernd</a>.</p><div class="discord-note-actions"><button type="button" class="btn btn-primary" id="discordNoteGo">Halda áfram með Discord</button><button type="button" class="btn" id="discordNoteCancel">Hætta við</button></div></div></div>
 <div class="cookie-note" id="cookieNote" role="region" aria-label="Vafrakökur" hidden>
-  <strong>Engar rakningarkökur 🍪</strong>
-  <p>Við notum engar auglýsinga- eða rakningarkökur — aðeins nauðsynlega vafrageymslu ef þú skráir þig inn með Discord. <a href="skilmalar.html">Skilmálar &amp; Persónuvernd</a></p>
+  <p><strong>Engar rakningarkökur 🍪</strong> Við geymum aðeins nokkrar stillingar í vafranum þínum. <a href="skilmalar.html#vafrageymsla">Skilmálar &amp; persónuvernd</a></p>
   <button type="button" class="btn btn-primary" id="cookieNoteOk">Flott, skilið</button>
 </div>
 <script>(function(){var n=document.getElementById('cookieNote'),seen=false;try{seen=localStorage.getItem('tls_cookie_notice_seen')==='1'}catch(e){}if(!seen)n.hidden=false;document.getElementById('cookieNoteOk').onclick=function(){try{localStorage.setItem('tls_cookie_notice_seen','1')}catch(e){}n.remove();try{if(window.noteCookieNoticeSeen)noteCookieNoticeSeen()}catch(e){}}})();</script>
@@ -15359,5 +15595,150 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 })();
 </script>
 
+<div class="fi-hub" id="fiHub" hidden>
+  <div class="fi-hub-catch" data-fi-close></div>
+  <div class="fi-hub-stage" data-fi-close aria-hidden="true"><div class="fi-hub-fake">
+    <div class="fi-hub-tabs"><span>💬 Þræðir</span><span>👥 Meðlimir &amp; ELO</span><span>⚔️ Hólmar</span><span>🛒 Markaður</span><span>🏆 Mót &amp; Úrslit</span></div>
+    <div class="fi-hub-grid">
+      <div class="fi-hub-panel"><b>💬 Þræðir</b><div class="fi-hub-row"></div><div class="fi-hub-row"></div><div class="fi-hub-row"></div><div class="fi-hub-row"></div><div class="fi-hub-row"></div><div class="fi-hub-row"></div><div class="fi-hub-row"></div><div class="fi-hub-row"></div><div class="fi-hub-row"></div><div class="fi-hub-row"></div><div class="fi-hub-row"></div><div class="fi-hub-row"></div><div class="fi-hub-row"></div><div class="fi-hub-row"></div></div>
+      <div><div class="fi-hub-panel" style="margin-bottom:.8rem"><b>⚔️ Hólmar</b><div class="fi-hub-row"></div><div class="fi-hub-row"></div></div><div class="fi-hub-panel"><b>👥 Meðlimir &amp; ELO</b><div class="fi-hub-row"></div><div class="fi-hub-row"></div><div class="fi-hub-row"></div><div class="fi-hub-row"></div><div class="fi-hub-row"></div><div class="fi-hub-row"></div><div class="fi-hub-row"></div><div class="fi-hub-row"></div><div class="fi-hub-row"></div><div class="fi-hub-row"></div></div></div>
+    </div>
+  </div></div>
+  <svg class="fi-hub-bridge" aria-hidden="true"><path class="fi-beam" d=""/><path class="fi-trail" d=""/></svg>
+  <div class="fi-hub-win" role="dialog" aria-modal="true" aria-labelledby="fiHubTitle" aria-describedby="fiHubText">
+    <h3 id="fiHubTitle">🔒 HUB er læstur</h3>
+    <p id="fiHubText">HUB er fyrir meðlimi. Hér spjallar fólk í Þráðum og skorar á hólm. Skráðu þig inn með Discord til að opna HUB.</p>
+    <button type="button" class="btn discord-btn discord-login-btn fi-hub-go" id="fiHubGo">Opna HUB með Discord</button>
+    <div class="status-msg" id="fiHubStatus" aria-live="polite"></div>
+    <button type="button" class="btn fi-hub-close" data-fi-close>Loka</button>
+  </div>
+</div>
+<script id="first-impression-js">(function(){
+  /* Fleiri fréttir */
+  var grid=document.getElementById('news-grid');
+  if(grid){
+    var more=document.createElement('button');more.type='button';more.className='fi-more-news';more.id='fiMoreNews';
+    more.setAttribute('aria-controls','news-grid');more.setAttribute('aria-expanded','false');more.textContent='Fleiri fréttir';more.hidden=true;
+    grid.after(more);
+    var sync=function(){more.hidden=grid.children.length<=3;};
+    new MutationObserver(sync).observe(grid,{childList:true});sync();
+    more.addEventListener('click',function(e){
+      var open=grid.classList.toggle('fi-open');
+      more.setAttribute('aria-expanded',open?'true':'false');
+      more.textContent=open?'Færri fréttir':'Fleiri fréttir';
+      if(open&&e.detail===0){var a=grid.children[3]&&grid.children[3].querySelector('a');if(a)a.focus();}
+      if(!open)document.getElementById('news').scrollIntoView({block:'start'});
+    });
+  }
+  /* Locked HUB */
+  var ov=document.getElementById('fiHub'),th=document.getElementById('tabHub'),tr=document.getElementById('tabRaunheimar');
+  if(!ov||!th)return;
+  var win=ov.querySelector('.fi-hub-win'),path=ov.querySelector('.fi-trail'),beam=ov.querySelector('.fi-beam'),go=document.getElementById('fiHubGo'),st=document.getElementById('fiHubStatus');
+  var src=document.querySelector('#discordLoginBtn svg');
+  if(src)go.insertAdjacentHTML('afterbegin',src.outerHTML);
+  var timers=[],bugs=[],isOpen=false;
+  var reduced=function(){return matchMedia('(prefers-reduced-motion: reduce)').matches;};
+  var later=function(fn,ms){timers.push(setTimeout(fn,ms));};
+  function place(){
+    var r=th.getBoundingClientRect(),vw=innerWidth,vh=innerHeight;
+    var sw=th.parentElement.getBoundingClientRect();
+    ov.style.setProperty('--fi-top',Math.max(0,sw.bottom+6)+'px');
+    var w=win.offsetWidth,h=win.offsetHeight;
+    var cx=r.left+r.width/2;
+    var x=Math.max(12,Math.min(vw-w-12,cx-w/2));
+    var y=r.bottom+(vw<700?58:64);
+    if(y+h>vh-10)y=Math.max(r.bottom+18,vh-h-10);
+    ov.style.setProperty('--fi-x',x+'px');ov.style.setProperty('--fi-y',y+'px');
+    var ax=Math.max(r.left+r.width*.58,0),ay=r.bottom-2;
+    var bx=Math.max(x+28,Math.min(x+w-28,ax));
+    ov.style.setProperty('--fi-ox',(bx-x)+'px');ov.style.setProperty('--fi-oy','0px');
+    ov.style.setProperty('--fi-dx',(ax-bx)+'px');ov.style.setProperty('--fi-dy',(ay-y)+'px');
+    var my=(ay+y)/2;
+    path.setAttribute('d','M'+ax+' '+ay+' C'+ax+' '+my+' '+bx+' '+my+' '+bx+' '+(y-6));
+    var sp=Math.min(70,w*.2),l=Math.max(x+14,bx-sp),rr=Math.min(x+w-14,bx+sp);
+    beam.setAttribute('d','M'+(ax-9)+' '+ay+' L'+(ax+9)+' '+ay+' Q'+(ax+12)+' '+my+' '+rr+' '+(y+2)+' L'+l+' '+(y+2)+' Q'+(ax-12)+' '+my+' '+(ax-9)+' '+ay+'Z');
+    return {x:x,y:y,w:w,h:h,ax:ax,ay:ay,bx:bx,r:r};
+  }
+  function crawl(svg,p){
+    var n=6;
+    for(var i=0;i<n;i++)(function(i){
+      var el=document.createElement('div');el.className='hub-crack-bug fi-bug'+(i%2?' fi-small':'');el.innerHTML=svg;el.setAttribute('aria-hidden','true');
+      document.body.appendChild(el);bugs.push(el);
+      var s=i%2?14:18;
+      var t=(i+.5)/n;
+      var x0=p.ax+(i-2.5)*2.5,y0=p.ay-5;
+      var xm=p.bx+(t-.5)*60,ym=p.y-8;
+      var x1=p.x+p.w*(.06+.88*t),y1=p.y-4;
+      var dir=t<.5?-1:1;
+      var x2=x1+dir*(50+Math.random()*50),y2=y1+50+Math.random()*70;
+      var delay=i*60,D=1750,t0=null,px=x0,py=y0;
+      var ease=function(a){return a*a*(3-2*a);};
+      el.style.transform='translate('+(x0-s/2)+'px,'+(y0-s/2)+'px)';
+      function f(now){
+        if(!el.isConnected)return;
+        if(!t0)t0=now+delay;
+        var q=(now-t0)/D;
+        if(q<0){requestAnimationFrame(f);return;}
+        q=Math.min(1,q);
+        var x,y,e;
+        if(q<.3){e=ease(q/.3);x=x0+(xm-x0)*e+Math.sin(e*12)*1.5;y=y0+(ym-y0)*e;}
+        else if(q<.55){e=ease((q-.3)/.25);x=xm+(x1-xm)*e;y=ym+(y1-ym)*e+Math.sin(e*14)*1.2;}
+        else if(q<.68){x=x1+Math.sin(q*90)*.8;y=y1;}
+        else{e=ease((q-.68)/.32);x=x1+(x2-x1)*e;y=y1+(y2-y1)*e;}
+        var ang=Math.atan2(y-py,x-px)*57.3+90;
+        if(Math.abs(x-px)+Math.abs(y-py)>.2)el._a=ang;
+        el.style.transform='translate('+(x-s/2)+'px,'+(y-s/2)+'px) rotate('+(el._a||180)+'deg)';
+        el.style.opacity=q<.05?q/.05:q>.82?(1-q)/.18:1;
+        px=x;py=y;
+        if(q<1)requestAnimationFrame(f);else el.remove();
+      }
+      requestAnimationFrame(f);
+    })(i);
+  }
+  function open(svg){
+    if(isOpen){close();return;}
+    isOpen=true;
+    var r=th.getBoundingClientRect(),hd=document.querySelector('header').getBoundingClientRect().height;
+    if(r.top<hd||r.bottom>innerHeight*.45)window.scrollTo({top:Math.max(0,scrollY+r.top-hd-16),behavior:'instant'});
+    st.textContent='';
+    ov.hidden=false;document.body.classList.add('fi-hub-open');
+    var p=place();
+    document.addEventListener('keydown',onKey);
+    if(reduced()){ov.classList.add('is-blur','is-open');go.focus({preventScroll:true});return;}
+    th.classList.remove('clack','fi-jolt');void th.offsetWidth;th.classList.add('fi-jolt');
+    later(function(){th.classList.remove('fi-jolt')},580);
+    crawl(svg,p);
+    later(function(){ov.classList.add('is-blur')},220);
+    later(function(){ov.classList.add('is-open')},480);
+    later(function(){if(isOpen)go.focus({preventScroll:true})},1000);
+  }
+  function close(keepFocus){
+    if(!isOpen)return;
+    isOpen=false;
+    timers.forEach(clearTimeout);timers=[];
+    bugs.forEach(function(b){b.remove()});bugs=[];
+    th.classList.remove('fi-jolt');
+    ov.classList.remove('is-blur','is-open');ov.hidden=true;
+    document.body.classList.remove('fi-hub-open');
+    document.removeEventListener('keydown',onKey);
+    if(keepFocus!==true)th.focus({preventScroll:true});
+  }
+  function onKey(e){
+    var dn=document.getElementById('discordLoginNote');if(dn&&!dn.hidden)return;
+    if(e.key==='Escape'){e.preventDefault();close();return;}
+    if(e.key==='Tab'){var f=Array.prototype.slice.call(win.querySelectorAll('button'));var i=f.indexOf(document.activeElement);e.preventDefault();f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus();}
+  }
+  ov.addEventListener('click',function(e){if(e.target.closest('[data-fi-close]'))close();});
+  tr.addEventListener('click',function(){close(true)});
+  go.addEventListener('click',function(){
+    var ls=document.getElementById('loginStatus');
+    if(ls)ls.textContent='';
+    Promise.resolve(signInWithDiscord()).then(function(){if(ls)st.textContent=ls.textContent;});
+  });
+  addEventListener('resize',function(){if(isOpen)place();});
+  addEventListener('scroll',function(){if(isOpen)place();},{passive:true});
+  new MutationObserver(function(){if(isOpen&&document.body.classList.contains('is-member'))close(true);}).observe(document.body,{attributes:true,attributeFilter:['class']});
+  window.fiHubLocked=open;
+})();</script>
 </body>
 </html>
