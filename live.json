@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29T19:58:13Z",
+  "updated_at": "2026-12-29T20:41:33Z",
   "live": [
     {
       "name": "JOISPOI",
@@ -8,10 +8,10 @@
       "url": "https://www.twitch.tv/joispoi24",
       "title": "🍺1 FACEIT GAME = 1 BEER 🍺 - !upgrader",
       "game": "Counter-Strike",
-      "viewers": 93,
+      "viewers": 225,
       "video_id": null,
       "thumbnail": "https://static-cdn.jtvnw.net/previews-ttv/live_user_joispoi24-1280x720.jpg",
-      "confirmed_at": "2026-12-29T19:58:13Z"
+      "confirmed_at": "2026-12-29T20:41:33Z"
     },
     {
       "name": "DiddiDidrix",
@@ -20,10 +20,10 @@
       "url": "https://www.twitch.tv/diddididrix",
       "title": "🎮🔴IM BACK!! HAPPY HOLIDAYS! 🔴!op.gg !trailer | !youtube",
       "game": "League of Legends",
-      "viewers": 3,
+      "viewers": 1,
       "video_id": null,
       "thumbnail": "https://static-cdn.jtvnw.net/previews-ttv/live_user_diddididrix-1280x720.jpg",
-      "confirmed_at": "2026-12-29T19:58:13Z"
+      "confirmed_at": "2026-12-29T20:41:33Z"
     }
   ]
 }
