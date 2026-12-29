@@ -1,18 +1,6 @@
 {
-  "updated_at": "2026-12-29T02:40:11Z",
+  "updated_at": "2026-12-29T03:53:10Z",
   "live": [
-    {
-      "name": "GentleBerserkr",
-      "platform": "twitch",
-      "handle": "gentleberserkr",
-      "url": "https://www.twitch.tv/gentleberserkr",
-      "title": "I Saw the Void Hearts. That Was as Far as I'd Planned - 3rd and last stream of the day - !kofi !fun",
-      "game": "Elite: Dangerous",
-      "viewers": 33,
-      "video_id": null,
-      "thumbnail": "https://static-cdn.jtvnw.net/previews-ttv/live_user_gentleberserkr-1280x720.jpg",
-      "confirmed_at": "2026-12-29T02:40:11Z"
-    },
     {
       "name": "DiddiDidrix",
       "platform": "twitch",
@@ -23,7 +11,7 @@
       "viewers": 2,
       "video_id": null,
       "thumbnail": "https://static-cdn.jtvnw.net/previews-ttv/live_user_diddididrix-1280x720.jpg",
-      "confirmed_at": "2026-12-29T02:40:11Z"
+      "confirmed_at": "2026-12-29T03:53:10Z"
     }
   ]
 }
