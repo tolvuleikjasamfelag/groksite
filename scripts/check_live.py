@@ -84,6 +84,11 @@ def check_twitch_gql(handles):
     """Query Twitch public web GQL endpoint for live stream status."""
     if not handles:
         return {}
+    if len(handles) > 30:
+        merged = {}
+        for i in range(0, len(handles), 30):
+            merged.update(check_twitch_gql(handles[i:i + 30]))
+        return merged
     query = (
         "query($login: String!) {"
         "  user(login: $login) {"
@@ -396,6 +401,9 @@ def check_kick_live(handle):
         "video_id": None,
         "thumbnail": thumb,
     }
+    if s.get("declared") is True:
+        entry["declared"] = True
+    return entry
 
 
 def check_twitch_many(handles):
@@ -439,7 +447,7 @@ def build_entry(s, ch, info):
         thumb = f"https://i.ytimg.com/vi/{info.get('video_id')}/hqdefault.jpg" if info.get("video_id") else None
     else:
         thumb = info.get("thumbnail")
-    return {
+    entry = {
         "name": s.get("name") or handle,
         "platform": platform,
         "handle": handle,
@@ -506,6 +514,35 @@ def load_streamers(data):
     return data if isinstance(data, list) else []
 
 
+DECLARED_RPC = "https://komltxfbsthnumxknkbe.supabase.co/rest/v1/rpc/get_declared_streamers"
+SUPABASE_PUBLISHABLE_KEY = "sb_publishable_qfxcxJT3nzZcxWveIxucDw_eJddVDAL"
+
+
+def with_declared_streamers(streamers):
+    """Add members who opted in as streamers to the live scan only. No history is kept here."""
+    try:
+        rows = json.loads(http_request(
+            DECLARED_RPC, method="POST", data=b"{}", timeout=10,
+            headers={"apikey": SUPABASE_PUBLISHABLE_KEY, "Content-Type": "application/json"},
+        ))
+    except Exception as exc:
+        print(f"[warn] Could not load opted-in streamers: {exc}", file=sys.stderr)
+        return streamers
+    if not isinstance(rows, list):
+        return streamers
+    known = {c["handle"].lower() for s in streamers if isinstance(s, dict)
+             for c in streamer_channels(s) if c["platform"] == "twitch"}
+    extra = []
+    for row in rows:
+        h = str((row or {}).get("handle") or "").lower() if isinstance(row, dict) else ""
+        if not re.fullmatch(r"[a-z0-9_]{1,25}", h) or h in known:
+            continue
+        known.add(h)
+        extra.append({"name": str(row.get("display_name") or h)[:60], "platform": "twitch",
+                      "handle": h, "url": default_url("twitch", h), "declared": True})
+    return list(streamers) + extra
+
+
 def main():
     parser = argparse.ArgumentParser(description="Scan Icelandic streamers for live status.")
     parser.add_argument("--force", action="store_true", help="Write live.json even if live list is unchanged.")
@@ -516,6 +553,7 @@ def main():
         return 1
 
     streamers = load_streamers(json.loads(STREAMERS_PATH.read_text(encoding="utf-8")))
+    streamers = with_declared_streamers(streamers)
     now = datetime.datetime.now(datetime.timezone.utc)
 
     existing_live = None

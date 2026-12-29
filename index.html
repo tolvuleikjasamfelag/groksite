@@ -643,6 +643,92 @@ body.mode-raunheimar #liveRoot .im-cell:has(>.sp-btn) .im-duel,body.mode-raunhei
 #live .sp-pop-x,#live .sp-pop-rm{min-height:32px;padding:.3rem .7rem}
 }
 @media (prefers-reduced-motion:reduce){#liveRoot .ib-spot-slot>.sp-btn{transition:none}}
+/* ===== 🏅 Streamer achievements — theme variables only ===== */
+.sa-chips{display:flex;flex-wrap:wrap;align-items:center;gap:.22rem;min-width:0}
+.sa-chip{display:inline-flex;align-items:center;justify-content:center;gap:.25rem;min-height:1.2rem;min-width:1.4rem;margin:0;padding:0 .32rem;border-radius:999px;border:1px solid var(--border);background:var(--bg-elevated);color:var(--text);font:700 .64rem/1.1 var(--font);white-space:nowrap;cursor:help;box-sizing:border-box}
+.sa-chip b{font-weight:700}
+.sa-chip.t1{border-color:color-mix(in srgb,var(--accent-soft) 60%,var(--border))}
+.sa-chip.t2{border-color:var(--text-muted)}
+.sa-chip.t3{border-color:var(--gold,var(--accent));background:color-mix(in srgb,var(--gold,var(--accent)) 20%,var(--bg-elevated))}
+.sa-chip:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+#liveRoot .im-cell>.sa-chips{flex:0 0 auto;flex-wrap:nowrap;overflow:hidden;padding:0 .45rem .35rem;background:var(--bg-card)}
+#liveRoot .im-row>.sa-chips{flex:1 0 100%;flex-wrap:nowrap;overflow:hidden;padding:0 .55rem .35rem 2.1rem;box-sizing:border-box;order:1}
+#liveRoot .im-row>.im-actions{order:2}
+#liveRoot .ib-spot-card .sa-chips{margin:.05rem 0}
+.ib-spot.is-tight .sa-chips{display:none}
+@media (min-width:1024px) and (min-height:760px){
+body.mode-raunheimar #liveRoot .im-grid[data-im-n]>.im-cell:has(>.sa-chips) .im-body{min-height:0;padding-bottom:.2rem}
+}
+.sa-tip{position:fixed;z-index:400;width:max-content;max-width:min(240px,calc(100vw - 16px));padding:.5rem .65rem;border-radius:var(--radius-sm);background:var(--bg);border:1px solid var(--accent);color:var(--text);font:500 .74rem/1.35 var(--font);box-shadow:var(--card-shadow);pointer-events:none;box-sizing:border-box}
+.sa-tip[hidden]{display:none}
+.sa-tip strong{display:block;font-size:.82rem;margin-bottom:.1rem}
+.sa-tip em{font-style:normal;color:var(--link);font-weight:800}
+.sa-tip small{display:block;margin-top:.15rem;color:var(--text-muted);font-size:.68rem}
+#live .sa-foot{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:.3rem;margin-top:.4rem}
+#live .sa-foot .live-opt-note{margin:0;font-size:.72rem;line-height:1.3}
+.sa-lb-btn{display:inline-flex;align-items:center;gap:.35rem;max-width:100%;padding:.2rem .7rem;border-radius:999px;border:1px solid color-mix(in srgb,var(--accent) 45%,var(--border));background:color-mix(in srgb,var(--accent) 12%,var(--bg-elevated));color:var(--text);font:800 .72rem/1.3 var(--font);cursor:pointer}
+.sa-lb-btn span{font-weight:600;color:var(--text-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.sa-lb-btn:hover,.sa-lb-btn:focus-visible{border-color:var(--accent-soft)}
+.sa-lb-btn:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+#saModal .modal{max-width:620px;max-height:min(88vh,860px);overflow-y:auto;padding:1.2rem 1.25rem;box-sizing:border-box;font-family:var(--font)}
+.sa-mhead{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-bottom:.7rem}
+.sa-mhead h2{margin:0;padding:0;border:0;font:800 1.15rem var(--heading-font);color:var(--text)}
+.sa-mhead h2::after{display:none}
+.sa-x{flex:none;width:2rem;height:2rem;border-radius:50%;border:var(--btn-border);background:var(--btn-bg);color:var(--btn-text);cursor:pointer;font:800 .85rem var(--font)}
+.sa-k{display:block;font-size:.68rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--text-muted)}
+.sa-p{margin:0;font-size:.8rem;line-height:1.4;color:var(--text-muted)}
+.sa-box{display:flex;flex-direction:column;gap:.5rem;padding:.7rem .8rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg-card);min-width:0}
+.sa-box.is-on{border-color:var(--accent)}
+.sa-lb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.45rem}
+.sa-lb>div{background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius-sm);padding:.45rem .55rem;min-width:0}
+.sa-lb h4{margin:0 0 .3rem;font-size:.76rem;font-weight:800;color:var(--accent-soft)}
+.sa-lb ol{list-style:none;margin:0;padding:0}
+.sa-lb li{display:flex;justify-content:space-between;gap:.35rem;font-size:.76rem;line-height:1.6}
+.sa-lb li a{color:var(--text);text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.sa-lb li a:hover{text-decoration:underline}
+.sa-lb li:first-child a{font-weight:800}
+.sa-lb li b{flex:none;color:var(--text-muted)}
+.sa-empty{text-align:center;align-items:center;padding:1rem}
+.sa-empty-ico{font-size:1.8rem;line-height:1}
+.sa-empty strong{font-size:.95rem}
+.sa-sec{margin-top:.85rem;display:flex;flex-direction:column;gap:.45rem}
+.sa-rules{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.3rem}
+.sa-rules li{display:flex;gap:.45rem;font-size:.78rem;line-height:1.35;color:var(--text)}
+.sa-all{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem .7rem;list-style:none;margin:0;padding:0}
+.sa-all li{display:flex;gap:.45rem;align-items:flex-start;font-size:.76rem;line-height:1.3;min-width:0}
+.sa-all i{font-style:normal;font-size:1.05rem;flex:none;width:1.5rem;text-align:center}
+.sa-all span{display:block;color:var(--text-muted);font-size:.7rem}
+.sa-profile{margin:.8rem 0 .3rem;font-family:var(--font)}
+.sa-sw{display:flex;align-items:center;justify-content:space-between;gap:.6rem;width:100%;margin:0;padding:0;border:0;background:none;color:var(--text);font:800 .92rem var(--font);text-align:left;cursor:pointer}
+.sa-sw:disabled{opacity:.6;cursor:wait}
+.sa-sw:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.sa-tg{flex:none;width:40px;height:22px;border-radius:999px;background:var(--border);position:relative}
+.sa-tg::after{content:'';position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:var(--text);transition:transform .15s}
+.sa-sw[aria-checked="true"] .sa-tg{background:var(--accent)}
+.sa-sw[aria-checked="true"] .sa-tg::after{transform:translateX(18px);background:var(--badge-text)}
+.sa-row{display:flex;gap:.45rem;align-items:center;flex-wrap:wrap}
+.sa-row .hub-input{flex:1 1 10rem;width:auto;min-width:0;margin:0}
+.sa-code{display:flex;align-items:center;justify-content:space-between;gap:.45rem;padding:.4rem .6rem;border:1px dashed var(--accent);border-radius:var(--radius-sm);background:var(--bg-elevated)}
+.sa-code code{font:700 .95rem 'JetBrains Mono',ui-monospace,monospace;color:var(--accent-soft);letter-spacing:.04em;user-select:all}
+.sa-mini{font:700 .74rem var(--font);padding:.3rem .6rem;border-radius:var(--radius-sm);background:var(--btn-bg);color:var(--btn-text);border:var(--btn-border);cursor:pointer}
+.sa-go{align-self:flex-start;font:700 .8rem var(--font);padding:.42rem .8rem;border-radius:var(--radius-sm);background:var(--primary-bg);color:var(--primary-text);border:var(--primary-border);cursor:pointer}
+.sa-go:disabled,.sa-mini:disabled{opacity:.6;cursor:wait}
+.sa-ok{color:var(--link);font-weight:800;font-size:.8rem;overflow-wrap:anywhere}
+.sa-msg{margin:0;font-size:.76rem;line-height:1.35;color:var(--text)}
+.sa-msg:empty{display:none}
+.sa-live-staff{margin-top:.15rem}
+#adminPanelModal .sa-ap-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.3rem;max-height:14rem;overflow-y:auto}
+#adminPanelModal .sa-ap-list li{display:flex;align-items:center;justify-content:space-between;gap:.5rem;font-size:.8rem}
+#adminPanelModal .sa-ap-list li span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#adminPanelModal .sa-ap-list .ap-quick-btn,#adminPanelModal .sa-ap-sugg .ap-quick-btn{padding:.25rem .55rem;font-size:.72rem;white-space:nowrap}
+#adminPanelModal .sa-ap-sugg{display:flex;flex-wrap:wrap;gap:.3rem}
+#adminPanelModal .sa-ap-sugg:empty{display:none}
+@media (max-width:620px){
+.sa-lb,.sa-all{grid-template-columns:1fr}
+#saModal .modal{width:calc(100vw - 20px);padding:1rem}
+.sa-chip{min-height:1.45rem;min-width:1.6rem;font-size:.68rem}
+}
+@media (prefers-reduced-motion:reduce){.sa-tg::after{transition:none}}
         .modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:200;align-items:center;justify-content:center}
         .modal-overlay.active{display:flex}
         .modal{background:var(--bg-card);color:var(--text);border:1px solid var(--border);border-radius:var(--radius);padding:1.75rem;max-width:420px;width:90%;box-shadow:var(--card-shadow)}
@@ -2730,7 +2816,7 @@ footer{padding-top:.35rem!important;padding-bottom:.35rem!important}
         <div class="hf-divider" role="separator" aria-hidden="true"></div>
         <div id="studios" class="fv-block hf-part"><div class="hf-head"><h2>🎮 Stúdíó</h2><span class="hf-tag">Stúdíó &amp; síður</span><a href="https://leikjanet.is" target="_blank" rel="noopener noreferrer" class="leikjanet-btn" aria-label="Leikjanet.is (opnast í nýjum flipa)"><span aria-hidden="true">🕹️</span> Leikjanet.is ↗</a></div><div class="st-marquee" aria-label="Íslensk leikjastúdíó"><div class="st-track"><div class="st-set"><div class="card"><h3>CCP / Fenris</h3><p>EVE Online</p><a href="https://fenris.com" target="_blank" rel="noopener noreferrer">Síða →</a></div><div class="card"><h3>Myrkur Games</h3><p>Echoes of the End</p><a href="https://myrkur.is" target="_blank" rel="noopener noreferrer">Síða →</a></div><div class="card"><h3>1939 Games</h3><p>KARDS</p><a href="https://1939games.com" target="_blank" rel="noopener noreferrer">Síða →</a></div><div class="card"><h3>Solid Clouds</h3><p>Starborne</p><a href="https://www.solidclouds.com" target="_blank" rel="noopener noreferrer">Síða →</a></div><div class="card"><h3>Porcelain Fortress</h3><p>No Time To Relax</p><a href="https://www.porcelainfortress.com" target="_blank" rel="noopener noreferrer">Síða →</a></div><div class="card"><h3>Parity</h3><p>Island of Winds</p><a href="https://parity.is" target="_blank" rel="noopener noreferrer">Síða →</a></div><div class="card"><h3>Aldin Dynamics</h3><p>Waltz of the Wizard</p><a href="https://www.aldin.io" target="_blank" rel="noopener noreferrer">Síða →</a></div><div class="card"><h3>Mainframe</h3><p>Pax Dei</p><a href="https://themainframe.com" target="_blank" rel="noopener noreferrer">Síða →</a></div></div><div class="st-set" aria-hidden="true"><div class="card"><h3>CCP / Fenris</h3><p>EVE Online</p><a href="https://fenris.com" target="_blank" rel="noopener noreferrer" tabindex="-1">Síða →</a></div><div class="card"><h3>Myrkur Games</h3><p>Echoes of the End</p><a href="https://myrkur.is" target="_blank" rel="noopener noreferrer" tabindex="-1">Síða →</a></div><div class="card"><h3>1939 Games</h3><p>KARDS</p><a href="https://1939games.com" target="_blank" rel="noopener noreferrer" tabindex="-1">Síða →</a></div><div class="card"><h3>Solid Clouds</h3><p>Starborne</p><a href="https://www.solidclouds.com" target="_blank" rel="noopener noreferrer" tabindex="-1">Síða →</a></div><div class="card"><h3>Porcelain Fortress</h3><p>No Time To Relax</p><a href="https://www.porcelainfortress.com" target="_blank" rel="noopener noreferrer" tabindex="-1">Síða →</a></div><div class="card"><h3>Parity</h3><p>Island of Winds</p><a href="https://parity.is" target="_blank" rel="noopener noreferrer" tabindex="-1">Síða →</a></div><div class="card"><h3>Aldin Dynamics</h3><p>Waltz of the Wizard</p><a href="https://www.aldin.io" target="_blank" rel="noopener noreferrer" tabindex="-1">Síða →</a></div><div class="card"><h3>Mainframe</h3><p>Pax Dei</p><a href="https://themainframe.com" target="_blank" rel="noopener noreferrer" tabindex="-1">Síða →</a></div></div></div></div></div>
         </div>
-        <div class="hub-family-panel rh-live" id="i-beinni"><div id="live" class="fv-block hf-part"><div class="hf-head"><h2>🔴 Í Beinni</h2><span class="hf-tag">Ísland</span></div><div id="liveRoot"><div class="live-empty">Athugar hverjir eru í beinni...</div></div><p class="live-opt-note" id="liveOptNote">Viltu bæta við rás? <a href="#" onclick="event.preventDefault();signInWithDiscord()">Loggaðu þig inn</a>.</p></div></div>
+        <div class="hub-family-panel rh-live" id="i-beinni"><div id="live" class="fv-block hf-part"><div class="hf-head"><h2>🔴 Í Beinni</h2><span class="hf-tag">Ísland</span></div><div id="liveRoot"><div class="live-empty">Athugar hverjir eru í beinni...</div></div><p class="live-opt-note" id="liveOptNote">Streymir þú? <a href="#" data-sa-optin>Kveiktu á „Ég er streymari“</a></p></div></div>
     </div></div></section></div>
     <div id="viewHub" class="mode-view" role="tabpanel" aria-labelledby="tabHub" hidden>
     <nav class="hub-tabs" id="hubTabs" aria-label="HUB flipar">
@@ -3035,6 +3121,21 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                         <p style="margin:0 0 .45rem;font-size:.74rem;color:#94a3b8">Hlutverk eru falin á vefnum. 🛠️ Developer hefur öll réttindi 🛡️ Moderator og sér allan 🗺️ Staða &amp; Vegvísir.</p>
                         <ul class="ap-role-list" id="apRoleList"><li class="ap-lore-empty">Hleð meðlimum…</li></ul>
                         <span class="ap-save-status" id="apRoleSt"></span>
+                    </section>
+                    <section class="ap-card" id="saAdminCard" style="gap:.5rem">
+                        <div class="ap-card-head">
+                            <h3 class="ap-card-title">🎥 Skráðir streymarar</h3>
+                            <span class="ap-card-tag">Í Beinni &amp; afrek</span>
+                        </div>
+                        <ul class="sa-ap-list" id="saAdminList"><li class="ap-dispute-empty">Hleður…</li></ul>
+                        <h3 class="ap-card-title" style="margin-top:.4rem">🇮🇸 Landinn · íslenskir leikir</h3>
+                        <ul class="sa-ap-list" id="saAdminGames"></ul>
+                        <div style="display:flex;gap:.45rem;align-items:center">
+                            <input type="text" id="saGameInput" class="ap-input" maxlength="120" placeholder="Heiti leiks á Twitch" aria-label="Heiti leiks á Twitch" style="flex:1;min-width:0">
+                            <button type="button" class="ap-quick-btn" id="saGameAdd" style="white-space:nowrap">+ Bæta við</button>
+                        </div>
+                        <span class="ap-save-status" id="saAdminSt" role="status"></span>
+                        <div class="sa-ap-sugg" id="saAdminSugg"></div>
                     </section>
                 </div>
             </div>
@@ -7592,7 +7693,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
             if (typeof window.syncStreamerPromotes === 'function') window.syncStreamerPromotes();
             try { updateMemberPreviewUI(); } catch (e) {}
             try { syncDuelBroadcastAuth(); } catch (e) {}
-            (function(){const n=document.getElementById('liveOptNote');if(n)n.innerHTML=currentUser?'Viltu bæta við rás? <a href="#forums" onclick="event.preventDefault();openLiveRequestComposer()">Requestaðu hér</a>.':'Viltu bæta við rás? <a href="#" onclick="event.preventDefault();signInWithDiscord()">Loggaðu þig inn</a>.';})();
+            if (typeof window.syncStreamerAchievements === 'function') window.syncStreamerAchievements();
             const btn = document.getElementById('authHeaderBtn');
             updateHeroBtn();
             if (!btn) return;
@@ -7812,11 +7913,11 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
             // Thumbnail cache-busters and the live.json timestamp change on every refresh; ignore them so an unchanged
             // list is not re-rendered (no flicker). If only titles, games or viewer counts changed, update the text in place.
             const stable = items.map(ch => ({ ...ch, thumbnail: typeof ch.thumbnail === 'string' ? ch.thumbnail.replace(/[?&]t=[^&]*$/, '') : ch.thumbnail }));
-            const signature = JSON.stringify([stable,staff ? staffDuelBroadcasts : []]);
+            const signature = JSON.stringify([stable,staff ? staffDuelBroadcasts : [], saSig || '', saStaffKey || '']);
             if (!force && signature === liveHubSignature) return;
             // Order-independent, so viewer-count changes that merely reorder the source list never rebuild the panel.
             const layoutKeys = stable.map(ch => JSON.stringify([liveChannelKey(ch), ch.platform, ch.name, ch.url, ch.duel || null, !!ch.duelOnly, ch.thumbnail || '', ch.video_id || ''])).sort();
-            const layout = JSON.stringify([layoutKeys, staff ? staffDuelBroadcasts : []]);
+            const layout = JSON.stringify([layoutKeys, staff ? staffDuelBroadcasts : [], saSig || '', saStaffKey || '']);
             if (!force && layout === liveHubLayout && liveStreamsCache.length === items.length && (document.getElementById('liveStage') || document.getElementById('liveMosaic'))) {
                 liveHubSignature = signature;
                 liveStreamsCache = imKeepOrder(liveStreamsCache, items);
@@ -8743,6 +8844,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
             modal.innerHTML = htmlInner;
             modal.classList.add('active');
             if (isMe) {
+                try { saMountProfile(); } catch (e) { console.warn(e); }
                 renderDraftGames();
                 const ng = document.getElementById('newGameInput');
                 if (ng) ng.addEventListener('keydown', ev => { if (ev.key === 'Enter') { ev.preventDefault(); addDraftGame(); } });
@@ -11209,6 +11311,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
             loadAdminOverviewCounts();
             loadAdminDuelDisputes();
             loadLoreNotes();
+            saLoadAdmin();
             if (isAdminNow()) {
                 loadAdminRoles(); loadAdminStorageUsage();
                 const controlPane = document.getElementById('apPaneControl');
@@ -11586,6 +11689,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                 + '  </div>'
                 + (ch.duel ? '<p class="live-title">' + esc((ch.duelOnly ? '' : ch.duel.players + ' · ') + 'Hólmur · ' + ch.duel.game) + '</p>' + duelBroadcastStaffControls(ch)
                     : (ch.title ? '<p class="live-title">' + esc(ch.title) + '</p>' : ''))
+                + (ch.duel ? '' : saStageExtras(ch))
                 + '  <div class="live-meta-row">'
                 + (ch.game ? '<span class="live-tag">' + esc(ch.game) + '</span>' : '')
                 + (viewersTxt ? '<span>' + esc(viewersTxt) + '</span>' : '')
@@ -11685,8 +11789,8 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
         }
         function imLinkClose(ch){ return safeUrl(ch.url) ? '</a>' : '</div>'; }
         function imStaff(ch){
-            const s = duelBroadcastStaffControls(ch);
-            return s ? '<div class="im-actions">' + s + '</div>' : '';
+            const s = duelBroadcastStaffControls(ch) || saStaffControls(ch);
+            return saTileChips(ch, 4) + (s ? '<div class="im-actions">' + s + '</div>' : '');
         }
         function imSetText(el, txt){
             if (!el) return;
@@ -11744,7 +11848,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
             return cell;
         }
         function imTileSig(ch){
-            return JSON.stringify([ch.platform, ch.name, ch.url, ch.duel || null, !!ch.duelOnly, typeof ch.thumbnail === 'string' ? ch.thumbnail.replace(/[?&]t=[^&]*$/, '') : '', ch.video_id || '', duelBroadcastStaffControls(ch)]);
+            return JSON.stringify([ch.platform, ch.name, ch.url, ch.duel || null, !!ch.duelOnly, typeof ch.thumbnail === 'string' ? ch.thumbnail.replace(/[?&]t=[^&]*$/, '') : '', ch.video_id || '', duelBroadcastStaffControls(ch), imStaff(ch)]);
         }
         function imUpdateTile(cell, ch){
             const info = imInfo(ch);
@@ -12065,6 +12169,8 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                     const chans = ibStreamerChannels(s);
                     return { name: String(s.name), platform: String(platform || ''), href: ibSpotHttps(url), key: chans.length ? spChannelKey(chans[0].platform, chans[0].handle) : '' };
                 }).filter(s => s.href);
+                await Promise.race([saBoot(), new Promise(r => setTimeout(r, 2500))]);
+                saSpotExtras(pool);
                 if (!pool.length) return null;
                 spSpotPool = pool;
                 await Promise.race([spBoot(), new Promise(r => setTimeout(r, 2500))]);
@@ -12103,6 +12209,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
             })());
             const results = await Promise.all(jobs);
             ibSpotItems = results.filter(Boolean);
+            const afrek = saBoardItem(); if (afrek) ibSpotItems.push(afrek);
             ibSpotLoaded = true;
             if (ibSpotIdx >= ibSpotItems.length) ibSpotIdx = 0;
             ibSpotSignature = '';
@@ -12114,6 +12221,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                 + (item.type === 'streamer'
                     ? '<span class="ib-spot-row"><span class="ib-spot-avatar" aria-hidden="true">' + esc(item.avatar || '?') + '</span><span style="min-width:0"><span class="ib-spot-title" style="display:block">' + esc(item.title) + '</span>'
                         + '<span class="ib-spot-line" style="display:block">' + esc(item.lines.join(' · ')) + '</span></span></span>'
+                        + saSpotChips(item)
                         + '<span class="ib-spot-offline">⚫ Ekki í beinni núna</span>'
                     : '<span class="ib-spot-title">' + esc(item.title) + '</span>'
                         + item.lines.map(l => '<span class="ib-spot-line">' + esc(l) + '</span>').join(''))
@@ -12179,7 +12287,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
             const cr = card.getBoundingClientRect();
             if (spot.scrollHeight > spot.clientHeight + 2 || card.scrollHeight > card.clientHeight + 2) return true;
             const parts = [spot.querySelector('.ib-spot-kicker'), card.querySelector('.ib-spot-kind'), card.querySelector('.ib-spot-title')]
-                .concat([...card.querySelectorAll('.ib-spot-line, .ib-spot-offline')]);
+                .concat([...card.querySelectorAll('.ib-spot-line, .ib-spot-offline, .sa-chips')]);
             for (const el of parts) {
                 if (!el) continue;
                 const r = el.getBoundingClientRect();
@@ -12269,6 +12377,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                 const action = el.getAttribute('data-ib-action');
                 if (action === 'holmar') ibSpotOpenHolmar();
                 else if (action === 'mot') ibSpotOpenMot();
+                else if (action === 'afrek') saOpenBoard();
             };
             root.addEventListener('click', e => {
                 const dot = e.target.closest && e.target.closest('[data-ib-dot]');
@@ -12332,13 +12441,25 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                 const data = await res.json();
                 const list = Array.isArray(data) ? data : (data && Array.isArray(data.streamers) ? data.streamers : null);
                 if (!list) return null;
-                ibStreamersDef = list.filter(s => s && typeof s === 'object' && s.enabled !== false)
+                saCurated = list.filter(s => s && typeof s === 'object' && s.enabled !== false)
                     .map(s => ({ name: s.name, channels: ibStreamerChannels(s) }));
+                saDisabled = list.filter(s => s && typeof s === 'object' && s.enabled === false).flatMap(s => ibStreamerChannels(s)).filter(c => c.platform === 'twitch').map(c => c.handle.toLowerCase());
+                ibStreamersDef = saCurated;
+                saMergeDefs();
                 return ibStreamersDef;
             } catch (e) { return null; }
         }
 
         async function ibFetchTwitchLive(handles){
+            if (handles.length > 30) {
+                const parts = [];
+                for (let i = 0; i < handles.length; i += 30) parts.push(ibFetchTwitchLive(handles.slice(i, i + 30)));
+                const got = await Promise.all(parts);
+                if (got.some(g => !g)) return null;
+                const all = new Map();
+                got.forEach(g => g.forEach((v, k) => all.set(k, v)));
+                return all;
+            }
             const controller = new AbortController();
             let timer;
             try {
@@ -12440,7 +12561,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
 
         // Curated live list with Twitch channels corrected by the browser check.
         function ibEffectiveCuratedLive(){
-            const base = Array.isArray(curatedLiveStreams) ? curatedLiveStreams : [];
+            const base = saFilterBase(Array.isArray(curatedLiveStreams) ? curatedLiveStreams : []);
             if (!ibTwitchLive || !ibStreamersDef) return base;
             const bust = Math.floor((ibTwitchOkAt || Date.now()) / 120000);
             const key = [ibTwitchOkAt, ibLiveJsonLoadedAt, liveUpdatedAt, bust].join('|');
@@ -12450,7 +12571,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                 const owner = new Map(); // 'platform:handle' -> streamer index
                 defs.forEach((s, i) => s.channels.forEach(c => owner.set(c.platform + ':' + c.handle.replace(/^@+/, '').toLowerCase(), i)));
                 const byName = new Map();
-                defs.forEach((s, i) => { if (s.name) byName.set(String(s.name).toLowerCase(), i); });
+                defs.forEach((s, i) => { if (s.name && !s.declared) byName.set(String(s.name).toLowerCase(), i); });
                 const queried = new Set(ibTwitchHandles(defs));
                 const twitchOf = s => s.channels.find(c => c.platform === 'twitch' && queried.has(c.handle.toLowerCase()));
                 const isTwitchLive = s => { const t = twitchOf(s); return !!(t && ibTwitchLive.get(t.handle.toLowerCase())); };
@@ -12519,9 +12640,11 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
 
         async function ibRefreshLive(reloadJson){
             if (document.visibilityState !== 'visible') return;
-            const jobs = [checkIbTwitchLive(), sb && !spBusy ? spRefresh() : null];
+            const saJob = sb ? saRefresh() : Promise.resolve(false);
+            const jobs = [checkIbTwitchLive(), sb && !spBusy ? spRefresh() : null, saJob];
             if (reloadJson) jobs.push(ibReloadLiveJson());
             await Promise.all(jobs);
+            if (await saJob) await checkIbTwitchLive();
             renderCombinedLive(false);
             if (!spBusy && !spRerankTimer) spRerank();
         }
@@ -12540,6 +12663,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
             if (!root) return;
             const twitchCheck = checkIbTwitchLive();
             spBoot();
+            saBoot();
             try {
                 const res = await fetch('live.json', { cache: 'default' });
                 if (!res.ok) throw new Error(res.status);
@@ -12595,7 +12719,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                 if (!key) return;
                 names.set(key, String(s.name || s.channels[0].handle));
                 s.channels.forEach(c => byChannel.set(spChannelKey(c.platform, c.handle), key));
-                if (s.name) byName.set(String(s.name).toLowerCase(), key);
+                if (s.name && !s.declared) byName.set(String(s.name).toLowerCase(), key);
             });
             spDefsCache = { defs: ibStreamersDef, map: { byChannel, byName, names } };
             return spDefsCache.map;
@@ -12776,7 +12900,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
             return list[list.length - 1];
         }
         function spSpotItem(s){
-            return { type: 'streamer', kind: '🎮 Íslenskur streymari', title: s.name, offline: true, avatar: s.name.trim().charAt(0).toUpperCase(), lines: [livePlatLabel(s.platform)], href: s.href, cta: 'Opna rásina á ' + livePlatLabel(s.platform) + ' ↗', spKey: s.key };
+            return { type: 'streamer', kind: '🎮 Íslenskur streymari', title: s.name, offline: true, avatar: s.name.trim().charAt(0).toUpperCase(), lines: [livePlatLabel(s.platform)], href: s.href, cta: 'Opna rásina á ' + livePlatLabel(s.platform) + ' ↗', spKey: s.key, declaredSpot: !!s.declared };
         }
         function spRotateSpot(i){
             const item = ibSpotItems[i];
@@ -13400,6 +13524,534 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
             window.addEventListener('scroll', position, { passive: true });
             sync();
         })();
+
+        // ===== 🏅 Opt-in streamer achievements =====
+        // Everything shown here is computed by the server; the browser never reports streams.
+        var SA_TIER = ['', 'Brons', 'Silfur', 'Gull'];
+        var SA_BADGES = {
+            first: ['🌱', 'Fyrsta streymið', [1], 'Fyrsta skráða streymið, a.m.k. 30 mín.', ''],
+            streak: ['🔥', 'Á fullu flugi', [3, 5, 7], 'Í beinni {n} daga í röð', 'daga í röð'],
+            hours: ['⏱️', 'Vinnuhestur', [10, 25, 50], '{n} klst. í beinni á einum mánuði', 'klst.'],
+            days: ['📅', 'Stöðugur', [5, 10, 15], 'Í beinni {n} daga á einum mánuði', 'daga'],
+            weeks: ['🗓️', 'Fastagestur', [4, 8, 12], 'Í beinni {n} vikur í röð', 'vikur'],
+            marathon: ['🏃', 'Maraþonari', [1], 'Eitt streymi í 6 klst. eða lengur', ''],
+            night: ['🌙', 'Nátthrafn', [3, 10], '{n} streymi með a.m.k. 30 mín. milli kl. 00 og 05', 'streymi'],
+            morning: ['☀️', 'Árfugl', [3, 10], '{n} streymi sem hófust milli kl. 05 og 09', 'streymi'],
+            favourite: ['⭐', 'Í uppáhaldi', [3, 5, 10], '{n} meðmæli frá öðrum meðlimum', 'meðmæli'],
+            duel: ['⚔️', 'Hólmsigur', [1, 3, 5], '{n} sigur í Hólmi sem þú streymdir', 'sigra'],
+            icelandic: ['🇮🇸', 'Landinn', [1, 3, 5], '{n} streymi af íslenskum leikjum', 'streymi'],
+            anniversary: ['🎂', 'Ársafmæli', [1], 'Heilt ár sem streymari og a.m.k. 20 streymisdagar', '']
+        };
+        var saStreamers = new Map();
+        var saBoard = [];
+        var saLoaded = false;
+        var saLoading = null;
+        var saInitial = null;
+        var saSig = '';
+        var saStaffKey = '';
+        var saCurated = null;
+        var saDisabled = [];
+        var saMine = null;
+        var saUi = { uid: null, open: false, busy: false, msg: '' };
+
+        function saClean(list){
+            return (Array.isArray(list) ? list : []).filter(x => x && SA_BADGES[x.b] && x.t >= 1 && x.t <= 3)
+                .map(x => ({ b: x.b, t: Math.min(Number(x.t), SA_BADGES[x.b][2].length) }));
+        }
+        function saRule(b, t){
+            const d = SA_BADGES[b];
+            const n = d[2][t - 1];
+            if (b === 'duel' && n > 1) return n + ' sigrar í Hólmum sem þú streymdir';
+            if (b === 'icelandic' && n === 1) return 'Eitt streymi af íslenskum leik';
+            return d[3].replace('{n}', n);
+        }
+        var SA_ABOUT = {
+            streak: 'Dagar í röð innan mánaðar', hours: 'Klst. í beinni á mánuði', days: 'Dagar í beinni á mánuði',
+            weeks: 'Vikur í röð með streymi', night: 'Streymi með 30 mín. milli kl. 00 og 05', morning: 'Streymi sem hefjast kl. 05–09',
+            favourite: 'Meðmæli frá öðrum, með a.m.k. 3 streymisdaga í mánuðinum', duel: 'Sigrar í Hólmum sem þú streymir', icelandic: 'Streymi af íslenskum leikjum'
+        };
+        function saSummary(b){
+            const d = SA_BADGES[b];
+            if (d[2].length === 1) return d[3];
+            return SA_ABOUT[b] + ' · ' + d[2].map((n, i) => n + ' ' + SA_TIER[i + 1].toLowerCase()).join(' / ');
+        }
+        function saChip(x, full, inLink){
+            const d = SA_BADGES[x.b];
+            const tier = d[2].length > 1 ? x.t : 0;
+            const label = d[1] + (tier ? ' · ' + SA_TIER[tier] : '') + ': ' + saRule(x.b, x.t);
+            const inner = '<span aria-hidden="true">' + d[0] + '</span>' + (full ? '<b aria-hidden="true">' + d[1] + '</b>' : '');
+            const attrs = ' class="sa-chip t' + (tier || 2) + '" data-sa="' + x.b + ':' + x.t + '" aria-label="' + esc(label) + '"';
+            return inLink ? '<span' + attrs + ' role="img">' + inner + '</span>' : '<button type="button"' + attrs + '>' + inner + '</button>';
+        }
+        function saChipsHtml(list, max, fullFirst, inLink, key){
+            if (!list || !list.length) return '';
+            const shown = list.length > max ? list.slice(0, max - 1) : list;
+            let html = shown.map((x, i) => saChip(x, i < (fullFirst || 0), inLink)).join('');
+            if (shown.length < list.length) {
+                const rest = list.slice(shown.length);
+                const attrs = ' class="sa-chip" data-sa-more="' + rest.map(x => x.b + ':' + x.t).join(',') + '" aria-label="' + esc('Fleiri afrek: ' + rest.map(x => SA_BADGES[x.b][1]).join(', ')) + '"';
+                html += inLink ? '<span' + attrs + ' role="img">+' + rest.length + '</span>' : '<button type="button"' + attrs + '>+' + rest.length + '</button>';
+            }
+            return '<span class="sa-chips" role="group" aria-label="Afrek streymara"' + (key ? ' data-sa-key="' + esc(key) + '"' : '') + '>' + html + '</span>';
+        }
+        function saFor(key){ return key ? saStreamers.get(key) : null; }
+        function saForCh(ch){
+            if (!ch || ch.duel) return null;
+            const own = liveChannelKey(ch);
+            if (saStreamers.has(own)) return saStreamers.get(own);
+            const prim = ibStreamersDef ? spKeyFor(ch) : '';
+            return prim ? saFor(prim) : null;
+        }
+        function saBadgesOf(key){ const s = saFor(key); return s && s.active ? s.badges : []; }
+        function saTileChips(ch, max){
+            const s = saForCh(ch);
+            return s && s.active ? saChipsHtml(s.badges, max || 4, 0, false, s.key) : '';
+        }
+        function saStaffControls(ch){
+            if (typeof isStaffNow !== 'function' || !isStaffNow()) return '';
+            const s = saForCh(ch);
+            if (!s) return '';
+            return '<div class="live-duel-actions sa-live-staff"><button type="button" class="duel-broadcast-takedown" data-sa-hide="' + esc(s.handle) + '">🚫 Fela úr Í Beinni</button></div>';
+        }
+
+        function saStageExtras(ch){
+            const s = saForCh(ch);
+            if (!s) return '';
+            return (s.active ? saChipsHtml(s.badges, 5, 1, false, s.key) : '') + saStaffControls(ch);
+        }
+
+        // Merge opted-in channels into the live check without changing the curated list.
+        function saMergeDefs(){
+            if (!saCurated) return;
+            const known = new Set(saDisabled || []);
+            saCurated.forEach(s => s.channels.forEach(c => { if (c.platform === 'twitch') known.add(c.handle.toLowerCase()); }));
+            const extra = [];
+            saStreamers.forEach(s => {
+                if (known.has(s.handle)) return;
+                known.add(s.handle);
+                extra.push({ name: s.name, declared: true, channels: [{ platform: 'twitch', handle: s.handle, url: 'https://www.twitch.tv/' + s.handle }] });
+            });
+            ibStreamersDef = saCurated.concat(extra);
+            ibEffectiveCache = { key: null, list: [] };
+        }
+
+        async function saFetch(){
+            if (!sb) return false;
+            try {
+                const [a, b] = await Promise.all([sb.rpc('get_declared_streamers'), sb.rpc('get_streamer_leaderboard')]);
+                if (a.error || !Array.isArray(a.data)) return false;
+                const m = new Map();
+                a.data.forEach(r => {
+                    const h = String(r && r.handle || '').toLowerCase();
+                    if (!/^[a-z0-9_]{1,25}$/.test(h)) return;
+                    const key = 'twitch:' + h;
+                    m.set(key, { key, handle: h, name: String(r.display_name || h), active: r.active === true, badges: saClean(r.badges) });
+                });
+                const board = !b.error && Array.isArray(b.data) ? b.data.filter(r => r && m.has('twitch:' + String(r.handle))) : saBoard;
+                const sig = JSON.stringify([Array.from(m.values()), board]);
+                const first = !saLoaded;
+                saLoaded = true;
+                if (sig === saSig && !first) return false;
+                const before = new Set(saStreamers.keys());
+                saSig = sig; saStreamers = m; saBoard = board;
+                saMergeDefs();
+                saRefreshSpot();
+                saPaintFoot();
+                return Array.from(m.keys()).some(k => !before.has(k));
+            } catch (e) { return false; }
+        }
+        function saRefresh(){
+            if (saLoading) return saLoading;
+            saLoading = saFetch().finally(() => { saLoading = null; });
+            return saLoading;
+        }
+        function saBoot(){
+            if (saInitial) return saInitial;
+            saInitial = (async () => {
+                for (let i = 0; !sb && i < 60; i++) await new Promise(r => setTimeout(r, 100));
+                await ibLoadStreamersDef();
+                const added = await saRefresh();
+                if (added) { if (ibTwitchInFlight) await ibTwitchInFlight; await checkIbTwitchLive(); }
+                if (saLoaded) renderCombinedLive(false);
+            })().catch(() => {});
+            return saInitial;
+        }
+        async function saReload(){
+            if (saLoading) await saLoading;
+            const added = await saRefresh();
+            if (added) { if (ibTwitchInFlight) await ibTwitchInFlight; await checkIbTwitchLive(); }
+            renderCombinedLive(true);
+        }
+        function saFilterBase(base){
+            // Opted-in entries from live.json only stay while the member is still listed.
+            if (!Array.isArray(base) || !base.some(e => e && e.declared)) return base;
+            return base.filter(e => !e || !e.declared || (saLoaded && saStreamers.has(liveChannelKey(e))));
+        }
+
+        function saSpotExtras(pool){
+            const keys = new Set(pool.map(s => s.key));
+            const live = new Set((liveStreamsCache || []).map(liveChannelKey));
+            saStreamers.forEach(s => {
+                if (!s.active || keys.has(s.key) || live.has(s.key)) return;
+                pool.push({ name: s.name, platform: 'twitch', href: 'https://www.twitch.tv/' + s.handle, key: s.key, declared: true });
+            });
+            return pool;
+        }
+        function saBoardItem(){
+            if (!saBoard.length) return null;
+            const top = cat => saBoard.find(r => r.category === cat && r.place === 1);
+            const lines = [['days', '📅 Flestir dagar', 'd'], ['hours', '⏱️ Flestar klst.', 'klst.'], ['streak', '🔥 Lengsta röð', 'd']]
+                .map(([c, l, u]) => { const r = top(c); return r ? l + ': ' + r.display_name + ' (' + r.value + ' ' + u + ')' : ''; }).filter(Boolean);
+            return { type: 'afrek', kind: '🏅 Afrek mánaðarins', title: 'Duglegustu streymarar mánaðarins', lines, action: 'afrek', cta: 'Sjá listann →' };
+        }
+        function saRefreshSpot(){
+            if (Array.isArray(spSpotPool) && spSpotPool.length) spSpotPool = saSpotExtras(spSpotPool.filter(s => !s.declared));
+            if (!ibSpotLoaded) return;
+            const i = ibSpotItems.findIndex(it => it.type === 'afrek');
+            const item = saBoardItem();
+            if (i >= 0 && item) ibSpotItems[i] = item;
+            else if (i >= 0) ibSpotItems.splice(i, 1);
+            else if (item) ibSpotItems.push(item);
+            ibSpotItems.forEach((it, k) => { if (it.type === 'streamer' && it.declaredSpot && !saSpotStill(it.spKey)) spRotateSpot(k); });
+            if (ibSpotIdx >= ibSpotItems.length) ibSpotIdx = 0;
+            if (document.getElementById('ibSpot')) mountIbSpotlight();
+        }
+        function saSpotStill(key){ const s = saFor(key); return !!(s && s.active); }
+        function saSpotChips(item){ return item.spKey ? saChipsHtml(saBadgesOf(item.spKey), 4, 1, true) : ''; }
+
+        // Footer under Í Beinni
+        function saPaintFoot(){
+            let foot = document.getElementById('saFoot');
+            const note = document.getElementById('liveOptNote');
+            if (!note) return;
+            if (!foot) {
+                foot = document.createElement('div');
+                foot.id = 'saFoot';
+                foot.className = 'sa-foot';
+                note.parentElement.insertBefore(foot, note);
+                const btn = document.createElement('button');
+                btn.type = 'button'; btn.className = 'sa-lb-btn'; btn.id = 'saBoardBtn';
+                btn.setAttribute('aria-haspopup', 'dialog');
+                foot.append(btn, note);
+                btn.addEventListener('click', () => saOpenBoard());
+            }
+            const want = saMine && saMine.streamer && currentUser && saUi.uid === currentUser.id
+                ? 'Afrekin þín: <a href="#" data-sa-optin>🎥 Ég er streymari</a>'
+                : 'Streymir þú? <a href="#" data-sa-optin>Kveiktu á „Ég er streymari“</a>';
+            if (note._sa !== want || !note.querySelector('[data-sa-optin]')) { note.innerHTML = want; note._sa = want; }
+            const days = saBoard.find(r => r.category === 'days');
+            const hint = days ? '🥇 ' + days.display_name : '';
+            const btn = document.getElementById('saBoardBtn');
+            const h = '🏅 Afrek mánaðarins' + (hint ? '<span>' + esc(hint) + '</span>' : '');
+            if (btn._sa !== h) { btn.innerHTML = h; btn._sa = h; }
+        }
+        async function saOpenOptIn(){
+            if (!currentUser) { signInWithDiscord(); return; }
+            openProfileById(currentUser.id);
+            const box = document.getElementById('saProfile');
+            if (box) { box.scrollIntoView({ block: 'center' }); const t = box.querySelector('.sa-sw'); if (t) t.focus({ preventScroll: true }); }
+        }
+        document.addEventListener('click', e => {
+            const t = e.target && e.target.closest ? e.target : null;
+            if (!t) return;
+            const o = t.closest('[data-sa-optin]');
+            if (o) { e.preventDefault(); saCloseBoard(); saOpenOptIn(); return; }
+            const r = t.closest('[data-sa-request]');
+            if (r) { e.preventDefault(); saCloseBoard(); if (currentUser) openLiveRequestComposer(); else signInWithDiscord(); return; }
+            const h = t.closest('[data-sa-hide]');
+            if (h) { saHide(h); }
+        });
+
+        // Tooltips
+        (function saTips(){
+            let tip = null, owner = null;
+            const find = el => el && el.closest ? el.closest('[data-sa],[data-sa-more]') : null;
+            const hide = () => { if (tip) tip.hidden = true; if (owner) owner.removeAttribute('aria-describedby'); owner = null; };
+            const show = el => {
+                if (!tip) { tip = document.createElement('div'); tip.className = 'sa-tip'; tip.id = 'saTip'; tip.setAttribute('role', 'tooltip'); tip.hidden = true; document.body.appendChild(tip); }
+                const more = el.getAttribute('data-sa-more');
+                if (more) {
+                    tip.innerHTML = more.split(',').map(p => { const [b, t] = p.split(':'); const d = SA_BADGES[b]; return d ? '<strong>' + d[0] + ' ' + d[1] + (d[2].length > 1 ? ' · ' + SA_TIER[t] : '') + '</strong><span>' + esc(saRule(b, +t)) + '</span>' : ''; }).join('');
+                } else {
+                    const [b, ts] = el.getAttribute('data-sa').split(':');
+                    const d = SA_BADGES[b], t = +ts;
+                    if (!d) return;
+                    const tiered = d[2].length > 1;
+                    const next = tiered && t < d[2].length ? '<small>Næsta stig: ' + SA_TIER[t + 1] + ' við ' + d[2][t] + ' ' + d[4] + '</small>' : '';
+                    tip.innerHTML = '<strong>' + d[0] + ' ' + d[1] + '</strong>' + (tiered ? '<em>' + SA_TIER[t] + '</em> · ' : '') + esc(saRule(b, t)) + next;
+                }
+                owner = el;
+                el.setAttribute('aria-describedby', 'saTip');
+                tip.hidden = false;
+                tip.style.left = '0px'; tip.style.top = '0px';
+                const r = el.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
+                const left = Math.max(8, Math.min(window.innerWidth - w - 8, r.left + r.width / 2 - w / 2));
+                const top = r.top - h - 8 >= 8 ? r.top - h - 8 : Math.min(window.innerHeight - h - 8, r.bottom + 8);
+                tip.style.left = left + 'px'; tip.style.top = top + 'px';
+            };
+            document.addEventListener('pointerover', e => { const c = find(e.target); if (c && e.pointerType === 'mouse') show(c); });
+            document.addEventListener('pointerout', e => { const c = find(e.target); if (c && c === owner && e.pointerType === 'mouse' && !c.contains(e.relatedTarget) && document.activeElement !== c) hide(); });
+            document.addEventListener('focusin', e => { const c = find(e.target); if (c) show(c); else if (owner) hide(); });
+            document.addEventListener('focusout', e => { if (find(e.target) === owner && owner) hide(); });
+            document.addEventListener('click', e => {
+                const c = find(e.target);
+                if (c) { e.preventDefault(); e.stopPropagation(); show(c); return; }
+                if (owner) hide();
+            }, true);
+            document.addEventListener('keydown', e => { if (e.key === 'Escape' && owner) { hide(); e.stopPropagation(); } }, true);
+            window.addEventListener('scroll', hide, { capture: true, passive: true });
+            window.addEventListener('resize', hide);
+            document.addEventListener('visibilitychange', hide);
+            window.saHideTip = hide;
+        })();
+
+        // 🏅 Afrek mánaðarins
+        function saCloseBoard(){
+            const m = document.getElementById('saModal');
+            if (!m || !m.classList.contains('active')) return;
+            m.classList.remove('active'); m.innerHTML = '';
+            if (window.saHideTip) window.saHideTip();
+            const b = document.getElementById('saBoardBtn'); if (b) b.focus({ preventScroll: true });
+        }
+        function saOpenBoard(again){
+            let m = document.getElementById('saModal');
+            if (!m) {
+                m = document.createElement('div');
+                m.id = 'saModal'; m.className = 'modal-overlay';
+                m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-labelledby', 'saModalTitle');
+                m.addEventListener('click', e => { if (e.target === m || e.target.closest('[data-sa-close]')) saCloseBoard(); });
+                m.addEventListener('keydown', e => {
+                    if (e.key === 'Escape') { e.stopPropagation(); saCloseBoard(); return; }
+                    if (e.key === 'Tab') {
+                        const f = Array.from(m.querySelectorAll('a[href],button'));
+                        if (!f.length) return;
+                        if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+                        else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+                    }
+                });
+                document.body.appendChild(m);
+            }
+            const month = IB_SPOT_MONTHS[new Date().getUTCMonth()];
+            const cats = [['days', '📅 Flestir dagar', 'd'], ['hours', '⏱️ Flestar klst.', 'klst.'], ['streak', '🔥 Lengsta röð', 'd']];
+            const board = saBoard.length
+                ? '<div class="sa-lb">' + cats.map(([c, l, u]) => '<div><h4>' + l + '</h4><ol>' + saBoard.filter(r => r.category === c).map(r =>
+                    '<li><a href="https://www.twitch.tv/' + esc(r.handle) + '" target="_blank" rel="noopener noreferrer">' + (['🥇', '🥈', '🥉'][r.place - 1] || '') + ' ' + esc(r.display_name) + '</a><b>' + Number(r.value) + ' ' + u + '</b></li>').join('') + '</ol></div>').join('') + '</div>'
+                : '<div class="sa-box sa-empty"><span class="sa-empty-ico" aria-hidden="true">🌱</span><strong>Hver verður fyrstur á listann?</strong><p class="sa-p">Streymarar birtast hér þegar þeir hafa streymt a.m.k. 3 daga í þessum mánuði.</p><button type="button" class="sa-go" style="align-self:center" data-sa-optin>🎥 Ég er streymari</button></div>';
+            const rules = [['✅', 'Bara raunveruleg streymi sem þjónninn athugar sjálfur hjá Twitch'], ['⏳', 'Streymi telst aðeins ef það er 30 mín. eða lengra'],
+                ['⚖️', 'Mest 10 klst. á dag teljast með'], ['💤', 'Ekkert streymi í 30 daga? Þú ferð í dvala en heldur afrekunum'], ['🗑️', 'Ef þú slekkur á „Ég er streymari“ er sögunni þinni eytt']];
+            m.innerHTML = '<div class="modal"><div class="sa-mhead"><h2 id="saModalTitle">🏅 Afrek mánaðarins</h2><button type="button" class="sa-x" data-sa-close aria-label="Loka">✕</button></div>'
+                + '<span class="sa-k" style="margin-bottom:.4rem">' + esc(month) + '</span>' + board
+                + '<div class="sa-sec"><span class="sa-k">📏 Svona virka afrek</span><ul class="sa-rules">' + rules.map(r => '<li><span aria-hidden="true">' + r[0] + '</span><span>' + r[1] + '</span></li>').join('') + '</ul>'
+                + '<p class="sa-p">Afrekin snúast um dugnað og stöðugleika, ekki fjölda áhorfenda.</p></div>'
+                + '<div class="sa-sec sa-box"><span class="sa-k">Öll afrekin</span><ul class="sa-all">' + Object.keys(SA_BADGES).map(b => '<li><i aria-hidden="true">' + SA_BADGES[b][0] + '</i><div><strong>' + SA_BADGES[b][1] + '</strong><span>' + esc(saSummary(b)) + '</span></div></li>').join('') + '</ul></div>'
+                + '<p class="sa-p live-opt-note" style="margin-top:.85rem">Viltu heldur bæta rás við fasta listann? <a href="#" data-sa-request>' + (currentUser ? 'Requestaðu hér' : 'Loggaðu þig inn') + '</a>.</p></div>';
+            m.classList.add('active');
+            m.querySelector('[data-sa-close]').focus({ preventScroll: true });
+            if (again !== true) { const sig = saSig; saRefresh().then(() => { if (m.classList.contains('active') && sig !== saSig) saOpenBoard(true); }); }
+        }
+
+        async function saHide(btn){
+            if (!sb || !currentUser || !isStaffNow()) return;
+            const handle = btn.getAttribute('data-sa-hide');
+            if (!confirm('Fela twitch.tv/' + handle + ' úr Í Beinni? Streymarinn hverfur einnig af afrekalistanum og afrekin sjást ekki fyrr en hann er birtur aftur í stjórnborðinu.')) return;
+            btn.disabled = true;
+            try {
+                const { error } = await sb.rpc('set_streamer_blocked', { p_handle: handle, p_blocked: true });
+                if (error) throw error;
+                await saReload();
+            } catch (err) {
+                btn.disabled = false;
+                alert('Ekki tókst að fela streymarann: ' + ((err && err.message) || err));
+            }
+        }
+
+        // Profile opt-in
+        var SA_ERR = {
+            invalid_twitch_url: 'Settu inn gildan Twitch-hlekk, t.d. twitch.tv/nafnid.',
+            too_soon: 'Bíddu aðeins áður en þú biður um nýjan kóða.',
+            already_declared: 'Þú ert nú þegar skráð(ur) sem streymari.'
+        };
+        var SA_VERIFY = {
+            code_missing: 'Kóðinn fannst ekki á rásinni ennþá. Vistaðu breytinguna á Twitch og reyndu aftur eftir smá stund.',
+            missing: 'Þessi Twitch-rás fannst ekki.',
+            unavailable: 'Ekki náðist í Twitch núna. Reyndu aftur eftir smá stund.',
+            wait: 'Bíddu í 10 sekúndur og reyndu aftur.',
+            taken: 'Þessi rás er þegar tengd öðrum aðgangi.',
+            expired: 'Kóðinn er útrunninn. Biddu um nýjan.'
+        };
+        async function saLoadMine(){
+            if (!sb || !currentUser) return;
+            const uid = currentUser.id;
+            try {
+                const { data, error } = await sb.rpc('get_my_streamer_status');
+                if (error || !currentUser || currentUser.id !== uid) return;
+                if (saUi.uid !== uid) saUi = { uid, open: false, busy: false, msg: '' };
+                saMine = data && typeof data === 'object' ? data : {};
+                saPaintFoot();
+                saPaintProfile();
+            } catch (e) {}
+        }
+        function saMountProfile(){
+            const st = document.getElementById('profileSaveStatus');
+            if (!st || !currentUser || document.getElementById('saProfile')) return;
+            if (saUi.uid !== currentUser.id) { saUi = { uid: currentUser.id, open: false, busy: false, msg: '' }; saMine = null; }
+            const box = document.createElement('section');
+            box.id = 'saProfile'; box.className = 'sa-box sa-profile';
+            box.setAttribute('aria-label', 'Ég er streymari');
+            st.parentElement.insertBefore(box, st);
+            box.addEventListener('click', e => { const b = e.target.closest('[data-sap]'); if (b && !saUi.busy) saProfileAction(b.getAttribute('data-sap'), b); });
+            box.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'saChannel') { e.preventDefault(); if (!saUi.busy) saProfileAction('claim'); } });
+            saPaintProfile();
+            saLoadMine();
+        }
+        function saPaintProfile(){
+            const box = document.getElementById('saProfile');
+            if (!box) return;
+            const prev = document.getElementById('saChannel');
+            const typed = prev ? prev.value : (saUi.typed || '');
+            saUi.typed = typed;
+            const focusKey = box.contains(document.activeElement) ? (document.activeElement.id || document.activeElement.getAttribute('data-sap')) : '';
+            const s = saMine && saMine.streamer, c = saMine && saMine.claim;
+            const on = !!(s || c || saUi.open);
+            const dis = saUi.busy || !saMine ? ' disabled' : '';
+            let h = '<button type="button" class="sa-sw" role="switch" aria-checked="' + on + '" data-sap="toggle"' + dis + '><span>🎥 Ég er streymari</span><span class="sa-tg" aria-hidden="true"></span></button>';
+            if (!on) h += '<p class="sa-p">Valfrjálst. Kveiktu til að tengja Twitch-rásina þína og safna afrekum.</p>';
+            else if (s) {
+                const badges = saClean(saMine.badges);
+                h += '<span class="sa-ok">✔ twitch.tv/' + esc(s.handle) + ' er staðfest</span>';
+                if (s.blocked) h += '<p class="sa-p">Rásin þín er falin úr Í Beinni. Hafðu samband ef þú telur þetta vera mistök.</p>';
+                else if (!s.last_stream_at) h += '<p class="sa-p">🌱 Fyrsta afrekið kemur þegar þú hefur streymt í a.m.k. 30 mín.</p>';
+                else if (!s.active) h += '<p class="sa-p">💤 Þú ert í dvala. Afrekin þín birtast aftur þegar þú streymir næst.</p>';
+                else h += '<p class="sa-p">Rásin þín birtist sjálfkrafa í Í Beinni þegar þú streymir.</p>';
+                if (badges.length) h += saChipsHtml(badges, 20, 20);
+                h += '<p class="sa-p">Aðeins streymi sem eru 30 mín. eða lengri telja með. Ef þú slekkur á þessu hættir skráningin og sögunni og afrekunum er eytt.</p>';
+            } else if (c) {
+                h += '<span class="sa-ok">twitch.tv/' + esc(c.channel) + '</span>'
+                    + '<span class="sa-k">Sannaðu að þú eigir rásina</span>'
+                    + '<p class="sa-p">Settu þennan kóða tímabundið í „Um mig“ (bio) á Twitch eða í titil streymisins og vistaðu.</p>'
+                    + '<div class="sa-code"><code id="saCode">' + esc(c.code) + '</code><button type="button" class="sa-mini" data-sap="copy">Afrita</button></div>'
+                    + '<div class="sa-row"><button type="button" class="sa-go" data-sap="verify"' + dis + '>✔ Staðfesta rásina</button><button type="button" class="sa-mini" data-sap="other"' + dis + '>Önnur rás</button></div>'
+                    + '<p class="sa-p">Kóðinn gildir í 1 klst. Eftir staðfestingu máttu fjarlægja hann.</p>';
+            } else {
+                h += '<p class="sa-p">Rásin þín birtist í Í Beinni þegar þú streymir og þú getur unnið afrek. Við geymum hvenær þú varst í beinni og hvaða leikir voru spilaðir. <a href="skilmalar.html#streymari" target="_blank" rel="noopener">Nánar</a></p>'
+                    + '<label class="sa-k" for="saChannel">Twitch-rásin þín</label>'
+                    + '<div class="sa-row"><input type="text" id="saChannel" class="hub-input" maxlength="120" autocomplete="off" spellcheck="false" placeholder="twitch.tv/nafnid" value="' + esc(typed) + '"><button type="button" class="sa-go" data-sap="claim"' + dis + '>Fá kóða</button></div>';
+            }
+            h += '<p class="sa-msg" role="status" aria-live="polite">' + esc(saUi.msg || '') + '</p>';
+            box.classList.toggle('is-on', on);
+            box.innerHTML = h;
+            if (focusKey) { const f = document.getElementById(focusKey) || box.querySelector('[data-sap="' + focusKey + '"]') || box.querySelector('[data-sap="verify"],#saChannel,.sa-sw'); if (f) f.focus({ preventScroll: true }); }
+        }
+        function saTwitchUrl(v){
+            v = String(v || '').trim();
+            if (/^@?[A-Za-z0-9_]{1,25}$/.test(v)) return 'https://twitch.tv/' + v.replace(/^@/, '');
+            v = v.replace(/^http:\/\//i, 'https://');
+            if (!/^https:\/\//i.test(v)) v = 'https://' + v;
+            return v;
+        }
+        async function saProfileAction(act, btn){
+            const s = saMine && saMine.streamer, c = saMine && saMine.claim;
+            const run = async fn => {
+                saUi.busy = true; saUi.msg = ''; saPaintProfile();
+                try { await fn(); } catch (e) { saUi.msg = SA_ERR[e && e.message] || 'Eitthvað fór úrskeiðis. Reyndu aftur.'; }
+                saUi.busy = false; saPaintProfile(); await saLoadMine();
+                if (document.activeElement === document.body) { const f = document.querySelector('#saProfile [data-sap="verify"],#saChannel,#saProfile .sa-sw'); if (f) f.focus({ preventScroll: true }); }
+            };
+            if (act === 'toggle') {
+                if (s) {
+                    if (!confirm('Slökkva á „Ég er streymari“? Streymissögunni og afrekunum þínum verður eytt.')) return;
+                    return run(async () => { const { error } = await sb.rpc('stop_streamer_tracking'); if (error) throw error; saUi.open = false; saUi.typed = ''; saUi.msg = 'Skráningu er hætt og sögunni eytt.'; saReload(); });
+                }
+                if (c) return run(async () => { const { error } = await sb.rpc('stop_streamer_tracking'); if (error) throw error; saUi.open = false; });
+                saUi.open = !saUi.open; saUi.msg = ''; saPaintProfile();
+                const i = document.getElementById('saChannel'); if (i) i.focus({ preventScroll: true });
+                return;
+            }
+            if (act === 'claim') {
+                const i = document.getElementById('saChannel');
+                const v = i ? i.value : '';
+                if (!v.trim()) { if (i) i.focus(); return; }
+                return run(async () => {
+                    const url = saTwitchUrl(v);
+                    if (!/^https:\/\/(?:www\.|m\.)?twitch\.tv\/[A-Za-z0-9_]{1,25}/i.test(url)) throw new Error('invalid_twitch_url');
+                    const { data, error } = await sb.rpc('start_streamer_claim', { p_url: url });
+                    if (error) throw error;
+                    saMine = Object.assign({}, saMine, { claim: Array.isArray(data) ? data[0] : data });
+                });
+            }
+            if (act === 'copy' && c) {
+                try { await navigator.clipboard.writeText(c.code); btn.textContent = 'Afritað ✓'; } catch (e) { const r = document.createRange(); r.selectNodeContents(document.getElementById('saCode')); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); }
+                return;
+            }
+            if (act === 'other') return run(async () => { const { error } = await sb.rpc('stop_streamer_tracking'); if (error) throw error; saUi.open = true; });
+            if (act === 'verify') return run(async () => {
+                const { data, error } = await sb.functions.invoke('verify-streamer', { body: { action: 'verify' } });
+                if (error || !data) throw new Error('verify_failed');
+                if (data.result === 'verified') { saUi.open = false; saUi.typed = ''; saUi.msg = '🎉 Rásin er tengd! Nú máttu fjarlægja kóðann af Twitch.'; saReload(); }
+                else { saUi.msg = SA_VERIFY[data.result] || 'Ekki tókst að staðfesta rásina.'; if (data.result === 'taken' || data.result === 'expired') saUi.open = true; }
+            });
+        }
+
+        // Staff panel
+        async function saLoadAdmin(note, sugg){
+            const list = document.getElementById('saAdminList'), games = document.getElementById('saAdminGames'), st = document.getElementById('saAdminSt');
+            if (!list || !sb || !isStaffNow()) return;
+            try {
+                const { data, error } = await sb.rpc('get_staff_streamers');
+                if (error || !data) throw error || new Error('x');
+                const rows = (data.streamers || []).map(r => '<li><span title="twitch.tv/' + esc(r.handle) + '">' + (r.blocked ? '🚫 ' : '🎥 ') + esc(r.display_name) + ' · ' + esc(r.handle) + '</span>'
+                    + '<button type="button" class="ap-quick-btn" data-saa="' + (r.blocked ? 'unhide' : 'hide') + '" data-v="' + esc(r.handle) + '">' + (r.blocked ? 'Birta aftur' : 'Fela') + '</button></li>')
+                    .concat((data.blocks || []).map(r => '<li><span>🚫 twitch.tv/' + esc(r.handle) + ' (afskráð)</span><button type="button" class="ap-quick-btn" data-saa="unblock" data-v="' + Number(r.id) + '">Leyfa aftur</button></li>'));
+                list.innerHTML = rows.join('') || '<li class="ap-dispute-empty">Enginn meðlimur hefur kveikt á „Ég er streymari“ enn.</li>';
+                games.innerHTML = (data.games || []).map(g => '<li><span title="Twitch ID ' + esc(g.id) + '">' + esc(g.name) + '</span><button type="button" class="ap-quick-btn" data-saa="rmgame" data-v="' + esc(g.id) + '" aria-label="Fjarlægja ' + esc(g.name) + '">✕</button></li>').join('') || '<li class="ap-dispute-empty">Engir leikir á listanum.</li>';
+                st.textContent = note || '';
+                document.getElementById('saAdminSugg').innerHTML = (sugg || []).map(n => '<button type="button" class="ap-quick-btn" data-saa="pick" data-v="' + esc(n) + '">' + esc(n) + '</button>').join('');
+            } catch (e) { st.textContent = 'Ekki tókst að sækja streymara.'; }
+        }
+        async function saAddGame(name){
+            name = String(name || '').trim();
+            const st = document.getElementById('saAdminSt'), btn = document.getElementById('saGameAdd');
+            if (!name || btn.disabled) return;
+            btn.disabled = true; st.textContent = 'Leita á Twitch…';
+            try {
+                const { data, error } = await sb.functions.invoke('verify-streamer', { body: { action: 'add_game', name } });
+                if (error || !data) throw error || new Error('x');
+                if (data.result === 'added') { document.getElementById('saGameInput').value = ''; await saLoadAdmin('Bætt við: ' + data.name); }
+                else if (data.result === 'not_found') await saLoadAdmin(data.suggestions && data.suggestions.length ? 'Fannst ekki nákvæmlega. Meintirðu:' : 'Þessi flokkur fannst ekki á Twitch.', data.suggestions);
+                else st.textContent = 'Ekki náðist í Twitch. Reyndu aftur.';
+            } catch (e) { st.textContent = 'Ekki tókst að bæta leiknum við.'; }
+            finally { btn.disabled = false; }
+        }
+        (function saBindAdmin(){
+            const card = document.getElementById('saAdminCard');
+            if (!card) return;
+            const inp = document.getElementById('saGameInput');
+            document.getElementById('saGameAdd').addEventListener('click', () => saAddGame(inp.value));
+            inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); saAddGame(inp.value); } });
+            card.addEventListener('click', async e => {
+                const b = e.target.closest('[data-saa]');
+                if (!b || b.disabled) return;
+                const act = b.getAttribute('data-saa'), v = b.getAttribute('data-v');
+                if (act === 'pick') { saAddGame(v); return; }
+                const label = b.parentElement.firstElementChild.textContent.trim();
+                if (act === 'hide' && !confirm('Fela twitch.tv/' + v + ' úr Í Beinni?')) return;
+                if (act === 'rmgame' && !confirm('Fjarlægja ' + label + ' af listanum?')) return;
+                b.disabled = true;
+                const call = act === 'hide' || act === 'unhide' ? sb.rpc('set_streamer_blocked', { p_handle: v, p_blocked: act === 'hide' })
+                    : act === 'unblock' ? sb.rpc('remove_streamer_block', { p_id: Number(v) }) : sb.rpc('remove_icelandic_game', { p_game_id: v });
+                const { error } = await call;
+                await saLoadAdmin(error ? 'Aðgerðin tókst ekki.' : 'Uppfært ✓');
+                if (!error && act !== 'rmgame') saReload();
+            });
+        })();
+
+        window.syncStreamerAchievements = function(){
+            const uid = currentUser ? currentUser.id : null;
+            if (saUi.uid !== uid) { saUi = { uid, open: false, busy: false, msg: '' }; saMine = null; if (uid) saLoadMine(); }
+            saPaintFoot();
+            const staff = typeof isStaffNow === 'function' && isStaffNow() ? 'staff' : '';
+            if (staff !== saStaffKey) { saStaffKey = staff; if (saStreamers.size) setTimeout(() => renderCombinedLive(true), 0); }
+        };
 
         loadLiveStreams();
         (function startIbSpotlight(){ let tries = 0; const wait = () => { if (sb || tries++ > 60) loadIbSpotlight(); else setTimeout(wait, 100); }; wait(); })();

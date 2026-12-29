@@ -18,6 +18,12 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Track opted-in streamers for achievements
+        continue-on-error: true
+        run: |
+          curl -sS -m 60 --fail-with-body -X POST \
+            https://komltxfbsthnumxknkbe.supabase.co/functions/v1/stream-tracker
+          echo
       - name: Scan streamers for live status
         env:
           TWITCH_CLIENT_ID: ${{ secrets.TWITCH_CLIENT_ID }}
