@@ -431,6 +431,53 @@
         .live-empty{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem 1.25rem;text-align:center;color:var(--text-muted);box-shadow:var(--card-shadow);font-size:.94rem;line-height:1.5}
         .live-opt-note{margin-top:.85rem;font-size:.82rem;color:var(--text-muted);text-align:center}
         .live-opt-note a{color:var(--accent-soft);text-decoration:underline}
+        /* Í Beinni spotlight: shown when nobody is live, or in spare room beside a few live channels */
+        .ib-spot{display:flex;flex-direction:column;gap:.45rem;min-width:0;min-height:0}
+        .ib-spot[hidden]{display:none!important}
+        .ib-spot-head{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+        .ib-spot-kicker{font-size:.76rem;font-weight:800;letter-spacing:.03em;text-transform:uppercase;color:var(--text-muted)}
+        .ib-spot-dots{display:flex;gap:.3rem;align-items:center}
+        .ib-spot-dot{width:.5rem;height:.5rem;padding:0;border-radius:50%;border:1px solid var(--border);background:var(--bg-elevated);cursor:pointer}
+        .ib-spot-dot.is-active{background:var(--accent);border-color:var(--accent)}
+        .ib-spot-card{position:relative;display:flex;flex-direction:column;gap:.35rem;min-width:0;padding:.8rem .9rem;border:1px solid var(--border);border-radius:var(--radius);background:linear-gradient(135deg,var(--bg-card),color-mix(in srgb,var(--accent) 10%,var(--bg-card)));color:var(--text);text-decoration:none;box-shadow:var(--card-shadow);overflow:hidden;cursor:pointer;text-align:left;font:inherit;transition:opacity .35s ease,border-color .15s ease}
+        .ib-spot-card:hover,.ib-spot-card:focus-visible{border-color:var(--accent)}
+        .ib-spot-card.is-fading{opacity:0}
+        .ib-spot-kind{align-self:flex-start;display:inline-flex;align-items:center;gap:.3rem;font-size:.7rem;font-weight:800;letter-spacing:.03em;padding:.14rem .5rem;border-radius:999px;border:1px solid color-mix(in srgb,var(--accent) 45%,var(--border));background:color-mix(in srgb,var(--accent) 14%,var(--bg-elevated));color:var(--text)}
+        .ib-spot-title{margin:0;font-size:1rem;line-height:1.25;font-weight:800;color:var(--text);overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+        .ib-spot-line{margin:0;font-size:.8rem;line-height:1.35;color:var(--text-muted);overflow-wrap:anywhere}
+        .ib-spot-line strong{color:var(--text)}
+        .ib-spot-offline{align-self:flex-start;font-size:.7rem;font-weight:700;padding:.1rem .45rem;border-radius:999px;border:1px solid var(--border);background:var(--bg-elevated);color:var(--text-muted)}
+        .ib-spot-cta{margin-top:auto;padding-top:.25rem;font-size:.8rem;font-weight:700;color:var(--accent-soft)}
+        .ib-spot-avatar{display:flex;align-items:center;justify-content:center;width:3rem;height:3rem;border-radius:50%;font-size:1.35rem;font-weight:900;background:color-mix(in srgb,var(--accent) 22%,var(--bg-elevated));border:2px solid color-mix(in srgb,var(--accent) 55%,var(--border));color:var(--text);flex:none}
+        .ib-spot-row{display:flex;align-items:center;gap:.7rem;min-width:0}
+        .ib-spot-slot{display:flex;flex-direction:column;min-width:0;min-height:0}
+        .ib-spot.is-solo .ib-spot-slot,.ib-spot.is-beside .ib-spot-slot{flex:1 1 auto}
+        .ib-spot-slot>.ib-spot-card{flex:1 1 auto}
+        .ib-spot-note{margin:0;font-size:.72rem;line-height:1.35;color:var(--text-muted);text-align:center}
+        .ib-spot.is-solo{flex:1 1 auto}
+        .ib-spot.is-solo .ib-spot-card{flex:1 1 auto;justify-content:center;padding:1.1rem 1.15rem;gap:.5rem}
+        .ib-spot.is-solo .ib-spot-title{font-size:1.15rem}
+        .ib-spot.is-solo .ib-spot-avatar{width:4rem;height:4rem;font-size:1.8rem}
+        .ib-spot.is-beside{margin-top:.55rem;padding-top:.55rem;border-top:1px dashed var(--border);flex:1 1 auto}
+        .ib-spot.is-beside .ib-spot-card{flex:1 1 auto;padding:.6rem .7rem}
+        .ib-spot.is-beside .ib-spot-title{font-size:.9rem;-webkit-line-clamp:2}
+        @media (prefers-reduced-motion:reduce){.ib-spot-card{transition:none}}
+        @media (min-width:1024px) and (min-height:760px){
+          body.mode-raunheimar #liveRoot>.ib-spot.is-solo{min-height:0;overflow:hidden}
+          body.mode-raunheimar .rh-live .live-hub:has(>.live-sidebar>.ib-spot){align-items:stretch}
+          body.mode-raunheimar .rh-live .live-sidebar:has(>.ib-spot){overflow:hidden}
+          body.mode-raunheimar .rh-live .live-sidebar>.ib-spot.is-beside{flex:1 1 auto;min-height:0;overflow:hidden}
+          body.mode-raunheimar .rh-live .ib-spot.is-beside .ib-spot-card{overflow:hidden}
+          body.mode-raunheimar .rh-live .ib-spot.is-beside.is-tight{gap:.3rem;margin-top:.4rem;padding-top:.4rem}
+          body.mode-raunheimar .rh-live .ib-spot.is-beside.is-tight .ib-spot-card{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:.5rem;row-gap:.1rem;padding:.4rem .6rem}
+          body.mode-raunheimar .rh-live .ib-spot.is-beside.is-tight .ib-spot-kind{grid-column:1;grid-row:1}
+          body.mode-raunheimar .rh-live .ib-spot.is-beside.is-tight .ib-spot-title{grid-column:1/-1;grid-row:2;font-size:.84rem;-webkit-line-clamp:1}
+          body.mode-raunheimar .rh-live .ib-spot.is-beside.is-tight .ib-spot-line,body.mode-raunheimar .rh-live .ib-spot.is-beside.is-tight .ib-spot-cta,body.mode-raunheimar .rh-live .ib-spot.is-beside.is-tight .ib-spot-offline{display:none}
+          body.mode-raunheimar .rh-live .ib-spot.is-beside.is-tight .ib-spot-slot .ib-spot-line:first-of-type{display:block;grid-column:1/-1;grid-row:3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.74rem}
+          body.mode-raunheimar .rh-live .ib-spot.is-beside.is-tight .ib-spot-row{grid-column:1/-1;grid-row:1;display:flex;align-items:center;gap:.5rem;min-width:0}
+          body.mode-raunheimar .rh-live .ib-spot.is-beside.is-tight .ib-spot-avatar{width:1.8rem;height:1.8rem;font-size:.9rem}
+          body.mode-raunheimar .rh-live .ib-spot.is-beside.is-tight .ib-spot-row .ib-spot-title{font-size:.86rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+        }
         @media (max-width:820px){.live-hub{grid-template-columns:1fr}.live-channels{max-height:280px}}
         .modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:200;align-items:center;justify-content:center}
         .modal-overlay.active{display:flex}
@@ -11273,6 +11320,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
             liveStreamsCache = Array.isArray(items) ? items : [];
             if (!liveStreamsCache.length) {
                 root.innerHTML = '<div class="live-empty">Enginn í beinni akkúrat núna — rásir birtast sjálfkrafa um leið og streymi hefst (athugað á 15 mínútna fresti).</div>';
+                mountIbSpotlight();
                 return;
             }
             const listHtml = liveStreamsCache.map((ch, idx) => {
@@ -11302,7 +11350,325 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                 + '</aside>'
                 + '</div>';
             renderLiveStage(0);
+            mountIbSpotlight();
         }
+
+        // ===== Í Beinni spotlight: keeps the Raunheimar Í Beinni panel showing real community items when nobody (or only a few) are live =====
+        const IB_SPOT_INTERVAL = 9000;
+        const IB_SPOT_MONTHS = ['janúar','febrúar','mars','apríl','maí','júní','júlí','ágúst','september','október','nóvember','desember'];
+        let ibSpotItems = [];
+        let ibSpotIdx = 0;
+        let ibSpotTimer = null;
+        let ibSpotHover = false;
+        let ibSpotFocus = false;
+        let ibSpotLoaded = false;
+        let ibSpotSignature = '';
+
+        function ibSpotFmt(iso, withTime){
+            if (!iso) return '';
+            const d = new Date(iso);
+            if (isNaN(d.getTime())) return '';
+            const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Atlantic/Reykjavik', day: 'numeric', month: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(d);
+            const get = t => (parts.find(x => x.type === t) || {}).value || '';
+            let out = get('day') + '. ' + (IB_SPOT_MONTHS[Number(get('month')) - 1] || '') + ' ' + get('year');
+            if (withTime) out += ' kl. ' + get('hour') + ':' + get('minute') + ' GMT';
+            return out;
+        }
+        function ibSpotHttps(u){
+            const s = safeUrl(u);
+            return /^https:\/\//i.test(s) ? s : '';
+        }
+        function ibSpotToday(){
+            const now = new Date();
+            return now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+        }
+        function ibSpotName(id){
+            const p = (Array.isArray(profilesCache) ? profilesCache : []).find(x => x.id === id);
+            return p ? displayNameOf(p) : '';
+        }
+
+        async function ibSpotFetchJson(url){
+            try { const r = await fetch(url, { cache: 'default' }); return r.ok ? await r.json() : null; } catch (e) { return null; }
+        }
+
+        async function loadIbSpotlight(){
+            const items = [];
+            const jobs = [];
+            // 1. Next upcoming tournament (Mót & Úrslit), approved rows only.
+            jobs.push((async () => {
+                if (!sb) return null;
+                try {
+                    const { data, error } = await sb.from('tournaments')
+                        .select('id,title,game,organizer,status,starts_at,ends_at,signup_opens_at,signup_closes_at,signup_url,bracket_url,is_approved')
+                        .eq('is_approved', true).eq('status', 'upcoming')
+                        .order('starts_at', { ascending: true, nullsFirst: false }).limit(10);
+                    if (error || !Array.isArray(data)) return null;
+                    const now = Date.now();
+                    const t = data.find(r => r.is_approved === true && r.status === 'upcoming' && r.title && (!r.starts_at || Date.parse(r.starts_at) >= now - 6 * 3600 * 1000));
+                    if (!t) return null;
+                    const lines = [];
+                    if (t.starts_at) lines.push('📅 ' + ibSpotFmt(t.starts_at, true));
+                    const meta = [];
+                    if (t.game) meta.push(String(t.game));
+                    if (t.organizer) meta.push('Skipuleggjandi: ' + String(t.organizer));
+                    if (meta.length) lines.push(meta.join(' · '));
+                    const opens = t.signup_opens_at ? Date.parse(t.signup_opens_at) : null;
+                    const closes = t.signup_closes_at ? Date.parse(t.signup_closes_at) : null;
+                    let signup = '';
+                    if (t.signup_opens_at || t.signup_closes_at || t.signup_url) {
+                        if (closes && closes <= now) signup = '';
+                        else if (opens && opens > now) signup = '⏳ Skráning hefst ' + ibSpotFmt(t.signup_opens_at, true);
+                        else signup = '🟢 Skráning opin' + (closes && closes > now ? ' til ' + ibSpotFmt(t.signup_closes_at, true) : '');
+                    }
+                    if (signup) lines.push(signup);
+                    const official = ibSpotHttps(t.signup_url) || ibSpotHttps(t.bracket_url);
+                    return { type: 'mot', kind: '🏆 Næsta mót', title: String(t.title), lines, href: official, action: official ? '' : 'mot', cta: official ? 'Opinber síða mótsins ↗' : 'Sjá Mót & Úrslit →' };
+                } catch (e) { return null; }
+            })());
+            // 2. Next event from events.json.
+            jobs.push((async () => {
+                const data = await ibSpotFetchJson('events.json');
+                if (!Array.isArray(data)) return null;
+                const today = ibSpotToday();
+                const ev = data.filter(e => e && e.title && (!e.isoDate || e.isoDate >= today))
+                    .sort((a, b) => String(a.isoDate || '9999').localeCompare(String(b.isoDate || '9999')))[0];
+                if (!ev) return null;
+                const lines = [];
+                if (ev.date) lines.push('📅 ' + String(ev.date));
+                if (ev.location) lines.push('📍 ' + String(ev.location));
+                const href = ibSpotHttps(ev.link);
+                return { type: 'event', kind: '📅 Næsti viðburður' + (ev.badge ? ' · ' + String(ev.badge) : ''), title: String(ev.title), lines, href, cta: href ? 'Nánar ↗' : '' };
+            })());
+            // 3. A featured Icelandic streamer from streamers.json, shown as an offline card (no images, no third-party requests).
+            jobs.push((async () => {
+                const data = await ibSpotFetchJson('streamers.json');
+                const list = data && Array.isArray(data.streamers) ? data.streamers : [];
+                const liveKeys = new Set(combinedLiveStreams().map(ch => String(ch.name || '').toLowerCase()));
+                const pool = list.filter(s => s && s.enabled !== false && s.name && !liveKeys.has(String(s.name).toLowerCase())).map(s => {
+                    let platform = s.platform, url = s.url;
+                    if (Array.isArray(s.channels) && s.channels.length) {
+                        const order = { twitch: 0, youtube: 1 };
+                        const ch = s.channels.slice().sort((a, b) => (order[a.platform] ?? 9) - (order[b.platform] ?? 9))[0];
+                        platform = ch.platform; url = ch.url;
+                    }
+                    return { name: String(s.name), platform: String(platform || ''), href: ibSpotHttps(url) };
+                }).filter(s => s.href);
+                if (!pool.length) return null;
+                const day = Math.floor(Date.now() / 86400000);
+                const s = pool[day % pool.length];
+                return { type: 'streamer', kind: '🎮 Íslenskur streymari', title: s.name, offline: true, avatar: s.name.trim().charAt(0).toUpperCase(), lines: [livePlatLabel(s.platform)], href: s.href, cta: 'Opna rásina á ' + livePlatLabel(s.platform) + ' ↗' };
+            })());
+            // 4. Open Hólmar "Til í hólm" ad, otherwise an accepted duel. Public data only (Birtinganafn + game).
+            jobs.push((async () => {
+                try {
+                    let ads = Array.isArray(duelAdsCache) ? duelAdsCache : [];
+                    let duels = Array.isArray(duelsCache) ? duelsCache : [];
+                    if (sb && !ads.length && !duels.length) {
+                        const [a, d] = await Promise.all([
+                            sb.from('duel_ads').select('id,user_id,game,created_at,expires_at').gt('expires_at', new Date().toISOString()).order('created_at', { ascending: false }).limit(20),
+                            sb.from('duels').select('id,challenger_id,opponent_id,game,status,created_at').eq('status', 'accepted').order('created_at', { ascending: false }).limit(20)
+                        ]);
+                        ads = !a.error && Array.isArray(a.data) ? a.data : [];
+                        duels = !d.error && Array.isArray(d.data) ? d.data : [];
+                    }
+                    const now = Date.now();
+                    if (sb && !(Array.isArray(profilesCache) && profilesCache.length)) {
+                        const pr = await sb.from('profiles').select('id,display_name,username');
+                        if (!pr.error && Array.isArray(pr.data) && !(Array.isArray(profilesCache) && profilesCache.length)) profilesCache = pr.data;
+                    }
+                    const ad = ads.filter(x => x && Date.parse(x.expires_at) > now).sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at))[0];
+                    if (ad) {
+                        const name = ibSpotName(ad.user_id);
+                        if (name) return { type: 'holmar', kind: '⚔️ Hólmar · Til í hólm', title: name + ' er til í hólm', lines: [ad.game ? 'Leikur: ' + String(ad.game) : '', 'Opin áskorun – hver skorar á?'].filter(Boolean), action: 'holmar', cta: 'Fara í Hólma →' };
+                    }
+                    const duel = duels.filter(x => x && x.status === 'accepted').sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at))[0];
+                    if (duel) {
+                        const a = ibSpotName(duel.challenger_id), b = ibSpotName(duel.opponent_id);
+                        if (a && b) return { type: 'holmar', kind: '⚔️ Hólmar · Samþykktur hólmur', title: a + ' vs ' + b, lines: [duel.game ? 'Leikur: ' + String(duel.game) : ''].filter(Boolean), action: 'holmar', cta: 'Fara í Hólma →' };
+                    }
+                } catch (e) {}
+                return null;
+            })());
+            const results = await Promise.all(jobs);
+            ibSpotItems = results.filter(Boolean);
+            ibSpotLoaded = true;
+            if (ibSpotIdx >= ibSpotItems.length) ibSpotIdx = 0;
+            ibSpotSignature = '';
+            renderCombinedLive(true);
+        }
+
+        function ibSpotCardHtml(item){
+            const body = '<span class="ib-spot-kind">' + esc(item.kind) + '</span>'
+                + (item.type === 'streamer'
+                    ? '<span class="ib-spot-row"><span class="ib-spot-avatar" aria-hidden="true">' + esc(item.avatar || '?') + '</span><span style="min-width:0"><span class="ib-spot-title" style="display:block">' + esc(item.title) + '</span>'
+                        + '<span class="ib-spot-line" style="display:block">' + esc(item.lines.join(' · ')) + '</span></span></span>'
+                        + '<span class="ib-spot-offline">⚫ Ekki í beinni núna</span>'
+                    : '<span class="ib-spot-title">' + esc(item.title) + '</span>'
+                        + item.lines.map(l => '<span class="ib-spot-line">' + esc(l) + '</span>').join(''))
+                + (item.cta ? '<span class="ib-spot-cta">' + esc(item.cta) + '</span>' : '');
+            const common = ' class="ib-spot-card" data-ib-type="' + esc(item.type) + '"';
+            if (item.href) return '<a' + common + ' href="' + esc(item.href) + '" target="_blank" rel="noopener noreferrer">' + body + '</a>';
+            return '<div' + common + ' role="button" tabindex="0" data-ib-action="' + esc(item.action || '') + '">' + body + '</div>';
+        }
+
+        function ibSpotHtml(mode){
+            if (!ibSpotItems.length) return '';
+            const item = ibSpotItems[ibSpotIdx] || ibSpotItems[0];
+            const kicker = mode === 'solo' ? 'Enginn í beinni núna · Kíktu á þetta' : 'Kíktu á þetta á meðan';
+            const dots = ibSpotItems.length > 1 ? '<span class="ib-spot-dots" role="tablist" aria-label="Velja atriði">' + ibSpotItems.map((it, i) =>
+                '<button type="button" class="ib-spot-dot' + (i === ibSpotIdx ? ' is-active' : '') + '" data-ib-dot="' + i + '" role="tab" aria-selected="' + (i === ibSpotIdx ? 'true' : 'false') + '" aria-label="' + esc(it.kind + ': ' + it.title) + '"></button>').join('') + '</span>' : '';
+            return '<section class="ib-spot ' + (mode === 'solo' ? 'is-solo' : 'is-beside') + '" id="ibSpot" data-ib-mode="' + mode + '" aria-roledescription="myndasýning" aria-label="Kíktu á þetta">'
+                + '<div class="ib-spot-head"><span class="ib-spot-kicker">' + esc(kicker) + '</span>' + dots + '</div>'
+                + '<div class="ib-spot-slot" aria-live="off">' + ibSpotCardHtml(item) + '</div>'
+                + (mode === 'solo' ? '<p class="ib-spot-note">Rásir birtast hér sjálfkrafa um leið og streymi hefst.</p>' : '')
+                + '</section>';
+        }
+
+        function ibSpotReducedMotion(){
+            try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; }
+        }
+        function ibSpotPaused(){
+            return ibSpotHover || ibSpotFocus || document.visibilityState !== 'visible' || ibSpotReducedMotion();
+        }
+        function ibSpotShow(i, animate){
+            const spot = document.getElementById('ibSpot');
+            if (!spot || !ibSpotItems.length) return;
+            ibSpotIdx = ((i % ibSpotItems.length) + ibSpotItems.length) % ibSpotItems.length;
+            const slot = spot.querySelector('.ib-spot-slot');
+            const paint = () => { if (slot) slot.innerHTML = ibSpotCardHtml(ibSpotItems[ibSpotIdx]); if (spot.getAttribute('data-ib-mode') === 'beside') ibSpotFitBeside(); };
+            const card = slot && slot.firstElementChild;
+            if (animate && card && !ibSpotReducedMotion()) {
+                card.classList.add('is-fading');
+                setTimeout(paint, 300);
+            } else paint();
+            if (spot.getAttribute('data-ib-mode') === 'beside') ibSpotFitBeside();
+            spot.querySelectorAll('[data-ib-dot]').forEach(d => {
+                const on = Number(d.getAttribute('data-ib-dot')) === ibSpotIdx;
+                d.classList.toggle('is-active', on);
+                d.setAttribute('aria-selected', on ? 'true' : 'false');
+            });
+        }
+        function ibSpotStartTimer(){
+            if (ibSpotTimer || ibSpotItems.length < 2) return;
+            ibSpotTimer = setInterval(() => {
+                if (!document.getElementById('ibSpot') || ibSpotPaused()) return;
+                ibSpotShow(ibSpotIdx + 1, true);
+            }, IB_SPOT_INTERVAL);
+        }
+
+        function ibSpotBesideClipped(spot){
+            // True if the label, the title or the date/detail line is cut off or pushed outside the card.
+            const card = spot.querySelector('.ib-spot-card');
+            if (!card) return true;
+            const sr = spot.getBoundingClientRect();
+            const cr = card.getBoundingClientRect();
+            if (spot.scrollHeight > spot.clientHeight + 2 || card.scrollHeight > card.clientHeight + 2) return true;
+            const parts = [spot.querySelector('.ib-spot-kicker'), card.querySelector('.ib-spot-kind'), card.querySelector('.ib-spot-title')]
+                .concat([...card.querySelectorAll('.ib-spot-line, .ib-spot-offline')]);
+            for (const el of parts) {
+                if (!el) continue;
+                const r = el.getBoundingClientRect();
+                if (r.height < 1 || r.width < 1) return true;
+                if (r.bottom > cr.bottom - 1 || r.bottom > sr.bottom + 1 || r.right > cr.right + 1) return true;
+                if (el.scrollHeight > el.clientHeight + 2 || el.scrollWidth > el.clientWidth + 2) return true;
+            }
+            return false;
+        }
+
+        function ibSpotFitBeside(){
+            const spot = document.getElementById('ibSpot');
+            if (!spot || spot.getAttribute('data-ib-mode') !== 'beside') return;
+            const side = spot.closest('.live-sidebar');
+            if (!side) return;
+            spot.hidden = false;
+            spot.classList.remove('is-tight');
+            const sideStyle = getComputedStyle(side);
+            const constrained = sideStyle.overflow === 'hidden' && side.clientHeight > 0 && getComputedStyle(spot.parentElement).display === 'flex';
+            if (!constrained) {
+                // Scrolling layouts (mobile/tablet): show below the live content for up to 3 live channels, if it fits cleanly.
+                spot.hidden = liveStreamsCache.length > 3;
+                if (!spot.hidden && (spot.scrollWidth > spot.clientWidth + 2 || ibSpotBesideClipped(spot))) spot.hidden = true;
+                return;
+            }
+            // Fixed-height desktop panel: a live channel already fills the panel, so only keep the spotlight
+            // if its label, title and date line fit in the spare room without clipping; otherwise hide it.
+            spot.hidden = ibSpotBesideClipped(spot);
+        }
+
+        function mountIbSpotlight(){
+            const root = document.getElementById('liveRoot');
+            if (!root || !ibSpotLoaded) return;
+            root.querySelectorAll('.ib-spot').forEach(el => el.remove());
+            if (!ibSpotItems.length) {
+                if (!liveStreamsCache.length) root.innerHTML = '<div class="live-empty">Enginn í beinni akkúrat núna — rásir birtast sjálfkrafa um leið og streymi hefst (athugað á 15 mínútna fresti).</div>';
+                return;
+            }
+            if (!liveStreamsCache.length) {
+                root.innerHTML = ibSpotHtml('solo');
+            } else {
+                if (liveStreamsCache.length > 3) return;
+                const side = root.querySelector('.live-sidebar');
+                if (!side) return;
+                side.insertAdjacentHTML('beforeend', ibSpotHtml('beside'));
+                ibSpotFitBeside();
+            }
+            const spot = document.getElementById('ibSpot');
+            if (!spot) return;
+            spot.addEventListener('mouseenter', () => { ibSpotHover = true; });
+            spot.addEventListener('mouseleave', () => { ibSpotHover = false; });
+            spot.addEventListener('focusin', () => { ibSpotFocus = true; });
+            spot.addEventListener('focusout', e => { if (!spot.contains(e.relatedTarget)) ibSpotFocus = false; });
+            ibSpotStartTimer();
+        }
+
+        function ibSpotOpenHolmar(){
+            if (!currentUser) {
+                if (typeof openHighlightLoginPrompt === 'function') {
+                    openHighlightLoginPrompt();
+                    const t = document.getElementById('hlLoginTitle');
+                    const p = document.querySelector('#hlLoginModal .modal p');
+                    if (t) t.textContent = '⚔️ Hólmar';
+                    if (p) p.textContent = 'Skráðu þig inn til að sjá Hólma og taka þátt í HUB.';
+                } else if (typeof signInWithDiscord === 'function') signInWithDiscord();
+                return;
+            }
+            if (typeof window.showHubMode === 'function') window.showHubMode();
+            try { history.replaceState(null, '', '#holmar'); } catch (e) {}
+            const h = document.getElementById('holmar');
+            if (h) setTimeout(() => h.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+        }
+        function ibSpotOpenMot(){
+            if (!document.body.classList.contains('is-member')) {
+                const btn = document.getElementById('motPublicOpen');
+                if (btn) { btn.click(); return; }
+            }
+            if (typeof window.showHubMode === 'function') window.showHubMode();
+            try { history.replaceState(null, '', '#mot-urslit'); } catch (e) {}
+            const m = document.getElementById('mot-urslit');
+            if (m) setTimeout(() => m.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
+        }
+        (function bindIbSpotlight(){
+            const root = document.getElementById('liveRoot');
+            if (!root) return;
+            const activate = el => {
+                const action = el.getAttribute('data-ib-action');
+                if (action === 'holmar') ibSpotOpenHolmar();
+                else if (action === 'mot') ibSpotOpenMot();
+            };
+            root.addEventListener('click', e => {
+                const dot = e.target.closest && e.target.closest('[data-ib-dot]');
+                if (dot) { ibSpotShow(Number(dot.getAttribute('data-ib-dot')), false); return; }
+                const card = e.target.closest && e.target.closest('[data-ib-action]');
+                if (card) activate(card);
+            });
+            root.addEventListener('keydown', e => {
+                if (e.key !== 'Enter' && e.key !== ' ') return;
+                const card = e.target.closest && e.target.closest('[data-ib-action]');
+                if (card) { e.preventDefault(); activate(card); }
+            });
+            let rt = null;
+            window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(ibSpotFitBeside, 120); });
+        })();
 
         async function loadLiveStreams(){
             const root = document.getElementById('liveRoot');
@@ -11701,6 +12067,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
         })();
 
         loadLiveStreams();
+        (function startIbSpotlight(){ let tries = 0; const wait = () => { if (sb || tries++ > 60) loadIbSpotlight(); else setTimeout(wait, 100); }; wait(); })();
         if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', initSupabase); } else { initSupabase(); }
     </script>
 <script>(function(){var hd=document.querySelector('header'),nv=document.querySelector('.section-nav');if(!hd)return;function u(){var hh=Math.round(hd.getBoundingClientRect().height),nh=nv?Math.round(nv.getBoundingClientRect().height):0;document.documentElement.style.setProperty('--header-h',hh+'px');document.documentElement.style.setProperty('--sticky-h',(hh+nh)+'px')}u();window.addEventListener('resize',u);window.addEventListener('load',u);if(window.ResizeObserver){var ro=new ResizeObserver(u);ro.observe(hd);if(nv)ro.observe(nv)}var ts=document.getElementById('themeSelect');if(ts)ts.addEventListener('change',function(){setTimeout(u,0)})})();</script>
