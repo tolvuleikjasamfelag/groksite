@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29T20:41:33Z",
+  "updated_at": "2026-12-29T21:23:55Z",
   "live": [
     {
       "name": "JOISPOI",
@@ -8,10 +8,22 @@
       "url": "https://www.twitch.tv/joispoi24",
       "title": "🍺1 FACEIT GAME = 1 BEER 🍺 - !upgrader",
       "game": "Counter-Strike",
-      "viewers": 225,
+      "viewers": 86,
       "video_id": null,
       "thumbnail": "https://static-cdn.jtvnw.net/previews-ttv/live_user_joispoi24-1280x720.jpg",
-      "confirmed_at": "2026-12-29T20:41:33Z"
+      "confirmed_at": "2026-12-29T21:23:55Z"
+    },
+    {
+      "name": "Icenosi",
+      "platform": "twitch",
+      "handle": "icenosi",
+      "url": "https://www.twitch.tv/icenosi",
+      "title": "🎄TESTING OUT VERTICAL ON EVERY PLATFORM! WHAT SHOULD WE PLAY?🎄│29th ALMOST NEW YEAR!",
+      "game": "VALORANT",
+      "viewers": 14,
+      "video_id": null,
+      "thumbnail": "https://static-cdn.jtvnw.net/previews-ttv/live_user_icenosi-1280x720.jpg",
+      "confirmed_at": "2026-12-29T21:23:55Z"
     },
     {
       "name": "DiddiDidrix",
@@ -20,10 +32,10 @@
       "url": "https://www.twitch.tv/diddididrix",
       "title": "🎮🔴IM BACK!! HAPPY HOLIDAYS! 🔴!op.gg !trailer | !youtube",
       "game": "League of Legends",
-      "viewers": 1,
+      "viewers": 2,
       "video_id": null,
       "thumbnail": "https://static-cdn.jtvnw.net/previews-ttv/live_user_diddididrix-1280x720.jpg",
-      "confirmed_at": "2026-12-29T20:41:33Z"
+      "confirmed_at": "2026-12-29T21:23:55Z"
     }
   ]
 }
