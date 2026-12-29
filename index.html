@@ -585,6 +585,64 @@ body.mode-raunheimar #liveRoot .im-fallback{font-size:.65rem;padding:.2rem}
 body.mode-raunheimar #liveRoot .im-cell.is-duel .im-name{-webkit-line-clamp:3;font-size:.75rem}
 body.mode-raunheimar #liveRoot .im-more{min-height:1.7rem;padding:.2rem .6rem}
 }
+/* ===== ⭐ Meðmæli on Í Beinni — theme variables only ===== */
+#i-beinni #live{position:relative}
+#live .sp-btn{display:inline-flex;align-items:center;justify-content:center;gap:.18rem;margin:0;padding:.06rem .4rem;min-height:1.3rem;border-radius:999px;border:1px solid var(--border);background:var(--bg-elevated);color:var(--text);font:inherit;font-size:.68rem;font-weight:800;line-height:1.2;white-space:nowrap;cursor:pointer;font-variant-numeric:tabular-nums;box-shadow:none;text-transform:none;letter-spacing:0;z-index:2}
+#live .sp-btn:hover,#live .sp-btn:focus-visible{border-color:var(--accent-soft)}
+#live .sp-btn:focus-visible,#live .sp-mine:focus-visible,.sp-pop button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+#live .sp-btn.is-on{background:color-mix(in srgb,var(--accent) 24%,var(--bg-elevated));border-color:var(--accent);color:var(--text)}
+#live .sp-btn[aria-busy="true"]{opacity:.7}
+#live .sp-star{font-size:.9em;line-height:1}
+#live .sp-btn:not(.is-on) .sp-star{filter:saturate(.75)}
+#liveRoot .im-cell>.sp-btn{position:absolute;right:.3rem;bottom:calc(var(--sp-below,2.7rem) + .3rem);background:color-mix(in srgb,var(--bg-card) 94%,transparent)}
+#liveRoot .im-cell>.sp-btn.is-on{background:color-mix(in srgb,var(--accent) 28%,var(--bg-card))}
+#liveRoot .im-cell:has(>.sp-btn) .im-title{padding-right:3.3rem}
+#liveRoot .im-cell:has(>.sp-btn) .im-duel,#liveRoot .im-cell:has(>.sp-btn) .sp-new{max-width:calc(100% - 3.4rem);overflow:hidden}
+@media (min-width:1024px) and (max-width:1180px) and (min-height:760px){
+body.mode-raunheimar #liveRoot .im-cell>.sp-btn{bottom:.25rem}
+body.mode-raunheimar #liveRoot .im-cell:has(>.sp-btn) .im-title{padding-right:.45rem}
+body.mode-raunheimar #liveRoot .im-cell:has(>.sp-btn) .im-duel,body.mode-raunheimar #liveRoot .im-cell:has(>.sp-btn) .sp-new{max-width:calc(100% - .4rem)}
+}
+#liveRoot .im-row:has(>.sp-btn){flex-direction:row;flex-wrap:wrap;align-items:center}
+#liveRoot .im-row:has(>.sp-btn)>.im-rowlink{flex:1 1 0;padding-right:.35rem}
+#liveRoot .im-row>.sp-btn{flex:0 0 auto;margin-right:.4rem}
+#liveRoot .im-row:has(>.sp-btn)>.im-actions{flex:1 0 100%}
+#liveStage.live-stage{position:relative}
+#liveStage.live-stage>.sp-btn{position:absolute;top:.8rem;right:.8rem;font-size:.78rem;padding:.25rem .6rem}
+#liveRoot .ib-spot-slot{position:relative}
+#liveRoot .ib-spot-slot>.sp-btn{position:absolute;top:.75rem;right:.8rem;font-size:.74rem;padding:.2rem .55rem;transition:opacity .3s ease}
+#liveRoot .ib-spot.is-solo .ib-spot-slot>.sp-btn{top:1.05rem;right:1.1rem}
+#liveRoot .ib-spot.is-beside .ib-spot-slot>.sp-btn{top:.55rem;right:.65rem;font-size:.68rem;padding:.12rem .45rem}
+#liveRoot .ib-spot-slot:has(>.sp-btn) .ib-spot-kind{max-width:calc(100% - 3.8rem)}
+#liveRoot .ib-spot-card.is-fading+.sp-btn{opacity:0;pointer-events:none}
+#liveRoot .sp-new{position:absolute;left:.25rem;bottom:.35rem;max-width:calc(100% - .6rem);font-size:.56rem;padding:.05rem .3rem;border-color:color-mix(in srgb,var(--accent) 55%,var(--border))}
+#liveRoot .sp-new[hidden]{display:none}
+@media (min-width:1024px) and (max-width:1180px) and (min-height:760px){#liveRoot .sp-new{bottom:1.4rem;left:.2rem;font-size:.5rem;padding:.04rem .25rem}}
+#live .sp-mine{margin-left:auto;flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:inherit;font-size:.66rem;font-weight:800;line-height:1.25;padding:.1rem .45rem;border-radius:999px;border:1px solid var(--border);background:var(--bg-elevated);color:var(--text);cursor:pointer}
+#live .sp-mine[hidden]{display:none}
+#live .hf-head:has(>.sp-mine:not([hidden])){column-gap:.4rem}
+#live .hf-head:has(>.sp-mine:not([hidden]))>h2{flex:0 0 auto}
+#live .sp-mine:hover{border-color:var(--accent-soft)}
+#live .sp-pop{position:absolute;left:0;right:0;top:2.2rem;z-index:20;display:flex;flex-direction:column;gap:.4rem;padding:.6rem .75rem;border:1px solid var(--accent);border-radius:var(--radius-sm);background:var(--bg-card);color:var(--text);box-shadow:var(--card-shadow);font-size:.8rem;line-height:1.35}
+#live .sp-pop[hidden]{display:none}
+#live .sp-pop-top{display:flex;align-items:flex-start;justify-content:space-between;gap:.5rem}
+#live .sp-pop strong{font-size:.84rem}
+#live .sp-pop p{margin:0;color:var(--text-muted);font-size:.74rem}
+#live .sp-pop-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.25rem}
+#live .sp-pop-list[hidden]{display:none}
+#live .sp-pop-list li{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.25rem .4rem;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--bg-elevated)}
+#live .sp-pop-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+#live .sp-pop-days{color:var(--text-muted);font-weight:600;font-size:.7rem;margin-left:.3rem}
+#live .sp-pop-x,#live .sp-pop-rm{font:inherit;font-size:.72rem;font-weight:800;line-height:1.2;padding:.18rem .5rem;border-radius:999px;border:1px solid var(--border);background:var(--bg-card);color:var(--text);cursor:pointer;flex:none}
+#live .sp-pop-rm:hover,#live .sp-pop-x:hover{border-color:var(--accent)}
+@media (max-width:820px){
+#live .sp-btn{min-height:1.7rem;padding:.12rem .5rem;font-size:.74rem}
+#liveRoot .im-cell:has(>.sp-btn) .im-title{padding-right:3.7rem}
+#liveRoot .im-cell:has(>.sp-btn) .im-duel,#liveRoot .im-cell:has(>.sp-btn) .sp-new{max-width:calc(100% - 3.8rem)}
+#liveRoot .im-cell>.sp-btn{min-height:1.55rem;padding:.1rem .42rem;font-size:.7rem}
+#live .sp-pop-x,#live .sp-pop-rm{min-height:32px;padding:.3rem .7rem}
+}
+@media (prefers-reduced-motion:reduce){#liveRoot .ib-spot-slot>.sp-btn{transition:none}}
         .modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:200;align-items:center;justify-content:center}
         .modal-overlay.active{display:flex}
         .modal{background:var(--bg-card);color:var(--text);border:1px solid var(--border);border-radius:var(--radius);padding:1.75rem;max-width:420px;width:90%;box-shadow:var(--card-shadow)}
@@ -7468,6 +7526,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
         const DISCORD_ICON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="flex:none"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>';
         function updateAuthUI(){
             if (typeof window.syncHubNotifications === 'function') window.syncHubNotifications();
+            if (typeof window.syncStreamerPromotes === 'function') window.syncStreamerPromotes();
             try { updateMemberPreviewUI(); } catch (e) {}
             try { syncDuelBroadcastAuth(); } catch (e) {}
             (function(){const n=document.getElementById('liveOptNote');if(n)n.innerHTML=currentUser?'Viltu bæta við rás? <a href="#forums" onclick="event.preventDefault();openLiveRequestComposer()">Requestaðu hér</a>.':'Viltu bæta við rás? <a href="#" onclick="event.preventDefault();signInWithDiscord()">Loggaðu þig inn</a>.';})();
@@ -11468,7 +11527,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                 + (ch.game ? '<span class="live-tag">' + esc(ch.game) + '</span>' : '')
                 + (viewersTxt ? '<span>' + esc(viewersTxt) + '</span>' : '')
                 + '  </div>'
-                + '</div>';
+                + '</div>' + spBtnFor(ch);
 
             loadDuelBroadcastPreview(ch);
             document.querySelectorAll('#liveChannels .live-ch-btn').forEach((btn, i) => {
@@ -11484,15 +11543,16 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
         }
 
         // ===== Í Beinni adaptive mosaic =====
-        // Ranking: Hólmar duel streams first, then viewer count (highest first), then unknown viewer counts in their existing order.
+        // Ranking: Hólmar duel streams first, then 30-day ⭐ meðmæli, then viewer count (highest first), then unknown viewer counts in their existing order.
         var imKeyFocus = false;
         function imViewers(ch){
             const n = ch && ch.viewers;
             return typeof n === 'number' && Number.isFinite(n) && n >= 0 ? n : null;
         }
         function imRank(items){
-            return items.map((ch, i) => ({ ch, i, d: ch.duel ? 0 : 1, v: imViewers(ch) })).sort((a, b) =>
+            return items.map((ch, i) => ({ ch, i, d: ch.duel ? 0 : 1, p: spCount(ch), v: imViewers(ch) })).sort((a, b) =>
                 a.d - b.d
+                || b.p - a.p
                 || (a.v === null ? 1 : 0) - (b.v === null ? 1 : 0)
                 || (a.v !== null && b.v !== null ? b.v - a.v : 0)
                 || a.i - b.i
@@ -11580,14 +11640,14 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                 + '<span class="im-fallback" aria-hidden="true">' + esc(info.name) + '</span>'
                 + '<span class="im-chip im-live' + (info.v === null ? ' is-bare' : '') + '" aria-hidden="true"><span class="live-pulse-dot"></span><span class="im-viewers">' + esc(info.compact) + '</span></span>'
                 + '<span class="im-chip im-plat" aria-hidden="true">' + esc(info.plat) + '</span>'
-                + (ch.duel ? '<span class="im-chip im-duel" aria-hidden="true">⚔️ Hólmur</span>' : '')
+                + (ch.duel ? '<span class="im-chip im-duel" aria-hidden="true">⚔️ Hólmur</span>' : '<span class="im-chip sp-new" aria-hidden="true" hidden>✨ Nýtt andlit</span>')
                 + '<span class="im-title" aria-hidden="true"' + (info.title ? '' : ' hidden') + '><span>' + esc(info.title) + '</span></span>'
                 + '</span>'
                 + '<span class="im-body" aria-hidden="true">'
                 + '<span class="im-name">' + esc((ch.duel ? '⚔️ ' : '') + info.name) + '</span>'
                 + '<span class="im-game"' + (info.game ? '' : ' hidden') + '>' + esc(info.game) + '</span>'
                 + '</span>'
-                + imLinkClose(ch) + imStaff(ch) + '</div>';
+                + imLinkClose(ch) + imStaff(ch) + spBtnFor(ch) + '</div>';
             const cell = holder.firstElementChild;
             cell._imSig = imTileSig(ch);
             const media = cell.querySelector('.im-media');
@@ -11652,7 +11712,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                     + '</span>'
                     + '<span class="im-rowside" aria-hidden="true"><span class="im-chip im-plat">' + esc(info.plat) + '</span>'
                     + '<span class="im-rowviewers"' + (info.v !== null ? '' : ' hidden') + '>' + esc(info.v !== null ? formatViewers(info.v) : '') + '</span></span>'
-                    + imLinkClose(ch) + imStaff(ch) + '</li>';
+                    + imLinkClose(ch) + imStaff(ch) + spBtnFor(ch) + '</li>';
             }).join('');
         }
 
@@ -11690,6 +11750,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
             const keys = new Set(list.map(liveChannelKey));
             for (const [k] of tiles) if (!keys.has(k)) tiles.delete(k);
             if (imListOpen) {
+                spStopNew();
                 const oldList = wrap.querySelector('.im-list');
                 const scroll = oldList ? oldList.scrollTop : 0;
                 const hadFocus = wrap.contains(document.activeElement);
@@ -11709,7 +11770,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                 grid.setAttribute('aria-label', 'Rásir í beinni');
                 wrap.appendChild(grid);
             }
-            const shown = list.slice(0, 4);
+            const { shown, newKey } = spShown(list);
             grid.setAttribute('data-im-n', String(shown.length));
             const want = shown.map(ch => {
                 const k = liveChannelKey(ch);
@@ -11726,11 +11787,20 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                     }
                     tiles.set(k, cell);
                 }
+                const fresh1 = cell.querySelector('.sp-new');
+                if (fresh1) {
+                    const on = !!newKey && k === newKey;
+                    fresh1.hidden = !on;
+                    cell.classList.toggle('is-newface', on);
+                    const tile = cell.querySelector('.im-tile');
+                    if (on) tile.setAttribute('aria-label', 'Nýtt andlit: ' + imInfo(ch).aria);
+                }
                 return cell;
             });
             Array.from(grid.children).forEach(el => { if (!want.includes(el)) el.remove(); });
             want.forEach((cell, i) => { if (grid.children[i] !== cell) grid.insertBefore(cell, grid.children[i] || null); });
-            const rest = list.slice(4);
+            const shownSet = new Set(shown);
+            const rest = list.filter(ch => !shownSet.has(ch));
             let more = wrap.querySelector(':scope > .im-more');
             if (rest.length) {
                 if (!more) {
@@ -11744,11 +11814,13 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                 more.setAttribute('aria-label', '+' + rest.length + ' fleiri í beinni. Sýna allar ' + list.length + ' rásir');
                 if (switching && imKeyFocus) more.focus({ preventScroll: true });
             } else if (more) more.remove();
+            spWatchTiles();
         }
 
         function imRefreshMosaic(){
             const wrap = document.getElementById('liveMosaic');
             if (!wrap) return;
+            if (wrap._tiles && Array.from(wrap._tiles.values()).some(c => c.classList.contains('is-newface'))) setTimeout(spKeepNewLabel, 0);
             const byKey = new Map(liveStreamsCache.map(ch => [liveChannelKey(ch), ch]));
             wrap.querySelectorAll('.im-cell').forEach(cell => { const ch = byKey.get(cell.getAttribute('data-im-key')); if (ch) imUpdateTile(cell, ch); });
             wrap.querySelectorAll('.im-row').forEach(row => {
@@ -11783,6 +11855,8 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
             const root = document.getElementById('liveRoot');
             if (!root) return;
             liveStreamsCache = Array.isArray(items) ? items : [];
+            spRanked = spSig();
+            if (liveStreamsCache.length < 5) { spNewKey = ''; spStopNew(); }
             if (!liveStreamsCache.length) {
                 imListOpen = false; imUpdateHeader(0);
                 root.innerHTML = '<div class="live-empty">Enginn í beinni akkúrat núna — rásir birtast sjálfkrafa um leið og streymi hefst (athugað á 15 mínútna fresti).</div>';
@@ -11925,12 +11999,13 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                         const ch = s.channels.slice().sort((a, b) => (order[a.platform] ?? 9) - (order[b.platform] ?? 9))[0];
                         platform = ch.platform; url = ch.url;
                     }
-                    return { name: String(s.name), platform: String(platform || ''), href: ibSpotHttps(url) };
+                    const chans = ibStreamerChannels(s);
+                    return { name: String(s.name), platform: String(platform || ''), href: ibSpotHttps(url), key: chans.length ? spChannelKey(chans[0].platform, chans[0].handle) : '' };
                 }).filter(s => s.href);
                 if (!pool.length) return null;
-                const day = Math.floor(Date.now() / 86400000);
-                const s = pool[day % pool.length];
-                return { type: 'streamer', kind: '🎮 Íslenskur streymari', title: s.name, offline: true, avatar: s.name.trim().charAt(0).toUpperCase(), lines: [livePlatLabel(s.platform)], href: s.href, cta: 'Opna rásina á ' + livePlatLabel(s.platform) + ' ↗' };
+                spSpotPool = pool;
+                await Promise.race([spBoot(), new Promise(r => setTimeout(r, 2500))]);
+                return spSpotItem(spPickStreamer(pool));
             })());
             // 4. Open Hólmar "Til í hólm" ad, otherwise an accepted duel. Public data only (Birtinganafn + game).
             jobs.push((async () => {
@@ -11981,7 +12056,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                         + item.lines.map(l => '<span class="ib-spot-line">' + esc(l) + '</span>').join(''))
                 + (item.cta ? '<span class="ib-spot-cta">' + esc(item.cta) + '</span>' : '');
             const common = ' class="ib-spot-card" data-ib-type="' + esc(item.type) + '"';
-            if (item.href) return '<a' + common + ' href="' + esc(item.href) + '" target="_blank" rel="noopener noreferrer">' + body + '</a>';
+            if (item.href) return '<a' + common + ' href="' + esc(item.href) + '" target="_blank" rel="noopener noreferrer">' + body + '</a>' + (item.spKey ? spBtnHtml(item.spKey, item.title) : '');
             return '<div' + common + ' role="button" tabindex="0" data-ib-action="' + esc(item.action || '') + '">' + body + '</div>';
         }
 
@@ -12026,6 +12101,9 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
             if (ibSpotTimer || ibSpotItems.length < 2) return;
             ibSpotTimer = setInterval(() => {
                 if (!document.getElementById('ibSpot') || ibSpotPaused()) return;
+                const ni = (ibSpotIdx + 1) % ibSpotItems.length;
+                if (ibSpotItems[ni] && ibSpotItems[ni].type === 'streamer' && ibSpotItems[ni].seen) spRotateSpot(ni);
+                if (ibSpotItems[ni]) ibSpotItems[ni].seen = true;
                 ibSpotShow(ibSpotIdx + 1, true);
             }, IB_SPOT_INTERVAL);
         }
@@ -12378,10 +12456,11 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
 
         async function ibRefreshLive(reloadJson){
             if (document.visibilityState !== 'visible') return;
-            const jobs = [checkIbTwitchLive()];
+            const jobs = [checkIbTwitchLive(), sb && !spBusy ? spRefresh() : null];
             if (reloadJson) jobs.push(ibReloadLiveJson());
             await Promise.all(jobs);
             renderCombinedLive(false);
+            if (!spBusy && !spRerankTimer) spRerank();
         }
 
         function startIbLiveRefresh(){
@@ -12397,6 +12476,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
             const root = document.getElementById('liveRoot');
             if (!root) return;
             const twitchCheck = checkIbTwitchLive();
+            spBoot();
             try {
                 const res = await fetch('live.json', { cache: 'default' });
                 if (!res.ok) throw new Error(res.status);
@@ -12413,6 +12493,472 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
             twitchCheck.then(() => { renderCombinedLive(false); }, () => {});
             startIbLiveRefresh();
         }
+
+        // ===== ⭐ Meðmæli: members recommend up to 3 streamers =====
+        // streamer_key = "platform:handle" of the primary channel in streamers.json (Twitch > YouTube > other),
+        // lowercased and without "@". Hólmar streams from unlisted channels use "twitch:<channel>".
+        // Each meðmæli lasts 30 days, then stops counting and frees its slot.
+        const SP_MAX = 3;
+        const SP_LIFE_MS = 30 * 24 * 60 * 60 * 1000;
+        const SP_NEW_MS = 25000;
+        const SP_EXPIRY_TEXT = 'Meðmæli gilda í 30 daga. Svo renna þau út og þú færð plássið aftur.';
+        var spCounts = new Map();
+        var spMine = new Map();
+        var spUid = null;
+        var spLoaded = false;
+        var spMineLoaded = false;
+        var spInitial = null;
+        var spLoading = null;
+        var spBusy = false;
+        var spGen = 0;
+        var spRanked = '';
+        var spRerankTimer = null;
+        var spDefsCache = { defs: null, map: null };
+        var spNewKey = '';
+        var spNewTimer = null;
+        var spPopTimer = null;
+        var spSpotPool = [];
+
+        function spChannelKey(platform, handle){
+            const k = String(platform || '').trim().toLowerCase() + ':' + String(handle || '').trim().replace(/^@+/, '').toLowerCase();
+            return /^[a-z][a-z0-9_]{1,15}:[a-z0-9._-]{1,64}$/.test(k) ? k : '';
+        }
+        function spDefs(){
+            if (spDefsCache.defs === ibStreamersDef && spDefsCache.map) return spDefsCache.map;
+            const byChannel = new Map(), byName = new Map(), names = new Map();
+            (ibStreamersDef || []).forEach(s => {
+                if (!s.channels.length) return;
+                const key = spChannelKey(s.channels[0].platform, s.channels[0].handle);
+                if (!key) return;
+                names.set(key, String(s.name || s.channels[0].handle));
+                s.channels.forEach(c => byChannel.set(spChannelKey(c.platform, c.handle), key));
+                if (s.name) byName.set(String(s.name).toLowerCase(), key);
+            });
+            spDefsCache = { defs: ibStreamersDef, map: { byChannel, byName, names } };
+            return spDefsCache.map;
+        }
+        function spKeyFor(ch){
+            if (!ch || !ibStreamersDef) return '';
+            const own = spChannelKey(ch.platform, ch.handle);
+            const d = spDefs();
+            if (d.byChannel.has(own)) return d.byChannel.get(own);
+            if (!ch.duelOnly) { const n = d.byName.get(String(ch.name || '').toLowerCase()); if (n) return n; }
+            return own;
+        }
+        function spNameFor(key, ch){
+            const n = spDefs().names.get(key);
+            if (n) return n;
+            if (ch && ch.duelOnly) return String(ch.handle || key);
+            return ch ? String(ch.name || ch.handle || key) : key.slice(key.indexOf(':') + 1);
+        }
+        function spCountOf(key){ return key ? (spCounts.get(key) || 0) : 0; }
+        function spCount(ch){ return spLoaded ? spCountOf(spKeyFor(ch)) : 0; }
+        function spActiveMine(){
+            const now = Date.now();
+            for (const [k, t] of spMine) if (now - t >= SP_LIFE_MS) spMine.delete(k);
+            return spMine;
+        }
+        function spLeft(){ return Math.max(0, SP_MAX - spActiveMine().size); }
+        function spLeftText(){
+            const n = spLeft();
+            if (n === 0) return 'Þú hefur notað öll 3 meðmælin.';
+            return 'Þú átt ' + (n === 1 ? 'ein' : n) + ' meðmæli eftir.';
+        }
+        function spBtnLabel(key, name){
+            const n = spCountOf(key);
+            const on = !!spUid && spActiveMine().has(key);
+            const base = name + ': ' + n + ' meðmæli. ';
+            if (!currentUser) return base + 'Skráðu þig inn til að mæla með.';
+            return base + (on ? 'Þú mælir með. Smelltu til að taka meðmælin aftur.' : 'Smelltu til að mæla með.') + ' ' + spLeftText();
+        }
+        function spBtnHtml(key, name){
+            if (!key) return '';
+            const on = !!spUid && spActiveMine().has(key);
+            const label = esc(spBtnLabel(key, name));
+            return '<button type="button" class="sp-btn' + (on ? ' is-on' : '') + '" data-sp-key="' + esc(key) + '" data-sp-name="' + esc(name) + '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="' + label + '" title="' + label + '">'
+                + '<span class="sp-star" aria-hidden="true">⭐</span><span class="sp-n" aria-hidden="true">' + spCountOf(key) + '</span></button>';
+        }
+        function spBtnFor(ch){
+            const key = spKeyFor(ch);
+            return spBtnHtml(key, spNameFor(key, ch));
+        }
+        function spPaint(){
+            const live = document.getElementById('live');
+            if (!live) return;
+            // Tiles drawn before streamers.json arrived get their button now.
+            const byKey = new Map((liveStreamsCache || []).map(ch => [liveChannelKey(ch), ch]));
+            const wrap = document.getElementById('liveMosaic');
+            if (wrap && wrap._tiles) {
+                for (const [k, cell] of wrap._tiles) {
+                    const ch = byKey.get(k);
+                    if (ch && !cell.querySelector(':scope > .sp-btn')) { const h = spBtnFor(ch); if (h) cell.insertAdjacentHTML('beforeend', h); }
+                }
+                wrap.querySelectorAll('.im-row').forEach(row => {
+                    const ch = byKey.get(row.getAttribute('data-im-key'));
+                    if (ch && !row.querySelector(':scope > .sp-btn')) { const h = spBtnFor(ch); if (h) row.insertAdjacentHTML('beforeend', h); }
+                });
+            }
+            const stage = document.getElementById('liveStage');
+            if (stage && !stage.querySelector(':scope > .sp-btn')) {
+                const ch = liveStreamsCache[activeLiveIdx] || liveStreamsCache[0];
+                const h = ch ? spBtnFor(ch) : '';
+                if (h) stage.insertAdjacentHTML('beforeend', h);
+            }
+            const mine = spUid ? spActiveMine() : new Map();
+            live.querySelectorAll('.sp-btn').forEach(btn => {
+                const key = btn.getAttribute('data-sp-key');
+                const on = mine.has(key);
+                const n = String(spCountOf(key));
+                const nEl = btn.querySelector('.sp-n');
+                if (nEl.textContent !== n) nEl.textContent = n;
+                btn.classList.toggle('is-on', on);
+                btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+                const label = spBtnLabel(key, btn.getAttribute('data-sp-name') || '');
+                btn.setAttribute('aria-label', label);
+                btn.title = label;
+            });
+            const chip = document.getElementById('spMine');
+            if (chip) {
+                const show = !!(spUid && spMineLoaded);
+                chip.hidden = !show;
+                if (show) {
+                    chip.textContent = '⭐ ' + spLeft() + ' eftir';
+                    chip.setAttribute('aria-label', spLeftText() + ' Sjá meðmælin þín.');
+                    chip.title = spLeftText() + ' ' + SP_EXPIRY_TEXT;
+                }
+            }
+            const pop = document.getElementById('spPop');
+            if (pop && !pop.hidden && pop._open) spFillPop(pop, pop._msg);
+            if (!spUid && pop && !pop.hidden) spClosePop();
+        }
+
+        function spSig(){
+            return (liveStreamsCache || []).map(ch => liveChannelKey(ch) + '=' + spCount(ch)).sort().join('|');
+        }
+        function spRerank(){
+            clearTimeout(spRerankTimer); spRerankTimer = null;
+            const root = document.getElementById('liveRoot');
+            const sig = spSig();
+            if (!root || sig === spRanked) return;
+            spRanked = sig;
+            if (liveStreamsCache.length < 2 || !document.getElementById('liveMosaic')) return;
+            const next = imRank(liveStreamsCache);
+            const moved = next.some((ch, i) => liveChannelKey(ch) !== liveChannelKey(liveStreamsCache[i]));
+            liveStreamsCache = next;
+            const active = document.activeElement;
+            const focusKey = active && active.classList && active.classList.contains('sp-btn') && root.contains(active) ? active.getAttribute('data-sp-key') : '';
+            imRenderMosaic(root, false);
+            if (moved) {
+                const g = root.querySelector('.im-grid, .im-list');
+                if (g) { g.classList.remove('is-switching'); void g.offsetWidth; g.classList.add('is-switching'); setTimeout(() => g.classList.remove('is-switching'), 400); }
+            }
+            if (focusKey) {
+                const again = Array.from(root.querySelectorAll('.sp-btn')).find(b => b.getAttribute('data-sp-key') === focusKey);
+                (again || root.querySelector('.im-more, .im-back'))?.focus({ preventScroll: true });
+            }
+        }
+        function spScheduleRerank(ms){
+            clearTimeout(spRerankTimer);
+            spRerankTimer = setTimeout(spRerank, ms);
+        }
+
+        // Fairness for newcomers: with 5+ live, the 4th mosaic slot rotates among streams with 0–1 meðmæli.
+        function spCandidates(list){
+            if (list.length < 5 || !spLoaded || !ibStreamersDef || list[3].duel) return [];
+            return list.slice(3).filter(ch => !ch.duel && spCount(ch) <= 1)
+                .sort((a, b) => liveChannelKey(a).localeCompare(liveChannelKey(b)));
+        }
+        function spShown(list){
+            const shown = list.slice(0, 4);
+            const cands = spCandidates(list);
+            if (!cands.length) { spNewKey = ''; spStopNew(); return { shown, newKey: '' }; }
+            let pick = cands.find(ch => liveChannelKey(ch) === spNewKey);
+            if (!pick) {
+                pick = cands.find(ch => ch === list[3]) || cands[0];
+                spNewKey = liveChannelKey(pick);
+            }
+            shown[3] = pick;
+            if (cands.length > 1) spStartNew(); else spStopNew();
+            return { shown, newKey: spNewKey };
+        }
+        function spKeepNewLabel(){
+            const c = document.querySelector('#liveMosaic .im-cell.is-newface');
+            const t = c && c.querySelector('.im-tile');
+            if (t && !t.getAttribute('aria-label').startsWith('Nýtt andlit')) t.setAttribute('aria-label', 'Nýtt andlit: ' + t.getAttribute('aria-label'));
+        }
+        function spStopNew(){ if (spNewTimer) { clearInterval(spNewTimer); spNewTimer = null; } }
+        function spStartNew(){
+            if (spNewTimer) return;
+            spNewTimer = setInterval(spNextNew, SP_NEW_MS);
+        }
+        function spNextNew(){
+            const root = document.getElementById('liveRoot');
+            const cands = spCandidates(liveStreamsCache || []);
+            if (!root || !document.getElementById('liveMosaic') || cands.length < 2) { spStopNew(); return; }
+            if (imListOpen || document.visibilityState !== 'visible') return;
+            const cur = Array.from(root.querySelectorAll('.im-cell')).find(c => c.getAttribute('data-im-key') === spNewKey);
+            if (cur && (cur.matches(':hover') || cur.contains(document.activeElement))) return;
+            const i = cands.findIndex(ch => liveChannelKey(ch) === spNewKey);
+            spNewKey = liveChannelKey(cands[(i + 1) % cands.length]);
+            imRenderMosaic(root, false);
+        }
+
+        // Spotlight: more meðmæli mean better odds, but every streamer keeps a real chance.
+        function spPickStreamer(pool, avoid){
+            const list = pool.length > 1 && avoid ? pool.filter(s => s.key !== avoid) : pool;
+            if (!list.length) return null;
+            const w = list.map(s => 1 + Math.min(spCountOf(s.key), 10) * 0.5);
+            let r = Math.random() * w.reduce((a, b) => a + b, 0);
+            for (let i = 0; i < list.length; i++) { r -= w[i]; if (r < 0) return list[i]; }
+            return list[list.length - 1];
+        }
+        function spSpotItem(s){
+            return { type: 'streamer', kind: '🎮 Íslenskur streymari', title: s.name, offline: true, avatar: s.name.trim().charAt(0).toUpperCase(), lines: [livePlatLabel(s.platform)], href: s.href, cta: 'Opna rásina á ' + livePlatLabel(s.platform) + ' ↗', spKey: s.key };
+        }
+        function spRotateSpot(i){
+            const item = ibSpotItems[i];
+            if (!item || item.type !== 'streamer' || spSpotPool.length < 2) return;
+            const liveKeys = new Set((liveStreamsCache || []).map(spKeyFor));
+            const pool = spSpotPool.filter(s => !liveKeys.has(s.key));
+            const s = spPickStreamer(pool.length ? pool : spSpotPool, item.spKey);
+            if (!s) return;
+            ibSpotItems[i] = spSpotItem(s);
+            const dot = document.querySelector('#ibSpot [data-ib-dot="' + i + '"]');
+            if (dot) dot.setAttribute('aria-label', ibSpotItems[i].kind + ': ' + ibSpotItems[i].title);
+        }
+
+        var spSizer = typeof ResizeObserver === 'function' ? new ResizeObserver(entries => {
+            for (const e of entries) {
+                const cell = e.target;
+                const media = cell.querySelector('.im-media');
+                if (!cell.isConnected) { e.target._spSized = false; spSizer.unobserve(cell); continue; }
+                if (!media) continue;
+                const below = Math.max(0, cell.clientHeight - (media.offsetTop + media.offsetHeight));
+                cell.style.setProperty('--sp-below', below + 'px');
+            }
+        }) : null;
+        function spWatchTiles(){
+            const grid = document.querySelector('#liveMosaic .im-grid');
+            if (!grid || !spSizer) return;
+            for (const cell of grid.children) {
+                const media = cell.querySelector('.im-media');
+                if (!cell._spSized) { cell._spSized = true; spSizer.observe(cell); }
+                if (media && media.offsetHeight) cell.style.setProperty('--sp-below', Math.max(0, cell.clientHeight - (media.offsetTop + media.offsetHeight)) + 'px');
+            }
+        }
+        async function spFetchMine(uid){
+            const gen = spGen;
+            try {
+                const r = await sb.from('streamer_promotes').select('streamer_key,created_at').eq('user_id', uid).gt('created_at', new Date(Date.now() - SP_LIFE_MS).toISOString());
+                if (gen !== spGen || spBusy || spUid !== uid || r.error || !Array.isArray(r.data)) return;
+                spMine = new Map(r.data.map(x => [x.streamer_key, Date.parse(x.created_at)]).filter(x => Number.isFinite(x[1])));
+                spMineLoaded = true;
+            } catch (e) {}
+            spPaint();
+        }
+        async function spFetch(){
+            if (!sb) return false;
+            const gen = spGen;
+            const uid = currentUser ? currentUser.id : null;
+            if (uid && uid !== spUid) { spUid = uid; spMine = new Map(); spMineLoaded = false; }
+            try {
+                const [counts, mine] = await Promise.all([
+                    sb.rpc('get_streamer_promote_counts'),
+                    uid ? sb.from('streamer_promotes').select('streamer_key,created_at').eq('user_id', uid).gt('created_at', new Date(Date.now() - SP_LIFE_MS).toISOString()) : Promise.resolve({ data: [], error: null })
+                ]);
+                if (gen !== spGen || spBusy) return false;
+                if (!counts.error && Array.isArray(counts.data)) {
+                    const m = new Map();
+                    counts.data.forEach(r => { const n = Number(r && r.count); if (r && typeof r.streamer_key === 'string' && n > 0) m.set(r.streamer_key, n); });
+                    spCounts = m;
+                    spLoaded = true;
+                }
+                if (uid && uid === spUid && !mine.error && Array.isArray(mine.data)) {
+                    spMine = new Map(mine.data.map(r => [r.streamer_key, Date.parse(r.created_at)]).filter(r => Number.isFinite(r[1])));
+                    spMineLoaded = true;
+                }
+                return !counts.error;
+            } catch (e) { return false; }
+        }
+        function spRefresh(){
+            if (spLoading) return spLoading;
+            spLoading = spFetch().finally(() => { spLoading = null; spPaint(); });
+            return spLoading;
+        }
+        function spBoot(){
+            if (spInitial) return spInitial;
+            spInitial = (async () => {
+                for (let i = 0; !sb && i < 60; i++) await new Promise(r => setTimeout(r, 100));
+                await Promise.all([ibLoadStreamersDef(), spFetch()]);
+                spRerank();
+                spPaint();
+                
+            })().catch(() => {});
+            return spInitial;
+        }
+        window.syncStreamerPromotes = function(){
+            const uid = currentUser ? currentUser.id : null;
+            if (uid === spUid) return;
+            spUid = uid;
+            spMine = new Map();
+            spMineLoaded = false;
+            spPaint();
+            if (!uid || !sb) return;
+            // Before the first load finishes the boot request may already carry this member; only fetch own rows if it did not.
+            spBoot().then(() => { if (spUid === uid && !spMineLoaded) spFetchMine(uid); });
+        };
+
+        function spPopEl(){
+            let pop = document.getElementById('spPop');
+            if (pop) return pop;
+            const live = document.getElementById('live');
+            if (!live) return null;
+            pop = document.createElement('div');
+            pop.className = 'sp-pop';
+            pop.id = 'spPop';
+            pop.hidden = true;
+            pop.setAttribute('role', 'status');
+            pop.setAttribute('aria-live', 'polite');
+            pop.innerHTML = '<div class="sp-pop-top"><strong class="sp-pop-msg"></strong><button type="button" class="sp-pop-x" data-sp-close aria-label="Loka">✕</button></div><ul class="sp-pop-list" hidden></ul><p class="sp-pop-note"></p>';
+            live.appendChild(pop);
+            return pop;
+        }
+        function spFillPop(pop, msg){
+            pop._msg = msg || '';
+            const msgEl = pop.querySelector('.sp-pop-msg');
+            const text = msg || spLeftText();
+            if (msgEl.textContent !== text) msgEl.textContent = text;
+            pop.querySelector('.sp-pop-note').textContent = !spUid ? '' : (msg && spLeft() > 0 ? spLeftText() + ' ' : '') + SP_EXPIRY_TEXT;
+            const ul = pop.querySelector('.sp-pop-list');
+            const rows = pop._open ? Array.from(spActiveMine()) : [];
+            ul.hidden = !rows.length;
+            const html = rows.map(([k, t]) => {
+                const days = Math.max(1, Math.ceil((t + SP_LIFE_MS - Date.now()) / 86400000));
+                const name = spNameFor(k);
+                return '<li><span class="sp-pop-name">⭐ ' + esc(name) + '<span class="sp-pop-days">' + days + (days % 10 === 1 && days % 100 !== 11 ? ' dagur' : ' dagar') + ' eftir</span></span>'
+                    + '<button type="button" class="sp-pop-rm" data-sp-remove="' + esc(k) + '" aria-label="Fjarlægja meðmæli með ' + esc(name) + '">Fjarlægja</button></li>';
+            }).join('');
+            if (ul._html !== html) { ul.innerHTML = html; ul._html = html; }
+        }
+        function spShowPop(msg, open, ms){
+            const pop = spPopEl();
+            if (!pop) return;
+            clearTimeout(spPopTimer);
+            pop._open = !!open;
+            spFillPop(pop, msg);
+            pop.hidden = false;
+            const chip = document.getElementById('spMine');
+            if (chip) chip.setAttribute('aria-expanded', open ? 'true' : 'false');
+            const head = document.querySelector('#live .hf-head');
+            if (head) pop.style.top = (head.offsetTop + head.offsetHeight + 4) + 'px';
+            if (ms) spArmPop(pop, ms);
+        }
+        function spArmPop(pop, ms){
+            clearTimeout(spPopTimer);
+            spPopTimer = setTimeout(() => {
+                if (pop.matches(':hover') || pop.contains(document.activeElement)) { spArmPop(pop, 1500); return; }
+                spClosePop();
+            }, ms);
+        }
+        function spClosePop(){
+            clearTimeout(spPopTimer);
+            const pop = document.getElementById('spPop');
+            if (pop) { pop.hidden = true; pop._open = false; }
+            const chip = document.getElementById('spMine');
+            if (chip) chip.setAttribute('aria-expanded', 'false');
+        }
+        function spLimit(){
+            spShowPop('Öll 3 meðmælin þín eru í notkun. Fjarlægðu ein fyrst.', true, 9000);
+        }
+        function spLoginPrompt(){
+            if (typeof openHighlightLoginPrompt !== 'function') { if (typeof signInWithDiscord === 'function') signInWithDiscord(); return; }
+            openHighlightLoginPrompt();
+            const t = document.getElementById('hlLoginTitle');
+            const p = document.querySelector('#hlLoginModal .modal p');
+            if (t) t.textContent = '⭐ Meðmæli';
+            if (p) p.textContent = 'Skráðu þig inn til að mæla með streymurum sem þér líkar.';
+        }
+        async function spToggle(key, name, removeOnly){
+            if (!currentUser) { spLoginPrompt(); return; }
+            if (spBusy || !key) return;
+            const uid = currentUser.id;
+            if (!spLoaded || !spMineLoaded || spUid !== uid) {
+                spUid = uid;
+                await spFetch();
+                spPaint();
+                if (!spLoaded || !spMineLoaded || spUid !== uid) { spShowPop('Ekki tókst að sækja meðmæli núna. Reyndu aftur eftir smá stund.', false, 5000); return; }
+            }
+            const on = spActiveMine().has(key);
+            if (removeOnly && !on) return;
+            if (!on && spLeft() <= 0) { spLimit(); return; }
+            spBusy = true;
+            spGen++;
+            const before = spCountOf(key);
+            const was = spMine.get(key);
+            if (on) spMine.delete(key); else spMine.set(key, Date.now());
+            spCounts.set(key, Math.max(0, before + (on ? -1 : 1)));
+            spPaint();
+            let error = null;
+            try {
+                const res = on
+                    ? await sb.from('streamer_promotes').delete().eq('user_id', uid).eq('streamer_key', key)
+                    : await sb.from('streamer_promotes').insert({ user_id: uid, streamer_key: key });
+                error = res.error || null;
+            } catch (e) { error = e || true; }
+            spBusy = false;
+            spGen++;
+            if (spUid !== uid) { if (spUid) spFetch().then(spPaint); return; }
+            if (error) {
+                spCounts.set(key, before);
+                if (on) spMine.set(key, was); else spMine.delete(key);
+                await spFetch();
+                spPaint();
+                if (/streamer_promotes_limit/.test(String(error.message || ''))) spLimit();
+                else spShowPop('Ekki tókst að vista meðmælin. Reyndu aftur.', false, 5000);
+                return;
+            }
+            spPaint();
+            if (removeOnly) spShowPop('Meðmæli með ' + name + ' fjarlægð.', true, 0);
+            else spShowPop(on ? 'Þú tókst meðmælin með ' + name + ' aftur.' : '⭐ Þú mælir nú með ' + name + '.', false, 4500);
+            spScheduleRerank(1500);
+        }
+
+        (function bindStreamerPromotes(){
+            const live = document.getElementById('live');
+            const head = live && live.querySelector('.hf-head');
+            if (!head) return;
+            const chip = document.createElement('button');
+            chip.type = 'button';
+            chip.className = 'sp-mine';
+            chip.id = 'spMine';
+            chip.hidden = true;
+            chip.setAttribute('aria-controls', 'spPop');
+            chip.setAttribute('aria-expanded', 'false');
+            head.appendChild(chip);
+            live.addEventListener('click', e => {
+                const t = e.target && e.target.closest ? e.target : null;
+                if (!t) return;
+                const btn = t.closest('.sp-btn');
+                if (btn) { e.preventDefault(); e.stopPropagation(); spToggle(btn.getAttribute('data-sp-key'), btn.getAttribute('data-sp-name') || ''); return; }
+                const rm = t.closest('[data-sp-remove]');
+                if (rm) { const k = rm.getAttribute('data-sp-remove'); spToggle(k, spNameFor(k), true); return; }
+                if (t.closest('[data-sp-close]')) { spClosePop(); if (!chip.hidden) chip.focus({ preventScroll: true }); return; }
+                if (t.closest('#spMine')) {
+                    const pop = document.getElementById('spPop');
+                    if (pop && !pop.hidden && pop._open) spClosePop(); else spShowPop('', true, 0);
+                }
+            });
+            document.addEventListener('click', e => {
+                const pop = document.getElementById('spPop');
+                if (!pop || pop.hidden || !e.target.isConnected) return;
+                if (!pop.contains(e.target) && !chip.contains(e.target) && !(e.target.closest && e.target.closest('.sp-btn'))) spClosePop();
+            });
+            live.addEventListener('keydown', e => {
+                if (e.key !== 'Escape') return;
+                const pop = document.getElementById('spPop');
+                if (pop && !pop.hidden) { e.stopPropagation(); spClosePop(); }
+            }, true);
+        })();
 
         // Tilkynningar: loaded on sign-in and on demand; no realtime connection or polling.
         (function initNotifications(){
