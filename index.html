@@ -2965,6 +2965,24 @@ body.mode-raunheimar #liveRoot .im-grid[data-im-n]>.im-cell>.sa-chips,body.mode-
 body.mode-raunheimar #liveRoot .im-grid[data-im-n]>.im-cell>.sa-chips .sa-chip{min-height:1.1rem;min-width:1.15rem;padding:0 .18rem;font-size:.6rem}
 body.mode-raunheimar #liveRoot .im-grid[data-im-n]>.im-cell:has(>.sa-chips) .im-body,body.mode-raunheimar #liveRoot .im-grid[data-im-n]>.im-cell:has(>.sp-btn) .im-body{padding-bottom:1.5rem}
 }
+/* ===== Í Beinni mosaic size tiers: #4+ clearly smaller than #2/#3 ===== */
+#liveRoot .im-grid[data-im-n="5"]>.im-cell:nth-child(n+4) .im-media{aspect-ratio:3/1}
+#liveRoot .im-grid[data-im-n="6"]>.im-cell:nth-child(n+4) .im-media{aspect-ratio:2/1}
+#liveRoot .im-grid[data-im-n="5"]>.im-cell:nth-child(n+4) .im-body,#liveRoot .im-grid[data-im-n="6"]>.im-cell:nth-child(n+4) .im-body{padding:.18rem .35rem .22rem}
+#liveRoot .im-grid[data-im-n="5"]>.im-cell:nth-child(n+4) .im-game,#liveRoot .im-grid[data-im-n="6"]>.im-cell:nth-child(n+4) .im-game{display:none}
+@media (min-width:1024px) and (min-height:760px){
+body.mode-raunheimar #liveRoot .im-grid[data-im-n="5"]{grid-template-rows:minmax(0,1.5fr) minmax(0,1.2fr) auto}
+body.mode-raunheimar #liveRoot .im-grid[data-im-n="6"]{grid-template-rows:minmax(0,1.5fr) minmax(0,1.2fr) minmax(0,.66fr)}
+body.mode-raunheimar #liveRoot .im-grid[data-im-n="5"]>.im-cell:nth-child(n+4) .im-media{flex:0 0 auto;height:2.9rem;min-height:2.9rem}
+}
+@media (min-width:1024px) and (max-width:1180px) and (min-height:760px){
+body.mode-raunheimar #liveRoot .im-grid[data-im-n="5"],body.mode-raunheimar #liveRoot .im-grid[data-im-n="6"]{grid-template-rows:minmax(0,1fr)}
+body.mode-raunheimar #liveRoot .im-grid[data-im-n="5"]{grid-template-columns:minmax(0,2fr) repeat(2,minmax(0,1.25fr)) repeat(2,minmax(0,.78fr))}
+body.mode-raunheimar #liveRoot .im-grid[data-im-n="6"]{grid-template-columns:minmax(0,2fr) repeat(2,minmax(0,1.25fr)) repeat(3,minmax(0,.7fr))}
+body.mode-raunheimar #liveRoot .im-grid[data-im-n="4"]{grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1.1fr))}
+body.mode-raunheimar #liveRoot .im-grid[data-im-n="5"]>.im-cell:nth-child(n+4) .im-media{flex:0 0 40%;width:40%;height:100%;min-height:0}
+body.mode-raunheimar #liveRoot .im-grid[data-im-n]>.im-cell:nth-child(n+4) .im-game{display:block}
+}
 @container (min-width:560px){
 #liveRoot .im-grid[data-im-n="1"]>.im-cell:first-child .im-media{aspect-ratio:21/9}
 #liveRoot .im-grid[data-im-n]>.im-cell:first-child .im-media{aspect-ratio:21/9}
