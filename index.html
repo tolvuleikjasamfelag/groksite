@@ -7455,6 +7455,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
         let duelBroadcastLoading = false;
         let duelBroadcastStaffKey = '';
         let liveHubSignature = '';
+        let liveHubLayout = '';
         const duelBroadcastTakingDown = new Set();
         const duelBroadcastPreviews = new Map();
 
@@ -7545,7 +7546,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
         }
 
         function combinedLiveStreams(){
-            const combined = curatedLiveStreams.map(ch => ({ ...ch }));
+            const combined = ibEffectiveCuratedLive().map(ch => ({ ...ch }));
             const seen = new Map(combined.map((ch,i) => [liveChannelKey(ch),i]));
             for (const d of publicDuelBroadcasts) {
                 const channel = String(d && d.channel || '').toLowerCase();
@@ -7577,9 +7578,20 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
             if (!curatedLiveLoaded) return;
             const staff = typeof isStaffNow === 'function' && isStaffNow();
             const items = combinedLiveStreams();
-            const signature = JSON.stringify([items,staff ? staffDuelBroadcasts : [],liveUpdatedAt]);
+            // Thumbnail cache-busters and the live.json timestamp change on every refresh; ignore them so an unchanged
+            // list is not re-rendered (no flicker). If only titles, games or viewer counts changed, update the text in place.
+            const stable = items.map(ch => ({ ...ch, thumbnail: typeof ch.thumbnail === 'string' ? ch.thumbnail.replace(/[?&]t=[^&]*$/, '') : ch.thumbnail }));
+            const signature = JSON.stringify([stable,staff ? staffDuelBroadcasts : []]);
             if (!force && signature === liveHubSignature) return;
+            const layout = JSON.stringify([stable.map(ch => [liveChannelKey(ch), ch.platform, ch.name, ch.url, ch.duel || null, !!ch.duelOnly]), staff ? staffDuelBroadcasts : []]);
+            if (!force && layout === liveHubLayout && liveStreamsCache.length === items.length && document.getElementById('liveStage')) {
+                liveHubSignature = signature;
+                liveStreamsCache = items;
+                refreshLiveHubText();
+                return;
+            }
             liveHubSignature = signature;
+            liveHubLayout = layout;
             const previous = liveStreamsCache[activeLiveIdx];
             const previousKey = previous ? liveChannelKey(previous) : '';
             renderLiveHub(items);
@@ -7587,6 +7599,51 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                 const idx = liveStreamsCache.findIndex(ch => liveChannelKey(ch) === previousKey);
                 if (idx > 0) renderLiveStage(idx);
             }
+        }
+
+        // Updates titles, games and viewer counts without rebuilding the panel, so previews and the spotlight stay put.
+        function refreshLiveHubText(){
+            try {
+                const btns = document.querySelectorAll('#liveChannels .live-ch-btn');
+                liveStreamsCache.forEach((ch, idx) => {
+                    const btn = btns[idx];
+                    if (!btn) return;
+                    const viewersTxt = formatViewers(ch.viewers);
+                    const sub = ch.duel ? '⚔️ Hólmur · ' + ch.duel.players + ' · ' + ch.duel.game : (ch.game || ch.title || '');
+                    const subEl = btn.querySelector('.live-ch-sub');
+                    if (subEl && sub) { if (subEl.textContent !== sub) subEl.textContent = sub; }
+                    else if (subEl && !sub) subEl.remove();
+                    else if (!subEl && sub) {
+                        const text = btn.querySelector('.live-ch-text');
+                        if (text) { const el = document.createElement('span'); el.className = 'live-ch-sub'; el.textContent = sub; text.appendChild(el); }
+                    }
+                    const right = btn.querySelector('.live-ch-right');
+                    const vEl = btn.querySelector('.live-viewers');
+                    if (vEl && viewersTxt) { if (vEl.textContent !== viewersTxt) vEl.textContent = viewersTxt; }
+                    else if (vEl && !viewersTxt) vEl.remove();
+                    else if (!vEl && viewersTxt && right) { const el = document.createElement('span'); el.className = 'live-viewers'; el.textContent = viewersTxt; right.appendChild(el); }
+                });
+                const stage = document.getElementById('liveStage');
+                const ch = liveStreamsCache[activeLiveIdx] || liveStreamsCache[0];
+                if (!stage || !ch) return;
+                const titleEl = stage.querySelector('.live-info .live-title');
+                if (titleEl) {
+                    const t = ch.duel ? (ch.duelOnly ? '' : ch.duel.players + ' · ') + 'Hólmur · ' + ch.duel.game : (ch.title || '');
+                    if (titleEl.textContent !== t) titleEl.textContent = t;
+                }
+                const meta = stage.querySelector('.live-info .live-meta-row');
+                if (meta) {
+                    const tag = meta.querySelector('.live-tag');
+                    if (tag && ch.game) { if (tag.textContent !== ch.game) tag.textContent = ch.game; }
+                    else if (tag && !ch.game) tag.remove();
+                    else if (!tag && ch.game) { const el = document.createElement('span'); el.className = 'live-tag'; el.textContent = ch.game; meta.insertBefore(el, meta.firstChild); }
+                    const viewersTxt = formatViewers(ch.viewers);
+                    const vEl = Array.from(meta.children).find(el => !el.classList.contains('live-tag'));
+                    if (vEl && viewersTxt) { if (vEl.textContent !== viewersTxt) vEl.textContent = viewersTxt; }
+                    else if (vEl && !viewersTxt) vEl.remove();
+                    else if (!vEl && viewersTxt) { const el = document.createElement('span'); el.textContent = viewersTxt; meta.appendChild(el); }
+                }
+            } catch (e) {}
         }
 
         function duelBroadcastStaffControls(ch){
@@ -11670,22 +11727,274 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
             window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(ibSpotFitBeside, 120); });
         })();
 
+        // ===== Í Beinni: browser-side Twitch check =====
+        // GitHub's scheduled live check can lag 40–90 minutes, so each visitor's browser asks Twitch directly
+        // (same public endpoint and Client-ID as scripts/check_live.py and the Hólmar Twitch link check) with ONE
+        // batched request on load and every ~2 minutes while the tab is visible. Twitch results override live.json
+        // for Twitch channels; YouTube/Kick entries and Hólmar duel streams keep coming from live.json / Supabase.
+        // Fails open: on any error, timeout or unexpected answer, live.json is used as before.
+        const IB_TWITCH_REFRESH_MS = 120000;
+        const IB_TWITCH_VISIBLE_MIN_MS = 30000;
+        const IB_TWITCH_TIMEOUT_MS = 4000;
+        const IB_TWITCH_CLIENT_ID = 'kimne78kx3ncx6brgo4mv6wki5h1ko';
+        let ibStreamersDef = null;
+        let ibTwitchLive = null;      // Map login -> { title, game, viewers } from the last good browser check
+        let ibTwitchCheckedAt = 0;    // ms of last browser check attempt
+        let ibTwitchOkAt = 0;         // ms of last good browser check
+        let ibTwitchInFlight = null;
+        let ibLiveJsonLoadedAt = 0;
+        let ibEffectiveCache = { key: null, list: [] };
+
+        function ibStreamerChannels(s){
+            const raw = [];
+            if (s.platform && s.handle) raw.push({ platform: s.platform, handle: s.handle, url: s.url });
+            for (const c of (Array.isArray(s.channels) ? s.channels : [])) if (c && typeof c === 'object') raw.push(c);
+            const out = [], seen = new Set();
+            for (const c of raw) {
+                const platform = String(c.platform || '').trim().toLowerCase();
+                const handle = String(c.handle || '').trim();
+                if (!platform || !handle) continue;
+                const key = platform + ':' + handle.replace(/^@+/, '').toLowerCase();
+                if (seen.has(key)) continue;
+                seen.add(key);
+                const h = handle.replace(/^@+/, '');
+                const fallback = platform === 'twitch' ? 'https://www.twitch.tv/' + h : platform === 'youtube' ? 'https://www.youtube.com/@' + h : platform === 'kick' ? 'https://kick.com/' + h : '';
+                out.push({ platform, handle, url: c.url || fallback });
+            }
+            const rank = p => p === 'twitch' ? 0 : p === 'youtube' ? 1 : 2;
+            out.sort((a, b) => rank(a.platform) - rank(b.platform));
+            return out;
+        }
+
+        async function ibLoadStreamersDef(){
+            if (ibStreamersDef) return ibStreamersDef;
+            try {
+                const res = await fetch('streamers.json', { cache: 'default' });
+                if (!res.ok) return null;
+                const data = await res.json();
+                const list = Array.isArray(data) ? data : (data && Array.isArray(data.streamers) ? data.streamers : null);
+                if (!list) return null;
+                ibStreamersDef = list.filter(s => s && typeof s === 'object' && s.enabled !== false)
+                    .map(s => ({ name: s.name, channels: ibStreamerChannels(s) }));
+                return ibStreamersDef;
+            } catch (e) { return null; }
+        }
+
+        async function ibFetchTwitchLive(handles){
+            const controller = new AbortController();
+            let timer;
+            try {
+                const timeout = new Promise(resolve => { timer = setTimeout(() => { try { controller.abort(); } catch (e) {} resolve(null); }, IB_TWITCH_TIMEOUT_MS); });
+                const request = (async () => {
+                    const query = 'query($login: String!) { user(login: $login) { login stream { id title viewersCount type game { name } } } }';
+                    const res = await fetch('https://gql.twitch.tv/gql', {
+                        method: 'POST',
+                        headers: { 'Client-ID': IB_TWITCH_CLIENT_ID, 'Content-Type': 'application/json' },
+                        body: JSON.stringify(handles.map(h => ({ query, variables: { login: h } }))),
+                        credentials: 'omit',
+                        referrerPolicy: 'no-referrer',
+                        signal: controller.signal
+                    });
+                    if (!res.ok) return null;
+                    const data = await res.json();
+                    if (!Array.isArray(data) || data.length !== handles.length) return null;
+                    const live = new Map();
+                    for (let i = 0; i < handles.length; i++) {
+                        const entry = data[i];
+                        if (!entry || typeof entry !== 'object' || !entry.data || typeof entry.data !== 'object' || !('user' in entry.data)) return null;
+                        if (Array.isArray(entry.errors) && entry.errors.length && !entry.data.user) return null;
+                        const user = entry.data.user;
+                        if (user === null) continue; // channel does not exist -> not live
+                        if (typeof user !== 'object' || !('stream' in user)) return null;
+                        const stream = user.stream;
+                        if (!stream) continue;
+                        if (typeof stream !== 'object') return null;
+                        if (!stream.id || !(stream.type == null || stream.type === 'live')) continue;
+                        const login = String(user.login || handles[i]).toLowerCase();
+                        const info = {
+                            title: typeof stream.title === 'string' ? stream.title : '',
+                            game: stream.game && typeof stream.game.name === 'string' ? stream.game.name : '',
+                            viewers: typeof stream.viewersCount === 'number' ? stream.viewersCount : null,
+                            
+                        };
+                        live.set(handles[i], info);
+                        live.set(login, info);
+                    }
+                    return live;
+                })().catch(() => null);
+                return await Promise.race([request, timeout]);
+            } catch (e) {
+                return null;
+            } finally {
+                clearTimeout(timer);
+            }
+        }
+
+        function ibTwitchHandles(defs){
+            const out = [], seen = new Set();
+            for (const s of defs) for (const c of s.channels) {
+                if (c.platform !== 'twitch') continue;
+                const h = c.handle.toLowerCase();
+                if (!/^[a-z0-9_]{1,25}$/.test(h) || seen.has(h)) continue;
+                seen.add(h);
+                out.push(h);
+            }
+            return out;
+        }
+
+        function checkIbTwitchLive(){
+            if (ibTwitchInFlight) return ibTwitchInFlight;
+            ibTwitchInFlight = (async () => {
+                try {
+                    const defs = await ibLoadStreamersDef();
+                    if (!defs) return false;
+                    const handles = ibTwitchHandles(defs);
+                    if (!handles.length) return false;
+                    ibTwitchCheckedAt = Date.now();
+                    const live = await ibFetchTwitchLive(handles);
+                    if (!live) return false; // fail open: keep last good result, or live.json if none
+                    ibTwitchLive = live;
+                    ibTwitchOkAt = Date.now();
+                    return true;
+                } catch (e) {
+                    return false;
+                } finally {
+                    ibTwitchInFlight = null;
+                }
+            })();
+            return ibTwitchInFlight;
+        }
+
+        function ibBuildTwitchEntry(s, ch, info, bust){
+            const h = ch.handle.toLowerCase();
+            return {
+                name: s.name || ch.handle,
+                platform: 'twitch',
+                handle: ch.handle,
+                url: ch.url,
+                title: info.title || '',
+                game: info.game || '',
+                viewers: info.viewers,
+                video_id: null,
+                thumbnail: 'https://static-cdn.jtvnw.net/previews-ttv/live_user_' + h + '-1280x720.jpg?t=' + bust
+            };
+        }
+
+        // Curated live list with Twitch channels corrected by the browser check.
+        function ibEffectiveCuratedLive(){
+            const base = Array.isArray(curatedLiveStreams) ? curatedLiveStreams : [];
+            if (!ibTwitchLive || !ibStreamersDef) return base;
+            const bust = Math.floor((ibTwitchOkAt || Date.now()) / 120000);
+            const key = [ibTwitchOkAt, ibLiveJsonLoadedAt, liveUpdatedAt, bust].join('|');
+            if (ibEffectiveCache.key === key) return ibEffectiveCache.list;
+            try {
+                const defs = ibStreamersDef;
+                const owner = new Map(); // 'platform:handle' -> streamer index
+                defs.forEach((s, i) => s.channels.forEach(c => owner.set(c.platform + ':' + c.handle.replace(/^@+/, '').toLowerCase(), i)));
+                const byName = new Map();
+                defs.forEach((s, i) => { if (s.name) byName.set(String(s.name).toLowerCase(), i); });
+                const queried = new Set(ibTwitchHandles(defs));
+                const twitchOf = s => s.channels.find(c => c.platform === 'twitch' && queried.has(c.handle.toLowerCase()));
+                const isTwitchLive = s => { const t = twitchOf(s); return !!(t && ibTwitchLive.get(t.handle.toLowerCase())); };
+                const entryOwner = e => {
+                    const k = String(e.platform || '').toLowerCase() + ':' + String(e.handle || '').replace(/^@+/, '').toLowerCase();
+                    if (owner.has(k)) return owner.get(k);
+                    const n = String(e.name || '').toLowerCase();
+                    return byName.has(n) ? byName.get(n) : -1;
+                };
+                const out = [];
+                const placed = new Set();
+                for (const e of base) {
+                    if (!e || typeof e !== 'object') continue;
+                    const plat = String(e.platform || '').toLowerCase();
+                    const oi = entryOwner(e);
+                    if (plat === 'twitch') {
+                        const h = String(e.handle || '').trim().toLowerCase();
+                        if (queried.has(h)) {
+                            const info = ibTwitchLive.get(h);
+                            if (!info) continue; // browser says offline -> drop stale live.json entry
+                            if (oi >= 0 && placed.has(oi)) continue;
+                            const s = oi >= 0 ? defs[oi] : { name: e.name, channels: [] };
+                            const ch = (oi >= 0 && twitchOf(s)) || { platform: 'twitch', handle: e.handle, url: e.url };
+                            out.push(ibBuildTwitchEntry(s, ch, info, bust));
+                            if (oi >= 0) placed.add(oi);
+                            continue;
+                        }
+                        out.push({ ...e });
+                        if (oi >= 0) placed.add(oi);
+                        continue;
+                    }
+                    // YouTube / Kick entries stay from live.json, unless the same streamer is now live on Twitch (Twitch wins).
+                    if (oi >= 0 && isTwitchLive(defs[oi])) continue;
+                    if (oi >= 0 && placed.has(oi)) continue;
+                    out.push({ ...e });
+                    if (oi >= 0) placed.add(oi);
+                }
+                defs.forEach((s, i) => {
+                    if (placed.has(i) || !isTwitchLive(s)) return;
+                    const t = twitchOf(s);
+                    out.push(ibBuildTwitchEntry(s, t, ibTwitchLive.get(t.handle.toLowerCase()), bust));
+                    placed.add(i);
+                });
+                const rank = p => { p = String(p || '').toLowerCase(); return p === 'twitch' ? 0 : p === 'youtube' ? 1 : 2; };
+                out.sort((a, b) => rank(a.platform) - rank(b.platform)
+                    || (typeof b.viewers === 'number' ? b.viewers : 0) - (typeof a.viewers === 'number' ? a.viewers : 0)
+                    || String(a.name || '').toLowerCase().localeCompare(String(b.name || '').toLowerCase()));
+                ibEffectiveCache = { key, list: out };
+                return out;
+            } catch (e) {
+                return base;
+            }
+        }
+
+        async function ibReloadLiveJson(){
+            try {
+                const res = await fetch('live.json', { cache: 'no-cache' });
+                if (!res.ok) return;
+                const data = await res.json();
+                if (!data || !Array.isArray(data.live)) return;
+                liveUpdatedAt = data.updated_at || '';
+                curatedLiveStreams = data.live;
+                ibLiveJsonLoadedAt = Date.now();
+            } catch (e) {}
+        }
+
+        async function ibRefreshLive(reloadJson){
+            if (document.visibilityState !== 'visible') return;
+            const jobs = [checkIbTwitchLive()];
+            if (reloadJson) jobs.push(ibReloadLiveJson());
+            await Promise.all(jobs);
+            renderCombinedLive(false);
+        }
+
+        function startIbLiveRefresh(){
+            setInterval(() => { ibRefreshLive(true); }, IB_TWITCH_REFRESH_MS);
+            document.addEventListener('visibilitychange', () => {
+                if (document.visibilityState !== 'visible') return;
+                if (Date.now() - ibTwitchCheckedAt < IB_TWITCH_VISIBLE_MIN_MS) return;
+                ibRefreshLive(true);
+            });
+        }
+
         async function loadLiveStreams(){
             const root = document.getElementById('liveRoot');
             if (!root) return;
+            const twitchCheck = checkIbTwitchLive();
             try {
                 const res = await fetch('live.json', { cache: 'default' });
                 if (!res.ok) throw new Error(res.status);
                 const data = await res.json();
                 liveUpdatedAt = data?.updated_at || '';
                 curatedLiveStreams = Array.isArray(data?.live) ? data.live : [];
-                curatedLiveLoaded = true;
-                renderCombinedLive(true);
             } catch (e) {
                 curatedLiveStreams = [];
-                curatedLiveLoaded = true;
-                renderCombinedLive(true);
             }
+            ibLiveJsonLoadedAt = Date.now();
+            // Never hold up the first paint: show live.json right away, then quietly reconcile with the Twitch answer.
+            curatedLiveLoaded = true;
+            renderCombinedLive(true);
+            twitchCheck.then(() => { renderCombinedLive(false); }, () => {});
+            startIbLiveRefresh();
         }
 
         // Tilkynningar: loaded on sign-in and on demand; no realtime connection or polling.
