@@ -2766,6 +2766,13 @@ footer{padding-top:.35rem!important;padding-bottom:.35rem!important}
   #notifBell:focus-visible,.nm-panel button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
   .nm-highlight{outline:2px solid var(--accent)!important;outline-offset:2px;box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 30%,transparent)!important}
   .nm-missing{color:var(--text-muted);font-size:.85rem}
+  /* 💌 Secret admirer (anonymous Meðmæli alert) */
+  .nm-item.nm-admirer{border-left:3px solid var(--accent)}
+  .nm-item.nm-admirer.unread{background:color-mix(in srgb, var(--accent) 18%, var(--bg-card))}
+  .nm-item.nm-admirer:hover{background:color-mix(in srgb, var(--accent) 26%, var(--bg-card))}
+  .nm-item.nm-admirer .nm-ico{background:color-mix(in srgb, var(--accent) 22%, var(--bg-elevated));border-color:color-mix(in srgb, var(--accent) 60%, var(--border))}
+  .nm-admirer-text{font-weight:700;color:var(--text)}
+  .nm-admirer-go{display:block;color:var(--link);font-size:.76rem;font-weight:600;margin-top:.1rem}
   @media(max-width:420px){#notifBell{width:36px;height:36px}}
   @media(max-width:640px) and (min-width:400px){#notifBell{width:44px;height:44px}}
 </style>
@@ -13196,6 +13203,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                     case 'duel_result_reported': return ['🤝', ' skráði úrslit í hólmi' + game + ' og bíður staðfestingar þinnar'];
                     case 'duel_result_confirmed': return ['🏆', ' staðfesti úrslit í hólmi' + game];
                     case 'duel_cancel_requested': return ['🤝', ' vill hætta við hólm' + game];
+                    case 'secret_admirer': return [title.indexOf('🕵') === 0 ? '🕵️' : '💌', ''];
                     default: return ['💬', ' sendi þér tilkynningu'];
                 }
             }
@@ -13215,7 +13223,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                     li.className = 'nm-row';
                     const b = document.createElement('button');
                     b.type = 'button';
-                    b.className = 'nm-item ' + (n.read_at ? 'read' : 'unread');
+                    b.className = 'nm-item ' + (n.read_at ? 'read' : 'unread') + (n.kind === 'secret_admirer' ? ' nm-admirer' : '');
                     b.dataset.notificationId = n.id;
                     const [icon, text] = describe(n);
                     const ico = document.createElement('span');
@@ -13224,9 +13232,19 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                     ico.textContent = icon;
                     const body = document.createElement('span');
                     body.className = 'nm-body';
-                    const strong = document.createElement('strong');
-                    strong.textContent = n.kind === 'live_request_reply' ? 'Admin' : (n.actor_name || 'Meðlimur');
-                    body.append(strong, document.createTextNode(text));
+                    if (n.kind === 'secret_admirer') {
+                        const msg = document.createElement('span');
+                        msg.className = 'nm-admirer-text';
+                        msg.textContent = n.title || '💌 Þú átt leynilegan aðdáanda… x0x0x0';
+                        const go = document.createElement('span');
+                        go.className = 'nm-admirer-go';
+                        go.textContent = 'Sjá „🎥 Ég er streymari“ í prófílnum þínum →';
+                        body.append(msg, go);
+                    } else {
+                        const strong = document.createElement('strong');
+                        strong.textContent = n.kind === 'live_request_reply' ? 'Admin' : (n.actor_name || 'Meðlimur');
+                        body.append(strong, document.createTextNode(text));
+                    }
                     const time = document.createElement('span');
                     time.className = 'nm-time';
                     time.textContent = relTime(n.created_at);
@@ -13423,6 +13441,13 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                     if (crib && crib.classList.contains('active')) closeGamingcrib();
                 } catch (e) {}
                 if (window.showHubMode) window.showHubMode();
+                if (n.kind === 'secret_admirer') {
+                    if (!uid) return;
+                    openProfileById(uid);
+                    const box = document.getElementById('saProfile');
+                    if (box) { focusTarget(box); const t = box.querySelector('.sa-sw'); if (t) t.focus({ preventScroll: true }); }
+                    return;
+                }
                 const isThread = n.kind === 'thread_reply' || n.kind === 'live_request_reply';
                 const section = document.getElementById(isThread ? 'forums' : 'holmar');
                 try { history.replaceState(null, '', isThread ? '#forums' : '#holmar'); } catch (e) {}
