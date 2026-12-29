@@ -1,17 +1,17 @@
 {
-  "updated_at": "2026-12-29T16:17:13Z",
+  "updated_at": "2026-12-29T17:16:15Z",
   "live": [
     {
       "name": "JOISPOI",
       "platform": "twitch",
       "handle": "joispoi24",
       "url": "https://www.twitch.tv/joispoi24",
-      "title": "🍺TODAY IS THE DAY!!! FACEIT LEVEL.1 SPEEDRUN 🍺 - !upgrader",
+      "title": "🍺1 FACEIT GAME = 1 BEER 🍺 - !upgrader",
       "game": "Counter-Strike",
-      "viewers": 127,
+      "viewers": 126,
       "video_id": null,
       "thumbnail": "https://static-cdn.jtvnw.net/previews-ttv/live_user_joispoi24-1280x720.jpg",
-      "confirmed_at": "2026-12-29T16:17:13Z"
+      "confirmed_at": "2026-12-29T17:16:15Z"
     },
     {
       "name": "DiddiDidrix",
@@ -23,7 +23,7 @@
       "viewers": 3,
       "video_id": null,
       "thumbnail": "https://static-cdn.jtvnw.net/previews-ttv/live_user_diddididrix-1280x720.jpg",
-      "confirmed_at": "2026-12-29T16:17:13Z"
+      "confirmed_at": "2026-12-29T17:16:15Z"
     }
   ]
 }
