@@ -479,6 +479,112 @@
           body.mode-raunheimar .rh-live .ib-spot.is-beside.is-tight .ib-spot-row .ib-spot-title{font-size:.86rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
         }
         @media (max-width:820px){.live-hub{grid-template-columns:1fr}.live-channels{max-height:280px}}
+/* ===== Í Beinni adaptive mosaic (2+ live) — theme variables only ===== */
+#live .hf-head:has(.im-count){min-width:0}
+#live .hf-tag.im-count{display:inline-flex;align-items:center;gap:.3rem;white-space:nowrap;letter-spacing:0;text-transform:none;font-weight:700;padding-left:.4rem;padding-right:.4rem;color:var(--text);border-color:var(--accent-soft)}
+#live .hf-tag.im-count .live-pulse-dot{width:6px;height:6px}
+#liveRoot .im-wrap{display:flex;flex-direction:column;gap:.5rem;min-width:0;min-height:0;container-type:inline-size}
+#liveRoot .im-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;min-width:0;min-height:0}
+#liveRoot .im-grid[data-im-n="2"]{grid-template-columns:minmax(0,1fr)}
+#liveRoot .im-grid[data-im-n="3"]>.im-cell:first-child{grid-column:1/-1}
+#liveRoot .im-cell{display:flex;flex-direction:column;min-width:0;min-height:0;position:relative;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--bg-card);overflow:hidden;transition:border-color .18s ease}
+#liveRoot .im-cell.is-duel{border-color:var(--accent)}
+#liveRoot .im-cell:hover,#liveRoot .im-cell:focus-within{border-color:var(--accent-soft)}
+#liveRoot .im-cell.is-duel:hover,#liveRoot .im-cell.is-duel:focus-within{border-color:var(--accent)}
+#liveRoot a.im-tile,#liveRoot .im-tile{display:flex;flex-direction:column;flex:1 1 auto;min-width:0;min-height:0;color:var(--text);text-decoration:none;background:var(--bg-card);outline:none;filter:none}
+#liveRoot .im-cell:has(.im-tile:focus){outline:2px solid var(--accent);outline-offset:-2px}
+#liveRoot .im-media{position:relative;display:block;width:100%;aspect-ratio:16/10;overflow:hidden;flex:0 0 auto;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 24%,var(--bg-elevated)),var(--bg-elevated) 70%)}
+#liveRoot .im-grid[data-im-n="2"] .im-media,#liveRoot .im-grid[data-im-n="3"]>.im-cell:first-child .im-media{aspect-ratio:2/1}
+#liveRoot .im-fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:1.6rem .5rem;text-align:center;font-weight:800;font-size:.85rem;line-height:1.2;color:var(--text);overflow-wrap:anywhere}
+#liveRoot .im-thumb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s ease}
+#liveRoot .im-tile:hover .im-thumb{transform:scale(1.04)}
+#liveRoot .im-chip{display:inline-flex;align-items:center;gap:.25rem;max-width:100%;padding:.08rem .38rem;border-radius:999px;background:color-mix(in srgb,var(--bg-card) 90%,transparent);color:var(--text);border:1px solid color-mix(in srgb,var(--border) 80%,transparent);font-size:.64rem;font-weight:800;line-height:1.35;white-space:nowrap;font-variant-numeric:tabular-nums}
+#liveRoot .im-chip[hidden]{display:none}
+#liveRoot .im-live{position:absolute;top:.3rem;left:.3rem}
+#liveRoot .im-live.is-bare{padding:.22rem}
+#liveRoot .im-live .live-pulse-dot{width:7px;height:7px}
+#liveRoot .im-plat{position:absolute;top:.3rem;right:.3rem;background:var(--badge-bg);color:var(--badge-text);border:1px solid transparent;text-transform:uppercase;font-size:.58rem;letter-spacing:.02em}
+#liveRoot .im-duel{position:absolute;left:.3rem;bottom:.3rem;background:var(--primary-bg);color:var(--primary-text);border:1px solid var(--accent);max-width:calc(100% - .6rem)}
+#liveRoot .im-title{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:.35rem .45rem;background:color-mix(in srgb,var(--bg-card) 94%,transparent);color:var(--text);border-top:1px solid var(--border);font-size:.72rem;font-weight:600;line-height:1.3;opacity:0;visibility:hidden;transform:translateY(4px);transition:opacity .15s ease,transform .15s ease,visibility .15s;pointer-events:none;overflow-wrap:anywhere}
+#liveRoot .im-title>span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+#liveRoot .im-title[hidden]{display:none}
+#liveRoot .im-tile:hover .im-title,#liveRoot .im-tile:focus .im-title,#liveRoot .im-tile:focus-visible .im-title{opacity:1;visibility:visible;transform:none}
+#liveRoot .im-body{display:flex;flex-direction:column;justify-content:flex-start;gap:.08rem;padding:.35rem .45rem .4rem;min-width:0;flex:1 0 auto}
+#liveRoot .im-name{display:block;font-weight:800;font-size:.82rem;line-height:1.25;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#liveRoot .im-cell.is-duel .im-name{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow-wrap:anywhere}
+#liveRoot .im-game{display:block;font-size:.72rem;line-height:1.3;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#liveRoot .im-game[hidden]{display:none}
+#liveRoot .im-grid[data-im-n="2"] .im-name,#liveRoot .im-grid[data-im-n="3"]>.im-cell:first-child .im-name{font-size:.95rem}
+#liveRoot .im-grid[data-im-n="2"] .im-game,#liveRoot .im-grid[data-im-n="3"]>.im-cell:first-child .im-game{font-size:.8rem}
+#liveRoot .im-cell.is-solo-off .im-live .live-pulse-dot{display:none}
+#liveRoot .im-actions{padding:0 .35rem .35rem}
+#liveRoot .im-actions .duel-broadcast-takedown{font-size:.64rem;padding:.15rem .35rem}
+#liveRoot .im-more,#liveRoot .im-back{font:inherit;cursor:pointer;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--bg-elevated);color:var(--text);font-weight:800;font-size:.82rem;line-height:1.25;min-height:2.1rem;padding:.4rem .7rem}
+#liveRoot .im-more{display:flex;align-items:center;justify-content:space-between;gap:.5rem;width:100%;flex:0 0 auto;text-align:left}
+#liveRoot .im-more-names{flex:1 1 auto;min-width:0;font-weight:600;font-size:.72rem;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right}
+#liveRoot .im-more-label{flex:0 0 auto;white-space:nowrap}
+#liveRoot .im-more:hover,#liveRoot .im-back:hover,#liveRoot .im-more:focus-visible,#liveRoot .im-back:focus-visible{border-color:var(--accent);outline:none}
+#liveRoot .im-more:focus-visible,#liveRoot .im-back:focus-visible{box-shadow:0 0 0 2px var(--accent)}
+#liveRoot .im-listhead{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex:0 0 auto;color:var(--text-muted);font-size:.76rem;font-weight:800}
+#liveRoot .im-list{list-style:none;margin:0;padding:0 2px 0 0;display:flex;flex-direction:column;gap:.35rem;min-height:0;overflow-y:auto;max-height:26rem}
+#liveRoot .im-row{display:flex;flex-direction:column;flex:0 0 auto;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--bg-elevated);overflow:hidden}
+#liveRoot .im-row.is-duel{border-color:var(--accent)}
+#liveRoot .im-row:hover,#liveRoot .im-row:focus-within{border-color:var(--accent-soft)}
+#liveRoot .im-rowlink{display:flex;align-items:center;gap:.5rem;min-height:2.75rem;padding:.4rem .55rem;color:var(--text);background:var(--bg-elevated);text-decoration:none;filter:none;outline:none;min-width:0}
+#liveRoot .im-row:has(.im-rowlink:focus){outline:2px solid var(--accent);outline-offset:-2px}
+#liveRoot .im-rank{flex:0 0 1.1rem;font-size:.72rem;font-weight:800;color:var(--text-muted);text-align:center;font-variant-numeric:tabular-nums}
+#liveRoot .im-rowmain{display:flex;flex-direction:column;flex:1 1 auto;min-width:0}
+#liveRoot .im-rowtitle{display:none;font-size:.72rem;line-height:1.3;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#liveRoot .im-rowlink:hover .im-rowtitle:not([hidden]),#liveRoot .im-rowlink:focus .im-rowtitle:not([hidden]){display:block}
+#liveRoot .im-rowlink:hover .im-game:has(+.im-rowtitle:not([hidden])),#liveRoot .im-rowlink:focus .im-game:has(+.im-rowtitle:not([hidden])){display:none}
+#liveRoot .im-rowmain{min-height:2.1rem;justify-content:center}
+#liveRoot .im-rowside{display:flex;flex-direction:column;align-items:flex-end;gap:.15rem;flex:0 0 auto}
+#liveRoot .im-rowside .im-plat{position:static}
+#liveRoot .im-rowviewers{font-size:.7rem;color:var(--text-muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+#liveRoot .im-rowviewers[hidden]{display:none}
+#liveRoot .im-row.is-duel .im-name{white-space:normal;overflow-wrap:anywhere}
+#liveRoot .im-enter,#liveRoot .im-grid.is-switching,#liveRoot .im-list.is-switching{animation:imFade .28s ease-out both}
+@keyframes imFade{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){
+#liveRoot .im-enter,#liveRoot .im-grid.is-switching,#liveRoot .im-list.is-switching{animation:none}
+#liveRoot .im-cell,#liveRoot .im-thumb,#liveRoot .im-title{transition:none;transform:none}
+#liveRoot .im-tile:hover .im-thumb{transform:none}
+}
+@container (min-width:560px){
+#liveRoot .im-grid[data-im-n="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+#liveRoot .im-grid[data-im-n="3"],#liveRoot .im-grid[data-im-n="4"]{grid-template-columns:repeat(4,minmax(0,1fr))}
+#liveRoot .im-grid[data-im-n="3"]>.im-cell:first-child{grid-column:span 2}
+}
+@media (max-width:820px){
+#liveRoot .im-more,#liveRoot .im-back{min-height:44px}
+#liveRoot .im-rowlink{min-height:48px}
+}
+@media (min-width:1024px) and (min-height:760px){
+body.mode-raunheimar #liveRoot .im-wrap{flex:1 1 auto;overflow:hidden}
+body.mode-raunheimar #liveRoot .im-grid{flex:1 1 auto;grid-auto-rows:minmax(0,1fr)}
+body.mode-raunheimar #liveRoot .im-grid[data-im-n="3"]{grid-template-rows:minmax(0,1.15fr) minmax(0,1fr)}
+body.mode-raunheimar #liveRoot .im-media,body.mode-raunheimar #liveRoot .im-grid[data-im-n="2"] .im-media,body.mode-raunheimar #liveRoot .im-grid[data-im-n="3"]>.im-cell:first-child .im-media{flex:1 1 0;min-height:3rem;aspect-ratio:auto}
+body.mode-raunheimar #liveRoot .im-body{flex:0 0 auto}
+body.mode-raunheimar #liveRoot .im-grid[data-im-n="4"] .im-body{min-height:3.9rem;justify-content:center}
+body.mode-raunheimar #liveRoot .im-grid[data-im-n="3"]>.im-cell:not(:first-child) .im-body{min-height:3.9rem;justify-content:center}
+body.mode-raunheimar #liveRoot .im-list{flex:1 1 auto;max-height:none}
+}
+@media (min-width:1181px) and (max-width:1439px) and (max-height:759px){
+#live .hf-head:has(.im-count){flex-wrap:wrap;row-gap:.15rem}
+}
+@media (min-width:1024px) and (max-width:1180px) and (min-height:760px){
+body.mode-raunheimar #liveRoot .im-wrap{gap:.35rem}
+body.mode-raunheimar #liveRoot .im-grid[data-im-n="3"]{grid-template-rows:minmax(0,1fr)}
+body.mode-raunheimar #liveRoot .im-cell>.im-tile{flex-direction:row}
+body.mode-raunheimar #liveRoot .im-grid[data-im-n]>.im-cell .im-media{flex:0 0 46%;width:46%;height:100%;min-height:0}
+body.mode-raunheimar #liveRoot .im-grid[data-im-n]>.im-cell .im-body{flex:1 1 auto;min-height:0;justify-content:center;padding:.25rem .4rem}
+body.mode-raunheimar #liveRoot .im-plat{top:auto;right:.2rem;bottom:.2rem;font-size:.5rem;padding:.04rem .25rem}
+body.mode-raunheimar #liveRoot .im-live{top:.2rem;left:.2rem;font-size:.58rem}
+body.mode-raunheimar #liveRoot .im-duel{top:.2rem;left:auto;right:.2rem;bottom:auto;font-size:.5rem;padding:.04rem .25rem}
+body.mode-raunheimar #liveRoot .im-fallback{font-size:.65rem;padding:.2rem}
+body.mode-raunheimar #liveRoot .im-cell.is-duel .im-name{-webkit-line-clamp:3;font-size:.75rem}
+body.mode-raunheimar #liveRoot .im-more{min-height:1.7rem;padding:.2rem .6rem}
+}
         .modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:200;align-items:center;justify-content:center}
         .modal-overlay.active{display:flex}
         .modal{background:var(--bg-card);color:var(--text);border:1px solid var(--border);border-radius:var(--radius);padding:1.75rem;max-width:420px;width:90%;box-shadow:var(--card-shadow)}
@@ -7456,6 +7562,9 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
         let duelBroadcastStaffKey = '';
         let liveHubSignature = '';
         let liveHubLayout = '';
+        const IM_SETTLE_MS = 10000;
+        let imFirstShownAt = 0;
+        let imListOpen = false;
         const duelBroadcastTakingDown = new Set();
         const duelBroadcastPreviews = new Map();
 
@@ -7583,10 +7692,12 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
             const stable = items.map(ch => ({ ...ch, thumbnail: typeof ch.thumbnail === 'string' ? ch.thumbnail.replace(/[?&]t=[^&]*$/, '') : ch.thumbnail }));
             const signature = JSON.stringify([stable,staff ? staffDuelBroadcasts : []]);
             if (!force && signature === liveHubSignature) return;
-            const layout = JSON.stringify([stable.map(ch => [liveChannelKey(ch), ch.platform, ch.name, ch.url, ch.duel || null, !!ch.duelOnly]), staff ? staffDuelBroadcasts : []]);
-            if (!force && layout === liveHubLayout && liveStreamsCache.length === items.length && document.getElementById('liveStage')) {
+            // Order-independent, so viewer-count changes that merely reorder the source list never rebuild the panel.
+            const layoutKeys = stable.map(ch => JSON.stringify([liveChannelKey(ch), ch.platform, ch.name, ch.url, ch.duel || null, !!ch.duelOnly, ch.thumbnail || '', ch.video_id || ''])).sort();
+            const layout = JSON.stringify([layoutKeys, staff ? staffDuelBroadcasts : []]);
+            if (!force && layout === liveHubLayout && liveStreamsCache.length === items.length && (document.getElementById('liveStage') || document.getElementById('liveMosaic'))) {
                 liveHubSignature = signature;
-                liveStreamsCache = items;
+                liveStreamsCache = imKeepOrder(liveStreamsCache, items);
                 refreshLiveHubText();
                 return;
             }
@@ -7594,8 +7705,8 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
             liveHubLayout = layout;
             const previous = liveStreamsCache[activeLiveIdx];
             const previousKey = previous ? liveChannelKey(previous) : '';
-            renderLiveHub(items);
-            if (previousKey) {
+            renderLiveHub(imOrder(items));
+            if (previousKey && items.length === 1) {
                 const idx = liveStreamsCache.findIndex(ch => liveChannelKey(ch) === previousKey);
                 if (idx > 0) renderLiveStage(idx);
             }
@@ -7604,6 +7715,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
         // Updates titles, games and viewer counts without rebuilding the panel, so previews and the spotlight stay put.
         function refreshLiveHubText(){
             try {
+                if (document.getElementById('liveMosaic')) { imRefreshMosaic(); return; }
                 const btns = document.querySelectorAll('#liveChannels .live-ch-btn');
                 liveStreamsCache.forEach((ch, idx) => {
                     const btn = btns[idx];
@@ -11371,15 +11483,320 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
             renderLiveStage(idx);
         }
 
+        // ===== Í Beinni adaptive mosaic =====
+        // Ranking: Hólmar duel streams first, then viewer count (highest first), then unknown viewer counts in their existing order.
+        var imKeyFocus = false;
+        function imViewers(ch){
+            const n = ch && ch.viewers;
+            return typeof n === 'number' && Number.isFinite(n) && n >= 0 ? n : null;
+        }
+        function imRank(items){
+            return items.map((ch, i) => ({ ch, i, d: ch.duel ? 0 : 1, v: imViewers(ch) })).sort((a, b) =>
+                a.d - b.d
+                || (a.v === null ? 1 : 0) - (b.v === null ? 1 : 0)
+                || (a.v !== null && b.v !== null ? b.v - a.v : 0)
+                || a.i - b.i
+            ).map(x => x.ch);
+        }
+        function imSameSet(a, b){
+            if (a.length !== b.length) return false;
+            const keys = new Set(a.map(liveChannelKey));
+            return b.every(ch => keys.has(liveChannelKey(ch)));
+        }
+        function imKeepOrder(prev, items){
+            const byKey = new Map(items.map(ch => [liveChannelKey(ch), ch]));
+            const out = [];
+            for (const ch of prev) { const k = liveChannelKey(ch); if (byKey.has(k)) { out.push(byKey.get(k)); byKey.delete(k); } }
+            return out.concat(Array.from(byKey.values()));
+        }
+        // Decides the display order. Same set -> keep positions. Changed set -> top 4 by rank, but tiles already shown stay put.
+        function imOrder(items){
+            const ranked = imRank(items);
+            const prev = liveStreamsCache || [];
+            const now = Date.now();
+            if (!items.length) { imFirstShownAt = 0; return ranked; }
+            if (!prev.length || !imFirstShownAt) { imFirstShownAt = now; return ranked; }
+            if (imSameSet(prev, ranked)) {
+                const before = new Map(prev.map(ch => [liveChannelKey(ch), !!ch.duel]));
+                if (ranked.every(ch => before.get(liveChannelKey(ch)) === !!ch.duel)) return imKeepOrder(prev, ranked);
+                return ranked;
+            }
+            // The browser Twitch check and Hólmar streams land right after the first paint; rank fresh during that moment.
+            if (now - imFirstShownAt < IM_SETTLE_MS || prev.length < 2 || ranked.length < 2) return ranked;
+            const slots = Math.min(4, ranked.length);
+            const top = ranked.slice(0, slots);
+            const topBy = new Map(top.map(ch => [liveChannelKey(ch), ch]));
+            const prevShown = prev.slice(0, Math.min(4, prev.length));
+            const survivors = prevShown.filter(ch => topBy.has(liveChannelKey(ch))).map(ch => topBy.get(liveChannelKey(ch)));
+            const kept = new Set(survivors.map(liveChannelKey));
+            const newcomers = top.filter(ch => !kept.has(liveChannelKey(ch)));
+            let shown;
+            if (prevShown.length === slots && !newcomers.some(ch => ch.duel) && !prevShown.some(ch => ch.duel && !kept.has(liveChannelKey(ch)))) {
+                const queue = newcomers.slice();
+                shown = prevShown.map(ch => topBy.get(liveChannelKey(ch)) || queue.shift());
+            } else {
+                shown = survivors.filter(ch => ch.duel).concat(newcomers.filter(ch => ch.duel), survivors.filter(ch => !ch.duel), newcomers.filter(ch => !ch.duel));
+            }
+            return shown.concat(ranked.slice(slots));
+        }
+
+        function imShort(s, max){
+            const t = String(s || '').replace(/\s+/g, ' ').trim();
+            return t.length > max ? t.slice(0, max - 1).trimEnd() + '…' : t;
+        }
+        function imInfo(ch){
+            const plat = livePlatLabel(ch.platform);
+            const v = imViewers(ch);
+            const name = String(ch.duel ? ch.duel.players : (ch.name || ch.handle || ''));
+            const game = String(ch.duel ? (ch.duel.game || ch.game || 'Hólmur') : (ch.game || ''));
+            let title = ch.duel ? (ch.duelOnly ? 'Hólmur · ' + name + ' · ' + game : imShort(ch.title || 'Hólmur · ' + name, 90)) : imShort(ch.title, 90);
+            title = imShort(title, 90);
+            const aria = (ch.duel ? 'Hólmur: ' : '') + name + (game ? ' · ' + game : '') + (v !== null ? ' · ' + formatViewers(v) : '')
+                + (title && !ch.duelOnly && title !== game ? ' · ' + title : '') + ' · Horfa á ' + plat + ' (opnast í nýjum flipa)';
+            return { plat, v, name, game, title, aria, compact: v !== null ? v.toLocaleString('is-IS') : '' };
+        }
+        function imLinkOpen(cls, ch, info){
+            const url = safeUrl(ch.url);
+            return url ? '<a class="' + cls + '" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(info.aria) + '">'
+                : '<div class="' + cls + '" tabindex="0" aria-label="' + esc(info.aria) + '">';
+        }
+        function imLinkClose(ch){ return safeUrl(ch.url) ? '</a>' : '</div>'; }
+        function imStaff(ch){
+            const s = duelBroadcastStaffControls(ch);
+            return s ? '<div class="im-actions">' + s + '</div>' : '';
+        }
+        function imSetText(el, txt){
+            if (!el) return;
+            if (el.textContent !== txt) el.textContent = txt;
+            el.hidden = !txt;
+        }
+
+        function imCreateTile(ch){
+            const info = imInfo(ch);
+            const holder = document.createElement('div');
+            holder.innerHTML = '<div class="im-cell' + (ch.duel ? ' is-duel' : '') + '" data-im-key="' + esc(liveChannelKey(ch)) + '">'
+                + imLinkOpen('im-tile', ch, info)
+                + '<span class="im-media">'
+                + '<span class="im-fallback" aria-hidden="true">' + esc(info.name) + '</span>'
+                + '<span class="im-chip im-live' + (info.v === null ? ' is-bare' : '') + '" aria-hidden="true"><span class="live-pulse-dot"></span><span class="im-viewers">' + esc(info.compact) + '</span></span>'
+                + '<span class="im-chip im-plat" aria-hidden="true">' + esc(info.plat) + '</span>'
+                + (ch.duel ? '<span class="im-chip im-duel" aria-hidden="true">⚔️ Hólmur</span>' : '')
+                + '<span class="im-title" aria-hidden="true"' + (info.title ? '' : ' hidden') + '><span>' + esc(info.title) + '</span></span>'
+                + '</span>'
+                + '<span class="im-body" aria-hidden="true">'
+                + '<span class="im-name">' + esc((ch.duel ? '⚔️ ' : '') + info.name) + '</span>'
+                + '<span class="im-game"' + (info.game ? '' : ' hidden') + '>' + esc(info.game) + '</span>'
+                + '</span>'
+                + imLinkClose(ch) + imStaff(ch) + '</div>';
+            const cell = holder.firstElementChild;
+            cell._imSig = imTileSig(ch);
+            const media = cell.querySelector('.im-media');
+            const fallback = cell.querySelector('.im-fallback');
+            const addImg = (url, onFail) => {
+                const img = document.createElement('img');
+                img.className = 'im-thumb';
+                img.alt = '';
+                img.decoding = 'async';
+                img.onerror = () => { img.remove(); cell.classList.add('is-fallback'); if (onFail) onFail(); };
+                img.src = url;
+                fallback.insertAdjacentElement('afterend', img);
+            };
+            if (ch.duelOnly) {
+                getDuelBroadcastPreview(ch.duel.channel).then(url => {
+                    const off = () => {
+                        cell.classList.add('is-solo-off', 'is-fallback');
+                        cell.querySelector('.im-live').hidden = !cell.querySelector('.im-viewers').textContent;
+                    };
+                    if (!url) { off(); return; }
+                    addImg(url, off);
+                });
+            } else {
+                let thumb = buildLiveThumb(ch);
+                // live.json Twitch previews arrive without a cache-buster; add the same one buildLiveThumb uses.
+                if (thumb && /^https:\/\/static-cdn\.jtvnw\.net\/previews-ttv\/[^?]+$/.test(thumb)) {
+                    thumb += '?t=' + (ibTwitchOkAt ? Math.floor(ibTwitchOkAt / 120000) : encodeURIComponent(String(liveUpdatedAt || Math.floor(Date.now() / 120000))));
+                }
+                if (thumb) addImg(thumb); else cell.classList.add('is-fallback');
+            }
+            return cell;
+        }
+        function imTileSig(ch){
+            return JSON.stringify([ch.platform, ch.name, ch.url, ch.duel || null, !!ch.duelOnly, typeof ch.thumbnail === 'string' ? ch.thumbnail.replace(/[?&]t=[^&]*$/, '') : '', ch.video_id || '', duelBroadcastStaffControls(ch)]);
+        }
+        function imUpdateTile(cell, ch){
+            const info = imInfo(ch);
+            cell.querySelector('.im-tile').setAttribute('aria-label', info.aria);
+            const live = cell.querySelector('.im-live');
+            const vEl = cell.querySelector('.im-viewers');
+            if (vEl.textContent !== info.compact) vEl.textContent = info.compact;
+            live.classList.toggle('is-bare', !info.compact);
+            if (cell.classList.contains('is-solo-off')) live.hidden = !info.compact;
+            imSetText(cell.querySelector('.im-game'), info.game);
+            const t = cell.querySelector('.im-title');
+            const ts = t.firstElementChild;
+            if (ts.textContent !== info.title) ts.textContent = info.title;
+            t.hidden = !info.title;
+        }
+
+        function imListHtml(list){
+            return list.map((ch, i) => {
+                const info = imInfo(ch);
+                return '<li class="im-row' + (ch.duel ? ' is-duel' : '') + '" data-im-key="' + esc(liveChannelKey(ch)) + '">'
+                    + imLinkOpen('im-rowlink', ch, info)
+                    + '<span class="im-rank" aria-hidden="true">' + (i + 1) + '</span>'
+                    + '<span class="live-pulse-dot" aria-hidden="true"></span>'
+                    + '<span class="im-rowmain" aria-hidden="true">'
+                    + '<span class="im-name">' + esc((ch.duel ? '⚔️ ' : '') + info.name) + '</span>'
+                    + '<span class="im-game"' + (info.game ? '' : ' hidden') + '>' + esc(info.game) + '</span>'
+                    + '<span class="im-rowtitle"' + (info.title ? '' : ' hidden') + '>' + esc(info.title) + '</span>'
+                    + '</span>'
+                    + '<span class="im-rowside" aria-hidden="true"><span class="im-chip im-plat">' + esc(info.plat) + '</span>'
+                    + '<span class="im-rowviewers"' + (info.v !== null ? '' : ' hidden') + '>' + esc(info.v !== null ? formatViewers(info.v) : '') + '</span></span>'
+                    + imLinkClose(ch) + imStaff(ch) + '</li>';
+            }).join('');
+        }
+
+        function imUpdateHeader(n){
+            const tag = document.querySelector('#live .hf-head .hf-tag');
+            if (!tag) return;
+            if (!n) {
+                if (tag.classList.contains('im-count')) { tag.classList.remove('im-count'); tag.textContent = 'Ísland'; }
+                return;
+            }
+            if (tag.getAttribute('data-im-n') === String(n) && tag.classList.contains('im-count')) return;
+            tag.classList.add('im-count');
+            tag.setAttribute('data-im-n', String(n));
+            tag.innerHTML = '<span class="live-pulse-dot" aria-hidden="true"></span><span>' + n + ' í beinni</span>';
+        }
+
+        function imMoreInner(rest){
+            const names = rest.map(ch => imInfo(ch).name).join(', ');
+            return '<span class="im-more-label">+' + rest.length + ' fleiri í beinni</span><span class="im-more-names" aria-hidden="true">' + esc(names) + '</span><span aria-hidden="true">→</span>';
+        }
+
+        function imRenderMosaic(root, switching){
+            const list = liveStreamsCache;
+            if (list.length <= 4) imListOpen = false;
+            let wrap = document.getElementById('liveMosaic');
+            if (!wrap) {
+                root.innerHTML = '';
+                wrap = document.createElement('div');
+                wrap.className = 'im-wrap';
+                wrap.id = 'liveMosaic';
+                wrap._tiles = new Map();
+                root.appendChild(wrap);
+            }
+            const tiles = wrap._tiles;
+            const keys = new Set(list.map(liveChannelKey));
+            for (const [k] of tiles) if (!keys.has(k)) tiles.delete(k);
+            if (imListOpen) {
+                const oldList = wrap.querySelector('.im-list');
+                const scroll = oldList ? oldList.scrollTop : 0;
+                const hadFocus = wrap.contains(document.activeElement);
+                wrap.innerHTML = '<div class="im-listhead"><button type="button" class="im-back" data-im-view="mosaic">← Til baka</button><span>Allar ' + list.length + ' rásir</span></div>'
+                    + '<ol class="im-list' + (switching ? ' is-switching' : '') + '" aria-label="Allar rásir í beinni">' + imListHtml(imRank(list)) + '</ol>';
+                wrap.querySelector('.im-list').scrollTop = switching ? 0 : scroll;
+                if ((switching && imKeyFocus) || (!switching && hadFocus)) wrap.querySelector('.im-back').focus({ preventScroll: true });
+                return;
+            }
+            let grid = wrap.querySelector(':scope > .im-grid');
+            const fresh = !grid;
+            if (fresh) {
+                wrap.innerHTML = '';
+                grid = document.createElement('div');
+                grid.className = 'im-grid' + (switching ? ' is-switching' : '');
+                grid.setAttribute('role', 'group');
+                grid.setAttribute('aria-label', 'Rásir í beinni');
+                wrap.appendChild(grid);
+            }
+            const shown = list.slice(0, 4);
+            grid.setAttribute('data-im-n', String(shown.length));
+            const want = shown.map(ch => {
+                const k = liveChannelKey(ch);
+                let cell = tiles.get(k);
+                if (cell && cell._imSig !== imTileSig(ch)) { cell.remove(); cell = null; }
+                if (cell) imUpdateTile(cell, ch);
+                else {
+                    cell = imCreateTile(ch);
+                    if (!fresh) {
+                        cell.classList.add('im-enter');
+                        const c = cell;
+                        c.addEventListener('animationend', () => c.classList.remove('im-enter'), { once: true });
+                        setTimeout(() => c.classList.remove('im-enter'), 600);
+                    }
+                    tiles.set(k, cell);
+                }
+                return cell;
+            });
+            Array.from(grid.children).forEach(el => { if (!want.includes(el)) el.remove(); });
+            want.forEach((cell, i) => { if (grid.children[i] !== cell) grid.insertBefore(cell, grid.children[i] || null); });
+            const rest = list.slice(4);
+            let more = wrap.querySelector(':scope > .im-more');
+            if (rest.length) {
+                if (!more) {
+                    more = document.createElement('button');
+                    more.type = 'button';
+                    more.className = 'im-more';
+                    more.setAttribute('data-im-view', 'list');
+                    wrap.appendChild(more);
+                }
+                more.innerHTML = imMoreInner(rest);
+                more.setAttribute('aria-label', '+' + rest.length + ' fleiri í beinni. Sýna allar ' + list.length + ' rásir');
+                if (switching && imKeyFocus) more.focus({ preventScroll: true });
+            } else if (more) more.remove();
+        }
+
+        function imRefreshMosaic(){
+            const wrap = document.getElementById('liveMosaic');
+            if (!wrap) return;
+            const byKey = new Map(liveStreamsCache.map(ch => [liveChannelKey(ch), ch]));
+            wrap.querySelectorAll('.im-cell').forEach(cell => { const ch = byKey.get(cell.getAttribute('data-im-key')); if (ch) imUpdateTile(cell, ch); });
+            wrap.querySelectorAll('.im-row').forEach(row => {
+                const ch = byKey.get(row.getAttribute('data-im-key'));
+                if (!ch) return;
+                const info = imInfo(ch);
+                row.querySelector('.im-rowlink').setAttribute('aria-label', info.aria);
+                imSetText(row.querySelector('.im-game'), info.game);
+                imSetText(row.querySelector('.im-rowtitle'), info.title);
+                imSetText(row.querySelector('.im-rowviewers'), info.v !== null ? formatViewers(info.v) : '');
+            });
+        }
+
+        (function bindImMosaic(){
+            const root = document.getElementById('liveRoot');
+            if (!root) return;
+            const show = open => {
+                if (!document.getElementById('liveMosaic') || imListOpen === open) return;
+                imListOpen = open;
+                imRenderMosaic(root, true);
+            };
+            root.addEventListener('click', e => {
+                const btn = e.target && e.target.closest ? e.target.closest('[data-im-view]') : null;
+                if (!btn) return;
+                imKeyFocus = e.detail === 0;
+                show(btn.getAttribute('data-im-view') === 'list');
+            });
+            root.addEventListener('keydown', e => { if (e.key === 'Escape' && imListOpen) { imKeyFocus = true; show(false); } });
+        })();
+
         function renderLiveHub(items){
             const root = document.getElementById('liveRoot');
             if (!root) return;
             liveStreamsCache = Array.isArray(items) ? items : [];
             if (!liveStreamsCache.length) {
+                imListOpen = false; imUpdateHeader(0);
                 root.innerHTML = '<div class="live-empty">Enginn í beinni akkúrat núna — rásir birtast sjálfkrafa um leið og streymi hefst (athugað á 15 mínútna fresti).</div>';
                 mountIbSpotlight();
                 return;
             }
+            imUpdateHeader(liveStreamsCache.length);
+            if (liveStreamsCache.length > 1) {
+                activeLiveIdx = 0;
+                imRenderMosaic(root, false);
+                mountIbSpotlight();
+                return;
+            }
+            imListOpen = false;
             const listHtml = liveStreamsCache.map((ch, idx) => {
                 const plat = livePlatLabel(ch.platform);
                 const viewersTxt = formatViewers(ch.viewers);
