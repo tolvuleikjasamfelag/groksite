@@ -8423,6 +8423,12 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
             if (duelBroadcastRaunheimarVisible() && Date.now() - duelBroadcastLastLoad > 5000) loadPublicDuelBroadcasts();
             if (duelBroadcastState.size) loadDuelBroadcastStatus();
         });
+        document.querySelector('header a.logo')?.addEventListener('click', e => {
+            e.preventDefault();
+            const t = document.getElementById('tabRaunheimar');
+            if (t) t.click();
+            window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+        });
         document.getElementById('tabRaunheimar')?.addEventListener('click', () => {
             setTimeout(() => {
                 if (duelBroadcastRaunheimarVisible() && Date.now() - duelBroadcastLastLoad > 5000) loadPublicDuelBroadcasts();
