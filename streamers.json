@@ -52,6 +52,181 @@
       "handle": "manello_",
       "url": "https://www.twitch.tv/manello_",
       "enabled": true
+    },
+    {
+      "name": "DiddiDidrix",
+      "platform": "twitch",
+      "handle": "diddididrix",
+      "url": "https://www.twitch.tv/diddididrix",
+      "enabled": true
+    },
+    {
+      "name": "Allifret",
+      "platform": "twitch",
+      "handle": "allifret",
+      "url": "https://www.twitch.tv/allifret",
+      "enabled": true
+    },
+    {
+      "name": "AronOskarss",
+      "platform": "twitch",
+      "handle": "aronoskarss",
+      "url": "https://www.twitch.tv/aronoskarss",
+      "enabled": true
+    },
+    {
+      "name": "bertinnn",
+      "platform": "twitch",
+      "handle": "bertinnn",
+      "url": "https://www.twitch.tv/bertinnn",
+      "enabled": true
+    },
+    {
+      "name": "Brjanzi",
+      "platform": "twitch",
+      "handle": "brjanzi",
+      "url": "https://www.twitch.tv/brjanzi",
+      "enabled": true
+    },
+    {
+      "name": "dannidh",
+      "platform": "twitch",
+      "handle": "dannidh",
+      "url": "https://www.twitch.tv/dannidh",
+      "enabled": true
+    },
+    {
+      "name": "DoiCritiCal",
+      "platform": "twitch",
+      "handle": "doicritical",
+      "url": "https://www.twitch.tv/doicritical",
+      "enabled": true
+    },
+    {
+      "name": "Draazil",
+      "platform": "twitch",
+      "handle": "draazil",
+      "url": "https://www.twitch.tv/draazil",
+      "enabled": true
+    },
+    {
+      "name": "footballiceland",
+      "platform": "twitch",
+      "handle": "footballiceland",
+      "url": "https://www.twitch.tv/footballiceland",
+      "enabled": true
+    },
+    {
+      "name": "GTAkademian",
+      "platform": "twitch",
+      "handle": "gtakademian",
+      "url": "https://www.twitch.tv/gtakademian",
+      "enabled": true
+    },
+    {
+      "name": "GunniTheGoon",
+      "platform": "twitch",
+      "handle": "gunnithegoon",
+      "url": "https://www.twitch.tv/gunnithegoon",
+      "enabled": true
+    },
+    {
+      "name": "Leikjarinn",
+      "platform": "twitch",
+      "handle": "leikjarinn",
+      "url": "https://www.twitch.tv/leikjarinn",
+      "enabled": true
+    },
+    {
+      "name": "overwatch_iceland",
+      "platform": "twitch",
+      "handle": "overwatch_iceland",
+      "url": "https://www.twitch.tv/overwatch_iceland",
+      "enabled": true
+    },
+    {
+      "name": "Rafithrottir",
+      "platform": "twitch",
+      "handle": "rafithrottir",
+      "url": "https://www.twitch.tv/rafithrottir",
+      "enabled": true
+    },
+    {
+      "name": "rocketleagueiceland",
+      "platform": "twitch",
+      "handle": "rocketleagueiceland",
+      "url": "https://www.twitch.tv/rocketleagueiceland",
+      "enabled": true
+    },
+    {
+      "name": "TwinTailFox",
+      "platform": "twitch",
+      "handle": "twintailfox",
+      "url": "https://www.twitch.tv/twintailfox",
+      "enabled": true
+    },
+    {
+      "name": "Vaddimah",
+      "platform": "twitch",
+      "handle": "vaddimah",
+      "url": "https://www.twitch.tv/vaddimah",
+      "enabled": true
+    },
+    {
+      "name": "Icenosi",
+      "platform": "twitch",
+      "handle": "icenosi",
+      "url": "https://www.twitch.tv/icenosi",
+      "enabled": true
+    },
+    {
+      "name": "FGC_Iceland",
+      "platform": "twitch",
+      "handle": "fgc_iceland",
+      "url": "https://www.twitch.tv/fgc_iceland",
+      "enabled": true
+    },
+    {
+      "name": "FenrisCreations",
+      "platform": "twitch",
+      "handle": "fenriscreations",
+      "url": "https://www.twitch.tv/fenriscreations",
+      "enabled": true
+    },
+    {
+      "name": "354esports",
+      "platform": "twitch",
+      "handle": "354esports",
+      "url": "https://www.twitch.tv/354esports",
+      "enabled": true
+    },
+    {
+      "name": "leFluff",
+      "platform": "twitch",
+      "handle": "lefluff",
+      "url": "https://www.twitch.tv/lefluff",
+      "enabled": true
+    },
+    {
+      "name": "Hugstar",
+      "platform": "twitch",
+      "handle": "hugstar",
+      "url": "https://www.twitch.tv/hugstar",
+      "enabled": true
+    },
+    {
+      "name": "GentleBerserkr",
+      "platform": "twitch",
+      "handle": "gentleberserkr",
+      "url": "https://www.twitch.tv/gentleberserkr",
+      "enabled": true
+    },
+    {
+      "name": "Plortedo",
+      "platform": "twitch",
+      "handle": "plortedo",
+      "url": "https://www.twitch.tv/plortedo",
+      "enabled": true
     }
   ]
 }
