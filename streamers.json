@@ -18,10 +18,19 @@
     },
     {
       "name": "JOISPOI",
-      "platform": "youtube",
-      "handle": "JOISPOI",
-      "url": "https://www.youtube.com/@JOISPOI",
-      "enabled": true
+      "enabled": true,
+      "channels": [
+        {
+          "platform": "twitch",
+          "handle": "joispoi24",
+          "url": "https://www.twitch.tv/joispoi24"
+        },
+        {
+          "platform": "youtube",
+          "handle": "JOISPOI",
+          "url": "https://www.youtube.com/@JOISPOI"
+        }
+      ]
     },
     {
       "name": "SiggoTV",
@@ -233,6 +242,13 @@
       "platform": "twitch",
       "handle": "eggertunnar",
       "url": "https://www.twitch.tv/eggertunnar",
+      "enabled": true
+    },
+    {
+      "name": "BjarniCS",
+      "platform": "twitch",
+      "handle": "bjarnics",
+      "url": "https://www.twitch.tv/bjarnics",
       "enabled": true
     }
   ]
