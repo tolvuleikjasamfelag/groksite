@@ -1,4 +1,41 @@
 {
-  "updated_at": "2026-12-21T23:02:05Z",
-  "live": []
+  "updated_at": "2026-12-29T01:25:53Z",
+  "live": [
+    {
+      "name": "GentleBerserkr",
+      "platform": "twitch",
+      "handle": "gentleberserkr",
+      "url": "https://www.twitch.tv/gentleberserkr",
+      "title": "I Saw the Void Hearts. That Was as Far as I'd Planned - 3rd and last stream of the day - !kofi !fun",
+      "game": "Elite: Dangerous",
+      "viewers": 38,
+      "video_id": null,
+      "thumbnail": "https://static-cdn.jtvnw.net/previews-ttv/live_user_gentleberserkr-1280x720.jpg",
+      "confirmed_at": "2026-12-29T01:25:53Z"
+    },
+    {
+      "name": "Icenosi",
+      "platform": "twitch",
+      "handle": "icenosi",
+      "url": "https://www.twitch.tv/icenosi",
+      "title": "🎄NEW CLEAN SETUP WITH 2.5GIG SWITCH! LESGOOOOO🎄│28th ALMOST NEW YEAR!",
+      "game": "Apex Legends",
+      "viewers": 8,
+      "video_id": null,
+      "thumbnail": "https://static-cdn.jtvnw.net/previews-ttv/live_user_icenosi-1280x720.jpg",
+      "confirmed_at": "2026-12-29T01:25:53Z"
+    },
+    {
+      "name": "DiddiDidrix",
+      "platform": "twitch",
+      "handle": "diddididrix",
+      "url": "https://www.twitch.tv/diddididrix",
+      "title": "🎮🔴IM BACK!! HAPPY HOLIDAYS! 🔴!op.gg !trailer | !youtube",
+      "game": "League of Legends",
+      "viewers": 1,
+      "video_id": null,
+      "thumbnail": "https://static-cdn.jtvnw.net/previews-ttv/live_user_diddididrix-1280x720.jpg",
+      "confirmed_at": "2026-12-29T01:25:53Z"
+    }
+  ]
 }
