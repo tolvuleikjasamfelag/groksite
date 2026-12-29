@@ -401,9 +401,6 @@ def check_kick_live(handle):
         "video_id": None,
         "thumbnail": thumb,
     }
-    if s.get("declared") is True:
-        entry["declared"] = True
-    return entry
 
 
 def check_twitch_many(handles):
@@ -458,6 +455,9 @@ def build_entry(s, ch, info):
         "video_id": info.get("video_id"),
         "thumbnail": thumb,
     }
+    if s.get("declared") is True:
+        entry["declared"] = True
+    return entry
 
 
 PRESERVE_MINUTES = 60
