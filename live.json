@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T22:09:14Z",
+  "updated_at": "2026-12-30T22:49:56Z",
   "live": [
     {
       "name": "GentleBerserkr",
@@ -8,10 +8,10 @@
       "url": "https://www.twitch.tv/gentleberserkr",
       "title": "Somebody Forgot to Explore This Bit - Hunting for First Discoveries in Elite Dangerous - !kofi !fun !ed",
       "game": "Elite: Dangerous",
-      "viewers": 34,
+      "viewers": 39,
       "video_id": null,
       "thumbnail": "https://static-cdn.jtvnw.net/previews-ttv/live_user_gentleberserkr-1280x720.jpg",
-      "confirmed_at": "2026-12-30T22:09:14Z"
+      "confirmed_at": "2026-12-30T22:49:56Z"
     },
     {
       "name": "DiddiDidrix",
@@ -20,10 +20,22 @@
       "url": "https://www.twitch.tv/diddididrix",
       "title": "🎮🔴Naum d3 í dag allavega🔴!op.gg !trailer | !youtube",
       "game": "League of Legends",
-      "viewers": 2,
+      "viewers": 5,
       "video_id": null,
       "thumbnail": "https://static-cdn.jtvnw.net/previews-ttv/live_user_diddididrix-1280x720.jpg",
-      "confirmed_at": "2026-12-30T22:09:14Z"
+      "confirmed_at": "2026-12-30T22:49:56Z"
+    },
+    {
+      "name": "manello_",
+      "platform": "twitch",
+      "handle": "manello_",
+      "url": "https://www.twitch.tv/manello_",
+      "title": "GTA 6! Code manello_ on gamersupps.gg for 10% | #ad #gamersupps #rockstargames #gtavi #gta6 #gta",
+      "game": "Grand Theft Auto VI",
+      "viewers": 1,
+      "video_id": null,
+      "thumbnail": "https://static-cdn.jtvnw.net/previews-ttv/live_user_manello_-1280x720.jpg",
+      "confirmed_at": "2026-12-30T22:49:56Z"
     }
   ]
 }
