@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29T23:27:40Z",
+  "updated_at": "2026-12-30T00:03:56Z",
   "live": [
     {
       "name": "Icenosi",
@@ -7,23 +7,11 @@
       "handle": "icenosi",
       "url": "https://www.twitch.tv/icenosi",
       "title": "🎄TESTING OUT VERTICAL ON EVERY PLATFORM! WHAT SHOULD WE PLAY?🎄│29th ALMOST NEW YEAR!",
-      "game": "Counter-Strike",
-      "viewers": 7,
+      "game": "Apex Legends",
+      "viewers": 8,
       "video_id": null,
       "thumbnail": "https://static-cdn.jtvnw.net/previews-ttv/live_user_icenosi-1280x720.jpg",
-      "confirmed_at": "2026-12-29T23:27:40Z"
-    },
-    {
-      "name": "DiddiDidrix",
-      "platform": "twitch",
-      "handle": "diddididrix",
-      "url": "https://www.twitch.tv/diddididrix",
-      "title": "🎮🔴IM BACK!! HAPPY HOLIDAYS! 🔴!op.gg !trailer | !youtube",
-      "game": "League of Legends",
-      "viewers": 1,
-      "video_id": null,
-      "thumbnail": "https://static-cdn.jtvnw.net/previews-ttv/live_user_diddididrix-1280x720.jpg",
-      "confirmed_at": "2026-12-29T23:27:40Z"
+      "confirmed_at": "2026-12-30T00:03:56Z"
     }
   ]
 }
