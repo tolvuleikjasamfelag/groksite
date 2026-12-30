@@ -2411,6 +2411,38 @@ body:not(.is-member) #viewHub{display:none!important}
 }
 
 .ap-chance-list{display:flex;flex-direction:column;gap:6px;margin:6px 0 10px}.ap-chance-row{display:grid;grid-template-columns:28px minmax(150px,1.2fr) 1.6fr 92px;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;background:rgba(127,127,127,.08)}.ap-chance-ico{font-size:1.25rem;text-align:center}.ap-chance-name{display:flex;flex-direction:column;line-height:1.15;min-width:0}.ap-chance-name strong{font-size:.92rem}.ap-chance-name small{opacity:.7;font-size:.72rem}.ap-chance-row input[type=range]{width:100%;accent-color:#14b8a6}.ap-chance-badge{font-weight:700;font-size:.78rem;text-align:center;padding:3px 6px;border-radius:999px;background:rgba(20,184,166,.18)}
+
+        /* 🎁 Verðlaunaspil — Master-only draft reward cards in Leikjastjórnandi · Spil dagsins */
+        #apRewardSection{margin-top:1rem;border-color:color-mix(in srgb,var(--gold) 45%,transparent)}
+        #apRewardSection .rw-layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:1rem 1.4rem;align-items:start}
+        #apRewardSection .rw-col{display:flex;flex-direction:column;gap:.7rem;min-width:0}
+        #apRewardSection .rw-note{margin:0;font-size:.76rem;color:var(--text-muted)}
+        #apRewardSection .rw-editing{font-size:.74rem;color:var(--gold);font-weight:700}
+        #apRewardSection .rw-rewards{display:flex;flex-direction:column;gap:.45rem;padding:.55rem;border-radius:10px;border:1px dashed color-mix(in srgb,var(--gold) 45%,transparent)}
+        #apRewardSection .rw-rewards-head{display:flex;justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:wrap}
+        #apRewardSection .rw-row{display:grid;grid-template-columns:minmax(0,1.1fr) 120px minmax(0,1.3fr) auto auto;gap:.4rem;align-items:center}
+        #apRewardSection .rw-row .rw-fix{display:flex;align-items:center;gap:.25rem;font-size:.72rem;color:var(--text-muted);white-space:nowrap;cursor:pointer}
+        #apRewardSection .rw-row .rw-fix input{accent-color:var(--accent);margin:0}
+        #apRewardSection .rw-row button.x{font:inherit;font-size:.8rem;border:0;background:transparent;color:#f87171;cursor:pointer;padding:.2rem .35rem}
+        #apRewardSection .rw-empty{margin:0;font-size:.74rem;color:var(--text-muted)}
+        #apRewardSection .rw-modes{display:flex;flex-direction:column;gap:.3rem;border:0;padding:0;margin:0}
+        #apRewardSection .rw-modes legend{padding:0;margin-bottom:.2rem}
+        #apRewardSection .rw-modes label{display:flex;align-items:center;gap:.45rem;font-size:.8rem;color:var(--text);cursor:pointer}
+        #apRewardSection .rw-modes input{accent-color:var(--accent);margin:0}
+        #apRewardSection .rw-list{margin:.5rem 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:.35rem;max-height:420px;overflow:auto}
+        #apRewardSection .rw-card{padding:.5rem .6rem;border-radius:9px;background:color-mix(in srgb,var(--text) 4%,transparent);font-size:.78rem;color:var(--text);display:flex;flex-direction:column;gap:.3rem}
+        #apRewardSection .rw-card .q{font-weight:800;overflow-wrap:anywhere}
+        #apRewardSection .rw-card .b{color:var(--text-muted);font-size:.74rem}
+        #apRewardSection .rw-card .rw-tags{display:flex;flex-wrap:wrap;gap:.25rem}
+        #apRewardSection .rw-tag{font-size:.66rem;font-weight:800;padding:.1rem .45rem;border-radius:999px;background:color-mix(in srgb,var(--gold) 16%,transparent);border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);color:var(--text)}
+        #apRewardSection .rw-tag.draft{background:color-mix(in srgb,var(--text-muted) 14%,transparent);border-color:color-mix(in srgb,var(--text-muted) 45%,transparent);color:var(--text-muted)}
+        #apRewardSection .rw-tag.fixed{outline:2px solid color-mix(in srgb,var(--accent) 60%,transparent)}
+        #apRewardSection .rw-acts{display:flex;gap:.3rem;flex-wrap:wrap}
+        #apRewardSection .rw-acts button{font:inherit;font-size:.7rem;font-weight:800;border-radius:7px;padding:.2rem .5rem;cursor:pointer;border:1px solid color-mix(in srgb,var(--text-muted) 45%,transparent);background:transparent;color:var(--text)}
+        #apRewardSection .rw-acts button.x{border-color:transparent;color:#f87171}
+        #apRewardSection .rw-mini{font:inherit;font-size:.72rem;font-weight:800;border-radius:7px;padding:.25rem .6rem;cursor:pointer;border:1px solid color-mix(in srgb,var(--text-muted) 45%,transparent);background:transparent;color:var(--text)}
+        @media (max-width:900px){#apRewardSection .rw-layout{grid-template-columns:1fr}}
+        @media (max-width:600px){#apRewardSection .rw-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}#apRewardSection .rw-row .rw-desc{grid-column:1/-1;grid-row:2}#apRewardSection .rw-row .rw-fix{grid-column:1/3;grid-row:3}}
 </style>
     <script>(function(){var V=['puffin-viking','retro-98','bliss-xp','retro-8bit','holiday-1989','retro-16bit','retro-64','retro-ps1','retro-32bit','retro-dc','linux-term','ps2-menu','noble-3310','xbox-og','wow-forever','cs-16','cs-source'],t='puffin-viking';try{var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Atlantic/Reykjavik',month:'numeric',day:'numeric'}).formatToParts(new Date()),m=0,d=0;p.forEach(function(x){if(x.type==='month')m=+x.value;if(x.type==='day')d=+x.value});var md=m*100+d;if(md>=1201||md<=106)t='holiday-1989'}catch(e){}try{var o=localStorage.getItem('tls_occasion_theme');if(o&&V.indexOf(o)>=0)t=o;var a=localStorage.getItem('tls_admin_theme');if(localStorage.getItem('tls_is_admin')==='1'&&a&&(V.indexOf(a)>=0||a==='noble-3310')&&(a!=='bliss-xp'||localStorage.getItem('tls_bliss_site_unlocked')==='1'))t=a;else if(localStorage.getItem('tls_is_member')==='1'){var mt=localStorage.getItem('tls_member_theme');if(mt==='puffin-viking'||(mt==='retro-32bit'&&localStorage.getItem('tls_32bit_unlocked')==='1'&&localStorage.getItem('tls_crib_v2_box_stage')!=='sealed')||(mt==='bliss-xp'&&localStorage.getItem('tls_bliss_site_unlocked')==='1'))t=mt}}catch(e){}try{if(localStorage.getItem('tls_crib_lights_on')==='false'&&sessionStorage.getItem('tls_augn_skip')!=='1'){var hh=+new Intl.DateTimeFormat('en-GB',{timeZone:'Atlantic/Reykjavik',hour:'2-digit',hour12:false}).format(new Date())%24;if(hh>=19||hh<6)t='augnhvild'}if(localStorage.getItem('tls_augn_manual')==='1')t='augnhvild'}catch(e){}document.documentElement.setAttribute('data-theme',t)})();</script>
 <style id="hub-compact">
@@ -3551,6 +3583,39 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                         <details class="ap-dm-hist" id="apDmStatsWrap" open><summary><span>📊 Svör &amp; hlutföll (nafnlaust)</span><button type="button" class="ap-dm-refresh" onclick="event.preventDefault();event.stopPropagation();dmLoadStats()">↻ Uppfæra</button></summary><p class="ap-dm-note">Aðeins heildarfjöldi og hlutföll — engin persónugögn eða hver svaraði hverju.</p><div id="apDmStats" aria-live="polite"><p class="ap-dm-note">Sæki tölur…</p></div></details>
                         <details class="ap-dm-hist" id="apDmHist" open><summary>📜 Fyrri spil <span class="ap-card-tag" id="apDmHistCount">0 spil í sögu</span></summary><ul class="ap-dm-list" id="apDmHistList"></ul></details>
                     </div>
+                    </div>
+                </section>
+
+                <section class="ap-card ap-card-violet" id="apRewardSection" data-master-only hidden aria-labelledby="apRewardTitle">
+                    <div class="ap-card-head">
+                        <h3 class="ap-card-title" id="apRewardTitle">🎁 Verðlaunaspil</h3>
+                        <span class="ap-card-tag">📝 Drög · Aðeins Master</span>
+                    </div>
+                    <p class="rw-note">Spil með einum svarhnappi sem Leikjastjórnandinn notar til að gefa meðlimum verðlaun. Spilin eru vistuð sem drög þar til verðlaunin eru tilbúin og birtast engum meðlimum.</p>
+                    <div class="rw-layout">
+                        <div class="rw-col">
+                            <span class="rw-editing" id="rwEditing" hidden></span>
+                            <div class="ap-field"><label class="ap-label" for="rwPrompt">Spurning / texti</label><textarea id="rwPrompt" class="ap-input" maxlength="320" rows="2" placeholder="t.d. Leikjastjórnandinn réttir þér gjöf. Tekurðu við?"></textarea></div>
+                            <div class="ap-field"><label class="ap-label" for="rwButton">Texti á eina svarhnappinum</label><input id="rwButton" class="ap-input" maxlength="60" placeholder="t.d. Taka við gjöfinni"></div>
+                            <div class="rw-rewards">
+                                <div class="rw-rewards-head"><span class="ap-label">🎁 Verðlaun á þessu spili</span><button type="button" class="rw-mini" id="rwAddReward" onclick="rwAddReward()">➕ Bæta við verðlaunum</button></div>
+                                <p class="rw-empty" id="rwEmpty">Engin verðlaun enn. Bættu við þeim verðlaunum sem þú vilt gefa.</p>
+                                <div id="rwRewards"></div>
+                            </div>
+                            <fieldset class="rw-modes">
+                                <legend class="ap-label">Hvernig eru verðlaunin gefin?</legend>
+                                <label><input type="radio" name="rwMode" value="fixed" checked onchange="rwModeChanged()"> 🎯 Eitt fast verðlaun fyrir alla (merktu við hvaða verðlaun hér að ofan)</label>
+                                <label><input type="radio" name="rwMode" value="random" onchange="rwModeChanged()"> 🎲 Hver og einn fær eitt verðlaun af handahófi af listanum</label>
+                            </fieldset>
+                            <div class="ap-dm-btns">
+                                <span class="ap-save-status" id="rwStatus" role="status"></span>
+                                <button type="button" class="ap-save-btn ap-ghost" id="rwCancelBtn" onclick="rwResetForm()" hidden>✖️ Hætta við</button>
+                                <button type="button" class="ap-save-btn" id="rwSaveBtn" onclick="rwSave()">💾 Vista sem drög</button>
+                            </div>
+                        </div>
+                        <div class="rw-col">
+                            <details class="ap-dm-hist" id="rwListWrap" open><summary>📝 Verðlaunaspil í drögum <span class="ap-card-tag" id="rwCount">0 drög</span></summary><ul class="rw-list" id="rwList"></ul></details>
+                        </div>
                     </div>
                 </section>
             </div>
@@ -15777,5 +15842,140 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
   new MutationObserver(function(){if(isOpen&&document.body.classList.contains('is-member'))close(true);}).observe(document.body,{attributes:true,attributeFilter:['class']});
   window.fiHubLocked=open;
 })();</script>
+<script>
+/* 🎁 Verðlaunaspil — Master-only draft reward cards. Stored in dm_reward_cards / dm_reward_items (RLS: Master only).
+   Never touches dm_draft_store, site_settings or the public Spil dagsins flow. No publish action exists yet. */
+(function(){
+  const KINDS = { afrek: '🏅 Afrek', hlutur: '📦 Hlutur', verdlaun: '🎁 Verðlaun' };
+  let rwCards = [], rwEditingId = null, rwRows = [], rwSeq = 0, rwLoaded = false;
+  const $ = id => document.getElementById(id);
+  const masterOk = () => typeof isAdminNow === 'function' && isAdminNow();
+  const mode = () => (document.querySelector('input[name="rwMode"]:checked') || {}).value === 'random' ? 'random' : 'fixed';
+  function status(t){ const s = $('rwStatus'); if (s) s.textContent = t || ''; }
+
+  function renderRows(){
+    const box = $('rwRewards'); if (!box) return;
+    const fixed = mode() === 'fixed';
+    if (!rwRows.some(r => r.fixed) && rwRows.length) rwRows[0].fixed = true;
+    box.innerHTML = rwRows.map((r, i) => '<div class="rw-row" data-k="' + r.k + '">'
+      + '<input class="ap-input rw-name" maxlength="60" placeholder="Nafn verðlauna" aria-label="Nafn verðlauna ' + (i + 1) + '" value="' + esc(r.name) + '">'
+      + '<select class="ap-select rw-kind" aria-label="Tegund verðlauna ' + (i + 1) + '">' + Object.keys(KINDS).map(k => '<option value="' + k + '"' + (r.kind === k ? ' selected' : '') + '>' + KINDS[k] + '</option>').join('') + '</select>'
+      + '<input class="ap-input rw-desc" maxlength="160" placeholder="Stutt lýsing (valfrjálst)" aria-label="Lýsing verðlauna ' + (i + 1) + '" value="' + esc(r.desc) + '">'
+      + '<label class="rw-fix"' + (fixed ? '' : ' hidden') + '><input type="radio" name="rwFixed" ' + (r.fixed ? 'checked' : '') + '> Fast</label>'
+      + '<button type="button" class="x" aria-label="Fjarlægja verðlaun ' + (i + 1) + '">✖️</button></div>').join('');
+    const e = $('rwEmpty'); if (e) e.hidden = rwRows.length > 0;
+  }
+  function syncRows(){
+    const box = $('rwRewards'); if (!box) return;
+    box.querySelectorAll('.rw-row').forEach(el => {
+      const r = rwRows.find(x => String(x.k) === el.dataset.k); if (!r) return;
+      r.name = el.querySelector('.rw-name').value; r.kind = el.querySelector('.rw-kind').value; r.desc = el.querySelector('.rw-desc').value;
+      const f = el.querySelector('.rw-fix input'); if (f && f.checked) { rwRows.forEach(x => x.fixed = false); r.fixed = true; }
+    });
+  }
+  function rwAddReward(){
+    if (!masterOk()) return;
+    syncRows();
+    if (rwRows.length >= 20) { status('Hámark 20 verðlaun á spil'); return; }
+    rwRows.push({ k: ++rwSeq, id: null, name: '', kind: 'afrek', desc: '', fixed: rwRows.length === 0 });
+    renderRows();
+    const last = $('rwRewards').querySelector('.rw-row:last-child .rw-name'); if (last) last.focus();
+  }
+  function rwModeChanged(){ syncRows(); renderRows(); }
+  function rwResetForm(){
+    rwEditingId = null; rwRows = [];
+    ['rwPrompt', 'rwButton'].forEach(id => { const el = $(id); if (el) el.value = ''; });
+    const f = document.querySelector('input[name="rwMode"][value="fixed"]'); if (f) f.checked = true;
+    const ed = $('rwEditing'); if (ed) { ed.hidden = true; ed.textContent = ''; }
+    const c = $('rwCancelBtn'); if (c) c.hidden = true;
+    renderRows(); status('');
+  }
+  function renderList(){
+    const list = $('rwList'); if (!list) return;
+    const cnt = $('rwCount'); if (cnt) cnt.textContent = rwCards.length + ' drög';
+    if (!rwCards.length) { list.innerHTML = '<li class="rw-note">Engin verðlaunaspil vistuð enn.</li>'; return; }
+    list.innerHTML = rwCards.map((c, i) => {
+      const items = c.items || [];
+      const tags = items.map(it => '<span class="rw-tag' + (c.reward_mode === 'fixed' && it.id === c.fixed_reward_id ? ' fixed' : '') + '" title="' + esc(it.description || '') + '">' + (KINDS[it.kind] || '') + ' · ' + esc(it.name) + '</span>').join('');
+      return '<li class="rw-card"><span class="q">' + esc(c.prompt) + '</span>'
+        + '<span class="b">🔘 Einn hnappur: „' + esc(c.button_label) + '“ · ' + (c.reward_mode === 'random' ? '🎲 Af handahófi af listanum' : '🎯 Eitt fast verðlaun fyrir alla') + '</span>'
+        + '<span class="rw-tags"><span class="rw-tag draft">📝 Drög · ekki í loftinu</span>' + (tags || '<span class="b">Engin verðlaun skráð</span>') + '</span>'
+        + '<span class="rw-acts"><button type="button" onclick="rwEdit(' + i + ')">✏️ Breyta</button><button type="button" class="x" onclick="rwDelete(' + i + ')">🗑️ Eyða</button></span></li>';
+    }).join('');
+  }
+  async function rwLoad(){
+    const sec = $('apRewardSection'); if (!sec) return;
+    if (!masterOk()) { rwCards = []; rwLoaded = false; renderList(); return; }
+    if (!sb) return;
+    const { data, error } = await sb.from('dm_reward_cards')
+      .select('id,prompt,button_label,reward_mode,fixed_reward_id,status,created_at,dm_reward_items(id,name,kind,description,position)')
+      .order('created_at', { ascending: true });
+    if (error) { const l = $('rwList'); if (l && !rwLoaded) l.innerHTML = '<li class="rw-note">Ekki tókst að sækja verðlaunaspil.</li>'; return; }
+    rwCards = (data || []).map(c => Object.assign({}, c, { items: (c.dm_reward_items || []).slice().sort((a, b) => a.position - b.position) }));
+    rwLoaded = true;
+    renderList();
+  }
+  async function rwSave(){
+    if (!masterOk() || !sb) return;
+    syncRows();
+    const prompt = ($('rwPrompt').value || '').trim(), button = ($('rwButton').value || '').trim();
+    if (!prompt || !button) { status('Fylltu út spurningu og texta á hnappinum'); return; }
+    const rows = rwRows.filter(r => (r.name || '').trim() || (r.desc || '').trim());
+    if (rows.some(r => !(r.name || '').trim())) { status('Gefðu hverjum verðlaunum nafn'); return; }
+    const m = mode();
+    let fixedIndex = rows.findIndex(r => r.fixed); if (fixedIndex < 0) fixedIndex = 0;
+    if (!rwEditingId && rwCards.length >= 40) { status('Hámark 40 verðlaunaspil'); return; }
+    const payload = { prompt, button_label: button, reward_mode: m, fixed_index: fixedIndex,
+      rewards: rows.map(r => ({ id: r.id || null, name: r.name.trim(), kind: r.kind, description: (r.desc || '').trim() || null })) };
+    if (rwEditingId) payload.id = rwEditingId;
+    status('Vista…');
+    const { error } = await sb.rpc('master_save_dm_reward_card', { p_card: payload });
+    if (error) { status('Villa við vistun'); return; }
+    rwResetForm();
+    await rwLoad();
+    status('📝 Vistað sem drög ✓');
+  }
+  function rwEdit(i){
+    if (!masterOk()) return;
+    const c = rwCards[i]; if (!c) return;
+    rwEditingId = c.id;
+    $('rwPrompt').value = c.prompt || ''; $('rwButton').value = c.button_label || '';
+    const m = document.querySelector('input[name="rwMode"][value="' + (c.reward_mode === 'random' ? 'random' : 'fixed') + '"]'); if (m) m.checked = true;
+    rwRows = (c.items || []).map(it => ({ k: ++rwSeq, id: it.id, name: it.name || '', kind: KINDS[it.kind] ? it.kind : 'afrek', desc: it.description || '', fixed: it.id === c.fixed_reward_id }));
+    renderRows();
+    const ed = $('rwEditing'); if (ed) { ed.hidden = false; ed.textContent = '✏️ Breytir verðlaunaspili í drögum'; }
+    const cb = $('rwCancelBtn'); if (cb) cb.hidden = false;
+    status('');
+    $('rwPrompt').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  async function rwDelete(i){
+    if (!masterOk() || !sb) return;
+    const c = rwCards[i]; if (!c) return;
+    if (!confirm('Eyða þessu verðlaunaspili úr drögum?')) return;
+    status('Eyði…');
+    const { error } = await sb.from('dm_reward_cards').delete().eq('id', c.id);
+    if (error) { status('Villa við eyðingu'); return; }
+    if (rwEditingId === c.id) rwResetForm();
+    await rwLoad();
+    status('Eytt ✓');
+  }
+  Object.assign(window, { rwAddReward, rwModeChanged, rwResetForm, rwSave, rwEdit, rwDelete, rwLoad });
+
+  if (typeof dmSyncAdmin === 'function') {
+    const prev = dmSyncAdmin;
+    dmSyncAdmin = function(){ const out = prev.apply(this, arguments); try { rwLoad(); } catch (e) {} return out; };
+  }
+  document.addEventListener('click', e => {
+    const btn = e.target && e.target.closest && e.target.closest('#rwRewards .rw-row button.x');
+    if (!btn) return;
+    syncRows();
+    const k = btn.closest('.rw-row').dataset.k;
+    rwRows = rwRows.filter(x => String(x.k) !== k);
+    renderRows();
+  });
+  document.addEventListener('DOMContentLoaded', () => { renderRows(); renderList(); });
+  if (document.readyState !== 'loading') { renderRows(); renderList(); }
+})();
+</script>
 </body>
 </html>
