@@ -3252,6 +3252,44 @@ tr.addEventListener('click',function(){go(false,true)});th.addEventListener('cli
 #apVisitsCard .ap-stat{padding:.5rem .4rem}
 #apVisitsCard .ap-stat-lbl{font-size:.68rem;white-space:nowrap}
 }
+.ap-visits-periods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem;min-width:0}
+.ap-visits-period{display:flex;align-items:center;justify-content:space-between;gap:.5rem;min-width:0;padding:.4rem .6rem;border:1px solid var(--border);border-radius:8px;background:var(--bg-card);color:var(--text);font-size:.76rem}
+.ap-visits-period small{display:block;color:var(--text-muted);font-size:.66rem;line-height:1.2}
+.ap-visits-period strong{flex:0 0 auto;font-size:1rem;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;min-width:0}
+.ap-visits-history{min-width:0;padding:.5rem;border:1px solid var(--border);border-radius:10px;background:var(--bg-card);color:var(--text);font-size:.78rem}
+.ap-visits-history-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.4rem;margin-bottom:.4rem}
+.ap-visits-history-title{font-size:.8rem;font-weight:700}
+.ap-visits-switch{display:inline-flex;gap:2px;padding:2px;border:1px solid var(--border);border-radius:8px;background:var(--bg-card);margin-left:auto}
+#apVisitsCard .ap-visits-history button{font-family:inherit;font-size:.74rem;color:var(--text);cursor:pointer}
+#apVisitsCard .ap-visits-switch button{padding:.22rem .5rem;border:1px solid transparent;border-radius:5px;background:transparent;font-weight:600}
+#apVisitsCard .ap-visits-switch button[aria-pressed="true"]{background:var(--bg-elevated);border-color:var(--accent);font-weight:800}
+#apVisitsCard .ap-visits-history button:focus-visible,.ap-visits-list:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+#apVisitsCard .ap-visits-history button:disabled{opacity:.45;cursor:default}
+.ap-visits-list{border:1px solid var(--border);border-radius:8px;background:var(--bg-card);color:var(--text);max-height:17rem;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;overscroll-behavior:contain}
+.ap-visits-list ul{list-style:none;margin:0;padding:0}
+.ap-visits-list>ul>li+li{border-top:1px solid var(--border)}
+#apVisitsCard .ap-visits-row{display:flex;align-items:center;justify-content:space-between;gap:.6rem;width:100%;min-width:0;min-height:2rem;padding:.35rem .6rem;border:0;border-radius:0;background:transparent;text-align:left;color:var(--text);font-size:.76rem;line-height:1.3}
+#apVisitsCard button.ap-visits-row:hover,#apVisitsCard button.ap-visits-row[aria-expanded="true"]{background:var(--bg-elevated)}
+.ap-visits-row-label{min-width:0;overflow-wrap:anywhere}
+.ap-visits-row-value{flex:0 0 auto;font-weight:700;font-variant-numeric:tabular-nums;text-align:right;overflow-wrap:anywhere;max-width:55%}
+#apVisitsCard .ap-visits-row-value.is-empty{font-weight:400;color:var(--text-muted);font-size:.7rem}
+.ap-visits-current{margin-left:.35rem;color:var(--text-muted);font-size:.68rem;font-weight:400}
+.ap-visits-chevron{display:inline-block;width:1em;text-align:left;color:var(--text-muted)}
+.ap-visits-list .ap-visits-detail{background:var(--input-bg);padding:.1rem .25rem .1rem 1rem;border-top:1px solid var(--border)}
+.ap-visits-empty{margin:0;padding:.6rem;color:var(--text-muted);font-size:.76rem}
+.ap-visits-pager{display:flex;align-items:center;justify-content:space-between;gap:.4rem;margin-top:.35rem;color:var(--text-muted);font-size:.7rem}
+#apVisitsCard .ap-visits-pager button{padding:.25rem .5rem;border:1px solid var(--border);border-radius:6px;background:var(--bg-card)}
+@media(max-width:480px){
+.ap-visits-period{flex-direction:column;align-items:stretch;gap:.15rem;padding:.4rem .5rem}
+.ap-visits-period strong{font-size:.98rem}
+.ap-visits-period>span{order:1}
+}
+[data-theme="noble-3310"] #apVisitsCard .ap-visits-period,
+[data-theme="noble-3310"] #apVisitsCard .ap-visits-history{
+ color:var(--nav-text);background:var(--nav-bg);
+ --text:var(--nav-text);--text-muted:var(--nav-text);
+ --bg-card:var(--nav-bg);--bg-elevated:var(--nav-bg);--input-bg:var(--nav-bg);
+}
 </style>
 <style id="duel-stream-style">
 .duel-stream-fields{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .6rem;margin:.4rem 0;min-width:0}
@@ -3473,7 +3511,27 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                             <div class="ap-stat"><span class="ap-stat-val" id="apVisitsWeek">–</span><span class="ap-stat-lbl">Síðustu 7 dagar</span></div>
                             <div class="ap-stat"><span class="ap-stat-val" id="apVisitsTotal">–</span><span class="ap-stat-lbl">Samtals</span></div>
                         </div>
+                        <div class="ap-visits-periods">
+                            <div class="ap-visits-period"><span>Þessi vika<small>mánudagur–sunnudagur</small></span><strong id="apVisitsThisWeek">–</strong></div>
+                            <div class="ap-visits-period"><span>Þessi mánuður<small id="apVisitsMonthName"></small></span><strong id="apVisitsThisMonth">–</strong></div>
+                        </div>
                         <div class="ap-visits-chart" id="apVisitsChart" role="list" aria-label="Heimsóknir síðustu 7 daga"></div>
+                        <div class="ap-visits-history" id="apVisitsHistory">
+                            <div class="ap-visits-history-head">
+                                <span class="ap-visits-history-title">Saga heimsókna</span>
+                                <div class="ap-visits-switch" role="group" aria-label="Birta sögu heimsókna eftir tímabili">
+                                    <button type="button" data-visits-view="days" aria-pressed="true">Dagar</button>
+                                    <button type="button" data-visits-view="weeks" aria-pressed="false">Vikur</button>
+                                    <button type="button" data-visits-view="months" aria-pressed="false">Mánuðir</button>
+                                </div>
+                            </div>
+                            <div class="ap-visits-list" id="apVisitsList" aria-label="Saga heimsókna" role="region" tabindex="0"><p class="ap-visits-empty">Hleður…</p></div>
+                            <div class="ap-visits-pager" id="apVisitsPager" hidden>
+                                <button type="button" id="apVisitsNewer">← Nýrri</button>
+                                <span class="ap-visits-page-info" id="apVisitsPageInfo" aria-live="polite"></span>
+                                <button type="button" id="apVisitsOlder">Eldri →</button>
+                            </div>
+                        </div>
                         <div class="ap-visits-foot">
                             <small class="ap-su-sub">Nafnlaus talning · engar vafrakökur (1× á lotu · stjórnendur undanskildir)</small>
                             <small class="ap-su-sub" id="apVisitsStatus" role="status"></small>
@@ -11566,11 +11624,168 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
             })();
         }
 
+        let adminVisitsHistory=null;
+        let adminVisitsView='days';
+        let adminVisitsPage=0;
+        let adminVisitsExpanded=null;
+
+        function renderAdminVisitsHistory(message){
+            const list=document.getElementById('apVisitsList');
+            const pager=document.getElementById('apVisitsPager');
+            if(!list||!pager)return;
+            const h=adminVisitsHistory;
+            document.querySelectorAll('#apVisitsHistory [data-visits-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.visitsView===adminVisitsView)));
+            if(!h||!isAdminNow()||!h.keys.length){
+                const p=document.createElement('p');p.className='ap-visits-empty';
+                p.textContent=message||(h&&isAdminNow()?'Engar heimsóknir hafa verið skráðar enn.':'Hleður…');
+                list.replaceChildren(p);
+                pager.hidden=true;
+                return;
+            }
+            const view=adminVisitsView;
+            const items=h[view];
+            const size=6;
+            const pages=Math.max(1,Math.ceil(items.length/size));
+            adminVisitsPage=Math.min(Math.max(0,adminVisitsPage),pages-1);
+            const fmt=n=>n.toLocaleString('is-IS');
+            const ul=document.createElement('ul');
+            const fill=(el,label,item,current)=>{
+                const l=document.createElement('span');l.className='ap-visits-row-label';l.textContent=label;
+                if(current){const c=document.createElement('small');c.className='ap-visits-current';c.textContent=current;l.appendChild(c);}
+                const v=document.createElement('span');v.className='ap-visits-row-value'+(item.recorded?'':' is-empty');
+                v.textContent=item.recorded?fmt(item.hits):'Engin skráning';
+                if(item.recorded)v.title=fmt(item.hits)+(item.hits===1?' heimsókn':' heimsóknir');
+                el.append(l,v);
+                return l;
+            };
+            items.slice(adminVisitsPage*size,(adminVisitsPage+1)*size).forEach(item=>{
+                const li=document.createElement('li');
+                const current=item.start===h.current[view]?(view==='days'?'í dag':'yfirstandandi'):'';
+                if(view==='days'){
+                    const row=document.createElement('div');row.className='ap-visits-row';
+                    fill(row,item.label,item,current);li.appendChild(row);
+                }else{
+                    const row=document.createElement('button');row.type='button';row.className='ap-visits-row';
+                    const open=adminVisitsExpanded===item.start;
+                    row.setAttribute('aria-expanded',String(open));
+                    row.dataset.visitsPeriod=item.start;
+                    row.title='Sýna eða fela daga þessa tímabils';
+                    const l=fill(row,'',item,'');
+                    const arrow=document.createElement('span');arrow.className='ap-visits-chevron';arrow.setAttribute('aria-hidden','true');arrow.textContent=open?'▾':'▸';
+                    l.append(arrow,document.createTextNode(item.label));
+                    if(current){const c=document.createElement('small');c.className='ap-visits-current';c.textContent=current;l.appendChild(c);}
+                    li.appendChild(row);
+                    if(open){
+                        const detail=document.createElement('ul');detail.className='ap-visits-detail';detail.id='apVisitsDetail';
+                        row.setAttribute('aria-controls','apVisitsDetail');
+                        item.days.forEach(d=>{
+                            const dl=document.createElement('li');
+                            const dr=document.createElement('div');dr.className='ap-visits-row';
+                            fill(dr,d.label,d,d.start===h.current.days?'í dag':'');
+                            dl.appendChild(dr);detail.appendChild(dl);
+                        });
+                        li.appendChild(detail);
+                    }
+                }
+                ul.appendChild(li);
+            });
+            list.replaceChildren(ul);
+            pager.hidden=pages<=1;
+            document.getElementById('apVisitsNewer').disabled=adminVisitsPage===0;
+            document.getElementById('apVisitsOlder').disabled=adminVisitsPage>=pages-1;
+            document.getElementById('apVisitsPageInfo').textContent=(adminVisitsPage+1)+' / '+pages;
+        }
+
+        function setAdminVisitsHistory(counts,todayKey){
+            const short=['jan.','feb.','mars','apr.','maí','júní','júlí','ágú.','sep.','okt.','nóv.','des.'];
+            const full=['janúar','febrúar','mars','apríl','maí','júní','júlí','ágúst','september','október','nóvember','desember'];
+            const weekdays=['sun.','mán.','þri.','mið.','fim.','fös.','lau.'];
+            const date=k=>new Date(k+'T00:00:00Z');
+            const key=d=>d.toISOString().slice(0,10);
+            const add=(k,n)=>{const d=date(k);d.setUTCDate(d.getUTCDate()+n);return key(d);};
+            const week=k=>add(k,-((date(k).getUTCDay()+6)%7));
+            const month=k=>k.slice(0,7)+'-01';
+            const keys=Array.from(counts.keys()).filter(k=>/^\d{4}-\d{2}-\d{2}$/.test(k)&&!Number.isNaN(date(k).getTime())).sort();
+            const h={keys,days:[],weeks:[],months:[],current:{days:todayKey,weeks:week(todayKey),months:month(todayKey)}};
+            const weeks=new Map(),months=new Map();
+            const md=d=>d.getUTCDate()+'. '+short[d.getUTCMonth()];
+            const weekLabel=k=>{
+                const a=date(k),b=date(add(k,6));
+                if(a.getUTCFullYear()!==b.getUTCFullYear())return md(a)+' '+a.getUTCFullYear()+' – '+md(b)+' '+b.getUTCFullYear();
+                if(a.getUTCMonth()!==b.getUTCMonth())return md(a)+' – '+md(b)+' '+b.getUTCFullYear();
+                return a.getUTCDate()+'. – '+md(b)+' '+b.getUTCFullYear();
+            };
+            if(keys.length){
+                const last=keys[keys.length-1]>todayKey?keys[keys.length-1]:todayKey;
+                for(let k=last;k>=keys[0];k=add(k,-1)){
+                    const d=date(k);
+                    const day={start:k,label:weekdays[d.getUTCDay()]+' '+md(d)+' '+d.getUTCFullYear(),hits:counts.has(k)?counts.get(k):0,recorded:counts.has(k)};
+                    h.days.push(day);
+                    for(const [map,list,start,type] of [[weeks,h.weeks,week(k),'weeks'],[months,h.months,month(k),'months']]){
+                        let p=map.get(start);
+                        if(!p){
+                            const sd=date(start);
+                            p={start,label:type==='weeks'?weekLabel(start):full[sd.getUTCMonth()]+' '+sd.getUTCFullYear(),hits:0,recorded:false,days:[]};
+                            map.set(start,p);list.push(p);
+                        }
+                        p.hits+=day.hits;p.recorded=p.recorded||day.recorded;p.days.push(day);
+                    }
+                }
+            }
+            adminVisitsHistory=h;
+            const fmt=n=>n.toLocaleString('is-IS');
+            const w=weeks.get(h.current.weeks),m=months.get(h.current.months);
+            const set=(id,p)=>{
+                const el=document.getElementById(id);
+                el.textContent=p&&p.recorded?fmt(p.hits):'–';
+                el.title=p&&p.recorded?p.label:'Engin skráning fyrir þetta tímabil';
+            };
+            set('apVisitsThisWeek',w);set('apVisitsThisMonth',m);
+            const td=date(todayKey);
+            document.getElementById('apVisitsMonthName').textContent=full[td.getUTCMonth()]+' '+td.getUTCFullYear();
+            if(adminVisitsExpanded){
+                const idx=h[adminVisitsView].findIndex(p=>p.start===adminVisitsExpanded);
+                if(idx<0||Math.floor(idx/6)!==adminVisitsPage)adminVisitsExpanded=null;
+            }
+            renderAdminVisitsHistory();
+        }
+
+        document.getElementById('apVisitsHistory')?.addEventListener('click',e=>{
+            if(!isAdminNow()||!adminVisitsHistory)return;
+            const target=e.target.closest('button');
+            if(!target||target.disabled)return;
+            const list=document.getElementById('apVisitsList');
+            if(target.dataset.visitsView){
+                adminVisitsView=target.dataset.visitsView;
+                adminVisitsPage=0;adminVisitsExpanded=null;
+                renderAdminVisitsHistory();list.scrollTop=0;
+            }else if(target.dataset.visitsPeriod){
+                const k=target.dataset.visitsPeriod;
+                adminVisitsExpanded=adminVisitsExpanded===k?null:k;
+                const scroll=list.scrollTop;
+                renderAdminVisitsHistory();list.scrollTop=scroll;
+                const again=Array.from(list.querySelectorAll('[data-visits-period]')).find(b=>b.dataset.visitsPeriod===k);
+                if(again)again.focus({preventScroll:true});
+                if(again&&adminVisitsExpanded)again.scrollIntoView({block:'nearest',behavior:'instant'});
+            }else if(target.id==='apVisitsNewer'||target.id==='apVisitsOlder'){
+                adminVisitsPage+=target.id==='apVisitsOlder'?1:-1;
+                adminVisitsExpanded=null;
+                renderAdminVisitsHistory();list.scrollTop=0;
+                if(target.disabled)list.focus({preventScroll:true});
+            }
+        });
+
         let adminVisitsRequest = 0;
         function clearAdminVisits(){
             adminVisitsRequest++;
-            ['apVisitsToday','apVisitsWeek','apVisitsTotal'].forEach(id => { const el=document.getElementById(id); if(el) el.textContent='–'; });
+            ['apVisitsToday','apVisitsWeek','apVisitsTotal','apVisitsThisWeek','apVisitsThisMonth'].forEach(id => { const el=document.getElementById(id); if(el) el.textContent='–'; });
             const chart=document.getElementById('apVisitsChart'); if(chart) chart.replaceChildren();
+            adminVisitsHistory=null;adminVisitsView='days';adminVisitsPage=0;adminVisitsExpanded=null;
+            const history=document.getElementById('apVisitsList');if(history)history.replaceChildren();
+            const pager=document.getElementById('apVisitsPager');if(pager)pager.hidden=true;
+            ['apVisitsThisWeek','apVisitsThisMonth'].forEach(id=>{const el=document.getElementById(id);if(el)el.removeAttribute('title');});
+            const monthName=document.getElementById('apVisitsMonthName');if(monthName)monthName.textContent='';
+            document.querySelectorAll('#apVisitsHistory [data-visits-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.visitsView==='days')));
             const st=document.getElementById('apVisitsStatus'); if(st) st.textContent='';
             const btn=document.getElementById('apVisitsRefresh'); if(btn) btn.disabled=false;
         }
@@ -11586,13 +11801,23 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                 if(request!==adminVisitsRequest || !isAdminNow()) return;
                 const rows=[];
                 const pageSize=1000;
-                for(let offset=0;;offset+=pageSize){
-                    const {data,error}=await sb.from('site_daily_visits').select('day,hits').order('day',{ascending:true}).range(offset,offset+pageSize-1);
+                let expectedCount=null,lastDay=null;
+                for(;;){
+                    const first=lastDay===null;
+                    let query=sb.from('site_daily_visits').select('day,hits',first?{count:'exact'}:undefined).order('day',{ascending:true});
+                    if(!first)query=query.gt('day',lastDay);
+                    const {data,error,count}=await query.limit(pageSize);
                     if(error) throw error;
                     if(request!==adminVisitsRequest || !isAdminNow()) return;
-                    const page=Array.isArray(data)?data:[];
-                    rows.push(...page);
-                    if(page.length<pageSize) break;
+                    if(!Array.isArray(data))throw new Error('Invalid visits response');
+                    if(first&&typeof count==='number')expectedCount=count;
+                    rows.push(...data);
+                    if(expectedCount!==null&&rows.length>=expectedCount)break;
+                    if(!data.length){
+                        if(expectedCount!==null&&rows.length<expectedCount)throw new Error('Incomplete visits response');
+                        break;
+                    }
+                    lastDay=String(data[data.length-1].day);
                 }
                 const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Atlantic/Reykjavik',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
                 const part=type=>Number(parts.find(p=>p.type===type).value);
@@ -11626,9 +11851,13 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                     col.append(count,track,date);
                     return col;
                 }));
+                setAdminVisitsHistory(counts,today.toISOString().slice(0,10));
                 if(st) st.textContent='';
             } catch(e) {
-                if(request===adminVisitsRequest && isAdminNow() && st) st.textContent='Tókst ekki að sækja heimsóknir.';
+                if(request===adminVisitsRequest && isAdminNow() && st){
+                    st.textContent='Tókst ekki að sækja heimsóknir.';
+                    if(!adminVisitsHistory)renderAdminVisitsHistory('Tókst ekki að sækja sögu heimsókna.');
+                }
             } finally {
                 if(request===adminVisitsRequest && btn) btn.disabled=false;
             }
