@@ -3115,6 +3115,7 @@ body.is-member.hub-social.hub-unlocked #viewHub #hubMyCrib:hover{border-color:va
 #hubMyCrib .hub-crib-preview{position:relative;flex:1 1 auto;min-height:180px;margin:.5rem 0;overflow:hidden;border-radius:8px;background:#1a130e;pointer-events:none;user-select:none}
 #hubMyCrib .hub-crib-backdrop{position:absolute;inset:-24px;width:calc(100% + 48px);height:calc(100% + 48px);object-fit:cover;filter:blur(18px) brightness(.55);pointer-events:none}
 #hubMyCrib .hub-crib-preview>.crib-stage{box-shadow:0 4px 24px rgba(0,0,0,.4);position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:0 0;pointer-events:none}
+#viewHub #hubMyCrib #hubMyCribPreview,#viewHub #hubMyCrib #hubMyCribPreview *,#viewHub #hubMyCrib #hubMyCribPreview *::before,#viewHub #hubMyCrib #hubMyCribPreview *::after{pointer-events:none!important;user-select:none!important;-webkit-user-select:none!important;-webkit-user-drag:none!important;-webkit-touch-callout:none!important}
 #hubMyCrib .hub-crib-preview *{animation:none!important;transition:none!important}
 #hubMyCrib [data-preview-id="cribOutletBed"]{left:29.453%}
 #hubMyCrib [data-preview-id="cribOutletDesk"]{left:37.031%}
@@ -6388,6 +6389,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                             if(oldStyle===null)stage.removeAttribute('style');else stage.setAttribute('style',oldStyle);
                         }
                         clone.removeAttribute('style');
+                        clone.querySelectorAll('title').forEach(el=>el.remove());
                         clone.querySelectorAll('[hidden],#cribEditBar,#cribEditOverlaySvg,#cribDirectMoveBar,#cribStarterPicker,#cribLoadGate,#cribIntroCard,#cribShoePopover,script').forEach(el=>el.remove());
                         // Give copied SVG gradients and filters their own IDs so they also render while the full crib is closed.
                         const svgIds=new Map();
@@ -6414,8 +6416,13 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                                 if(value!==a.value)el.setAttribute(a.name,value);
                             });
                             [...el.attributes].forEach(a=>{
-                                if(a.name.startsWith('on')||a.name==='title'||a.name==='tabindex'||a.name==='aria-label')el.removeAttribute(a.name);
+                                if(a.name.startsWith('on')||a.name==='title'||a.name==='tabindex'||a.name==='aria-label'||a.name==='aria-describedby'||a.name==='contenteditable'||a.name==='autofocus'||a.name.startsWith('data-tooltip'))el.removeAttribute(a.name);
                             });
+                            if(el.matches('button,input,select,textarea,a,summary,[role]')){
+                                el.setAttribute('tabindex','-1');
+                                if(el.matches('button,input,select,textarea'))el.setAttribute('disabled','');
+                            }
+                            el.setAttribute('draggable','false');
                         });
                     }
                     // Offset uses a separate translation so the left and top scale around the room itself.
@@ -6426,6 +6433,8 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                     const backdrop=document.createElement('img');
                     backdrop.className='hub-crib-backdrop';backdrop.alt='';backdrop.decoding='async';
                     if(roomImg)backdrop.src=roomImg.getAttribute('src')||'crib-empty-base.webp';
+                    clone.setAttribute('aria-hidden','true');
+                    backdrop.setAttribute('draggable','false');
                     preview.replaceChildren(backdrop,clone);
                     shownFor=uid;
                     fit();
@@ -6468,6 +6477,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                 grow.onfinish=()=>{if(grow===current)grow=null;};
             }
             panel.addEventListener('click',open);
+            panel.addEventListener('dragstart',e=>e.preventDefault());
             panel.addEventListener('keydown',e=>{
                 if(e.target===panel&&(e.key==='Enter'||e.key===' ')){e.preventDefault();open();}
             });
