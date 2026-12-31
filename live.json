@@ -1,30 +1,6 @@
 {
-  "updated_at": "2026-12-31T02:07:58Z",
+  "updated_at": "2026-12-31T02:59:19Z",
   "live": [
-    {
-      "name": "GentleBerserkr",
-      "platform": "twitch",
-      "handle": "gentleberserkr",
-      "url": "https://www.twitch.tv/gentleberserkr",
-      "title": "Somebody Forgot to Explore This Bit - Hunting for First Discoveries in Elite Dangerous - !kofi !fun !ed",
-      "game": "Elite: Dangerous",
-      "viewers": 26,
-      "video_id": null,
-      "thumbnail": "https://static-cdn.jtvnw.net/previews-ttv/live_user_gentleberserkr-1280x720.jpg",
-      "confirmed_at": "2026-12-31T02:07:58Z"
-    },
-    {
-      "name": "DiddiDidrix",
-      "platform": "twitch",
-      "handle": "diddididrix",
-      "url": "https://www.twitch.tv/diddididrix",
-      "title": "🎮🔴Naum d3 í dag allavega🔴!op.gg !trailer | !youtube",
-      "game": "League of Legends",
-      "viewers": 3,
-      "video_id": null,
-      "thumbnail": "https://static-cdn.jtvnw.net/previews-ttv/live_user_diddididrix-1280x720.jpg",
-      "confirmed_at": "2026-12-31T02:07:58Z"
-    },
     {
       "name": "manello_",
       "platform": "twitch",
@@ -35,7 +11,7 @@
       "viewers": 1,
       "video_id": null,
       "thumbnail": "https://static-cdn.jtvnw.net/previews-ttv/live_user_manello_-1280x720.jpg",
-      "confirmed_at": "2026-12-31T02:07:58Z"
+      "confirmed_at": "2026-12-31T02:59:19Z"
     }
   ]
 }
