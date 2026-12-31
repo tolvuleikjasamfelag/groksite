@@ -2605,6 +2605,11 @@ body:not(.is-member) #viewHub{display:none!important}
 footer{padding-top:.35rem!important;padding-bottom:.35rem!important}
 }
 </style>
+<style id="crib-bed-move-styles">
+#gamingcribModal #cribStage.is-moving-bed .crib-edit-svg .grid-hit-bed{pointer-events:all!important;touch-action:manipulation;cursor:pointer}
+#gamingcribModal #cribStage.is-moving-bed .crib-edit-svg .grid-hit-bed[data-valid="false"]{cursor:not-allowed}
+#gamingcribModal #cribStage.is-moving-bed .crib-direct-move{top:2%;bottom:auto}
+</style>
 <style id="mobile-trim">@media(max-width:720px){.modal-overlay,#gamingcribModal{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(10,14,22,.92)}#gamingcribModal{overflow-y:auto;padding:.5rem}.crib-bar{padding:.5rem .65rem;gap:.45rem}.crib-bar-left{width:100%}.crib-bar-right{width:100%;gap:.4rem;justify-content:space-between;flex-wrap:nowrap}.crib-bar-right .crib-region-select{flex:1 1 auto;min-width:0;max-width:none;min-height:36px;font-size:.78rem}.crib-bar button,.crib-edit-bar button,.crib-edit-bar select{min-height:36px;touch-action:manipulation}.crib-shell:has(.crib-starter-picker:not([hidden])){max-height:92dvh;overflow-y:auto}.crib-stage:has(> .crib-starter-picker:not([hidden])){aspect-ratio:auto;overflow:visible}.crib-stage:has(> .crib-starter-picker:not([hidden])) > :not(.crib-starter-picker){display:none!important}.crib-starter-picker{position:relative;inset:auto;overflow:visible;justify-content:flex-start;padding:.85rem .8rem 1rem;gap:.75rem;backdrop-filter:none;background:#16100c}.crib-starter-head h3{font-size:1.12rem}.crib-starter-head p{font-size:.8rem;line-height:1.35}.crib-starter-grid{grid-template-columns:1fr;gap:.75rem;width:100%}.crib-starter-card{padding:.55rem;gap:.5rem}.crib-starter-meta{flex-wrap:nowrap;gap:.5rem}.crib-starter-name{font-size:1rem}.crib-starter-sub{display:block;font-size:.76rem}.crib-starter-cta{font-size:.8rem;padding:.34rem .82rem}.crib-shell:has(.crib-stage.is-items-open){overflow:visible;border-bottom:none;border-bottom-left-radius:0;border-bottom-right-radius:0;margin-bottom:245px}.crib-stage.is-items-open{overflow:visible}.crib-stage.is-items-open .crib-edit-svg{overflow:hidden}.crib-stage.is-items-open .crib-edit-bar{position:absolute;top:100%;left:-2px;right:-2px;bottom:auto;transform:none;width:calc(100% + 4px);border-radius:0 0 16px 16px;border:2px solid #c69148;border-top:1px solid rgba(217,164,86,.45);background:#1c1512;backdrop-filter:none;padding:.65rem .75rem .75rem;gap:.55rem;box-shadow:0 18px 36px rgba(0,0,0,.65)}.crib-edit-top{gap:.45rem;padding-bottom:.45rem}.crib-edit-head{gap:.4rem;width:100%}.crib-edit-hint{white-space:normal;line-height:1.25;font-size:.74rem}.crib-edit-actions{width:100%;justify-content:flex-end;margin-left:0}.crib-edit-cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem .65rem}.crib-edit-cats .crib-edit-sec:last-child{grid-column:1 / -1}.crib-edit-divider{display:none}.crib-edit-asset-lbl{width:100%;flex-direction:column;align-items:flex-start;gap:.25rem}.crib-edit-bar .crib-region-select{max-width:100%;width:100%;font-size:.78rem}.crib-edit-pill{width:100%;justify-content:center}.spoiler-wrap .spoiler-inner{min-height:8.6rem}.spoiler-cover{padding:.75rem .65rem;gap:.35rem}.spoiler-cover button{min-height:36px;padding:.4rem 1rem;touch-action:manipulation}}@media(max-width:720px),(prefers-reduced-motion:reduce){.st-track{will-change:auto}}</style>
 
 <style id="thread-images-highlights">
@@ -7652,6 +7657,24 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                 return q.every(([x, y]) => x >= 2 && x <= 1278 && y >= -32 && y <= 718);
             }
 
+            // The bed covers 4 x 6 of the 7 floor rows. Center it around the chosen cell
+            // whenever that cell belongs to a free bed footprint.
+            function getBedPlacement(col, row, pos){
+                let best = null, bestDist = Infinity;
+                const sz = FLOOR_SIZES.bed;
+                for (let r = Math.max(0, row - sz.d + 1); r <= Math.min(FL_ROWS - sz.d, row); r++) {
+                    for (let c = Math.max(0, col - sz.w + 1); c <= Math.min(BW_COLS - sz.w, col); c++) {
+                        if (!isFloorPatchValid('bed', c, r, pos)) continue;
+                        const dist = Math.pow(c + sz.w / 2 - (col + .5), 2) + 1.5 * Math.pow(r + sz.d / 2 - (row + .5), 2);
+                        if (dist < bestDist - 1e-9) {
+                            bestDist = dist;
+                            best = { col: c, row: r, w: sz.w, d: sz.d };
+                        }
+                    }
+                }
+                return best;
+            }
+
             function getPieceRect(piece, col, row){
                 if (piece === 'tvTable') {
                     const s = getTvTableSpec(col, row);
@@ -7803,6 +7826,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                 if (!svg) return;
                 svg.innerHTML = '';
                 svg.removeAttribute('data-grid-surface');
+                document.getElementById('cribStage')?.classList.remove('is-moving-bed');
                 if (isVisitorMode || !editMode || !selectedPiece) {
                     if (hintEl) hintEl.textContent = 'Smelltu á hlut í herberginu til að færa hann';
                     if (cancelBtn) cancelBtn.hidden = true;
@@ -7811,6 +7835,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                 }
                 const wallSelected = selectedPiece === 'profileFrame' || (typeof window.isCribPosterPiece === 'function' && window.isCribPosterPiece(selectedPiece));
                 svg.setAttribute('data-grid-surface', wallSelected ? 'wall' : 'floor');
+                document.getElementById('cribStage')?.classList.toggle('is-moving-bed', selectedPiece === 'bed');
                 if (cancelBtn) cancelBtn.hidden = false;
 
                 const previewGroup = el('g', { id: 'cribHoverPreview', 'pointer-events': 'none' }, svg);
@@ -7873,11 +7898,55 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                     const curQ = getWallQuad(pos.profileFrame.wall, pos.profileFrame.col, pos.profileFrame.row, 2, 2);
                     poly(svg, curQ, { fill: 'rgba(251,191,36,0.16)', stroke: '#fbbf24', 'stroke-width': '2.2', 'pointer-events': 'none' });
                 } else {
-                    if (hintEl) hintEl.textContent = 'Heldur á: ' + heldLabel + ' — smelltu á gólfreit til að setja niður (Esc hættir við)';
+                    if (hintEl) hintEl.textContent = 'Heldur á: ' + heldLabel + ' — smelltu á ' + (selectedPiece === 'bed' ? 'grænan gólfreit' : 'gólfreit') + ' til að setja niður (Esc hættir við)';
                     const sz = FLOOR_SIZES[selectedPiece];
                     for (let r = 0; r < FL_ROWS; r++) {
                         for (let c = 0; c < BW_COLS; c++) {
                             const q = [proj(c, r, 0), proj(c + 1, r, 0), proj(c + 1, r + 1, 0), proj(c, r + 1, 0)];
+                            if (selectedPiece === 'bed') {
+                                const initial = getBedPlacement(c, r, pos);
+                                const bedCell = poly(svg, q, {
+                                    class: 'grid-hit grid-hit-bed',
+                                    'data-grid': 'FL',
+                                    'data-col': c,
+                                    'data-row': r,
+                                    'data-valid': String(Boolean(initial)),
+                                    fill: initial ? 'rgba(34, 197, 94, 0.20)' : 'rgba(239, 68, 68, 0.15)',
+                                    stroke: 'rgba(65, 224, 245, 0.65)',
+                                    'stroke-width': '1.2'
+                                });
+                                const showBed = (placement) => {
+                                    previewGroup.innerHTML = '';
+                                    const rect = placement || { col: c, row: r, w: 1, d: 1 };
+                                    poly(previewGroup, [proj(rect.col, rect.row, 0), proj(rect.col + rect.w, rect.row, 0), proj(rect.col + rect.w, rect.row + rect.d, 0), proj(rect.col, rect.row + rect.d, 0)], {
+                                        'data-bed-preview': placement ? 'valid' : 'invalid',
+                                        fill: placement ? 'rgba(34, 197, 94, 0.42)' : 'rgba(239, 68, 68, 0.65)',
+                                        stroke: placement ? '#4ade80' : '#f87171',
+                                        'stroke-width': '2.8'
+                                    });
+                                };
+                                bedCell.addEventListener('pointerenter', () => showBed(getBedPlacement(c, r, getFurniturePositions(layout))));
+                                bedCell.addEventListener('pointerdown', () => showBed(getBedPlacement(c, r, getFurniturePositions(layout))));
+                                bedCell.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') previewGroup.innerHTML = ''; });
+                                bedCell.addEventListener('click', (e) => {
+                                    e.stopPropagation();
+                                    if (isVisitorMode || !editMode || selectedPiece !== 'bed') return;
+                                    const nextPos = getFurniturePositions(layout);
+                                    const rect = getBedPlacement(c, r, nextPos);
+                                    if (!rect) {
+                                        showBed(null);
+                                        const msg = '🛏️ Rúmið kemst ekki hér — veldu grænan gólfreit';
+                                        document.getElementById('cribDirectMoveHint').textContent = msg;
+                                        if (hintEl) hintEl.textContent = msg;
+                                        return;
+                                    }
+                                    nextPos.bed = { col: rect.col, row: rect.row };
+                                    selectedPiece = null;
+                                    persistFurniturePositions(layout, nextPos, true);
+                                    renderCribV2();
+                                });
+                                continue;
+                            }
                             const cellPoly = poly(svg, q, {
                                 class: 'grid-hit',
                                 'data-grid': 'FL',
@@ -8116,7 +8185,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                 if (bar.hidden) return;
                 const wall = selectedPiece === 'profileFrame' || (typeof window.isCribPosterPiece === 'function' && window.isCribPosterPiece(selectedPiece));
                 const label = PIECE_LABELS[selectedPiece] || '🖼️ Veggspjald';
-                document.getElementById('cribDirectMoveHint').textContent = label + ' — veldu ' + (wall ? 'veggreit' : 'gólfreit') + ' · vistast sjálfkrafa';
+                document.getElementById('cribDirectMoveHint').textContent = label + ' — veldu ' + (wall ? 'veggreit' : selectedPiece === 'bed' ? 'grænan gólfreit' : 'gólfreit') + ' · vistast sjálfkrafa';
                 document.getElementById('cribDirectUnpackBtn').hidden = !unpack;
             }
 
@@ -8237,9 +8306,13 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                         : cribPieceFromElement(t);
 
                     if (under && under === selectedPiece) {
-                        consume();
-                        cancelCribHolding();
-                        return;
+                        // While moving the bed, a floor cell remains selectable even when the bed is drawn over it.
+                        const bedFloorCell = selectedPiece === 'bed' && cell && cell.getAttribute('data-grid') === 'FL';
+                        if (!bedFloorCell) {
+                            consume();
+                            cancelCribHolding();
+                            return;
+                        }
                     }
                     if (cell) {
                         // A different item can be selected through an occupied/invalid cell.
