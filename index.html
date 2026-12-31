@@ -2662,12 +2662,22 @@ footer{padding-top:.35rem!important;padding-bottom:.35rem!important}
 }
 </style>
 <style id="thraedir-clickable">
-#viewHub #forumList .forum-thread:not(.is-open){cursor:pointer}
-#viewHub #forumList .forum-thread.is-open .forum-drawer{cursor:auto}
-#viewHub #forumList .forum-thread .forum-image img{cursor:default}
+#viewHub #forumList .forum-thread,
+#viewHub #forumList .forum-thread *{cursor:pointer}
+#viewHub #forumList .forum-thread{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#viewHub #forumList .forum-thread:focus{outline:none}
+#viewHub #forumList .forum-thread:focus-visible{outline:2px solid var(--accent-soft,var(--accent));outline-offset:-2px}
+#viewHub #forumList .forum-thread :is(input:not([type="checkbox"]):not([type="radio"]),textarea,select,[contenteditable="true"]){cursor:text}
+#viewHub #forumList .forum-thread :is(.forum-reply-form,.forum-edit-form){cursor:default}
+#viewHub #forumList .forum-thread :is(.forum-reply-form,.forum-edit-form) :is(span,p:not(label p)){cursor:auto}
+#viewHub #forumList .forum-thread span.forum-author{cursor:default}
+#viewHub #forumList .forum-thread button:disabled{cursor:default}
+#highlightsList .rh-hl-card,#highlightsList .rh-hl-card *{cursor:pointer}
+#highlightsList .rh-hl-card{touch-action:manipulation}
 @media (hover:hover) and (pointer:fine){
  #viewHub #forumList .forum-thread:hover{filter:none;transform:none;transition:none}
- #viewHub #forumList .forum-thread:not(.is-open):hover{outline:1px solid var(--accent-soft,var(--accent));outline-offset:-1px}
+ #viewHub #forumList .forum-thread:hover{outline:1px solid var(--accent-soft,var(--accent));outline-offset:-1px}
+ #viewHub #forumList .forum-thread:focus-visible{outline:2px solid var(--accent-soft,var(--accent));outline-offset:-2px}
 }
 </style>
 <style id="thraedir-split">
@@ -10501,7 +10511,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                         + '<span class="status-msg" id="forumReplyStatus-' + esc(t.id) + '" style="margin:0"></span>'
                         + '</div></div></div>';
                 }
-                return '<article class="card forum-thread' + (isOpen ? ' is-open' : '') + '" data-thread-id="' + esc(t.id) + '" data-forum-lane="' + esc(lane || 'all') + '">'
+                return '<article class="card forum-thread' + (isOpen ? ' is-open' : '') + '" tabindex="0" data-thread-id="' + esc(t.id) + '" data-forum-lane="' + esc(lane || 'all') + '">'
                     + '<div class="forum-votes" aria-label="Atkvæði">'
                     + '<button type="button" class="forum-vote-btn up' + (myVote === 1 ? ' active' : '') + '" aria-label="Kjósa upp" data-forum-vote="' + esc(t.id) + '" data-vote-val="1"' + lockAttr + '>▲</button>'
                     + '<span class="forum-score">' + esc(score) + '</span>'
@@ -10517,7 +10527,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                     + (t.edited_at ? '<span class="forum-edited" title="' + esc(forumFmtTime(t.edited_at)) + '">· breytt</span>' : '')
                     + '<span>· 💬 ' + replies.length + (replies.length === 1 ? ' svar' : ' svör') + '</span>'
                     + '</div>'
-                    + '<div class="forum-title-row"><h3 class="forum-title" data-forum-open="' + esc(t.id) + '" data-forum-lane="' + esc(lane || 'all') + '" role="button" tabindex="0">' + esc(t.title) + '</h3></div>'
+                    + '<div class="forum-title-row"><h3 class="forum-title" data-forum-open="' + esc(t.id) + '" data-forum-lane="' + esc(lane || 'all') + '" role="button" aria-expanded="' + (isOpen ? 'true' : 'false') + '">' + esc(t.title) + '</h3></div>'
                     + (isOpen ? '' : (t.is_spoiler ? forumSpoilerWrap(t.id, '<p class="forum-snippet">' + esc(snippet) + '</p>' + forumImageHtml(t, true)) : '<p class="forum-snippet">' + esc(snippet) + '</p>' + forumImageHtml(t, true)))
                     + '<div class="forum-actions">'
                     + '<button type="button" class="forum-act-btn" data-forum-open="' + esc(t.id) + '" data-forum-lane="' + esc(lane || 'all') + '">' + (isOpen ? 'Fela þráð' : 'Opna &amp; svara (' + replies.length + ')') + '</button>'
@@ -10730,18 +10740,79 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
             setTimeout(() => { const b = document.getElementById('hlDiscordLoginBtn'); if (b) b.focus(); }, 30);
         }
         function closeHighlightLoginPrompt(){ const ov = document.getElementById('hlLoginModal'); if (ov) ov.classList.remove('active'); }
-        function onRaunheimarHighlightActivate(){
+        let highlightOpenRequest = 0;
+        async function onRaunheimarHighlightActivate(threadId){
             if (!currentUser) { openHighlightLoginPrompt(); return; }
+            const request = ++highlightOpenRequest;
+            const uid = currentUser.id;
             if (typeof window.showHubMode === 'function') window.showHubMode();
-            try { history.replaceState(null, '', '#forums'); } catch (e) {}
-            const f = document.getElementById('forums');
-            if (f) setTimeout(() => f.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+            try { history.replaceState(null, '', '#forums'); } catch (err) {}
+            const section = document.getElementById('forums');
+            if (!threadId) {
+                if (section) setTimeout(() => section.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+                return;
+            }
+            await loadForums();
+            if (request !== highlightOpenRequest || !currentUser || currentUser.id !== uid) return;
+            if (!document.body.classList.contains('mode-hub')) return;
+            const t = forumThreadsCache.find(x => String(x.id) === String(threadId) && x.category !== FORUM_LIVE_CAT);
+            if (!t) {
+                if (section) section.scrollIntoView({ block: 'start' });
+                showForumNotice('Þessi þráður er ekki lengur tiltækur.');
+                return;
+            }
+            captureForumReplyDrafts();
+            forumActiveCategory = 'Allt';
+            forumSearch = '';
+            const search = document.getElementById('forumSearchInput');
+            if (search) search.value = '';
+            if (forumEdit && forumEdit.id !== t.id && !forumEdit.saving) forumEdit = null;
+            if (forumSortMode === 'split') forumSortMode = 'newest';
+            const sorted = forumThreadsCache.filter(x => x.category !== FORUM_LIVE_CAT).sort((a, b) => {
+                if (Boolean(b.pinned) !== Boolean(a.pinned)) return b.pinned ? 1 : -1;
+                if (forumSortMode === 'popular') {
+                    const ea = Math.max(0, forumScoreOf(a.id)) + forumRepliesCache.filter(r => r.thread_id === a.id).length;
+                    const eb = Math.max(0, forumScoreOf(b.id)) + forumRepliesCache.filter(r => r.thread_id === b.id).length;
+                    if (eb !== ea) return eb - ea;
+                }
+                return Date.parse(b.created_at || 0) - Date.parse(a.created_at || 0);
+            });
+            const index = sorted.findIndex(x => x.id === t.id);
+            forumVisibleCount = Math.max(forumVisibleCount, index + 1, 6);
+            forumExpandedId = t.id;
+            forumExpandedLane = 'all';
+            renderForums();
+            const el = forumFindCard(t.id, 'all');
+            if (el) {
+                const header = document.querySelector('body > header');
+                const top = header ? Math.max(0, header.getBoundingClientRect().bottom) : 0;
+                window.scrollTo({ top: window.scrollY + el.getBoundingClientRect().top - top - 12, behavior: 'instant' });
+                el.focus({ preventScroll: true });
+            }
         }
         (function(){
             const list = document.getElementById('highlightsList');
             if (!list) return;
-            list.addEventListener('click', e => { const c = e.target.closest && e.target.closest('.rh-hl-card'); if (c) onRaunheimarHighlightActivate(); });
-            list.addEventListener('keydown', e => { if (e.key !== 'Enter' && e.key !== ' ') return; const c = e.target.closest && e.target.closest('.rh-hl-card'); if (c) { e.preventDefault(); onRaunheimarHighlightActivate(); } });
+            const highlightCard = e => {
+                const t = forumEventElement(e.target);
+                const c = t && t.closest('.rh-hl-card');
+                if (!c || !list.contains(c)) return null;
+                const control = t.closest('a, button, input, textarea, select, label');
+                return control && c.contains(control) ? null : c;
+            };
+            list.addEventListener('click', e => {
+                if (e.button !== 0) return;
+                const c = highlightCard(e);
+                if (c) onRaunheimarHighlightActivate(c.getAttribute('data-rh-thread'));
+            });
+            list.addEventListener('keydown', e => {
+                if (e.key !== 'Enter' && e.key !== ' ') return;
+                const c = highlightCard(e);
+                if (c && e.target === c) {
+                    e.preventDefault();
+                    if (!e.repeat) onRaunheimarHighlightActivate(c.getAttribute('data-rh-thread'));
+                }
+            });
         })();
         async function loadRaunheimarHighlights(){
             const list = document.getElementById('highlightsList');
@@ -10762,7 +10833,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                     const thumbHtml = thumb
                         ? '<div class="rh-hl-thumb' + (spoiler ? ' is-spoiler' : '') + '"><img src="' + esc(thumb) + '" alt="" loading="lazy" decoding="async">' + (spoiler ? '<span class="rh-hl-spoiler">👁️ Spoiler</span>' : '') + '</div>'
                         : '';
-                    return '<article class="rh-hl-card" role="button" tabindex="0" data-rh-highlight="1" title="' + (currentUser ? 'Opna Þræði í HUB' : 'Skráðu þig inn með Discord til að lesa Þræðina') + '">' + thumbHtml
+                    return '<article class="rh-hl-card" role="button" tabindex="0" data-rh-highlight="1" data-rh-thread="' + esc(r.id || '') + '" title="' + (currentUser ? 'Opna Þræði í HUB' : 'Skráðu þig inn með Discord til að lesa Þræðina') + '">' + thumbHtml
                         + '<div class="rh-hl-text"><h3>' + esc(r.title || '') + '</h3>'
                         + '<p class="rh-hl-meta">' + esc(r.category || '') + ' · ▲ ' + esc(likes) + ' · 💬 ' + esc(replies) + (spoiler && !thumb ? ' · 👁️ Spoiler' : '') + '</p></div></article>';
                 }).join('');
@@ -10960,13 +11031,11 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
             if (sortBtn) { setForumSort(sortBtn.getAttribute('data-forum-sort')); return; }
             const voteBtn = e.target.closest('[data-forum-vote]');
             if (voteBtn) { voteForumThread(voteBtn.getAttribute('data-forum-vote'), Number(voteBtn.getAttribute('data-vote-val'))); return; }
-            const openEl = e.target.closest('[data-forum-open]');
+            const openEl = e.target.closest('button[data-forum-open]');
             if (openEl) {
                 const threadId = openEl.getAttribute('data-forum-open');
                 const lane = openEl.getAttribute('data-forum-lane') || 'all';
-                const replyButton = openEl.matches('button');
-                if (!replyButton && e.detail > 0 && forumClickSelectedText(e)) return;
-                if (!replyButton && e.detail > 0 && openEl.closest('.forum-thread.is-open')) return;
+                const replyButton = true;
                 toggleForumThread(threadId, lane);
                 if (replyButton && forumExpandedId === threadId) {
                     const card = document.querySelector('#forumList .forum-thread.is-open');
@@ -11004,27 +11073,102 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
         });
 
         let forumPointerStart = null;
-        function forumClickSelectedText(e){
+        function forumEventElement(target){
+            return target instanceof Element ? target : (target && target.parentElement) || null;
+        }
+        function forumCardControl(target, card){
+            let el = forumEventElement(target);
+            while (el && el !== card) {
+                if (el.matches('.forum-reply-form, .forum-edit-form, .forum-author, .spoiler-cover, a, button, input, textarea, select, option, label, summary, details, video, audio, iframe, canvas, [role="link"], [role="checkbox"], [role="switch"], [role="slider"], [role="textbox"], [role="menuitem"], [contenteditable="true"], [data-forum-vote], [data-forum-reply-vote]')) return el;
+                if (!el.matches('.forum-title') && (el.hasAttribute('onclick') || el.matches('[role="button"]'))) return el;
+                el = el.parentElement;
+            }
+            return null;
+        }
+        function forumFindCard(id, lane){
+            return Array.from(document.querySelectorAll('#forumList .forum-thread')).find(c =>
+                c.getAttribute('data-thread-id') === String(id) && (c.getAttribute('data-forum-lane') || 'all') === (lane || 'all')) || null;
+        }
+        function forumHasSelectedText(card){
             const sel = window.getSelection();
-            if (sel && !sel.isCollapsed && sel.toString().trim()) return true;
-            const start = forumPointerStart;
-            if (start && e.detail > 0) {
-                const dx = e.clientX - start.x, dy = e.clientY - start.y;
-                if (Math.hypot(dx, dy) > (start.touch ? 12 : 6)) return true;
+            if (!sel || sel.isCollapsed || !sel.toString().trim()) return false;
+            for (let i = 0; i < sel.rangeCount; i++) {
+                try { if (sel.getRangeAt(i).intersectsNode(card)) return true; } catch (err) {}
             }
             return false;
         }
-        document.getElementById('forumList')?.addEventListener('pointerdown', e => {
-            forumPointerStart = { x: e.clientX, y: e.clientY, touch: e.pointerType === 'touch' };
-        });
-        document.getElementById('forumList')?.addEventListener('click', e => {
-            if (e.defaultPrevented || e.button !== 0 || e.detail > 1) return;
-            const t = e.target instanceof Element ? e.target : e.target && e.target.parentElement;
+        document.addEventListener('pointerdown', e => {
+            const t = forumEventElement(e.target);
+            // Mobile browsers may redirect a tap in empty space to a nearby button.
+            const actual = e.pointerType === 'touch' ? document.elementFromPoint(e.clientX, e.clientY) : t;
+            const actualCard = actual && actual.closest('#forumList .forum-thread');
+            const corrected = Boolean(actualCard && t && actualCard.contains(t) &&
+                !forumCardControl(actual, actualCard) && forumCardControl(t, actualCard));
+            const card = corrected ? actualCard : (t && t.closest('#forumList .forum-thread'));
+            forumPointerStart = card ? {
+                x: e.clientX, y: e.clientY, touch: e.pointerType === 'touch' || e.pointerType === 'pen',
+                id: card.getAttribute('data-thread-id'), lane: card.getAttribute('data-forum-lane') || 'all',
+                control: corrected ? false : Boolean(forumCardControl(t, card)),
+                corrected: corrected
+            } : null;
+        }, true);
+        document.addEventListener('click', e => {
+            const start = forumPointerStart;
+            if (!start || !start.touch || !start.corrected || e.detail === 0 || e.button !== 0) return;
+            const t = forumEventElement(e.target);
             const card = t && t.closest('#forumList .forum-thread');
-            if (!card || card.classList.contains('is-open')) return;
-            if (t.closest('.forum-drawer, .forum-author, .forum-votes, .forum-image, .spoiler-cover, a, button, input, textarea, select, label, summary, details, img, picture, video, audio, iframe, canvas, [role="button"], [role="link"], [role="checkbox"], [contenteditable="true"], [onclick], [data-forum-open]')) return;
-            if (forumClickSelectedText(e)) return;
-            toggleForumThread(card.getAttribute('data-thread-id'), card.getAttribute('data-forum-lane') || 'all');
+            if (!card || !forumCardControl(t, card)) return;
+            if (card.getAttribute('data-thread-id') !== start.id || (card.getAttribute('data-forum-lane') || 'all') !== start.lane) return;
+            e.preventDefault();
+            e.stopImmediatePropagation();
+            forumPointerStart = null;
+            if (forumHasSelectedText(card)) return;
+            if (Math.hypot(e.clientX - start.x, e.clientY - start.y) > 40) return;
+            if (forumEdit && String(forumEdit.id) === String(start.id)) return;
+            toggleForumThread(start.id, start.lane);
+        }, true);
+        document.getElementById('forumList')?.addEventListener('click', e => {
+            const start = forumPointerStart;
+            forumPointerStart = null;
+            if (e.defaultPrevented || e.button !== 0) return;
+            const t = forumEventElement(e.target);
+            const card = t && t.closest('#forumList .forum-thread');
+            if (!card) return;
+            const cover = t.closest('.spoiler-cover');
+            if (cover && card.contains(cover)) {
+                // The spoiler notice itself says clicking it reveals the content.
+                if (!t.closest('a, button, input, textarea, select, label')) {
+                    const wrap = cover.closest('.spoiler-wrap');
+                    if (wrap) revealForumSpoiler(wrap.getAttribute('data-spoiler-for'));
+                }
+                return;
+            }
+            if (forumCardControl(t, card)) return;
+            const id = card.getAttribute('data-thread-id');
+            const lane = card.getAttribute('data-forum-lane') || 'all';
+            if (e.detail > 0) {
+                if (forumHasSelectedText(card)) return;
+                if (start && (start.control || start.id !== id || start.lane !== lane)) return;
+                if (start && Math.hypot(e.clientX - start.x, e.clientY - start.y) > (start.touch ? 24 : 10)) return;
+            }
+            // Don't discard an active edit by clicking elsewhere in its bubble.
+            if (forumEdit && String(forumEdit.id) === String(id)) return;
+            toggleForumThread(id, lane);
+        });
+        document.getElementById('forumList')?.addEventListener('keydown', e => {
+            if (e.defaultPrevented || (e.key !== 'Enter' && e.key !== ' ' && e.key !== 'Spacebar')) return;
+            if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+            const card = e.target instanceof Element && e.target.closest('#forumList .forum-thread');
+            if (!card) return;
+            if (e.target !== card && !e.target.matches('.forum-title')) return;
+            e.preventDefault();
+            if (e.repeat) return;
+            const id = card.getAttribute('data-thread-id');
+            const lane = card.getAttribute('data-forum-lane') || 'all';
+            if (forumEdit && String(forumEdit.id) === String(id)) return;
+            toggleForumThread(id, lane);
+            const next = forumFindCard(id, lane);
+            if (next) next.focus({ preventScroll: true });
         });
 
         let forumGraceWasActive = false;
