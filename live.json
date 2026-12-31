@@ -1,4 +1,17 @@
 {
-  "updated_at": "2026-12-31T03:51:05Z",
-  "live": []
+  "updated_at": "2026-12-31T11:30:07Z",
+  "live": [
+    {
+      "name": "DiddiDidrix",
+      "platform": "twitch",
+      "handle": "diddididrix",
+      "url": "https://www.twitch.tv/diddididrix",
+      "title": "🎮🔴rett fyrir nytt ár🔴!op.gg !trailer | !youtube",
+      "game": "League of Legends",
+      "viewers": 1,
+      "video_id": null,
+      "thumbnail": "https://static-cdn.jtvnw.net/previews-ttv/live_user_diddididrix-1280x720.jpg",
+      "confirmed_at": "2026-12-31T11:30:07Z"
+    }
+  ]
 }
