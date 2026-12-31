@@ -3099,12 +3099,35 @@ body.mode-raunheimar #highlightsList.rh-hl-preview .rh-hl-meta{font-size:.76rem}
 body.hub-limited #highlights-samfelag,body.hub-limited #hub-market,body.hub-limited #hubTabs [data-hub-jump="members"],body.hub-limited #hubTabs [data-hub-jump="holmar"],body.hub-limited #hubTabs [data-hub-jump="deals"]{display:none!important}
 body.is-member.hub-social #viewHub #forums,body.is-member.hub-social #viewHub #mot-urslit,body.is-member.hub-social #hubTabs [data-hub-jump="forums"],body.is-member.hub-social #hubTabs [data-hub-jump="mot-urslit"]{display:none!important}
 body.is-member.hub-social #viewHub #hub-market{margin-bottom:.75rem}
-@media (min-width:961px){body.is-member.hub-social #viewHub .hub-duo{align-items:stretch}body.is-member.hub-social #viewHub #members{box-sizing:border-box}body.is-member.hub-social #viewHub .hub-right-stack>#holmar{flex:1 1 auto;box-sizing:border-box}}
+
 .mode-switch.hub-three{width:min(94vw,560px)}
 @media (max-width:480px){.mode-switch.hub-three{gap:.35rem}.mode-switch.hub-three .mode-btn{padding-left:.3rem;padding-right:.3rem;letter-spacing:.03em;font-size:.74rem}}
 .mode-switch.hub-splitting #tabHubFull{animation:umrSplit .8s cubic-bezier(.2,.8,.2,1) both}
 @keyframes umrSplit{0%{flex:0 0 0%;max-width:0;opacity:0;transform:translateX(-70%) scaleX(.2);padding-left:0;padding-right:0;border-left-width:0;border-right-width:0}60%{opacity:1}100%{flex:1 1 0;max-width:none;opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.mode-switch.hub-splitting #tabHubFull{animation:none}}
+</style>
+<style id="hub-mycrib-styles">
+#viewHub .hub-left-stack{display:flex;flex-direction:column;gap:.6rem;min-width:0}
+#viewHub #hubMyCrib{display:none}
+body.is-member.hub-social.hub-unlocked #viewHub #hubMyCrib{display:flex;flex-direction:column;flex:1 1 auto;box-sizing:border-box;cursor:pointer;min-width:0;overflow:hidden;transition:border-color .18s,box-shadow .18s}
+body.is-member.hub-social.hub-unlocked #viewHub #hubMyCrib:hover{border-color:var(--accent-soft,var(--accent))}
+#viewHub #hubMyCrib:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#hubMyCrib .hub-crib-preview{position:relative;flex:1 1 auto;min-height:180px;margin:.5rem 0;overflow:hidden;border-radius:8px;background:#1a130e;pointer-events:none;user-select:none}
+#hubMyCrib .hub-crib-backdrop{position:absolute;inset:-24px;width:calc(100% + 48px);height:calc(100% + 48px);object-fit:cover;filter:blur(18px) brightness(.55);pointer-events:none}
+#hubMyCrib .hub-crib-preview>.crib-stage{box-shadow:0 4px 24px rgba(0,0,0,.4);position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:0 0;pointer-events:none}
+#hubMyCrib .hub-crib-preview *{animation:none!important;transition:none!important}
+#hubMyCrib [data-preview-id="cribOutletBed"]{left:29.453%}
+#hubMyCrib [data-preview-id="cribOutletDesk"]{left:37.031%}
+#hubMyCrib .crib-stage[data-room-layout="layout2"] [data-preview-id="cribOutletDesk"]{left:61.719%}
+#hubMyCrib .crib-stage[data-room-layout="layout2"] [data-preview-id="cribOutletBed"]{left:69.297%}
+#hubMyCrib .hub-crib-actions{display:flex;justify-content:center}
+#hubMyCrib .hub-crib-actions .btn{pointer-events:none}
+@media(min-width:961px){
+ body.is-member.hub-social #viewHub .hub-duo{align-items:stretch}
+ body.is-member.hub-social #viewHub #members{min-height:0;flex:0 0 auto;box-sizing:border-box}
+ body.is-member.hub-social #viewHub .hub-right-stack>#holmar{flex:1 1 auto;box-sizing:border-box}
+}
+@media(max-width:960px){#hubMyCrib .hub-crib-preview{flex:0 0 auto;min-height:0;aspect-ratio:16/9}}
 </style>
 <style id="medlimir-taller-styles">
 #viewHub #members .member-row{padding-top:.42rem;padding-bottom:.42rem}
@@ -3247,7 +3270,10 @@ body.is-member.hub-social #viewHub #hub-market{margin-bottom:.75rem}
         <div id="forumList" class="forum-list"><div class="card"><p style="color:var(--text-muted);margin:0">Hleður þráðum...</p></div></div>
     </div></section>
     <section id="highlights-samfelag"><div class="container"><div class="hub-duo">
+        <div class="hub-left-stack">
         <div class="hub-family-panel" id="members"><div class="hf-head"><h2>👥 Meðlimir & ELO</h2><span class="hf-tag">ELO</span></div><p class="section-sub">Raunverulegir leikmannaprófílar, ELO-stigatafla og leikir sem samfélagið spilar.</p><div id="membersEmpty" class="card empty-state-card" style="display:none"></div><div class="grid" id="membersList"><div class="card"><p style="color:var(--text-muted)">Hleður meðlimum...</p></div></div><nav class="members-pager" id="membersPager" aria-label="Síður meðlima"></nav></div>
+        <div class="hub-family-panel hub-compact" id="hubMyCrib" role="button" tabindex="0" aria-label="Opna My Crib" aria-haspopup="dialog" aria-controls="gamingcribModal"><div class="hf-head"><h2>🏠 My Crib</h2></div><div class="hub-crib-preview" id="hubMyCribPreview" aria-hidden="true" inert></div><div class="hub-crib-actions"><span class="btn btn-primary">Opna My Crib</span></div></div>
+        </div>
         <div class="hub-right-stack"><div class="hub-family-panel hub-compact" id="holmar"><div class="hf-head"><h2>⚔️ Hólmar</h2><span class="hf-tag">ELO</span></div><p class="section-sub">Virkar áskoranir, úrslit og ELO-stigagjöf í beinni.</p><div id="duelGameFilters" class="duel-game-filters" role="tablist" aria-label="Sía hólma eftir leik"></div><div id="duelAdsList" class="duel-ads-list" hidden aria-label="Til í hólm — auglýstir opnir hólmar"></div><div id="duelsList" class="duel-list"><div class="card"><p style="color:var(--text-muted)">Hleður hólmum...</p></div></div><div class="card" style="margin-top:1rem" id="duelFormCard"><div class="duel-form-tabs" role="tablist" aria-label="Skora á hólm eða auglýsa Til í hólm"><button type="button" class="duel-form-tab active" data-duel-form-tab="challenge" role="tab" aria-selected="true">⚔️ Skora á</button><button type="button" class="duel-form-tab" data-duel-form-tab="ad" role="tab" aria-selected="false">📣 Til í hólm</button></div><div id="duelFormBody"><p style="font-size:.9rem;color:var(--text-muted)">Hleður...</p></div></div></div></div>
     </div></div></section>
     <section id="hub-market"><div class="container">
@@ -6294,6 +6320,189 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                 showThemeUnlockToast('🎮 1 · 32-Bit BIOS opnað og virkjað!');
             }
         }
+
+        /* Read-only preview of the member's own room in HUB */
+        (function initHubMyCrib(){
+            const panel=document.getElementById('hubMyCrib');
+            const preview=document.getElementById('hubMyCribPreview');
+            const modal=document.getElementById('gamingcribModal');
+            if(!panel||!preview||!modal)return;
+            const B=document.body;
+            let shownFor=null, busy=false, generation=0, opened=null, grow=null;
+            const reduce=()=>window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const visible=()=>Boolean(currentUser&&B.classList.contains('is-member')&&B.classList.contains('hub-unlocked')&&B.classList.contains('hub-social')&&!document.getElementById('viewHub').hidden);
+            function clear(){
+                preview.replaceChildren();
+            }
+            async function refresh(force){
+                if(!currentUser){
+                    generation++;shownFor=null;clear();return;
+                }
+                if(!visible()||modal.classList.contains('active')||isVisitorMode)return;
+                const uid=currentUser.id;
+                if(shownFor===uid&&!force)return;
+                if(busy)return;
+                busy=true;
+                const gen=generation;
+                try{
+                    await ensureMemberPrefsLoaded();
+                    if(!currentUser||currentUser.id!==uid||gen!==generation)return;
+                    if(modal.classList.contains('active')||isVisitorMode||!visible())return;
+                    if(cribPrefsPendingForUser()){return;}
+                    const stage=document.getElementById('cribStage');
+                    const base=document.getElementById('cribBaseImg');
+                    if(!stage||!base)return;
+                    let clone;
+                    if(!base.getAttribute('src'))base.setAttribute('src',base.dataset.src||'crib-empty-base.webp');
+                    const chosen=Boolean(cribStateCache.placed_items&&cribStateCache.placed_items.room_v===2&&(cribStateCache.placed_items.room_layout==='layout1'||cribStateCache.placed_items.room_layout==='layout2'));
+                    if(!chosen){
+                        clone=document.createElement('div');
+                        clone.className='crib-stage';
+                        const img=document.createElement('img');
+                        img.className='crib-base-img';img.alt='';img.src='crib-empty-base.webp';
+                        clone.appendChild(img);
+                    }else{
+                        const avatar=document.getElementById('cribAvatarImg');
+                        if(avatar&&!avatar.getAttribute('src'))avatar.src=(currentProfile&&safeUrl(currentProfile.avatar_url))||'pako.webp';
+                        const lights=document.getElementById('cribLights');
+                        if(lights)lights.hidden=!Boolean((typeof getSeasonalTheme==='function'&&getSeasonalTheme()?.id==='holiday-1989')||siteSettingsState.occasion_theme==='holiday-1989');
+                        // Render the existing room at a fixed size, then copy only its visible contents.
+                        const oldStyle=stage.getAttribute('style');
+                        const parent=stage.parentNode, next=stage.nextSibling;
+                        try{
+                            stage.style.cssText=(oldStyle||'')+';position:fixed!important;left:-20000px!important;top:0!important;width:1280px!important;height:720px!important;visibility:hidden!important;pointer-events:none!important';
+                            document.body.appendChild(stage);
+                            applyCribRegionVisual();
+                            renderCribBoxAndConsole();
+                            if(typeof window.renderCribV2==='function')window.renderCribV2();
+                            clone=stage.cloneNode(true);
+                            // Exclude anything that is not visible in the member's current room.
+                            const originals=[...stage.querySelectorAll('*')], copies=[...clone.querySelectorAll('*')];
+                            originals.forEach((el,i)=>{
+                                if(el.closest('defs,clipPath,mask,pattern,linearGradient,radialGradient,filter,marker')||['defs','clipPath','mask','pattern','linearGradient','radialGradient','filter','marker'].includes(el.localName))return;
+                                const cs=getComputedStyle(el);
+                                if(el.hidden||cs.display==='none')copies[i].remove();
+                            });
+                        }finally{
+                            parent.insertBefore(stage,next);
+                            if(oldStyle===null)stage.removeAttribute('style');else stage.setAttribute('style',oldStyle);
+                        }
+                        clone.removeAttribute('style');
+                        clone.querySelectorAll('[hidden],#cribEditBar,#cribEditOverlaySvg,#cribDirectMoveBar,#cribStarterPicker,#cribLoadGate,#cribIntroCard,#cribShoePopover,script').forEach(el=>el.remove());
+                        // Give copied SVG gradients and filters their own IDs so they also render while the full crib is closed.
+                        const svgIds=new Map();
+                        const walker=document.createTreeWalker(clone,NodeFilter.SHOW_COMMENT);
+                        const comments=[];while(walker.nextNode())comments.push(walker.currentNode);
+                        comments.forEach(c=>c.remove());
+                        clone.querySelectorAll('linearGradient[id],radialGradient[id],filter[id],clipPath[id],mask[id],pattern[id],marker[id],symbol[id]').forEach(el=>svgIds.set(el.id,'hub-preview-'+el.id));
+                        clone.querySelectorAll('use').forEach(el=>{
+                            const ref=el.getAttribute('href')||el.getAttribute('xlink:href')||'';
+                            if(ref.startsWith('#')&&!svgIds.has(ref.slice(1))){
+                                const id=ref.slice(1);
+                                if([...clone.querySelectorAll('[id]')].some(x=>x.id===id))svgIds.set(id,'hub-preview-'+id);
+                            }
+                        });
+                        [clone,...clone.querySelectorAll('*')].forEach(el=>{
+                            if(el.id){
+                                const id=el.id;
+                                el.setAttribute('data-preview-id',id);
+                                if(svgIds.has(id))el.setAttribute('id',svgIds.get(id));else el.removeAttribute('id');
+                            }
+                            [...el.attributes].forEach(a=>{
+                                let value=a.value.replace(/url\((['"]?)#([^)'"\s]+)\1\)/g,(m,q,id)=>svgIds.has(id)?'url('+q+'#'+svgIds.get(id)+q+')':m);
+                                if((a.name==='href'||a.name==='xlink:href')&&value.startsWith('#')&&svgIds.has(value.slice(1)))value='#'+svgIds.get(value.slice(1));
+                                if(value!==a.value)el.setAttribute(a.name,value);
+                            });
+                            [...el.attributes].forEach(a=>{
+                                if(a.name.startsWith('on')||a.name==='title'||a.name==='tabindex'||a.name==='aria-label')el.removeAttribute(a.name);
+                            });
+                        });
+                    }
+                    // Offset uses a separate translation so the left and top scale around the room itself.
+                    clone.style.transformOrigin='0 0';
+                    clone.style.left='50%';clone.style.top='50%';
+                    clone.classList.remove('is-edit-mode','is-items-open','is-holding-item');
+                    const roomImg=clone.querySelector('.crib-base-img');
+                    const backdrop=document.createElement('img');
+                    backdrop.className='hub-crib-backdrop';backdrop.alt='';backdrop.decoding='async';
+                    if(roomImg)backdrop.src=roomImg.getAttribute('src')||'crib-empty-base.webp';
+                    preview.replaceChildren(backdrop,clone);
+                    shownFor=uid;
+                    fit();
+                }catch(e){
+                    console.warn('My Crib preview failed:',e);
+                }finally{
+                    busy=false;
+                }
+            }
+            // Use measured dimensions for positioning.
+            function center(){
+                const room=preview.querySelector(':scope > .crib-stage');
+                if(!room)return;
+                const w=preview.clientWidth,h=preview.clientHeight;
+                if(!w||!h)return;
+                const scale=Math.min(w/1280,h/720);
+                room.style.left=((w-1280*scale)/2)+'px';
+                room.style.top=((h-720*scale)/2)+'px';
+                room.style.transform='scale('+scale+')';
+            }
+            const fit=center;
+
+            function open(){
+                if(!visible()||modal.classList.contains('active'))return;
+                const from=panel.getBoundingClientRect();
+                opened={uid:currentUser.id,x:window.scrollX,y:window.scrollY};
+                openGamingcrib();
+                const shell=modal.querySelector('.crib-shell');
+                if(!shell||reduce()||!shell.animate)return;
+                if(grow)grow.cancel();
+                const to=shell.getBoundingClientRect();
+                if(!to.width||!to.height)return;
+                const sx=from.width/to.width,sy=from.height/to.height;
+                grow=shell.animate([
+                    {transformOrigin:'0 0',transform:'translate('+(from.left-to.left)+'px,'+(from.top-to.top)+'px) scale('+sx+','+sy+')',opacity:.85},
+                    {opacity:.9,offset:.25},
+                    {transformOrigin:'0 0',transform:'translate(0px,0px) scale(1,1)',opacity:1}
+                ],{duration:580,easing:'cubic-bezier(.3,.15,.25,1)'});
+                const current=grow;
+                grow.onfinish=()=>{if(grow===current)grow=null;};
+            }
+            panel.addEventListener('click',open);
+            panel.addEventListener('keydown',e=>{
+                if(e.target===panel&&(e.key==='Enter'||e.key===' ')){e.preventDefault();open();}
+            });
+
+
+            let wasActive=modal.classList.contains('active');
+            new MutationObserver(()=>{
+                const active=modal.classList.contains('active');
+                if(wasActive&&!active){
+                    if(grow){grow.cancel();grow=null;}
+                    const state=opened;
+                    opened=null;
+                    if(state&&currentUser&&currentUser.id===state.uid){
+                        if(!B.classList.contains('mode-hub')||!B.classList.contains('hub-social')){
+                            document.getElementById('tabHubFull').click();
+                        }
+                        window.scrollTo({left:state.x,top:state.y,behavior:'instant'});
+                        try{panel.focus({preventScroll:true});}catch(e){}
+                    }
+                    setTimeout(()=>refresh(true),0);
+                }
+                wasActive=active;
+            }).observe(modal,{attributes:true,attributeFilter:['class']});
+
+            if(window.ResizeObserver)new ResizeObserver(fit).observe(preview);
+            let last='';
+            new MutationObserver(()=>{
+                const uid=currentUser?currentUser.id:'';
+                if(shownFor&&shownFor!==uid){generation++;shownFor=null;clear();}
+                const now=visible()?uid:'';
+                if(now!==last){last=now;if(now)refresh(false);}
+            }).observe(B,{attributes:true,attributeFilter:['class']});
+            if(visible())refresh(false);
+        })();
+
         document.addEventListener('keydown', e => {
             if (e.key === 'Escape') {
                 if (typeof window.cancelCribHolding === 'function' && window.cancelCribHolding()) return;
