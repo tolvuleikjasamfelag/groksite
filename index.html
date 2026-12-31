@@ -2672,8 +2672,6 @@ footer{padding-top:.35rem!important;padding-bottom:.35rem!important}
 #viewHub #forumList .forum-thread :is(.forum-reply-form,.forum-edit-form) :is(span,p:not(label p)){cursor:auto}
 #viewHub #forumList .forum-thread span.forum-author{cursor:default}
 #viewHub #forumList .forum-thread button:disabled{cursor:default}
-#highlightsList .rh-hl-card,#highlightsList .rh-hl-card *{cursor:pointer}
-#highlightsList .rh-hl-card{touch-action:manipulation}
 @media (hover:hover) and (pointer:fine){
  #viewHub #forumList .forum-thread:hover{filter:none;transform:none;transition:none}
  #viewHub #forumList .forum-thread:hover{outline:1px solid var(--accent-soft,var(--accent));outline-offset:-1px}
@@ -10740,79 +10738,18 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
             setTimeout(() => { const b = document.getElementById('hlDiscordLoginBtn'); if (b) b.focus(); }, 30);
         }
         function closeHighlightLoginPrompt(){ const ov = document.getElementById('hlLoginModal'); if (ov) ov.classList.remove('active'); }
-        let highlightOpenRequest = 0;
-        async function onRaunheimarHighlightActivate(threadId){
-            if (!currentUser) { openHighlightLoginPrompt(); return; }
-            const request = ++highlightOpenRequest;
-            const uid = currentUser.id;
+        function onRaunheimarHighlightActivate(){
+            if (!currentUser) { document.getElementById('tabHub').click(); return; }
             if (typeof window.showHubMode === 'function') window.showHubMode();
-            try { history.replaceState(null, '', '#forums'); } catch (err) {}
-            const section = document.getElementById('forums');
-            if (!threadId) {
-                if (section) setTimeout(() => section.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
-                return;
-            }
-            await loadForums();
-            if (request !== highlightOpenRequest || !currentUser || currentUser.id !== uid) return;
-            if (!document.body.classList.contains('mode-hub')) return;
-            const t = forumThreadsCache.find(x => String(x.id) === String(threadId) && x.category !== FORUM_LIVE_CAT);
-            if (!t) {
-                if (section) section.scrollIntoView({ block: 'start' });
-                showForumNotice('Þessi þráður er ekki lengur tiltækur.');
-                return;
-            }
-            captureForumReplyDrafts();
-            forumActiveCategory = 'Allt';
-            forumSearch = '';
-            const search = document.getElementById('forumSearchInput');
-            if (search) search.value = '';
-            if (forumEdit && forumEdit.id !== t.id && !forumEdit.saving) forumEdit = null;
-            if (forumSortMode === 'split') forumSortMode = 'newest';
-            const sorted = forumThreadsCache.filter(x => x.category !== FORUM_LIVE_CAT).sort((a, b) => {
-                if (Boolean(b.pinned) !== Boolean(a.pinned)) return b.pinned ? 1 : -1;
-                if (forumSortMode === 'popular') {
-                    const ea = Math.max(0, forumScoreOf(a.id)) + forumRepliesCache.filter(r => r.thread_id === a.id).length;
-                    const eb = Math.max(0, forumScoreOf(b.id)) + forumRepliesCache.filter(r => r.thread_id === b.id).length;
-                    if (eb !== ea) return eb - ea;
-                }
-                return Date.parse(b.created_at || 0) - Date.parse(a.created_at || 0);
-            });
-            const index = sorted.findIndex(x => x.id === t.id);
-            forumVisibleCount = Math.max(forumVisibleCount, index + 1, 6);
-            forumExpandedId = t.id;
-            forumExpandedLane = 'all';
-            renderForums();
-            const el = forumFindCard(t.id, 'all');
-            if (el) {
-                const header = document.querySelector('body > header');
-                const top = header ? Math.max(0, header.getBoundingClientRect().bottom) : 0;
-                window.scrollTo({ top: window.scrollY + el.getBoundingClientRect().top - top - 12, behavior: 'instant' });
-                el.focus({ preventScroll: true });
-            }
+            try { history.replaceState(null, '', '#forums'); } catch (e) {}
+            const f = document.getElementById('forums');
+            if (f) setTimeout(() => f.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
         }
         (function(){
             const list = document.getElementById('highlightsList');
             if (!list) return;
-            const highlightCard = e => {
-                const t = forumEventElement(e.target);
-                const c = t && t.closest('.rh-hl-card');
-                if (!c || !list.contains(c)) return null;
-                const control = t.closest('a, button, input, textarea, select, label');
-                return control && c.contains(control) ? null : c;
-            };
-            list.addEventListener('click', e => {
-                if (e.button !== 0) return;
-                const c = highlightCard(e);
-                if (c) onRaunheimarHighlightActivate(c.getAttribute('data-rh-thread'));
-            });
-            list.addEventListener('keydown', e => {
-                if (e.key !== 'Enter' && e.key !== ' ') return;
-                const c = highlightCard(e);
-                if (c && e.target === c) {
-                    e.preventDefault();
-                    if (!e.repeat) onRaunheimarHighlightActivate(c.getAttribute('data-rh-thread'));
-                }
-            });
+            list.addEventListener('click', e => { const c = e.target.closest && e.target.closest('.rh-hl-card'); if (c) onRaunheimarHighlightActivate(); });
+            list.addEventListener('keydown', e => { if (e.key !== 'Enter' && e.key !== ' ') return; const c = e.target.closest && e.target.closest('.rh-hl-card'); if (c) { e.preventDefault(); onRaunheimarHighlightActivate(); } });
         })();
         async function loadRaunheimarHighlights(){
             const list = document.getElementById('highlightsList');
@@ -10833,7 +10770,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                     const thumbHtml = thumb
                         ? '<div class="rh-hl-thumb' + (spoiler ? ' is-spoiler' : '') + '"><img src="' + esc(thumb) + '" alt="" loading="lazy" decoding="async">' + (spoiler ? '<span class="rh-hl-spoiler">👁️ Spoiler</span>' : '') + '</div>'
                         : '';
-                    return '<article class="rh-hl-card" role="button" tabindex="0" data-rh-highlight="1" data-rh-thread="' + esc(r.id || '') + '" title="' + (currentUser ? 'Opna Þræði í HUB' : 'Skráðu þig inn með Discord til að lesa Þræðina') + '">' + thumbHtml
+                    return '<article class="rh-hl-card" role="button" tabindex="0" data-rh-highlight="1" title="' + (currentUser ? 'Opna Þræði í HUB' : 'Skráðu þig inn með Discord til að lesa Þræðina') + '">' + thumbHtml
                         + '<div class="rh-hl-text"><h3>' + esc(r.title || '') + '</h3>'
                         + '<p class="rh-hl-meta">' + esc(r.category || '') + ' · ▲ ' + esc(likes) + ' · 💬 ' + esc(replies) + (spoiler && !thumb ? ' · 👁️ Spoiler' : '') + '</p></div></article>';
                 }).join('');
