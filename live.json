@@ -1,4 +1,17 @@
 {
-  "updated_at": "2026-12-31T17:58:22Z",
-  "live": []
+  "updated_at": "2026-12-31T22:10:12Z",
+  "live": [
+    {
+      "name": "GentleBerserkr",
+      "platform": "twitch",
+      "handle": "gentleberserkr",
+      "url": "https://www.twitch.tv/gentleberserkr",
+      "title": "Racing to the Bubble for 'Goids or Ops... Until Iceland Goes BOOM! - New Year's Fireworks LIVE From My Balcony - !kofi !fun",
+      "game": "Elite: Dangerous",
+      "viewers": 10,
+      "video_id": null,
+      "thumbnail": "https://static-cdn.jtvnw.net/previews-ttv/live_user_gentleberserkr-1280x720.jpg",
+      "confirmed_at": "2026-12-31T22:10:12Z"
+    }
+  ]
 }
