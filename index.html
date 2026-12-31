@@ -2661,6 +2661,15 @@ footer{padding-top:.35rem!important;padding-bottom:.35rem!important}
   #viewHub #forumList.forum-list{display:flex;flex-direction:column}
 }
 </style>
+<style id="thraedir-clickable">
+#viewHub #forumList .forum-thread:not(.is-open){cursor:pointer}
+#viewHub #forumList .forum-thread.is-open .forum-drawer{cursor:auto}
+#viewHub #forumList .forum-thread .forum-image img{cursor:default}
+@media (hover:hover) and (pointer:fine){
+ #viewHub #forumList .forum-thread:hover{filter:none;transform:none;transition:none}
+ #viewHub #forumList .forum-thread:not(.is-open):hover{outline:1px solid var(--accent-soft,var(--accent));outline-offset:-1px}
+}
+</style>
 <style id="thraedir-split">
 #viewHub #forumList.forum-list.is-split{display:block}
 .forum-split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;align-items:start}
@@ -10909,7 +10918,29 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
             const voteBtn = e.target.closest('[data-forum-vote]');
             if (voteBtn) { voteForumThread(voteBtn.getAttribute('data-forum-vote'), Number(voteBtn.getAttribute('data-vote-val'))); return; }
             const openEl = e.target.closest('[data-forum-open]');
-            if (openEl) { toggleForumThread(openEl.getAttribute('data-forum-open'), openEl.getAttribute('data-forum-lane') || 'all'); return; }
+            if (openEl) {
+                const threadId = openEl.getAttribute('data-forum-open');
+                const lane = openEl.getAttribute('data-forum-lane') || 'all';
+                const replyButton = openEl.matches('button');
+                if (!replyButton && e.detail > 0 && forumClickSelectedText(e)) return;
+                if (!replyButton && e.detail > 0 && openEl.closest('.forum-thread.is-open')) return;
+                toggleForumThread(threadId, lane);
+                if (replyButton && forumExpandedId === threadId) {
+                    const card = document.querySelector('#forumList .forum-thread.is-open');
+                    const reply = card && card.querySelector('.forum-reply-form textarea');
+                    if (reply) {
+                        // Focus synchronously so mobile browsers can open the keyboard during the tap.
+                        if (!reply.disabled) {
+                            reply.focus({ preventScroll: true });
+                            try { const end = reply.value.length; reply.setSelectionRange(end, end); } catch (err) {}
+                        }
+                        const form = reply.closest('.forum-reply-form') || reply;
+                        (form.getBoundingClientRect().height <= window.innerHeight * 0.7 ? form : reply)
+                            .scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' });
+                    }
+                }
+                return;
+            }
             const moreBtn = e.target.closest('[data-forum-more]');
             if (moreBtn) { forumVisibleCount += 6; renderForums(); return; }
             const editBtn = e.target.closest('[data-forum-edit]');
@@ -10927,6 +10958,30 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
             if (replyVoteBtn) { voteForumReply(replyVoteBtn.getAttribute('data-forum-reply-vote')); return; }
             const delReplyBtn = e.target.closest('[data-forum-del-reply]');
             if (delReplyBtn) { deleteForumReply(delReplyBtn.getAttribute('data-forum-del-reply')); return; }
+        });
+
+        let forumPointerStart = null;
+        function forumClickSelectedText(e){
+            const sel = window.getSelection();
+            if (sel && !sel.isCollapsed && sel.toString().trim()) return true;
+            const start = forumPointerStart;
+            if (start && e.detail > 0) {
+                const dx = e.clientX - start.x, dy = e.clientY - start.y;
+                if (Math.hypot(dx, dy) > (start.touch ? 12 : 6)) return true;
+            }
+            return false;
+        }
+        document.getElementById('forumList')?.addEventListener('pointerdown', e => {
+            forumPointerStart = { x: e.clientX, y: e.clientY, touch: e.pointerType === 'touch' };
+        });
+        document.getElementById('forumList')?.addEventListener('click', e => {
+            if (e.defaultPrevented || e.button !== 0 || e.detail > 1) return;
+            const t = e.target instanceof Element ? e.target : e.target && e.target.parentElement;
+            const card = t && t.closest('#forumList .forum-thread');
+            if (!card || card.classList.contains('is-open')) return;
+            if (t.closest('.forum-drawer, .forum-author, .forum-votes, .forum-image, .spoiler-cover, a, button, input, textarea, select, label, summary, details, img, picture, video, audio, iframe, canvas, [role="button"], [role="link"], [role="checkbox"], [contenteditable="true"], [onclick], [data-forum-open]')) return;
+            if (forumClickSelectedText(e)) return;
+            toggleForumThread(card.getAttribute('data-thread-id'), card.getAttribute('data-forum-lane') || 'all');
         });
 
         let forumGraceWasActive = false;
