@@ -3043,6 +3043,31 @@ body.mode-raunheimar #liveRoot .im-grid[data-im-n="2"]>.im-cell:first-child,body
 body.mode-raunheimar #liveRoot .im-grid[data-im-n="2"]>.im-cell .im-media{flex:0 0 auto;width:auto;height:100%;min-height:0;aspect-ratio:16/9}
 }
 </style>
+<style id="highlights-more-rows">
+/* Up to five Highlights: let the desktop page grow instead of squeezing out Events or Stúdíó */
+@media (min-width:1024px) and (min-height:760px){
+  html:has(body.mode-raunheimar #highlightsList>.rh-hl-card:nth-child(3)){height:auto;min-height:100%;overflow-x:hidden;overflow-y:auto}
+  body.mode-raunheimar:has(#highlightsList>.rh-hl-card:nth-child(3)){height:auto;min-height:100vh;overflow:visible}
+  body.mode-raunheimar:has(#highlightsList>.rh-hl-card:nth-child(3))>#viewRaunheimar{flex:1 0 auto;min-height:auto;overflow:visible;display:flex;flex-direction:column}
+  body.mode-raunheimar:has(#highlightsList>.rh-hl-card:nth-child(3)) #viewRaunheimar>section{flex:1 0 auto;height:auto;display:flex;flex-direction:column}
+  body.mode-raunheimar:has(#highlightsList>.rh-hl-card:nth-child(3)) #viewRaunheimar>section>.container{flex:1 0 auto;height:auto;display:flex;flex-direction:column}
+  body.mode-raunheimar:has(#highlightsList>.rh-hl-card:nth-child(3)) .rh-bento{flex:1 0 auto;height:auto}
+  body.mode-raunheimar:has(#highlightsList>.rh-hl-card:nth-child(3)) .rh-side #events{flex:0 0 auto;min-height:auto;overflow:visible}
+  body.mode-raunheimar:has(#highlightsList>.rh-hl-card:nth-child(3)) #viewRaunheimar .rh-side #events-grid{flex:0 0 auto;min-height:auto;overflow:visible}
+  body.mode-raunheimar #highlightsList.rh-hl-preview:has(>.rh-hl-card:nth-child(3)){gap:.3rem}
+  body.mode-raunheimar #highlightsList.rh-hl-preview:has(>.rh-hl-card:nth-child(3))>.rh-hl-card{padding:.3rem .6rem}
+  body.mode-raunheimar #highlightsList.rh-hl-preview:has(>.rh-hl-card:nth-child(3)) .rh-hl-thumb{flex:0 0 64px;width:64px;height:38px}
+}
+/* Let the middle column determine any extra height, avoiding empty space below Stúdíó */
+@media (min-width:1181px) and (min-height:760px){
+  body.mode-raunheimar:has(#highlightsList>.rh-hl-card:nth-child(3)) .rh-bento>.rh-news,
+  body.mode-raunheimar:has(#highlightsList>.rh-hl-card:nth-child(3)) .rh-bento>.rh-live{contain:size}
+}
+@media (min-width:1024px) and (max-width:1180px) and (min-height:760px){
+  body.mode-raunheimar:has(#highlightsList>.rh-hl-card:nth-child(3)) .rh-bento>.rh-news{contain:size}
+  body.mode-raunheimar:has(#highlightsList>.rh-hl-card:nth-child(3)) .rh-live{min-height:16rem}
+}
+</style>
 </head>
 <body>
     <header><div class="container" style="display:flex;align-items:center;justify-content:space-between;width:100%;">
@@ -10706,7 +10731,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
             try {
                 const { data, error } = await sb.rpc('get_raunheimar_highlights');
                 if (error) throw error;
-                const rows = Array.isArray(data) ? data.slice(0, 2) : [];
+                const rows = Array.isArray(data) ? data.slice(0, 5) : [];
                 if (!rows.length) {
                     list.innerHTML = '<div class="rh-hl-empty">Engir vinsælir þræðir enn.</div>';
                     return;
