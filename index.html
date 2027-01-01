@@ -4558,7 +4558,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                     startDate,
                     seq: 100,
                     profiles: [
-                        { id: PAKO_ID, discord_id: '0', username: 'pako0', display_name: 'Pakó (nr. 0)', display_name_changed_at: null, is_admin: false, avatar_url: 'pako.webp', bio: 'Nýr meðlimur í prufuheimi!', games: ['Counter-Strike 2', 'Rocket League'], duel_games: ['CS2', 'Rocket League'], elo: 1000, wins: 0, losses: 0, site_role: 'member', discord_roles: [], created_at: t5 },
+                        { id: PAKO_ID, discord_id: '0', username: 'pako0', display_name: 'Pakó', display_name_changed_at: null, is_admin: false, avatar_url: 'pako.webp', bio: 'Nýr meðlimur í prufuheimi!', games: ['Counter-Strike 2', 'Rocket League'], duel_games: ['CS2', 'Rocket League'], elo: 1000, wins: 0, losses: 0, site_role: 'member', discord_roles: [], created_at: t5 },
                         { id: SIGGA_ID, discord_id: '101', username: 'sigga', display_name: 'Sigga', display_name_changed_at: null, is_admin: false, avatar_url: 'pako.webp', bio: 'Hæ! Spila CS2 og indie leiki.', games: ['Counter-Strike 2', 'Hades II'], duel_games: ['CS2'], elo: 1040, wins: 3, losses: 1, site_role: 'member', discord_roles: [], created_at: t0 },
                         { id: JONAS_ID, discord_id: '102', username: 'jonas', display_name: 'Jónas', display_name_changed_at: null, is_admin: false, avatar_url: 'pako.webp', bio: 'Retro-tölvur og Rocket League.', games: ['Rocket League', 'Tekken 8'], duel_games: ['Rocket League', 'Tekken 8'], elo: 1020, wins: 2, losses: 2, site_role: 'member', discord_roles: [], created_at: t1 },
                         { id: KATRIN_ID, discord_id: '103', username: 'katrin', display_name: 'Katrín', display_name_changed_at: null, is_admin: false, avatar_url: 'pako.webp', bio: 'Íslenskir leikir og streymi.', games: ['Valorant', 'EVE Online'], duel_games: ['Valorant'], elo: 1015, wins: 1, losses: 1, site_role: 'member', discord_roles: [], created_at: t2 }
@@ -5169,8 +5169,8 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                 role: 'authenticated',
                 email: 'pako-sandbox@local.invalid',
                 user_metadata: {
-                    full_name: 'Pakó (nr. 0)',
-                    name: 'Pakó (nr. 0)',
+                    full_name: 'Pakó',
+                    name: 'Pakó',
                     preferred_username: 'pako0',
                     avatar_url: 'pako.webp'
                 },
@@ -19385,7 +19385,7 @@ body:has(#flutningakassiCardModal.active) .tls-guide{visibility:hidden}
       pakoRow = document.createElement('div');
       pakoRow.id = 'pakoOnlineRow';
       pakoRow.className = 'card member-card member-row member-online pako-online-row';
-      pakoRow.innerHTML = '<img class="member-avatar" src="pako.webp" alt="" decoding="async"><span class="member-name">Pakó (nr. 0) <span class="pako-online-tag" title="Pakó" aria-label="Pakó">🐧</span></span>';
+      pakoRow.innerHTML = '<span class="member-rank">#0</span><img class="member-avatar" src="pako.webp" alt="" decoding="async"><span class="member-name">Pakó <span class="pako-online-tag" title="Pakó" aria-label="Pakó">🐧</span></span>';
       list.insertBefore(pakoRow, list.firstChild);
     } else if (!showPako && pakoRow) pakoRow.remove();
     if (typeof updateStatusTip === 'function') updateStatusTip();
