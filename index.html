@@ -9696,6 +9696,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
             profilesCache = data || [];
             if (currentUser) {
                 currentProfile = profilesCache.find(p => p.id === currentUser.id) || null;
+                if (typeof window.syncMasterUnlockUi === 'function') window.syncMasterUnlockUi();
                 await refreshModStatus();
                 syncDuelBroadcastAuth();
                 await syncDiscordAvatarIfChanged();
@@ -15817,7 +15818,18 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                 }
             }
 
+            function stripMasterUnlockNotices(){
+                if (!(typeof window.hideUnlocksForMaster === 'function' && window.hideUnlocksForMaster())) return;
+                const removed = items.filter(n => n.kind === 'spil_dagsins' || n.kind === 'theme_unlock');
+                if (!removed.length) return;
+                items = items.filter(n => n.kind !== 'spil_dagsins' && n.kind !== 'theme_unlock');
+                unread = Math.max(0, unread - removed.filter(n => !n.read_at).length);
+            }
+            window.syncMasterNotifications = function(){
+                render();
+            };
             function render(){
+                stripMasterUnlockNotices();
                 const count = Math.max(0, unread);
                 badge.hidden = count === 0;
                 badge.textContent = count > 99 ? '99+' : String(count);
@@ -16050,6 +16062,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
             }
 
             async function navigate(n){
+                if ((typeof window.hideUnlocksForMaster === 'function' && window.hideUnlocksForMaster()) && n && (n.kind === 'spil_dagsins' || n.kind === 'theme_unlock')) return;
                 const gen = generation;
                 const seq = ++navSeq;
                 const valid = () => gen === generation && seq === navSeq && Boolean(uid);
@@ -18276,6 +18289,33 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 #laundryCardModal .dm-claim:disabled{opacity:.6;cursor:default}
 #cribCollectiblesSec[hidden],#cribCollectiblesDivider[hidden]{display:none!important}
 </style>
+<script id="master-unlock-guard-script">
+(function(){
+  let serverMaster = null;
+  function hidden(){
+    if (window.__PRUFUHEIMUR_ACTIVE) return false;
+    if (typeof currentUser === 'undefined' || !currentUser) return false;
+    if (serverMaster === currentUser.id) return true;
+    return Boolean(typeof currentProfile !== 'undefined' && currentProfile &&
+      (!currentProfile.id || currentProfile.id === currentUser.id) && currentProfile.is_admin === true);
+  }
+  window.hideUnlocksForMaster = hidden;
+  window.setUnlockViewerMaster = function(uid, value){
+    if (window.__PRUFUHEIMUR_ACTIVE || !uid || value !== true) return;
+    serverMaster = uid;
+    window.syncMasterUnlockUi();
+  };
+  window.syncMasterUnlockUi = function(){
+    if (!hidden()) return;
+    ['laundryCardModal', 'blissBoxModal', 'nobleStoryModal'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.classList.remove('active');
+    });
+    if (typeof window.syncActivityUnlockUi === 'function') window.syncActivityUnlockUi();
+    if (typeof window.syncMasterNotifications === 'function') window.syncMasterNotifications();
+  };
+})();
+</script>
 <script id="crib-collectibles-script">
 (function(){
   const CARD = 'thvottadagur';
@@ -18327,6 +18367,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
   }
 
   function showLaundryCard(){
+    if ((typeof window.hideUnlocksForMaster === 'function' && window.hideUnlocksForMaster())) return;
     const m = document.getElementById('laundryCardModal');
     if (!m) return;
     m.classList.add('active');
@@ -18363,7 +18404,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
   };
 
   window.openLaundryCardFromNotice = async function(){
-    if (!sb || !currentUser) return;
+    if (!sb || !currentUser || (typeof window.hideUnlocksForMaster === 'function' && window.hideUnlocksForMaster())) return;
     await loadOwnItems();
     if ((window.cribCollectibles.own || []).indexOf(ITEM) >= 0) {
       openGamingcrib();
@@ -18381,7 +18422,9 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
       try {
         const { data, error } = await sb.rpc('touch_active_day');
         if (error || !currentUser || currentUser.id !== uid) return;
+        if (data && data.master_viewer === true) window.setUnlockViewerMaster(uid, true);
         await loadOwnItems();
+        if (!currentUser || currentUser.id !== uid || (typeof window.hideUnlocksForMaster === 'function' && window.hideUnlocksForMaster())) return;
         const st = cardState(data);
         const claimed = (window.cribCollectibles.own || []).indexOf(ITEM) >= 0 || (st && st.claimed);
         if (st && st.eligible && !claimed && typeof window.refreshHubNotifications === 'function') {
@@ -18493,6 +18536,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
         const { data, error } = await sb.rpc('get_my_unlocks');
         if (error || !currentUser || currentUser.id !== uid) return;
         state = data || null;
+        if (data && data.master_viewer === true) window.setUnlockViewerMaster(uid, true);
         applyThemes();
         renderAll();
         if (state && state.first_theme_tip && typeof window.refreshHubNotifications === 'function') window.refreshHubNotifications().catch(() => {});
@@ -18545,7 +18589,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
     const layer = $('cribFurnitureLayer');
     if (!layer) return;
     const old = layer.querySelector('.crib-bliss-pcbox');
-    const show = Boolean(state && state.bliss_box && !state.bliss_unlocked && ownCrib());
+    const show = Boolean(!(typeof window.hideUnlocksForMaster === 'function' && window.hideUnlocksForMaster()) && state && state.bliss_box && !state.bliss_unlocked && ownCrib());
     if (!show) { if (old) old.remove(); return; }
     const spot = blissBoxSpot();
     if (!spot) { if (old) old.remove(); return; }
@@ -18581,7 +18625,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
     }
   }
   function showBlissBox(){
-    if (!state || !state.bliss_box) return;
+    if (!state || !state.bliss_box || (typeof window.hideUnlocksForMaster === 'function' && window.hideUnlocksForMaster())) return;
     blissOpenedNow = false;
     $('blissBoxTitle').textContent = 'PC-kassinn frá gamla manninum';
     $('blissBoxText').textContent = BLISS_LORE;
@@ -18590,7 +18634,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
   }
   window.closeBlissBox = function(){ const m = $('blissBoxModal'); if (m) m.classList.remove('active'); };
   window.openBlissBoxNow = async function(){
-    if (!sb || !currentUser) return;
+    if (!sb || !currentUser || (typeof window.hideUnlocksForMaster === 'function' && window.hideUnlocksForMaster())) return;
     const b = $('blissBoxOpen');
     if (!blissOpenedNow) {
       b.disabled = true;
@@ -18616,7 +18660,8 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
   /* ---------- Noble-3310 story ---------- */
   function maybeShowNoble(){
     if (!state || !state.noble_story || state.noble_unlocked || nobleShowing) return;
-    if (typeof isRealAdminNow === 'function' && isRealAdminNow()) return;
+    if ((typeof window.hideUnlocksForMaster === 'function' && window.hideUnlocksForMaster())) return;
+    if (!window.__PRUFUHEIMUR_ACTIVE && typeof isRealAdminNow === 'function' && isRealAdminNow()) return;
     nobleShowing = true;
     $('nobleStoryModal').classList.add('active');
   }
@@ -18669,7 +18714,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
   function renderBoxArrow(){
     const gEl = guide('cribBoxArrow');
     let target = null;
-    if (ownCrib() && currentUser && typeof window.getCribBoxStage === 'function' && window.getCribBoxStage() === 'sealed') {
+    if (!(typeof window.hideUnlocksForMaster === 'function' && window.hideUnlocksForMaster()) && ownCrib() && currentUser && typeof window.getCribBoxStage === 'function' && window.getCribBoxStage() === 'sealed') {
       const picker = $('cribStarterPicker'), intro = $('cribIntroCard'), gate = $('cribLoadGate');
       const blocked = [picker, intro, gate, $('laundryCardModal'), $('blissBoxModal'), $('nobleStoryModal')].some(x => x && (x.classList.contains('active') || (x.id !== 'laundryCardModal' && x.id !== 'blissBoxModal' && x.id !== 'nobleStoryModal' && !x.hidden)));
       const box = document.querySelector('#cribStage [data-piece="movingBox"]');
@@ -18687,7 +18732,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
   function renderThemeTip(){
     const gEl = guide('firstThemeTip');
     const btn = $('adminThemeBtn'), wrap = $('adminThemeWrap');
-    const show = Boolean(state && state.first_theme_tip && !tipDismissedLocal && currentUser && btn && wrap && !wrap.hidden && visible(btn) && !cribOpen());
+    const show = Boolean(!(typeof window.hideUnlocksForMaster === 'function' && window.hideUnlocksForMaster()) && state && state.first_theme_tip && !tipDismissedLocal && currentUser && btn && wrap && !wrap.hidden && visible(btn) && !cribOpen());
     if (!show) { gEl.hidden = true; return; }
     if (!gEl.dataset.built) {
       gEl.dataset.built = '1';
