@@ -3933,6 +3933,16 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
             </div>
             <div class="ap-body" id="apPaneShield" role="tabpanel" aria-labelledby="apTabShield" hidden>
                 <p class="skj-intro">🔒 Aðeins Master · Upplýsingar og tékklisti · Athugað 1. janúar 2027</p>
+                <section class="ap-card ap-card-teal skj-sandbox-card" data-master-only hidden>
+                    <div class="ap-card-head">
+                        <h3 class="ap-card-title">🧪 Prufuheimur · Pakó (nr. 0)</h3>
+                        <span class="ap-rm-pill ap-rm-live">Aðeins í þínum vafra</span>
+                    </div>
+                    <p class="skj-sandbox-desc">Prófaðu alla upplifun nýs meðlims frá fyrsta degi og fyrsta þema sem <strong>Pakó (nr. 0)</strong> — alveg staðbundið án þess að snerta alvöru síðuna eða gagnagrunninn.</p>
+                    <div class="skj-sandbox-actions">
+                        <button type="button" id="prufuheimurEnterBtn" class="ap-btn skj-sandbox-btn" onclick="enterPrufuheimur()">🧪 Opna Prufuheim</button>
+                    </div>
+                </section>
                 <div class="skj-col">
                 <section class="ap-card ap-card-teal"><div class="ap-card-head"><h3 class="ap-card-title">A) Vörn sem er komin</h3></div><ul class="ap-rm-list skj-list"><li><div class="skj-item"><strong>Aðeins innskráning með Discord</strong><span class="ap-rm-pill ap-rm-live">✅ Komið</span></div><p>Síðan notar Discord-innskráningu og vefurinn geymir engin lykilorð.</p></li><li><div class="skj-item"><strong>Aðgangsreglur í gagnagrunni (RLS)</strong><span class="ap-rm-pill ap-rm-live">✅ Komið</span></div><p>RLS er virkt á öllum töflum í public; hvaða gögn sjást fer þó eftir hverri reglu.</p></li><li><div class="skj-item"><strong>Stöðug síða á GitHub Pages</strong><span class="ap-rm-pill ap-rm-live">✅ Komið</span></div><p>Síðan er birt sem stöðugar skrár yfir HTTPS og hefur engan eigin vefþjón.</p></li><li><div class="skj-item"><strong>Verkfæri fyrir stjórnendur</strong><span class="ap-rm-pill ap-rm-live">✅ Komið</span></div><p>Stjórnendur geta eytt Þráðum, svörum og myndum og notað 🚫 Fela úr Í Beinni.</p></li><li><div class="skj-item"><strong>Hlutverk falin almenningi</strong><span class="ap-rm-pill ap-rm-todo">⚠️ Athugað – þarf lagfæringu</span></div><p>Vefurinn sýnir ekki hlutverk, en gagnagrunnurinn leyfir öllum að lesa hvort prófíll sé stjórnandi og hvaða site_role hann hefur.</p></li></ul></section>
                 <section class="ap-card ap-card-violet"><div class="ap-card-head"><h3 class="ap-card-title">C) Aðrar varnir</h3></div><ul class="ap-rm-list skj-list"><li><div class="skj-item"><strong>Sía fyrir blótsyrði og ruslpósti</strong><span class="ap-rm-pill ap-rm-idea">🔲 Hugmynd</span></div><p>Sía blótsyrði og ruslpóst úr Þráðum og svörum.</p></li><li><div class="skj-item"><strong>Tveggja þátta auðkenning (2FA)</strong><span class="ap-rm-pill ap-rm-idea">🔲 Hugmynd</span></div><p>GitHub, Supabase, Discord og lénið (ISNIC). Léonidas þarf að staðfesta.</p></li><li><div class="skj-item"><strong>Cloudflare milliþjónn og flóðavörn</strong><span class="ap-rm-pill ap-rm-idea">🔲 Hugmynd</span></div><p>glhf.is vísar nú beint á GitHub Pages (aðeins DNS hjá Cloudflare), án Cloudflare-milliþjóns.</p></li></ul></section>
@@ -4426,6 +4436,741 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
     <script>
         const SUPABASE_URL = 'https://komltxfbsthnumxknkbe.supabase.co';
         const SUPABASE_KEY = 'sb_publishable_qfxcxJT3nzZcxWveIxucDw_eJddVDAL';
+
+        /* =====================================================================
+           🧪 PRUFUHEIMUR — Master-only local sandbox as Pakó (nr. 0).
+           Runs entirely in localStorage; blocks all Supabase network requests.
+           KEEP IN SYNC WITH:
+             - supabase/migrations/20270101050827_activity_theme_unlocks.sql
+               (Bliss >= 3 comments, >= 6 comment likes, >= 2 threads;
+                Noble >= 2 stars, >= 2 comments, >= 3 comment likes;
+                Þvottadagur >= 2 distinct active days; first_theme_tip trigger)
+             - supabase/migrations/20270101040000_add_member_collectible_cards.sql
+               (touch_active_day, claim_member_card, get_crib_collectibles)
+             - supabase/migrations/20261231022014_add_hub_unlocks.sql
+               (forum_votes upvote on another member's thread -> hub_unlocks)
+           ===================================================================== */
+        (function initPrufuheimurBootstrap(){
+            const KEY_ACTIVE = 'tls_prufuheimur_active';
+            const KEY_DB = 'tls_prufuheimur_db';
+            const KEY_MASTER_LS = 'tls_prufuheimur_master_ls';
+            const PAKO_ID = '00000000-0000-4000-8000-000000000000';
+            const SIGGA_ID = '00000000-0000-4000-8000-000000000001';
+            const JONAS_ID = '00000000-0000-4000-8000-000000000002';
+            const KATRIN_ID = '00000000-0000-4000-8000-000000000003';
+            const isSandbox = (() => { try { return localStorage.getItem(KEY_ACTIVE) === '1'; } catch (e) { return false; } })();
+            window.__PRUFUHEIMUR_ACTIVE = isSandbox;
+
+            function isPreservedKey(k){
+                return !k || k.startsWith('tls_prufuheimur_') || k.startsWith('sb-');
+            }
+            function clearUserLs(){
+                const doomed = [];
+                for (let i = 0; i < localStorage.length; i++) {
+                    const k = localStorage.key(i);
+                    if (k && !isPreservedKey(k)) doomed.push(k);
+                }
+                doomed.forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });
+            }
+            function realTodayRk(){
+                try { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Atlantic/Reykjavik', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); }
+                catch (e) { return new Date().toISOString().slice(0, 10); }
+            }
+            function addIsoDays(iso, delta){
+                const base = Date.parse(iso + 'T12:00:00Z');
+                return new Date(base + delta * 86400000).toISOString().slice(0, 10);
+            }
+            function makeUuid(){
+                try { if (crypto && typeof crypto.randomUUID === 'function') return crypto.randomUUID(); } catch (e) {}
+                return 'pf-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
+            }
+            function freshSandboxDb(){
+                const startDate = realTodayRk();
+                const t0 = new Date(Date.now() - 3600000 * 6).toISOString();
+                const t1 = new Date(Date.now() - 3600000 * 5).toISOString();
+                const t2 = new Date(Date.now() - 3600000 * 4).toISOString();
+                const t3 = new Date(Date.now() - 3600000 * 3).toISOString();
+                const t4 = new Date(Date.now() - 3600000 * 2).toISOString();
+                const t5 = new Date(Date.now() - 3600000 * 1).toISOString();
+                return {
+                    day: 1,
+                    startDate,
+                    seq: 100,
+                    profiles: [
+                        { id: PAKO_ID, discord_id: '0', username: 'pako0', display_name: 'Pakó (nr. 0)', display_name_changed_at: null, is_admin: false, avatar_url: 'pako.webp', bio: 'Nýr meðlimur í prufuheimi!', games: ['Counter-Strike 2', 'Rocket League'], duel_games: ['CS2', 'Rocket League'], elo: 1000, wins: 0, losses: 0, site_role: 'member', discord_roles: [], created_at: t5 },
+                        { id: SIGGA_ID, discord_id: '101', username: 'sigga', display_name: 'Sigga', display_name_changed_at: null, is_admin: false, avatar_url: 'pako.webp', bio: 'Hæ! Spila CS2 og indie leiki.', games: ['Counter-Strike 2', 'Hades II'], duel_games: ['CS2'], elo: 1040, wins: 3, losses: 1, site_role: 'member', discord_roles: [], created_at: t0 },
+                        { id: JONAS_ID, discord_id: '102', username: 'jonas', display_name: 'Jónas', display_name_changed_at: null, is_admin: false, avatar_url: 'pako.webp', bio: 'Retro-tölvur og Rocket League.', games: ['Rocket League', 'Tekken 8'], duel_games: ['Rocket League', 'Tekken 8'], elo: 1020, wins: 2, losses: 2, site_role: 'member', discord_roles: [], created_at: t1 },
+                        { id: KATRIN_ID, discord_id: '103', username: 'katrin', display_name: 'Katrín', display_name_changed_at: null, is_admin: false, avatar_url: 'pako.webp', bio: 'Íslenskir leikir og streymi.', games: ['Valorant', 'EVE Online'], duel_games: ['Valorant'], elo: 1015, wins: 1, losses: 1, site_role: 'member', discord_roles: [], created_at: t2 }
+                    ],
+                    forum_threads: [
+                        { id: 'pf-th-1', author_id: SIGGA_ID, category: 'Almennt', title: 'Velkomin á glhf.is — hvaða leiki eruð þið að spila?', body: 'Gaman að sjá svona marga mætta! Hvað er efst á dagskrá hjá ykkur í vikunni?', pinned: true, is_spoiler: false, image_url: null, thumb_url: null, image_path: null, created_at: t1, updated_at: t1, edited_at: null },
+                        { id: 'pf-th-2', author_id: JONAS_ID, category: 'Leikir', title: 'Bestu gömlu leikjatölvurnar frá 90s?', body: 'Ég er enn með gamla túbuskjáinn uppi á lofti. Hver var fyrsta tölvan ykkar?', pinned: false, is_spoiler: false, image_url: null, thumb_url: null, image_path: null, created_at: t2, updated_at: t2, edited_at: null },
+                        { id: 'pf-th-3', author_id: KATRIN_ID, category: 'Búnaður', title: 'Mælið þið með góðu heyrnartóli fyrir Discord?', body: 'Er að leita að léttum heyrnartólum sem eru þægileg í löngum leikjum.', pinned: false, is_spoiler: false, image_url: null, thumb_url: null, image_path: null, created_at: t3, updated_at: t3, edited_at: null }
+                    ],
+                    forum_replies: [
+                        { id: 'pf-rp-1', thread_id: 'pf-th-1', author_id: JONAS_ID, body: 'Búinn að vera fastur í Rocket League síðustu daga!', created_at: t2, reply_to_id: null, reply_to_gone: false },
+                        { id: 'pf-rp-2', thread_id: 'pf-th-1', author_id: KATRIN_ID, body: 'Valorant á kvöldin og smá retro um helgar.', created_at: t3, reply_to_id: null, reply_to_gone: false },
+                        { id: 'pf-rp-3', thread_id: 'pf-th-1', author_id: SIGGA_ID, body: 'Snilld — við verðum að taka nokkra leiki saman!', created_at: t4, reply_to_id: 'pf-rp-1', reply_to_gone: false },
+                        { id: 'pf-rp-4', thread_id: 'pf-th-2', author_id: KATRIN_ID, body: 'Fyrsta 32-bita tölvan mín breytti öllu.', created_at: t3, reply_to_id: null, reply_to_gone: false },
+                        { id: 'pf-rp-5', thread_id: 'pf-th-2', author_id: SIGGA_ID, body: 'Sammála! Og hljóðið þegar maður kveikti á henni.', created_at: t4, reply_to_id: 'pf-rp-4', reply_to_gone: false },
+                        { id: 'pf-rp-6', thread_id: 'pf-th-2', author_id: JONAS_ID, body: 'Algjör nostalgía — ekkert jafnast á við það.', created_at: t5, reply_to_id: null, reply_to_gone: false },
+                        { id: 'pf-rp-7', thread_id: 'pf-th-3', author_id: SIGGA_ID, body: 'HyperX Cloud hefur reynst mér ótrúlega vel.', created_at: t4, reply_to_id: null, reply_to_gone: false },
+                        { id: 'pf-rp-8', thread_id: 'pf-th-3', author_id: JONAS_ID, body: 'Sennheiser ef þú vilt opið og þægilegt snið.', created_at: t5, reply_to_id: null, reply_to_gone: false }
+                    ],
+                    forum_votes: [
+                        { thread_id: 'pf-th-1', user_id: JONAS_ID, value: 1, created_at: t2 },
+                        { thread_id: 'pf-th-1', user_id: KATRIN_ID, value: 1, created_at: t3 },
+                        { thread_id: 'pf-th-2', user_id: SIGGA_ID, value: 1, created_at: t3 }
+                    ],
+                    forum_reply_votes: [
+                        { reply_id: 'pf-rp-1', user_id: SIGGA_ID, created_at: t3 }
+                    ],
+                    hub_unlocks: [],
+                    crib_state: [],
+                    member_active_days: [],
+                    member_items: [],
+                    member_cards: [],
+                    member_card_notices: [],
+                    member_unlock_state: [
+                        { user_id: PAKO_ID, bliss_opened_at: null, noble_unlocked_at: null, first_theme_tip: 'none', updated_at: t5 }
+                    ],
+                    notifications: [],
+                    streamer_promotes: [],
+                    duels: [],
+                    duel_ads: [],
+                    duel_reactions: [],
+                    tournaments: [],
+                    admin_roles: [],
+                    admin_lore_notes: [],
+                    dm_reward_cards: [],
+                    site_daily_visits: [],
+                    site_settings: [
+                        { id: 1, occasion_theme: null, window_events_enabled: true, window_event_mode: 'auto', window_event_chance_pct: 35, window_event_chances: {}, notice_enabled: false, notice_text: '', dm_custom_card: null, dm_cards_per_day: 1, dm_card_history: [] }
+                    ]
+                };
+            }
+            function loadDb(){
+                try {
+                    const raw = localStorage.getItem(KEY_DB);
+                    if (raw) {
+                        const parsed = JSON.parse(raw);
+                        if (parsed && typeof parsed === 'object' && Array.isArray(parsed.profiles)) return parsed;
+                    }
+                } catch (e) {}
+                const db = freshSandboxDb();
+                saveDb(db);
+                return db;
+            }
+            function saveDb(db){
+                try { localStorage.setItem(KEY_DB, JSON.stringify(db)); } catch (e) {}
+            }
+
+            window.enterPrufuheimur = function(){
+                if (typeof isAdminNow !== 'function' || !isAdminNow()) return;
+                try {
+                    if (!localStorage.getItem(KEY_MASTER_LS)) {
+                        const snap = {};
+                        for (let i = 0; i < localStorage.length; i++) {
+                            const k = localStorage.key(i);
+                            if (k && !isPreservedKey(k)) snap[k] = localStorage.getItem(k);
+                        }
+                        localStorage.setItem(KEY_MASTER_LS, JSON.stringify(snap));
+                    }
+                    clearUserLs();
+                    // Make Spil #0 (👋) ready immediately in sandbox instead of waiting 10 minutes.
+                    localStorage.setItem('tls_first_visit_at', String(Date.now() - 601000));
+                    saveDb(freshSandboxDb());
+                    localStorage.setItem(KEY_ACTIVE, '1');
+                } catch (e) {}
+                window.location.reload();
+            };
+
+            window.resetPrufuheimur = function(){
+                if (!window.__PRUFUHEIMUR_ACTIVE) return;
+                try {
+                    clearUserLs();
+                    localStorage.setItem('tls_first_visit_at', String(Date.now() - 601000));
+                    saveDb(freshSandboxDb());
+                } catch (e) {}
+                window.location.reload();
+            };
+
+            window.exitPrufuheimur = function(){
+                try {
+                    clearUserLs();
+                    const raw = localStorage.getItem(KEY_MASTER_LS);
+                    if (raw) {
+                        const snap = JSON.parse(raw);
+                        if (snap && typeof snap === 'object') {
+                            Object.keys(snap).forEach(k => {
+                                if (!isPreservedKey(k) && typeof snap[k] === 'string') {
+                                    try { localStorage.setItem(k, snap[k]); } catch (e) {}
+                                }
+                            });
+                        }
+                    }
+                    localStorage.removeItem(KEY_ACTIVE);
+                    localStorage.removeItem(KEY_DB);
+                    localStorage.removeItem(KEY_MASTER_LS);
+                } catch (e) {}
+                window.location.reload();
+            };
+
+            if (!isSandbox) return;
+
+            // ---- Active sandbox guards & date simulation ----
+            const db = loadDb();
+            window.__prufuheimurToday = function(){
+                return addIsoDays(db.startDate || realTodayRk(), Math.max(0, (db.day || 1) - 1));
+            };
+            // Block ALL network calls to Supabase while in sandbox mode.
+            const origFetch = window.fetch ? window.fetch.bind(window) : null;
+            if (origFetch) {
+                window.fetch = function(input, init){
+                    const url = typeof input === 'string' ? input : (input && input.url ? String(input.url) : '');
+                    if (url && url.indexOf(SUPABASE_URL) === 0) {
+                        const method = ((init && init.method) || (input && input.method) || 'GET').toUpperCase();
+                        if (method === 'GET' && url.indexOf('/rest/v1/site_settings') !== -1) {
+                            return Promise.resolve(new Response(JSON.stringify(db.site_settings), {
+                                status: 200,
+                                headers: { 'Content-Type': 'application/json' }
+                            }));
+                        }
+                        console.warn('[Prufuheimur] Blocked Supabase request:', method, url);
+                        return Promise.resolve(new Response(JSON.stringify({ message: 'Blocked by Prufuheimur sandbox' }), {
+                            status: 403,
+                            headers: { 'Content-Type': 'application/json' }
+                        }));
+                    }
+                    return origFetch(input, init);
+                };
+            }
+            if (window.XMLHttpRequest && XMLHttpRequest.prototype && XMLHttpRequest.prototype.open) {
+                const origOpen = XMLHttpRequest.prototype.open;
+                XMLHttpRequest.prototype.open = function(method, url){
+                    if (typeof url === 'string' && url.indexOf(SUPABASE_URL) === 0) {
+                        throw new Error('Blocked by Prufuheimur sandbox');
+                    }
+                    return origOpen.apply(this, arguments);
+                };
+            }
+            if (navigator && typeof navigator.sendBeacon === 'function') {
+                const origBeacon = navigator.sendBeacon.bind(navigator);
+                navigator.sendBeacon = function(url, data){
+                    if (typeof url === 'string' && url.indexOf(SUPABASE_URL) === 0) return false;
+                    return origBeacon(url, data);
+                };
+            }
+
+            // ---- Mirror of server-side unlock rules (keep in sync with SQL migrations) ----
+            function ensureUnlockRow(uid){
+                let row = db.member_unlock_state.find(r => r.user_id === uid);
+                if (!row) {
+                    row = { user_id: uid, bliss_opened_at: null, noble_unlocked_at: null, first_theme_tip: 'none', updated_at: new Date().toISOString() };
+                    db.member_unlock_state.push(row);
+                }
+                return row;
+            }
+            function has32BitInCrib(c){
+                if (!c) return false;
+                const ut = Array.isArray(c.unlocked_themes) ? c.unlocked_themes : [];
+                const bs = c.placed_items && c.placed_items.box_stage;
+                return ut.indexOf('retro-32bit') >= 0 || c.active_console === 'retro-32bit' || bs === 'unpacked' || bs === 'plugged';
+            }
+            function addNotification(uid, kind, title, actorName, targetId){
+                db.seq = (db.seq || 100) + 1;
+                db.notifications.unshift({
+                    id: db.seq,
+                    user_id: uid,
+                    kind,
+                    actor_name: actorName || null,
+                    title,
+                    target_id: targetId || null,
+                    read_at: null,
+                    created_at: new Date().toISOString()
+                });
+            }
+            function markFirstTheme(uid){
+                const row = ensureUnlockRow(uid);
+                if (row.first_theme_tip !== 'none') return;
+                row.first_theme_tip = 'pending';
+                row.updated_at = new Date().toISOString();
+                addNotification(uid, 'theme_unlock', '🎉 Til hamingju! Þú opnaðir þitt fyrsta þema');
+            }
+            function activityCounts(uid){
+                return {
+                    comments: db.forum_replies.filter(r => r.author_id === uid).length,
+                    comment_likes: db.forum_reply_votes.filter(v => v.user_id === uid).length,
+                    threads: db.forum_threads.filter(t => t.author_id === uid && t.category !== 'Í Beinni').length,
+                    stars: db.streamer_promotes.filter(s => s.user_id === uid).length
+                };
+            }
+            function blissGoalsMet(uid){
+                const a = activityCounts(uid);
+                return a.comments >= 3 && a.comment_likes >= 6 && a.threads >= 2;
+            }
+            function nobleGoalsMet(uid){
+                const a = activityCounts(uid);
+                return a.stars >= 2 && a.comments >= 2 && a.comment_likes >= 3;
+            }
+            function cardEligible(uid, cardKey){
+                const days = db.member_active_days.filter(d => d.user_id === uid).length;
+                if (cardKey === 'thvottadagur') return days >= 2;
+                return false;
+            }
+            function notifyMemberCard(uid, cardKey){
+                if (!cardEligible(uid, cardKey)) return;
+                if (db.member_cards.some(c => c.user_id === uid && c.card_key === cardKey)) return;
+                if (db.member_card_notices.some(n => n.user_id === uid && n.card_key === cardKey)) return;
+                db.member_card_notices.push({ user_id: uid, card_key: cardKey, notified_at: new Date().toISOString() });
+                addNotification(uid, 'spil_dagsins', '🎴 Þú fékkst Spil dagsins!');
+            }
+
+            // ---- PostgREST-like query builder over localStorage db ----
+            function clone(v){ return v == null ? v : JSON.parse(JSON.stringify(v)); }
+            function applyTriggers(table, op, rows){
+                if (table === 'forum_votes' && (op === 'insert' || op === 'upsert' || op === 'update')) {
+                    rows.forEach(r => {
+                        if (Number(r.value) === 1) {
+                            const th = db.forum_threads.find(t => t.id === r.thread_id);
+                            if (th && th.author_id !== r.user_id) {
+                                if (!db.hub_unlocks.some(u => u.user_id === r.user_id)) {
+                                    db.hub_unlocks.push({ user_id: r.user_id, unlocked_at: new Date().toISOString() });
+                                }
+                            }
+                        }
+                    });
+                }
+                if (table === 'crib_state' && (op === 'insert' || op === 'upsert' || op === 'update')) {
+                    rows.forEach(r => { if (has32BitInCrib(r)) markFirstTheme(r.user_id); });
+                }
+                if (table === 'forum_replies' && op === 'delete') {
+                    const goneIds = new Set(rows.map(r => r.id));
+                    db.forum_replies.forEach(r => {
+                        if (r.reply_to_id && goneIds.has(r.reply_to_id)) {
+                            r.reply_to_id = null;
+                            r.reply_to_gone = true;
+                        }
+                    });
+                }
+            }
+
+            function makeBuilder(table){
+                const q = {
+                    op: 'select',
+                    selectOpts: null,
+                    wantReturn: false,
+                    payload: null,
+                    upsertOpts: null,
+                    filters: [],
+                    orders: [],
+                    lim: null,
+                    mode: 'many'
+                };
+                function matchRow(row){
+                    return q.filters.every(f => {
+                        const v = row[f.k];
+                        if (f.t === 'eq') return v === f.v;
+                        if (f.t === 'neq') return v !== f.v;
+                        if (f.t === 'in') return Array.isArray(f.v) && f.v.indexOf(v) >= 0;
+                        if (f.t === 'is') return f.v === null ? (v === null || v === undefined) : v === f.v;
+                        if (f.t === 'gt') return v != null && v > f.v;
+                        if (f.t === 'gte') return v != null && v >= f.v;
+                        if (f.t === 'lt') return v != null && v < f.v;
+                        if (f.t === 'lte') return v != null && v <= f.v;
+                        if (f.t === 'contains') return Array.isArray(v) && Array.isArray(f.v) && f.v.every(x => v.indexOf(x) >= 0);
+                        return true;
+                    });
+                }
+                function sortRows(arr){
+                    if (!q.orders.length) return arr;
+                    return arr.slice().sort((a, b) => {
+                        for (let i = 0; i < q.orders.length; i++) {
+                            const o = q.orders[i];
+                            const av = a[o.k], bv = b[o.k];
+                            if (av === bv) continue;
+                            if (av == null) return o.asc ? -1 : 1;
+                            if (bv == null) return o.asc ? 1 : -1;
+                            if (av < bv) return o.asc ? -1 : 1;
+                            if (av > bv) return o.asc ? 1 : -1;
+                        }
+                        return 0;
+                    });
+                }
+                function exec(){
+                    if (!Array.isArray(db[table])) db[table] = [];
+                    const tbl = db[table];
+                    const nowIso = new Date().toISOString();
+                    let resultRows = [];
+                    if (q.op === 'select') {
+                        let rows = tbl.filter(matchRow);
+                        const total = rows.length;
+                        rows = sortRows(rows);
+                        if (typeof q.lim === 'number') rows = rows.slice(0, q.lim);
+                        const head = q.selectOpts && q.selectOpts.head;
+                        const wantCount = q.selectOpts && q.selectOpts.count === 'exact';
+                        if (head) return { data: null, error: null, count: wantCount ? total : null };
+                        if (q.mode === 'single') {
+                            if (!rows.length) return { data: null, error: { message: 'Not found', code: 'PGRST116' } };
+                            return { data: clone(rows[0]), error: null, count: wantCount ? total : null };
+                        }
+                        if (q.mode === 'maybeSingle') {
+                            return { data: rows.length ? clone(rows[0]) : null, error: null, count: wantCount ? total : null };
+                        }
+                        return { data: clone(rows), error: null, count: wantCount ? total : null };
+                    }
+                    if (q.op === 'insert') {
+                        const items = Array.isArray(q.payload) ? q.payload : [q.payload];
+                        resultRows = items.map(item => {
+                            const row = Object.assign({}, clone(item));
+                            if (row.id === undefined && ['forum_threads','forum_replies','duels','duel_ads','tournaments','admin_lore_notes'].indexOf(table) >= 0) row.id = makeUuid();
+                            if (row.created_at === undefined) row.created_at = nowIso;
+                            if (table === 'forum_threads') {
+                                if (row.updated_at === undefined) row.updated_at = nowIso;
+                                if (row.pinned === undefined) row.pinned = false;
+                                if (row.is_spoiler === undefined) row.is_spoiler = false;
+                                if (row.edited_at === undefined) row.edited_at = null;
+                            }
+                            if (table === 'forum_replies' && row.reply_to_gone === undefined) row.reply_to_gone = false;
+                            if (table === 'duels' && row.status === undefined) row.status = 'pending';
+                            tbl.push(row);
+                            return row;
+                        });
+                        applyTriggers(table, 'insert', resultRows);
+                        saveDb(db);
+                    } else if (q.op === 'upsert') {
+                        const items = Array.isArray(q.payload) ? q.payload : [q.payload];
+                        const conflictCols = (q.upsertOpts && q.upsertOpts.onConflict)
+                            ? String(q.upsertOpts.onConflict).split(',').map(s => s.trim()).filter(Boolean)
+                            : (table === 'crib_state' || table === 'duel_ads' || table === 'hub_unlocks' ? ['user_id'] : ['id']);
+                        const ignoreDup = Boolean(q.upsertOpts && q.upsertOpts.ignoreDuplicates);
+                        resultRows = items.map(item => {
+                            const incoming = clone(item);
+                            const idx = tbl.findIndex(r => conflictCols.every(c => r[c] !== undefined && r[c] === incoming[c]));
+                            if (idx >= 0) {
+                                if (ignoreDup) return tbl[idx];
+                                tbl[idx] = Object.assign({}, tbl[idx], incoming, { updated_at: nowIso });
+                                return tbl[idx];
+                            }
+                            if (incoming.created_at === undefined) incoming.created_at = nowIso;
+                            incoming.updated_at = nowIso;
+                            tbl.push(incoming);
+                            return incoming;
+                        });
+                        applyTriggers(table, 'upsert', resultRows);
+                        saveDb(db);
+                    } else if (q.op === 'update') {
+                        const patch = clone(q.payload || {});
+                        resultRows = tbl.filter(matchRow).map(r => Object.assign(r, patch));
+                        applyTriggers(table, 'update', resultRows);
+                        saveDb(db);
+                    } else if (q.op === 'delete') {
+                        const kept = [];
+                        const removed = [];
+                        tbl.forEach(r => (matchRow(r) ? removed : kept).push(r));
+                        db[table] = kept;
+                        resultRows = removed;
+                        applyTriggers(table, 'delete', removed);
+                        saveDb(db);
+                    }
+                    if (!q.wantReturn) return { data: null, error: null };
+                    if (q.mode === 'single') return { data: resultRows[0] ? clone(resultRows[0]) : null, error: resultRows[0] ? null : { message: 'Not found' } };
+                    if (q.mode === 'maybeSingle') return { data: resultRows[0] ? clone(resultRows[0]) : null, error: null };
+                    return { data: clone(resultRows), error: null };
+                }
+                const api = {
+                    select(_cols, opts){ if (q.op === 'select') q.selectOpts = opts || null; else q.wantReturn = true; return api; },
+                    insert(rows){ q.op = 'insert'; q.payload = rows; return api; },
+                    update(patch){ q.op = 'update'; q.payload = patch; return api; },
+                    upsert(rows, opts){ q.op = 'upsert'; q.payload = rows; q.upsertOpts = opts || null; return api; },
+                    delete(){ q.op = 'delete'; return api; },
+                    eq(k, v){ q.filters.push({ t: 'eq', k, v }); return api; },
+                    neq(k, v){ q.filters.push({ t: 'neq', k, v }); return api; },
+                    in(k, v){ q.filters.push({ t: 'in', k, v }); return api; },
+                    is(k, v){ q.filters.push({ t: 'is', k, v }); return api; },
+                    gt(k, v){ q.filters.push({ t: 'gt', k, v }); return api; },
+                    gte(k, v){ q.filters.push({ t: 'gte', k, v }); return api; },
+                    lt(k, v){ q.filters.push({ t: 'lt', k, v }); return api; },
+                    lte(k, v){ q.filters.push({ t: 'lte', k, v }); return api; },
+                    contains(k, v){ q.filters.push({ t: 'contains', k, v }); return api; },
+                    order(k, opts){ q.orders.push({ k, asc: !(opts && opts.ascending === false) }); return api; },
+                    limit(n){ q.lim = n; return api; },
+                    single(){ q.mode = 'single'; return api; },
+                    maybeSingle(){ q.mode = 'maybeSingle'; return api; },
+                    then(resolve, reject){ return Promise.resolve().then(exec).then(resolve, reject); },
+                    catch(reject){ return Promise.resolve().then(exec).catch(reject); }
+                };
+                return api;
+            }
+
+            async function handleRpc(name, args){
+                const a = args || {};
+                const uid = PAKO_ID;
+                if (name === 'touch_active_day') {
+                    const today = window.__prufuheimurToday();
+                    if (!db.member_active_days.some(d => d.user_id === uid && d.day === today)) {
+                        db.member_active_days.push({ user_id: uid, day: today });
+                    }
+                    notifyMemberCard(uid, 'thvottadagur');
+                    saveDb(db);
+                    const days = db.member_active_days.filter(d => d.user_id === uid).length;
+                    const cards = [{
+                        card_key: 'thvottadagur',
+                        eligible: cardEligible(uid, 'thvottadagur'),
+                        claimed: db.member_cards.some(c => c.user_id === uid && c.card_key === 'thvottadagur')
+                    }];
+                    return { data: { active_days: days, cards }, error: null };
+                }
+                if (name === 'claim_member_card') {
+                    const key = a.p_card_key;
+                    if (key !== 'thvottadagur') return { data: null, error: { message: 'unknown card', code: '22023' } };
+                    if (!cardEligible(uid, key)) return { data: null, error: { message: 'not eligible', code: '42501' } };
+                    if (db.member_cards.some(c => c.user_id === uid && c.card_key === key)) return { data: null, error: { message: 'already claimed', code: '23505' } };
+                    const nowIso = new Date().toISOString();
+                    db.member_cards.push({ user_id: uid, card_key: key, claimed_at: nowIso });
+                    if (!db.member_items.some(i => i.user_id === uid && i.item_key === 'tv_geimstjorinn')) {
+                        db.member_items.push({ user_id: uid, item_key: 'tv_geimstjorinn', granted_at: nowIso });
+                    }
+                    saveDb(db);
+                    return { data: { card_key: key, item_key: 'tv_geimstjorinn' }, error: null };
+                }
+                if (name === 'get_crib_collectibles') {
+                    const target = a.p_user_id || uid;
+                    const rows = db.member_items.filter(i => i.user_id === target && i.item_key === 'tv_geimstjorinn').map(i => ({ item_key: i.item_key }));
+                    return { data: rows, error: null };
+                }
+                if (name === 'get_my_unlocks') {
+                    const s = ensureUnlockRow(uid);
+                    const c = db.crib_state.find(x => x.user_id === uid);
+                    if (s.first_theme_tip === 'none' && has32BitInCrib(c)) {
+                        markFirstTheme(uid);
+                        saveDb(db);
+                    }
+                    return {
+                        data: {
+                            bliss_box: !s.bliss_opened_at && blissGoalsMet(uid),
+                            bliss_unlocked: Boolean(s.bliss_opened_at),
+                            noble_story: !s.noble_unlocked_at && nobleGoalsMet(uid),
+                            noble_unlocked: Boolean(s.noble_unlocked_at),
+                            first_theme_tip: s.first_theme_tip === 'pending'
+                        },
+                        error: null
+                    };
+                }
+                if (name === 'open_bliss_box') {
+                    const s = ensureUnlockRow(uid);
+                    if (!s.bliss_opened_at) {
+                        if (!blissGoalsMet(uid)) return { data: null, error: { message: 'not eligible', code: '42501' } };
+                        s.bliss_opened_at = new Date().toISOString();
+                        s.updated_at = s.bliss_opened_at;
+                        markFirstTheme(uid);
+                        saveDb(db);
+                    }
+                    return { data: { bliss_unlocked: true }, error: null };
+                }
+                if (name === 'claim_noble_unlock') {
+                    const s = ensureUnlockRow(uid);
+                    if (!s.noble_unlocked_at) {
+                        if (!nobleGoalsMet(uid)) return { data: null, error: { message: 'not eligible', code: '42501' } };
+                        s.noble_unlocked_at = new Date().toISOString();
+                        s.updated_at = s.noble_unlocked_at;
+                        markFirstTheme(uid);
+                        saveDb(db);
+                    }
+                    return { data: { noble_unlocked: true }, error: null };
+                }
+                if (name === 'dismiss_first_theme_tip') {
+                    const s = ensureUnlockRow(uid);
+                    if (s.first_theme_tip === 'pending') {
+                        s.first_theme_tip = 'done';
+                        s.updated_at = new Date().toISOString();
+                        saveDb(db);
+                    }
+                    return { data: null, error: null };
+                }
+                if (name === 'mark_notification_read') {
+                    const row = db.notifications.find(n => n.id === a.p_id && n.user_id === uid);
+                    if (row && !row.read_at) { row.read_at = new Date().toISOString(); saveDb(db); }
+                    return { data: null, error: null };
+                }
+                if (name === 'mark_all_notifications_read') {
+                    const nowIso = new Date().toISOString();
+                    db.notifications.forEach(n => { if (n.user_id === uid && !n.read_at) n.read_at = nowIso; });
+                    saveDb(db);
+                    return { data: null, error: null };
+                }
+                if (name === 'get_my_role') return { data: 'member', error: null };
+                if (name === 'get_raunheimar_highlights') {
+                    const rows = db.forum_threads
+                        .filter(t => t.category !== 'Í Beinni')
+                        .map(t => ({
+                            id: t.id,
+                            title: t.title,
+                            category: t.category,
+                            is_spoiler: !!t.is_spoiler,
+                            thumb_url: t.thumb_url || null,
+                            likes_count: db.forum_votes.filter(v => v.thread_id === t.id && v.value === 1).length,
+                            replies_count: db.forum_replies.filter(r => r.thread_id === t.id).length
+                        }))
+                        .sort((x, y) => (y.likes_count + y.replies_count) - (x.likes_count + x.replies_count))
+                        .slice(0, 5);
+                    return { data: rows, error: null };
+                }
+                if (name === 'get_streamer_promote_counts') {
+                    const map = {};
+                    db.streamer_promotes.forEach(s => { map[s.streamer_key] = (map[s.streamer_key] || 0) + 1; });
+                    return { data: Object.keys(map).map(k => ({ streamer_key: k, count: map[k] })), error: null };
+                }
+                if (name === 'get_my_streamer_status') return { data: { streamer: null, claim: null, badges: [] }, error: null };
+                if (name === 'get_declared_streamers' || name === 'get_streamer_leaderboard' || name === 'get_live_duel_streams' || name === 'get_duel_broadcast_status') {
+                    return { data: [], error: null };
+                }
+                return { data: null, error: null };
+            }
+
+            const pakoAuthUser = {
+                id: PAKO_ID,
+                aud: 'authenticated',
+                role: 'authenticated',
+                email: 'pako-sandbox@local.invalid',
+                user_metadata: {
+                    full_name: 'Pakó (nr. 0)',
+                    name: 'Pakó (nr. 0)',
+                    preferred_username: 'pako0',
+                    avatar_url: 'pako.webp'
+                },
+                app_metadata: { provider: 'discord' }
+            };
+            const fakeSession = { user: pakoAuthUser, access_token: 'prufuheimur-local-token' };
+            const authListeners = [];
+
+            window.__createPrufuheimurClient = function(){
+                return {
+                    from: makeBuilder,
+                    rpc: handleRpc,
+                    auth: {
+                        async getSession(){ return { data: { session: fakeSession }, error: null }; },
+                        onAuthStateChange(cb){
+                            if (typeof cb === 'function') {
+                                authListeners.push(cb);
+                                setTimeout(() => { try { cb('INITIAL_SESSION', fakeSession); } catch (e) {} }, 30);
+                            }
+                            return { data: { subscription: { unsubscribe(){} } } };
+                        },
+                        async signInWithOAuth(){ return { data: null, error: null }; },
+                        async signOut(){ window.exitPrufuheimur(); return { error: null }; }
+                    },
+                    storage: {
+                        from(){
+                            return {
+                                async upload(){ return { data: null, error: { message: 'Myndaupphleðsla er óvirk í prufuheimi.' } }; },
+                                async remove(){ return { data: null, error: null }; },
+                                getPublicUrl(){ return { data: { publicUrl: '' } }; }
+                            };
+                        }
+                    },
+                    realtime: { async setAuth(){} },
+                    channel(){
+                        let syncCb = null;
+                        let tracked = false;
+                        const ch = {
+                            on(_type, _filter, cb){ if (typeof cb === 'function') syncCb = cb; return ch; },
+                            subscribe(cb){ if (typeof cb === 'function') setTimeout(() => cb('SUBSCRIBED'), 10); return ch; },
+                            async track(){ tracked = true; if (syncCb) syncCb(); return 'ok'; },
+                            async untrack(){ tracked = false; if (syncCb) syncCb(); return 'ok'; },
+                            presenceState(){ return tracked ? { pako: [{ user_id: PAKO_ID }], sigga: [{ user_id: SIGGA_ID }] } : { sigga: [{ user_id: SIGGA_ID }] }; }
+                        };
+                        return ch;
+                    },
+                    async removeChannel(){ return 'ok'; }
+                };
+            };
+
+            // ---- Sandbox Bar Helpers ----
+            function showBarToast(msg){
+                const el = document.getElementById('prufuheimurToast');
+                if (!el) return;
+                el.textContent = msg;
+                el.hidden = false;
+                clearTimeout(el._t);
+                el._t = setTimeout(() => { el.hidden = true; }, 2800);
+            }
+            window.prufuheimurNextDay = function(){
+                db.day = (db.day || 1) + 1;
+                saveDb(db);
+                window.location.reload();
+            };
+            window.prufuheimurSimLike = async function(){
+                const peers = [
+                    { id: SIGGA_ID, name: 'Sigga' },
+                    { id: JONAS_ID, name: 'Jónas' },
+                    { id: KATRIN_ID, name: 'Katrín' }
+                ];
+                // 1) Try to have a peer like one of Pakó's Þræðir
+                const myThreads = db.forum_threads.filter(t => t.author_id === PAKO_ID).slice().reverse();
+                for (let i = 0; i < myThreads.length; i++) {
+                    const th = myThreads[i];
+                    const peer = peers.find(p => !db.forum_votes.some(v => v.thread_id === th.id && v.user_id === p.id && v.value === 1));
+                    if (peer) {
+                        db.forum_votes.push({ thread_id: th.id, user_id: peer.id, value: 1, created_at: new Date().toISOString() });
+                        addNotification(PAKO_ID, 'thread_reply', peer.name + ' líkaði við Þráðinn þinn: ' + th.title.slice(0, 40), peer.name, th.id);
+                        saveDb(db);
+                        if (typeof loadForums === 'function') await loadForums();
+                        if (typeof window.refreshHubNotifications === 'function') await window.refreshHubNotifications();
+                        showBarToast('👍 ' + peer.name + ' líkaði við Þráðinn þinn!');
+                        return;
+                    }
+                }
+                // 2) Try to have a peer like one of Pakó's comments
+                const myReplies = db.forum_replies.filter(r => r.author_id === PAKO_ID).slice().reverse();
+                for (let i = 0; i < myReplies.length; i++) {
+                    const rp = myReplies[i];
+                    const peer = peers.find(p => !db.forum_reply_votes.some(v => v.reply_id === rp.id && v.user_id === p.id));
+                    if (peer) {
+                        db.forum_reply_votes.push({ reply_id: rp.id, user_id: peer.id, created_at: new Date().toISOString() });
+                        addNotification(PAKO_ID, 'thread_reply', peer.name + ' líkaði við athugasemdina þína', peer.name, rp.thread_id);
+                        saveDb(db);
+                        if (typeof loadForums === 'function') await loadForums();
+                        if (typeof window.refreshHubNotifications === 'function') await window.refreshHubNotifications();
+                        showBarToast('👍 ' + peer.name + ' líkaði við athugasemdina þína!');
+                        return;
+                    }
+                }
+                // 3) Otherwise send a fun secret-admirer star notification
+                const peer = peers[Math.floor(Math.random() * peers.length)];
+                addNotification(PAKO_ID, 'secret_admirer', '✨ Leynilegur aðdáandi gaf þér stjörnu!', null, null);
+                saveDb(db);
+                if (typeof window.refreshHubNotifications === 'function') await window.refreshHubNotifications();
+                showBarToast('⭐ ' + peer.name + ' sendi þér stjörnu! (Skrifaðu Þráð/athugasemd til að fá like)');
+            };
+
+            function mountSandboxBar(){
+                if (document.getElementById('prufuheimurBar')) return;
+                document.body.classList.add('is-prufuheimur');
+                const bar = document.createElement('div');
+                bar.id = 'prufuheimurBar';
+                bar.setAttribute('role', 'region');
+                bar.setAttribute('aria-label', 'Prufuheimur stjórnstika');
+                bar.innerHTML =
+                    '<div class="pf-row">' +
+                        '<div class="pf-id">' +
+                            '<img class="pf-av" src="pako.webp" alt="">' +
+                            '<span class="pf-title">🧪 Prufuheimur · Pakó (nr. 0)</span>' +
+                            '<span class="pf-day" id="prufuheimurDayBadge">Dagur ' + Number(db.day || 1) + '</span>' +
+                        '</div>' +
+                        '<div class="pf-actions">' +
+                            '<button type="button" class="pf-btn pf-btn-day" id="prufuheimurNextDayBtn" onclick="prufuheimurNextDay()">Næsti dagur ▶</button>' +
+                            '<button type="button" class="pf-btn" id="prufuheimurLikeBtn" onclick="prufuheimurSimLike()">👍 Fá like/stjörnu</button>' +
+                            '<button type="button" class="pf-btn" id="prufuheimurResetBtn" onclick="resetPrufuheimur()">🔄 Byrja upp á nýtt</button>' +
+                            '<button type="button" class="pf-btn pf-btn-exit" id="prufuheimurExitBtn" onclick="exitPrufuheimur()">⬅ Aftur á alvöru síðuna</button>' +
+                        '</div>' +
+                    '</div>' +
+                    '<div class="pf-toast" id="prufuheimurToast" role="status" hidden></div>';
+                document.body.appendChild(bar);
+            }
+            if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountSandboxBar);
+            else mountSandboxBar();
+        })();
         let sb = null;
         let currentUser = null;
         let currentProfile = null;
@@ -5510,7 +6255,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
         /* 🎲 Spil dagsins — Dungeon Master daily card */
         const DM_LS = 'tg_dm_daily_v1';
         let dmDeck = null, dmQueue = [], dmIdx = 0, dmPreviewCard = null, dmArmed = null, dmBusy = false;
-        function dmToday(){ try { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Atlantic/Reykjavik', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); } catch (e) { return new Date().toISOString().slice(0, 10); } }
+        function dmToday(){ if (typeof window.__prufuheimurToday === 'function') return window.__prufuheimurToday(); try { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Atlantic/Reykjavik', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); } catch (e) { return new Date().toISOString().slice(0, 10); } }
         function dmDateLabel(){ const d = dmToday().split('-').map(Number); const wd = ['sunnudagur','mánudagur','þriðjudagur','miðvikudagur','fimmtudagur','föstudagur','laugardagur'][new Date(Date.UTC(d[0], d[1] - 1, d[2])).getUTCDay()]; const mo = ['janúar','febrúar','mars','apríl','maí','júní','júlí','ágúst','september','október','nóvember','desember'][d[1] - 1]; return wd.charAt(0).toUpperCase() + wd.slice(1) + ' ' + d[2] + '. ' + mo; }
         function dmValid(c){ return Boolean(c && typeof c === 'object' && String(c.title || '').trim() && String(c.prompt || '').trim() && c.choiceA && String(c.choiceA.label || '').trim() && c.choiceB && String(c.choiceB.label || '').trim()); }
         function dmHash(s){ let x = 0; s = String(s); for (let i = 0; i < s.length; i++) x = (x * 31 + s.charCodeAt(i)) | 0; return Math.abs(x).toString(36); }
@@ -12249,13 +12994,17 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
         })();
 
         async function initSupabase(){
-            if (!window.supabase || !window.supabase.createClient) {
-                console.error('Supabase SDK failed to load');
-                return;
+            if (window.__PRUFUHEIMUR_ACTIVE && typeof window.__createPrufuheimurClient === 'function') {
+                sb = window.__createPrufuheimurClient();
+            } else {
+                if (!window.supabase || !window.supabase.createClient) {
+                    console.error('Supabase SDK failed to load');
+                    return;
+                }
+                sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
+                    auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+                });
             }
-            sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
-                auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
-            });
             if (typeof window.hookCribCollectiblesAuth === 'function') window.hookCribCollectiblesAuth();
         setTimeout(() => { if (duelBroadcastRaunheimarVisible()) loadPublicDuelBroadcasts(); }, 0);
 
@@ -17990,5 +18739,37 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
   sync();
 })();
 </script>
+<style id="prufuheimur-style">
+#apPaneShield .skj-sandbox-card{grid-column:1/-1;border-color:rgba(250,204,21,.45);background:linear-gradient(135deg,rgba(15,23,42,.95),rgba(30,41,59,.92))}
+#apPaneShield .skj-sandbox-desc{margin:.2rem 0 .65rem;color:#cbd5e1;font-size:.82rem;line-height:1.45}
+#apPaneShield .skj-sandbox-actions{display:flex;flex-wrap:wrap;gap:.5rem}
+#apPaneShield .skj-sandbox-btn{background:linear-gradient(135deg,#f59e0b,#facc15);color:#111827;border:0;font-weight:800;padding:.52rem 1rem;border-radius:10px;cursor:pointer;font-size:.88rem;box-shadow:0 4px 14px rgba(250,204,21,.28)}
+#apPaneShield .skj-sandbox-btn:hover{filter:brightness(1.06)}
+body.is-prufuheimur{padding-bottom:76px}
+body.is-prufuheimur #cookieNotice{bottom:62px}
+#prufuheimurBar{position:fixed;left:0;right:0;bottom:0;z-index:99990;background:linear-gradient(90deg,#1a1204,#2b1c06 45%,#10232b);color:#fef9c3;border-top:2.5px dashed #facc15;box-shadow:0 -6px 24px rgba(0,0,0,.55);padding:.45rem .7rem calc(.45rem + env(safe-area-inset-bottom,0px));font:600 .8rem/1.25 system-ui,-apple-system,sans-serif}
+#prufuheimurBar .pf-row{max-width:1280px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.4rem .65rem}
+#prufuheimurBar .pf-id{display:flex;align-items:center;gap:.45rem;min-width:0;flex-wrap:wrap}
+#prufuheimurBar .pf-av{width:24px;height:24px;border-radius:50%;object-fit:cover;border:1.5px solid #facc15;flex:0 0 auto;background:#0f172a}
+#prufuheimurBar .pf-title{font-weight:800;color:#fde047;letter-spacing:.01em;white-space:nowrap}
+#prufuheimurBar .pf-day{display:inline-flex;align-items:center;padding:.14rem .5rem;border-radius:999px;background:rgba(250,204,21,.2);border:1px solid rgba(250,204,21,.65);color:#fef08a;font-weight:800;font-size:.74rem;white-space:nowrap}
+#prufuheimurBar .pf-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem}
+#prufuheimurBar .pf-btn{appearance:none;border:1px solid rgba(250,204,21,.42);background:rgba(15,23,42,.86);color:#f8fafc;border-radius:8px;padding:.34rem .58rem;font:700 .76rem/1.15 system-ui,-apple-system,sans-serif;cursor:pointer;white-space:nowrap}
+#prufuheimurBar .pf-btn:hover{background:rgba(30,41,59,.96);border-color:#facc15}
+#prufuheimurBar .pf-btn-day{background:rgba(13,148,136,.32);border-color:rgba(45,212,191,.7);color:#ccfbf1}
+#prufuheimurBar .pf-btn-exit{background:#facc15;color:#111827;border-color:#fde047}
+#prufuheimurBar .pf-btn-exit:hover{background:#fde047}
+#prufuheimurBar .pf-toast{max-width:1280px;margin:.32rem auto 0;padding:.24rem .6rem;border-radius:7px;background:rgba(15,23,42,.92);border:1px solid rgba(250,204,21,.5);color:#fef08a;font-size:.76rem;text-align:center}
+@media(max-width:640px){
+  body.is-prufuheimur{padding-bottom:122px}
+  body.is-prufuheimur #cookieNotice{bottom:118px}
+  #prufuheimurBar{padding:.42rem .5rem calc(.42rem + env(safe-area-inset-bottom,0px))}
+  #prufuheimurBar .pf-row{flex-direction:column;align-items:stretch;gap:.35rem}
+  #prufuheimurBar .pf-id{justify-content:space-between}
+  #prufuheimurBar .pf-title{font-size:.78rem}
+  #prufuheimurBar .pf-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.32rem}
+  #prufuheimurBar .pf-btn{padding:.38rem .4rem;font-size:.73rem;text-align:center;overflow:hidden;text-overflow:ellipsis}
+}
+</style>
 </body>
 </html>
