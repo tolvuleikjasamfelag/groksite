@@ -3547,7 +3547,17 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
     <section id="contact" class="contact-bar"><span class="pako-hat-wrap"><span class="santa-hat santa-hat-contact" aria-hidden="true"><svg viewBox="0 0 100 80" width="100%" height="100%"><defs><linearGradient id="shR2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f04a4c"/><stop offset=".6" stop-color="#d9383a"/><stop offset="1" stop-color="#9e1f24"/></linearGradient></defs><path d="M14 62 C20 34 40 10 62 8 C76 7 88 18 92 34 L84 40 C80 28 72 22 64 24 C70 36 76 48 86 60 Z" fill="url(#shR2)"/><path d="M30 40 C38 24 50 14 60 12" stroke="#ff8a8a" stroke-width="3" fill="none" opacity=".6" stroke-linecap="round"/><circle cx="88" cy="40" r="9" fill="#fff"/><circle cx="85" cy="37" r="3" fill="#fff" opacity=".9"/><path d="M8 66 q6 -8 12 -2 q6 -7 12 -1 q6 -7 12 -1 q6 -7 12 -1 q6 -7 12 -1 q6 -7 12 0 q5 -4 8 2 q2 10 -6 12 q-6 6 -12 1 q-6 6 -12 1 q-6 6 -12 1 q-6 6 -12 1 q-6 6 -12 1 q-6 5 -11 -2 q-6 -4 -4 -12 z" fill="#fff" stroke="#e3e8ef" stroke-width="1"/></svg></span><picture><source srcset="pako.webp?v=3" type="image/webp"><img class="contact-pako" src="pako.png?v=3" alt="" aria-hidden="true" draggable="false" width="214" height="234" loading="lazy" decoding="async"></picture></span><p>Samstarf, kynning eða þátttaka? Ekki hika við að senda línu.</p><a class="contact-pill" id="contactOpenBtn" href="mailto:tolvuleikjasamfelag@gmail.com" role="button" aria-haspopup="dialog" aria-controls="contactModal">Hafa samband</a><footer>Tölvuleikjasamfélagið · Ísland · <a href="https://discord.gg/JgtWAFTYpH" target="_blank" rel="noopener noreferrer" id="discordLink">Discord samfélagið</a> · <a href="skilmalar.html">Skilmálar &amp; Persónuvernd</a></footer></section>
     <div class="modal-overlay" id="profileModal" onclick="if(event.target===this)closeProfileModal()"></div>
 
-    <div class="modal-overlay" id="dmCardModal" role="dialog" aria-modal="true" aria-label="Spil dagsins" onclick="if(event.target===this)closeDmCard()">
+    <div class="modal-overlay" id="laundryCardModal" role="dialog" aria-modal="true" aria-labelledby="laundryCardTitle" onclick="if(event.target===this)closeLaundryCard()">
+  <div class="dm-card" id="laundryCardBody">
+    <button type="button" class="dm-close" aria-label="Loka" onclick="closeLaundryCard()">×</button>
+    <div class="dm-top"><span>🎲 LEIKJASTJÓRNANDI · SPIL DAGSINS</span></div>
+    <div class="dm-emblem" aria-hidden="true">🧺</div>
+    <h3 class="dm-title" id="laundryCardTitle">Þvottadagur</h3>
+    <p class="dm-prompt">Mamma kallar: „Elskan, geturðu hjálpað mér með þvottinn niðri í þvottahúsi?“ Þú setur leikinn á pásu og ferð niður með körfuna. Þegar þið eruð búin, bendir hún á gamla sjónvarpið í geymslunni og brosir: „Jæja... þú mátt eiga það inni hjá þér.“</p>
+    <button type="button" class="dm-claim" id="laundryCardClaim" onclick="claimLaundryCard()">Takk, mamma!</button>
+  </div>
+</div>
+<div class="modal-overlay" id="dmCardModal" role="dialog" aria-modal="true" aria-label="Spil dagsins" onclick="if(event.target===this)closeDmCard()">
         <div class="dm-card" id="dmCardBody"></div>
     </div>
     <div class="modal-overlay" id="adminPanelModal" role="dialog" aria-modal="true" aria-labelledby="adminPanelTitle" onclick="if(event.target===this)closeAdminPanel()">
@@ -4319,6 +4329,13 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                 </div>
               </div>
               <div class="crib-edit-divider" aria-hidden="true"></div>
+              <div class="crib-edit-sec" id="cribCollectiblesSec" hidden>
+                <div class="crib-edit-sec-title">Safn</div>
+                <div class="crib-edit-row">
+                  <span class="crib-edit-pill" id="cribGeimstjorinnItem">📺 Geimstjórinn</span>
+                </div>
+              </div>
+              <div class="crib-edit-divider" id="cribCollectiblesDivider" aria-hidden="true" hidden></div>
               <div class="crib-edit-sec">
                 <div class="crib-edit-sec-title">Sérstakir reitir</div>
                 <div class="crib-edit-row">
@@ -6280,6 +6297,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                 if (!data || !isVisitorMode || cribVisitId !== id) return;
                 cribStateCache = { unlocked_themes: Array.isArray(data.unlocked_themes) ? data.unlocked_themes : [], active_console: data.active_console || null, shelf_tier: Number(data.shelf_tier) || 1, placed_items: data.placed_items || {}, first_visit_done: true };
                 applyCribRegionVisual(); loadCribReykjavikWeather(); renderCribBoxAndConsole(); if (typeof window.syncCribV2OnOpen === 'function') window.syncCribV2OnOpen();
+                if (typeof window.loadVisitCribCollectibles === 'function') window.loadVisitCribCollectibles(id);
             } catch (e) {}
         }
         let cribVisitId = null;
@@ -6291,6 +6309,8 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
             if (!visiting && isVisitorMode && cribOwnStateBackup) { cribStateCache = cribOwnStateBackup; cribOwnStateBackup = null; }
             isVisitorMode = visiting; cribVisitId = visiting ? targetProfile.id : null;
             if (visiting) cribStateCache = { unlocked_themes: [], active_console: null, shelf_tier: 1, placed_items: {}, first_visit_done: false };
+            if (visiting) { window.cribCollectibles = window.cribCollectibles || { own: [], visit: [] }; window.cribCollectibles.visit = []; }
+            if (typeof window.syncCribCollectibleUi === 'function') window.syncCribCollectibleUi();
             m.classList.toggle('crib-visitor', visiting);
             const baseImg = document.getElementById('cribBaseImg');
             if (baseImg && !baseImg.getAttribute('src')) baseImg.setAttribute('src', baseImg.dataset.src || 'crib-empty-base.webp');
@@ -6318,7 +6338,10 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
             loadCribReykjavikWeather();
             renderCribBoxAndConsole();
             if (typeof window.syncCribV2OnOpen === 'function') window.syncCribV2OnOpen();
-            if (visiting) loadVisitedCribState(targetProfile.id); else loadCribStateForCurrentUser();
+            if (visiting) {
+                loadVisitedCribState(targetProfile.id);
+                if (typeof window.loadVisitCribCollectibles === 'function') window.loadVisitCribCollectibles(targetProfile.id);
+            } else loadCribStateForCurrentUser();
             m.classList.add('active');
             /* The sync above ran before the modal was marked open, so re-check the loading gate now that it is open */
             if (!visiting && typeof updateCribLoadGate === 'function') updateCribLoadGate();
@@ -7179,6 +7202,155 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
     line([0.06,D,H],[W-0.06,D,H],{stroke:'rgba(255,236,204,0.40)','stroke-width':'1.1'});
   }
 
+  function cribHasCollectible(key) {
+    const bag = window.cribCollectibles || {};
+    const list = (typeof isVisitorMode !== 'undefined' && isVisitorMode) ? bag.visit : bag.own;
+    return Array.isArray(list) && list.indexOf(key) >= 0;
+  }
+
+  function drawGeimstjorinn(parent, spec, baseH) {
+    const tv = el('g', { class: 'crib-tv crib-tv-geimstjorinn', 'aria-hidden': 'true' }, parent);
+    const W = 2.28, D = 1.58, H = 1.52;
+    const span = spec.facing === 'front' ? spec.w : spec.d;
+    const across = (span - W) / 2;
+    const back = 0.10;
+    const P = (x, z, y) => {
+      if (spec.facing === 'right') return proj(spec.col + back + z, spec.row + across + W - x, baseH + y);
+      if (spec.facing === 'left') return proj(spec.col + spec.w - back - z, spec.row + across + x, baseH + y);
+      return proj(spec.col + across + x, spec.row + back + z, baseH + y);
+    };
+    let cam;
+    if (spec.facing === 'right') cam = [D_CELLS - spec.row - across, COL_VP - spec.col - back, H_VP - baseH];
+    else if (spec.facing === 'left') cam = [spec.row + across + W - D_CELLS, spec.col + spec.w - back - COL_VP, H_VP - baseH];
+    else cam = [COL_VP - spec.col - across, D_CELLS - spec.row - back, H_VP - baseH];
+
+    // Keep the control panel on the viewer's right when the table is against a side wall.
+    if (spec.facing === 'right' || spec.facing === 'left') cam[0] = W - cam[0];
+
+    const edge = { stroke: '#3a2414', 'stroke-width': '1.3', 'stroke-linejoin': 'round' };
+    const face = (points, fill, attrs = {}) => poly(tv, points.map(p => P(...p)), Object.assign({ fill }, edge, attrs));
+    const line = (a, b, attrs = {}) => {
+      const p = P(...a), q = P(...b);
+      el('line', Object.assign({
+        x1: p[0].toFixed(1), y1: p[1].toFixed(1), x2: q[0].toFixed(1), y2: q[1].toFixed(1),
+        'stroke-linecap': 'round'
+      }, attrs), tv);
+    };
+    face([[-0.02,-0.01,0.004],[W+0.04,-0.01,0.004],[W+0.08,D+0.08,0.004],[-0.04,D+0.08,0.004]],
+      'rgba(52,28,10,0.30)', { stroke: 'none' });
+
+    function section(z0, inset0, y00, y01, z1, inset1, y10, y11, colors, x0 = 0, x1 = W) {
+      const a = [[x0+inset0,z0,y00],[x1-inset0,z0,y00],[x1-inset0,z0,y01],[x0+inset0,z0,y01]];
+      const b = [[x0+inset1,z1,y10],[x1-inset1,z1,y10],[x1-inset1,z1,y11],[x0+inset1,z1,y11]];
+      const center = [(x0+x1)/2,(z0+z1)/2,(y00+y01+y10+y11)/4];
+      const sub = (p,q) => p.map((v,i)=>v-q[i]);
+      const dot = (p,q) => p.reduce((s,v,i)=>s+v*q[i],0);
+      const faces = [
+        [a, colors.back],
+        [[a[0],a[3],b[3],b[0]], colors.left],
+        [[a[1],b[1],b[2],a[2]], colors.right],
+        [[a[3],a[2],b[2],b[3]], colors.top],
+        [b, colors.front]
+      ];
+      const visible = [];
+      faces.forEach(([f,fill], idx) => {
+        const u=sub(f[1],f[0]), v=sub(f[2],f[0]);
+        const n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];
+        const dc=dot(n,sub(cam,f[0])), di=dot(n,sub(center,f[0]));
+        if (dc*di < 0) { face(f,fill); visible.push(idx); }
+      });
+      return visible;
+    }
+
+    for (const z of [0.10, D-0.24]) {
+      for (const x of [0.16, W-0.36]) {
+        section(z, 0, 0, 0.10, z+0.16, 0, 0, 0.10,
+          {back:'#3b2416',left:'#3b2416',right:'#4a2e1b',top:'#3b2416',front:'#4a2e1b'},
+          x, x+0.20);
+      }
+    }
+
+    const body = section(0, 0.02, 0.08, H-0.02, D, 0, 0.08, H, {
+      back:'#5a351c', left:'#6b4324', right:'#7a4c28', top:'#8d5a30', front:'#744824'
+    });
+
+    const mix=(a,b,t)=>a+(b-a)*t;
+    if (body.includes(3)) {
+      for (let i=1;i<=4;i++) {
+        const z = D * (i/5);
+        line([0.08, z, H+0.004],[W-0.08, z, H+0.004],{stroke:'rgba(62,34,14,0.38)','stroke-width':'1'});
+      }
+    }
+    for (const idx of [1,2]) {
+      if (!body.includes(idx)) continue;
+      const x = idx===1 ? 0.01 : W-0.01;
+      for (let i=1;i<=3;i++) {
+        const y = 0.28 + i*0.28;
+        line([x, 0.12, y],[x, D-0.08, y+0.02],{stroke:'rgba(48,26,10,0.35)','stroke-width':'1'});
+      }
+    }
+
+    const F=(u,v)=>[u*W, D+0.006, 0.08 + (H-0.08)*(1-v)];
+    const frontShape=(cx,cy,hw,hh,n=4)=>{
+      const out=[];
+      for(let i=0;i<48;i++){
+        const a=i/48*Math.PI*2, c=Math.cos(a), s=Math.sin(a);
+        out.push(F(cx+hw*Math.sign(c)*Math.pow(Math.abs(c),2/n),
+                    cy+hh*Math.sign(s)*Math.pow(Math.abs(s),2/n)));
+      }
+      return out;
+    };
+
+    // Walnut front, screen on the left, silver control panel on the right.
+    face([F(0.035,0.08),F(0.70,0.08),F(0.70,0.94),F(0.035,0.94)], '#7a4e2a', {stroke:'#4a2c16','stroke-width':'1'});
+    for (let i=1;i<=5;i++) {
+      const v=0.12+i*0.13;
+      line(F(0.05,v), F(0.68, v+0.01), {stroke:'rgba(58,32,14,0.28)','stroke-width':'0.9'});
+    }
+
+    face(frontShape(0.36,0.46,0.30,0.34,4.2),'#2a211c',{stroke:'#3a2a20','stroke-width':'1'});
+    face(frontShape(0.36,0.46,0.265,0.295,3.4),'#1a1c1d',{stroke:'#5c5348','stroke-width':'1'});
+    face(frontShape(0.355,0.45,0.24,0.26,3.1),'#24292a',{stroke:'none'});
+    face(frontShape(0.33,0.42,0.16,0.16,2.8),'#2e3536',{stroke:'none'});
+    face([F(0.18,0.30),F(0.26,0.20),F(0.32,0.19),F(0.20,0.36)],'rgba(236,226,206,0.16)',{stroke:'none'});
+    face([F(0.24,0.38),F(0.34,0.20),F(0.37,0.20),F(0.26,0.40)],'rgba(236,226,206,0.08)',{stroke:'none'});
+
+    // Brushed silver vertical control panel.
+    face([F(0.73,0.08),F(0.965,0.08),F(0.965,0.94),F(0.73,0.94)], '#c5c8cc', {stroke:'#6e7378','stroke-width':'1'});
+    face([F(0.745,0.10),F(0.95,0.10),F(0.95,0.92),F(0.745,0.92)], '#d5d8dc', {stroke:'none'});
+    for (let i=0;i<6;i++) {
+      const u=0.76+i*0.03;
+      line(F(u,0.12), F(u,0.90), {stroke:'rgba(120,126,132,0.35)','stroke-width':'0.7'});
+    }
+    // Channel keypad.
+    for (let row=0; row<4; row++) {
+      for (let col=0; col<3; col++) {
+        const u=0.79+col*0.055, v=0.18+row*0.075;
+        face([F(u,v),F(u+0.038,v),F(u+0.038,v+0.048),F(u,v+0.048)], '#3a3d42', {stroke:'#2a2c30','stroke-width':'0.6'});
+      }
+    }
+    // Speaker grille.
+    for (let i=0;i<5;i++) {
+      const v=0.54+i*0.055;
+      line(F(0.78,v), F(0.92,v), {stroke:'#4a4e54','stroke-width':'1.3'});
+    }
+    face(frontShape(0.855,0.86,0.028,0.028,2),'#8d3b32',{stroke:'none'});
+
+    // Chunky remote lying on top of the cabinet.
+    const rz0 = 0.42, rz1 = 0.78, rx0 = 0.28, rx1 = 1.18, ry0 = H+0.01, ry1 = H+0.10;
+    section(rz0, 0, ry0, ry1, rz1, 0, ry0, ry1,
+      {back:'#2c2a28',left:'#3a3834',right:'#45423e',top:'#4e4a45',front:'#3a3834'},
+      rx0, rx1);
+    if (H < H_VP) {
+      for (let i=0;i<4;i++) {
+        const x = rx0 + 0.16 + i*0.18;
+        const p = P(x, (rz0+rz1)/2, ry1+0.004);
+        el('circle', { cx: p[0].toFixed(1), cy: p[1].toFixed(1), r: '1.5', fill: i===0 ? '#a33b32' : '#c8c2b6' }, tv);
+      }
+    }
+    line([0.06,D,H],[W-0.06,D,H],{stroke:'rgba(255,226,180,0.35)','stroke-width':'1'});
+  }
+
   function drawTvTable(parent, c0, r0) {
     const spec = getTvTableSpec(c0, r0);
     c0 = spec.col; r0 = spec.row;
@@ -7247,7 +7419,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
     drawSlot(g, midC + 0.07, c1 - 0.14, r0 + 0.14, midR - 0.07, topH1 + 0.01, "T2", "#29d3f2");
     drawSlot(g, c0 + 0.14, midC - 0.07, midR + 0.07, r1 - 0.14, topH1 + 0.01, "T3", "#29d3f2");
     drawSlot(g, midC + 0.07, c1 - 0.14, midR + 0.07, r1 - 0.14, topH1 + 0.01, "T4", "#29d3f2");
-    drawCribTv(g, spec, topH1);
+    if (cribHasCollectible('tv_geimstjorinn')) drawGeimstjorinn(g, spec, topH1);
   }
 
             // === 2.5D Moving Box (flutningabox) & Multi-Angle 32-Bit BIOS Console ===
@@ -11962,6 +12134,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
             sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
                 auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
             });
+            if (typeof window.hookCribCollectiblesAuth === 'function') window.hookCribCollectiblesAuth();
         setTimeout(() => { if (duelBroadcastRaunheimarVisible()) loadPublicDuelBroadcasts(); }, 0);
 
             // Show OAuth error if redirected back with one
@@ -14549,6 +14722,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                     case 'duel_result_confirmed': return ['🏆', ' staðfesti úrslit í hólmi' + game];
                     case 'duel_cancel_requested': return ['🤝', ' vill hætta við hólm' + game];
                     case 'secret_admirer': return [title.indexOf('🕵') === 0 ? '🕵️' : '💌', ''];
+                    case 'spil_dagsins': return ['🎴', ''];
                     default: return ['💬', ' sendi þér tilkynningu'];
                 }
             }
@@ -14577,7 +14751,12 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                     ico.textContent = icon;
                     const body = document.createElement('span');
                     body.className = 'nm-body';
-                    if (n.kind === 'secret_admirer') {
+                    if (n.kind === 'spil_dagsins') {
+                        const msg = document.createElement('span');
+                        msg.className = 'nm-admirer-text';
+                        msg.textContent = n.title || '🎴 Þú fékkst Spil dagsins!';
+                        body.append(msg);
+                    } else if (n.kind === 'secret_admirer') {
                         const msg = document.createElement('span');
                         msg.className = 'nm-admirer-text';
                         msg.textContent = n.title || '💌 Þú átt leynilegan aðdáanda… x0x0x0';
@@ -14719,6 +14898,11 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                 }
             }
             window.syncHubNotifications = sync;
+            window.refreshHubNotifications = async function(){
+                if (!uid) return;
+                if (loading) { try { await loading; } catch (e) {} }
+                return load();
+            };
 
             async function mark(n, all){
                 if (!uid || !sb) return;
@@ -14785,7 +14969,11 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                     const crib = document.getElementById('gamingcribModal');
                     if (crib && crib.classList.contains('active')) closeGamingcrib();
                 } catch (e) {}
-                if (window.showHubMode) window.showHubMode((n.kind === 'thread_reply' || n.kind === 'live_request_reply') ? 'forums' : (n.kind === 'secret_admirer' ? 'members' : 'holmar'));
+                if (n.kind !== 'spil_dagsins' && window.showHubMode) window.showHubMode((n.kind === 'thread_reply' || n.kind === 'live_request_reply') ? 'forums' : (n.kind === 'secret_admirer' ? 'members' : 'holmar'));
+                if (n.kind === 'spil_dagsins') {
+                    if (typeof window.openLaundryCardFromNotice === 'function') window.openLaundryCardFromNotice();
+                    return;
+                }
                 if (n.kind === 'secret_admirer') {
                     if (!uid) return;
                     openProfileById(uid);
@@ -16987,6 +17175,162 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
   });
   document.addEventListener('DOMContentLoaded', () => { renderRows(); renderList(); });
   if (document.readyState !== 'loading') { renderRows(); renderList(); }
+})();
+</script>
+<style id="crib-collectibles-style">
+.crib-tv-geimstjorinn.crib-tv-reveal{animation:cribTvReveal .7s ease-out both;transform-box:fill-box;transform-origin:center bottom}
+@keyframes cribTvReveal{0%{opacity:0;transform:translateY(-8px) scale(.96)}100%{opacity:1;transform:none}}
+#laundryCardModal{z-index:420;padding:1rem;background:rgba(5,10,20,.78);backdrop-filter:blur(5px)}
+#laundryCardModal .dm-claim{display:block;margin:.4rem auto 0;padding:.55rem 1.3rem;border-radius:999px;border:1px solid rgba(251,191,36,.55);background:rgba(251,191,36,.18);color:#fcd34d;font:inherit;font-weight:800;cursor:pointer}
+#laundryCardModal .dm-claim:disabled{opacity:.6;cursor:default}
+#cribCollectiblesSec[hidden],#cribCollectiblesDivider[hidden]{display:none!important}
+</style>
+<script id="crib-collectibles-script">
+(function(){
+  const CARD = 'thvottadagur';
+  const ITEM = 'tv_geimstjorinn';
+  window.cribCollectibles = window.cribCollectibles || { own: [], visit: [], visitFor: null };
+  let laundryShownFor = null;
+  let laundryBusy = false;
+  let touchPromise = null;
+  let touchedFor = null;
+  let authHooked = false;
+
+  function syncCollectibleUi(){
+    const sec = document.getElementById('cribCollectiblesSec');
+    if (!sec) return;
+    const own = !isVisitorMode && currentUser && (window.cribCollectibles.own || []).indexOf(ITEM) >= 0;
+    sec.hidden = !own;
+    const divider = document.getElementById('cribCollectiblesDivider');
+    if (divider) divider.hidden = !own;
+  }
+  window.syncCribCollectibleUi = syncCollectibleUi;
+
+  function rerenderCrib(){
+    syncCollectibleUi();
+    if (typeof window.renderCribV2 === 'function') window.renderCribV2();
+  }
+
+  async function loadOwnItems(){
+    if (!sb || !currentUser) { window.cribCollectibles.own = []; syncCollectibleUi(); return; }
+    const uid = currentUser.id;
+    const { data, error } = await sb.from('member_items').select('item_key').eq('user_id', uid);
+    if (error || !currentUser || currentUser.id !== uid) return;
+    window.cribCollectibles.own = (data || []).map(r => r.item_key);
+    rerenderCrib();
+  }
+
+  async function loadVisitItems(id){
+    if (!sb || !id) return;
+    const { data, error } = await sb.rpc('get_crib_collectibles', { p_user_id: id });
+    if (error || !isVisitorMode || cribVisitId !== id) return;
+    window.cribCollectibles.visit = (data || []).map(r => typeof r === 'string' ? r : r.item_key);
+    window.cribCollectibles.visitFor = id;
+    rerenderCrib();
+  }
+  window.loadVisitCribCollectibles = loadVisitItems;
+
+  function cardState(payload){
+    const cards = payload && Array.isArray(payload.cards) ? payload.cards : [];
+    return cards.find(c => c && c.card_key === CARD) || null;
+  }
+
+  function showLaundryCard(){
+    const m = document.getElementById('laundryCardModal');
+    if (!m) return;
+    m.classList.add('active');
+  }
+  window.openLaundryCard = showLaundryCard;
+
+  window.closeLaundryCard = function(){
+    const m = document.getElementById('laundryCardModal');
+    if (m) m.classList.remove('active');
+  };
+
+  window.claimLaundryCard = async function(){
+    if (!sb || !currentUser || laundryBusy) return;
+    laundryBusy = true;
+    const btn = document.getElementById('laundryCardClaim');
+    if (btn) btn.disabled = true;
+    try {
+      const { error } = await sb.rpc('claim_member_card', { p_card_key: CARD });
+      if (error) throw error;
+      if ((window.cribCollectibles.own || []).indexOf(ITEM) < 0) window.cribCollectibles.own = (window.cribCollectibles.own || []).concat([ITEM]);
+      window.closeLaundryCard();
+      rerenderCrib();
+      const tv = document.querySelector('#cribStage .crib-tv-geimstjorinn');
+      if (tv) tv.classList.add('crib-tv-reveal');
+      if (!document.getElementById('gamingcribModal').classList.contains('active')) openGamingcrib();
+      const tv2 = document.querySelector('#cribStage .crib-tv-geimstjorinn');
+      if (tv2) tv2.classList.add('crib-tv-reveal');
+    } catch (e) {
+      console.warn('claim card', e && e.message ? e.message : e);
+    } finally {
+      laundryBusy = false;
+      if (btn) btn.disabled = false;
+    }
+  };
+
+  window.openLaundryCardFromNotice = async function(){
+    if (!sb || !currentUser) return;
+    await loadOwnItems();
+    if ((window.cribCollectibles.own || []).indexOf(ITEM) >= 0) {
+      openGamingcrib();
+      return;
+    }
+    showLaundryCard();
+  };
+
+  async function touchAndMaybeShow(){
+    if (!sb || !currentUser) return;
+    const uid = currentUser.id;
+    if (touchedFor === uid && touchPromise) return touchPromise;
+    touchedFor = uid;
+    touchPromise = (async () => {
+      try {
+        const { data, error } = await sb.rpc('touch_active_day');
+        if (error || !currentUser || currentUser.id !== uid) return;
+        await loadOwnItems();
+        const st = cardState(data);
+        const claimed = (window.cribCollectibles.own || []).indexOf(ITEM) >= 0 || (st && st.claimed);
+        if (st && st.eligible && !claimed && typeof window.refreshHubNotifications === 'function') {
+          window.refreshHubNotifications().catch(() => {});
+        }
+        if (st && st.eligible && !claimed && laundryShownFor !== uid) {
+          laundryShownFor = uid;
+          showLaundryCard();
+        }
+      } catch (e) {
+        console.warn('active day', e && e.message ? e.message : e);
+      }
+    })();
+    return touchPromise;
+  }
+
+  function hookAuth(){
+    if (!sb || !sb.auth) return false;
+    sb.auth.onAuthStateChange((_event, session) => {
+      if (session && session.user) setTimeout(touchAndMaybeShow, 0);
+      else {
+        touchedFor = null;
+        touchPromise = null;
+        laundryShownFor = null;
+        window.cribCollectibles.own = [];
+        window.closeLaundryCard();
+        syncCollectibleUi();
+      }
+    });
+    sb.auth.getSession().then(({ data }) => {
+      if (data && data.session && data.session.user) touchAndMaybeShow();
+    }).catch(() => {});
+    return true;
+  }
+  // initSupabase calls this once the client exists.
+  window.hookCribCollectiblesAuth = function(){
+    if (authHooked) return;
+    authHooked = hookAuth();
+  };
+  if (sb) window.hookCribCollectiblesAuth();
 })();
 </script>
 </body>
