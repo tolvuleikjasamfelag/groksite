@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-30",
-  "updated": "30. desember 2026",
+  "updated_at": "2027-01-01",
+  "updated": "1. janúar 2027",
   "stores_checked": [
     "Kísildalur",
     "ELKO",
@@ -45,13 +45,13 @@
       "compare_url": "https://elko.is/vorur/nintendo-switch-oled-267285/SWIOLEDWHI"
     },
     {
-      "name": "Nintendo Switch Lite",
+      "name": "Lenovo Legion Go",
       "category": "Leikjatölva",
-      "model_key": "switch lite",
-      "price_isk": 42995,
-      "price_formatted": "42.995 kr",
+      "model_key": "legion go",
+      "price_isk": 6994,
+      "price_formatted": "6.994 kr",
       "store": "ELKO",
-      "url": "https://elko.is/vorur/nintendo-switch-lite-bla-209991/SWILITETURQ",
+      "url": "https://elko.is/vorur/lenovo-legion-go-dokka-381892/LEGX91P83589",
       "is_lowest": true,
       "compare_store": null,
       "compare_price_formatted": null,
@@ -59,13 +59,13 @@
       "note": "Á lager"
     },
     {
-      "name": "Nintendo Switch",
+      "name": "Nintendo Switch Lite",
       "category": "Leikjatölva",
-      "model_key": "switch",
-      "price_isk": 49995,
-      "price_formatted": "49.995 kr",
+      "model_key": "switch lite",
+      "price_isk": 42995,
+      "price_formatted": "42.995 kr",
       "store": "ELKO",
-      "url": "https://elko.is/vorur/nintendo-switch-32gb-neon-82418/SWI32GBNEON",
+      "url": "https://elko.is/vorur/nintendo-switch-lite-bla-209991/SWILITETURQ",
       "is_lowest": true,
       "compare_store": null,
       "compare_price_formatted": null,
