@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T22:06:37Z",
+  "updated_at": "2027-01-01T22:45:49Z",
   "live": [
     {
       "name": "JOISPOI",
@@ -8,34 +8,10 @@
       "url": "https://www.twitch.tv/joispoi24",
       "title": "GIRL ON STREAM - OPENING CASES!!! - !upgrader",
       "game": "Counter-Strike",
-      "viewers": 38,
+      "viewers": 76,
       "video_id": null,
       "thumbnail": "https://static-cdn.jtvnw.net/previews-ttv/live_user_joispoi24-1280x720.jpg",
-      "confirmed_at": "2027-01-01T22:06:37Z"
-    },
-    {
-      "name": "GameTíví",
-      "platform": "twitch",
-      "handle": "gametiviis",
-      "url": "https://www.twitch.tv/gametiviis",
-      "title": "PITTURINN - iRacing session",
-      "game": "iRacing",
-      "viewers": 24,
-      "video_id": null,
-      "thumbnail": "https://static-cdn.jtvnw.net/previews-ttv/live_user_gametiviis-1280x720.jpg",
-      "confirmed_at": "2027-01-01T22:06:37Z"
-    },
-    {
-      "name": "manello_",
-      "platform": "twitch",
-      "handle": "manello_",
-      "url": "https://www.twitch.tv/manello_",
-      "title": "GTA 6! Code manello_ on gamersupps.gg for 10% | #ad #gamersupps #rockstargames #gtavi #gta6 #gta",
-      "game": "Rainbow Six Siege",
-      "viewers": 3,
-      "video_id": null,
-      "thumbnail": "https://static-cdn.jtvnw.net/previews-ttv/live_user_manello_-1280x720.jpg",
-      "confirmed_at": "2027-01-01T22:06:37Z"
+      "confirmed_at": "2027-01-01T22:45:49Z"
     },
     {
       "name": "DiddiDidrix",
@@ -44,10 +20,22 @@
       "url": "https://www.twitch.tv/diddididrix",
       "title": "🎮🔴new year new halli🔴!op.gg !trailer | !youtube",
       "game": "League of Legends",
-      "viewers": 1,
+      "viewers": 2,
       "video_id": null,
       "thumbnail": "https://static-cdn.jtvnw.net/previews-ttv/live_user_diddididrix-1280x720.jpg",
-      "confirmed_at": "2027-01-01T22:06:37Z"
+      "confirmed_at": "2027-01-01T22:45:49Z"
+    },
+    {
+      "name": "manello_",
+      "platform": "twitch",
+      "handle": "manello_",
+      "url": "https://www.twitch.tv/manello_",
+      "title": "GTA 6! Code manello_ on gamersupps.gg for 10% | #ad #gamersupps #rockstargames #gtavi #gta6 #gta",
+      "game": "Grand Theft Auto VI",
+      "viewers": 1,
+      "video_id": null,
+      "thumbnail": "https://static-cdn.jtvnw.net/previews-ttv/live_user_manello_-1280x720.jpg",
+      "confirmed_at": "2027-01-01T22:45:49Z"
     }
   ]
 }
