@@ -3597,6 +3597,21 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
     <button type="button" class="dm-claim" id="laundryCardClaim" onclick="claimLaundryCard()">Takk, mamma!</button>
   </div>
 </div>
+<div class="modal-overlay" id="flutningakassiCardModal" role="dialog" aria-modal="true" aria-labelledby="flutningakassiCardTitle" onclick="if(event.target===this)closeFlutningakassiCard()">
+  <div class="dm-card">
+    <button type="button" class="dm-close" aria-label="Loka" onclick="closeFlutningakassiCard()">×</button>
+    <div class="dm-top"><span>🎲 LEIKJASTJÓRNANDI · SPIL DAGSINS</span></div>
+    <div class="dm-emblem" aria-hidden="true">📦</div>
+    <h3 class="dm-title" id="flutningakassiCardTitle">Flutningakassinn</h3>
+    <p class="dm-prompt">Hey, ætti ég ekki að fara að henda þessum kassa? Það eru liðnir nokkrir dagar síðan ég flutti inn.</p>
+    <div id="flutningakassiChoices">
+      <button type="button" class="dm-claim" id="flutningakassiThrow" onclick="chooseFlutningakassi('throw')">Henda kassanum</button>
+      <button type="button" class="dm-claim" id="flutningakassiKeep" onclick="chooseFlutningakassi('keep')">Nei, ég geymi hann</button>
+    </div>
+    <p class="dm-result" id="flutningakassiResult" role="status" aria-live="polite" hidden></p>
+    <p class="dm-prompt" id="flutningakassiError" role="alert" hidden>Ekki tókst að vista valið. Prófaðu aftur.</p>
+  </div>
+</div>
 <div class="modal-overlay" id="dmCardModal" role="dialog" aria-modal="true" aria-label="Spil dagsins" onclick="if(event.target===this)closeDmCard()">
         <div class="dm-card" id="dmCardBody"></div>
     </div>
@@ -4485,6 +4500,8 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                (Bliss >= 3 comments, >= 6 comment likes, >= 2 threads;
                 Noble >= 2 stars, >= 2 comments, >= 3 comment likes;
                 Þvottadagur >= 2 distinct active days; first_theme_tip trigger)
+             - supabase/migrations/20270101064445_add_flutningakassi_card.sql
+               (flutningakassi >= 3 distinct active days and opened moving box; throw or keep)
              - supabase/migrations/20270101040000_add_member_collectible_cards.sql
                (touch_active_day, claim_member_card, get_crib_collectibles)
              - supabase/migrations/20261231022014_add_hub_unlocks.sql
@@ -4756,6 +4773,14 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
             function cardEligible(uid, cardKey){
                 const days = db.member_active_days.filter(d => d.user_id === uid).length;
                 if (cardKey === 'thvottadagur') return days >= 2;
+                if (cardKey === 'flutningakassi') {
+                    const c = db.crib_state.find(x => x.user_id === uid);
+                    if (!c || days < 3) return false;
+                    const bs = c.placed_items && c.placed_items.box_stage;
+                    if (bs === 'unpacked' || bs === 'plugged') return true;
+                    if (bs === 'sealed') return false;
+                    return c.active_console === 'retro-32bit' || (Array.isArray(c.unlocked_themes) && c.unlocked_themes.indexOf('retro-32bit') >= 0);
+                }
                 return false;
             }
             function notifyMemberCard(uid, cardKey){
@@ -4763,7 +4788,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                 if (db.member_cards.some(c => c.user_id === uid && c.card_key === cardKey)) return;
                 if (db.member_card_notices.some(n => n.user_id === uid && n.card_key === cardKey)) return;
                 db.member_card_notices.push({ user_id: uid, card_key: cardKey, notified_at: new Date().toISOString() });
-                addNotification(uid, 'spil_dagsins', '🎴 Þú fékkst Spil dagsins!');
+                addNotification(uid, 'spil_dagsins', '🎴 Þú fékkst Spil dagsins!', null, cardKey === 'flutningakassi' ? 'f1a00000-0000-4000-8000-000000000001' : null);
             }
 
             // ---- PostgREST-like query builder over localStorage db ----
@@ -4948,18 +4973,36 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                 const uid = PAKO_ID;
                 if (name === 'touch_active_day') {
                     const today = window.__prufuheimurToday();
+                    let newDay = false;
                     if (!db.member_active_days.some(d => d.user_id === uid && d.day === today)) {
                         db.member_active_days.push({ user_id: uid, day: today });
+                        newDay = true;
                     }
                     notifyMemberCard(uid, 'thvottadagur');
+                    if (newDay) notifyMemberCard(uid, 'flutningakassi');
                     saveDb(db);
                     const days = db.member_active_days.filter(d => d.user_id === uid).length;
+                    const boxCard = db.member_cards.find(c => c.user_id === uid && c.card_key === 'flutningakassi');
                     const cards = [{
                         card_key: 'thvottadagur',
                         eligible: cardEligible(uid, 'thvottadagur'),
                         claimed: db.member_cards.some(c => c.user_id === uid && c.card_key === 'thvottadagur')
+                    }, {
+                        card_key: 'flutningakassi',
+                        eligible: cardEligible(uid, 'flutningakassi') && db.member_card_notices.some(n => n.user_id === uid && n.card_key === 'flutningakassi'),
+                        claimed: Boolean(boxCard),
+                        choice: boxCard && boxCard.choice || null
                     }];
                     return { data: { active_days: days, cards }, error: null };
+                }
+                if (name === 'choose_flutningakassi') {
+                    const choice = a.p_choice;
+                    if (choice !== 'throw' && choice !== 'keep') return { data: null, error: { message: 'invalid choice', code: '22023' } };
+                    if (!cardEligible(uid, 'flutningakassi') || !db.member_card_notices.some(n => n.user_id === uid && n.card_key === 'flutningakassi')) return { data: null, error: { message: 'not eligible', code: '42501' } };
+                    if (db.member_cards.some(c => c.user_id === uid && c.card_key === 'flutningakassi')) return { data: null, error: { message: 'already claimed', code: '23505' } };
+                    db.member_cards.push({ user_id: uid, card_key: 'flutningakassi', claimed_at: new Date().toISOString(), choice });
+                    saveDb(db);
+                    return { data: { card_key: 'flutningakassi', choice }, error: null };
                 }
                 if (name === 'claim_member_card') {
                     const key = a.p_card_key;
@@ -4977,6 +5020,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                 if (name === 'get_crib_collectibles') {
                     const target = a.p_user_id || uid;
                     const rows = db.member_items.filter(i => i.user_id === target && i.item_key === 'tv_geimstjorinn').map(i => ({ item_key: i.item_key }));
+                    if (db.member_cards.some(c => c.user_id === target && c.card_key === 'flutningakassi' && c.choice === 'throw')) rows.push({ item_key: 'flutningakassi_thrown' });
                     return { data: rows, error: null };
                 }
                 if (name === 'get_my_unlocks') {
@@ -8420,7 +8464,18 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
             }
 
             let pendingBoxPop = false;
+            function movingBoxThrown(){
+                return getCribBoxStage() !== 'sealed' && typeof window.isCribMovingBoxThrown === 'function' && window.isCribMovingBoxThrown();
+            }
             function drawMovingBox(parent, c0, r0, stage){
+                if (stage !== 'sealed' && movingBoxThrown()) {
+                    // The empty box is gone; a console that hasn't been plugged in stays on the floor.
+                    if (stage === 'unpacked') {
+                        const floorConsole = el('g', { class: 'crib-furn-piece crib-floor-console', 'data-piece': 'movingBox' }, parent);
+                        drawBiosConsole(floorConsole, c0 + 1 - CONSOLE_DIM.w / 2, c0 + 1 + CONSOLE_DIM.w / 2, r0 + 1 - CONSOLE_DIM.d / 2, r0 + 1 + CONSOLE_DIM.d / 2, 0, CONSOLE_DIM.h, false);
+                    }
+                    return;
+                }
                 const c1 = c0 + 2, r1 = r0 + 2, h1 = 1.55;
                 const g = el('g', {
                     class: 'furn-movingbox crib-furn-piece' + (editMode && selectedPiece === 'movingBox' ? ' is-selected' : '') + (stage === 'sealed' ? ' crib-box-interactive' : '') + (pendingBoxPop ? ' crib-box-pop' : ''),
@@ -8821,7 +8876,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                 if (!rect) return false;
                 if (rect.col < 0 || rect.col + rect.w > BW_COLS || rect.row < 0 || rect.row + rect.d > FL_ROWS) return false;
                 if (piece === 'rug') return true; // rugs sit under furniture without blocking
-                if (piece !== 'movingBox' && pos.movingBox) {
+                if (piece !== 'movingBox' && pos.movingBox && !(typeof window.isCribMovingBoxThrown === 'function' && window.isCribMovingBoxThrown() && getCribBoxStage() === 'plugged')) {
                     const b = pos.movingBox;
                     if (rect.col < b.col + 2 && rect.col + rect.w > b.col && rect.row < b.row + 2 && rect.row + rect.d > b.row) return false;
                 }
@@ -9173,6 +9228,10 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                     return Math.abs((b.c0 + b.w / 2) - COL_VP) - Math.abs((a.c0 + a.w / 2) - COL_VP);
                 });
 
+                if (selectedPiece === 'movingBox' && movingBoxThrown()) {
+                    selectedPiece = null;
+                    editMode = cribTrayOpen;
+                }
                 for (const item of items) {
                     if (item.type === 'movingBox') {
                         drawMovingBox(furnLayer, item.c0, item.r0, boxStage);
@@ -9293,6 +9352,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
 
             function selectCribEditPiece(piece){
                 if (isVisitorMode) return;
+                if (piece === 'movingBox' && movingBoxThrown()) return;
                 if (!['bed', 'desk', 'tvTable', 'profileFrame', 'rug', 'movingBox'].includes(piece) && !(typeof window.isCribPosterPiece === 'function' && window.isCribPosterPiece(piece))) return;
                 selectedPiece = (selectedPiece === piece) ? null : piece;
                 editMode = Boolean(cribTrayOpen || selectedPiece);
@@ -16082,6 +16142,11 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                 } catch (e) {}
                 if (n.kind !== 'spil_dagsins' && n.kind !== 'theme_unlock' && window.showHubMode) window.showHubMode((n.kind === 'thread_reply' || n.kind === 'live_request_reply') ? 'forums' : (n.kind === 'secret_admirer' ? 'members' : 'holmar'));
                 if (n.kind === 'spil_dagsins') {
+                    if (n.target_id && n.target_id === 'f1a00000-0000-4000-8000-000000000001' && typeof window.openFlutningakassiCard === 'function') {
+                        if (window.flutningakassiCardPending()) window.openFlutningakassiCard();
+                        else openGamingcrib();
+                        return;
+                    }
                     if (typeof window.openLaundryCardFromNotice === 'function') window.openLaundryCardFromNotice();
                     return;
                 }
@@ -18315,7 +18380,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
   };
   window.syncMasterUnlockUi = function(){
     if (!hidden()) return;
-    ['laundryCardModal', 'blissBoxModal', 'nobleStoryModal'].forEach(id => {
+    ['laundryCardModal', 'flutningakassiCardModal', 'blissBoxModal', 'nobleStoryModal'].forEach(id => {
       const el = document.getElementById(id);
       if (el) el.classList.remove('active');
     });
@@ -18415,6 +18480,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
     if (!sb || !currentUser || (typeof window.hideUnlocksForMaster === 'function' && window.hideUnlocksForMaster())) return;
     await loadOwnItems();
     if ((window.cribCollectibles.own || []).indexOf(ITEM) >= 0) {
+      if (window.flutningakassiCardPending()) { window.openFlutningakassiCard(); return; }
       openGamingcrib();
       return;
     }
@@ -18431,6 +18497,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
         const { data, error } = await sb.rpc('touch_active_day');
         if (error || !currentUser || currentUser.id !== uid) return;
         if (data && data.master_viewer === true) window.setUnlockViewerMaster(uid, true);
+        window.setFlutningakassiCard(uid, data);
         await loadOwnItems();
         if (!currentUser || currentUser.id !== uid || (typeof window.hideUnlocksForMaster === 'function' && window.hideUnlocksForMaster())) return;
         const st = cardState(data);
@@ -18457,6 +18524,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
         touchedFor = null;
         touchPromise = null;
         laundryShownFor = null;
+        window.resetFlutningakassiCard();
         window.cribCollectibles.own = [];
         window.closeLaundryCard();
         syncCollectibleUi();
@@ -18476,6 +18544,124 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 })();
 </script>
 
+<style id="flutningakassi-card-style">
+#flutningakassiCardModal{z-index:420;padding:1rem;background:rgba(5,10,20,.78);backdrop-filter:blur(5px)}
+#flutningakassiCardModal .dm-claim{display:block;width:100%;margin:.5rem auto 0;padding:.55rem 1.3rem;border-radius:999px;border:1px solid rgba(251,191,36,.55);background:rgba(251,191,36,.18);color:#fcd34d;font:inherit;font-weight:800;cursor:pointer}
+#flutningakassiCardModal .dm-claim:disabled{opacity:.6;cursor:default}
+body:has(#flutningakassiCardModal.active) .tls-guide{visibility:hidden}
+#flutningakassiCardModal [hidden]{display:none!important}
+#flutningakassiResult{margin:.6rem 0 0;font-weight:700}
+.crib-stage.is-owner .crib-floor-console .crib-console-interactive{cursor:pointer}
+</style>
+<script id="flutningakassi-card-script">
+(function(){
+  let card = null, owner = null, shownFor = null, busy = false, timer = null;
+  const modal = () => document.getElementById('flutningakassiCardModal');
+  const hidden = () => typeof window.hideUnlocksForMaster === 'function' && window.hideUnlocksForMaster();
+  const mine = () => Boolean(currentUser && owner === currentUser.id && card);
+  window.flutningakassiCardPending = function(){
+    return mine() && !hidden() && Boolean(card.eligible) && !card.claimed;
+  };
+  window.isCribMovingBoxThrown = function(){
+    if (typeof isVisitorMode !== 'undefined' && isVisitorMode) {
+      const bag = window.cribCollectibles || {};
+      return bag.visitFor === cribVisitId && Array.isArray(bag.visit) && bag.visit.indexOf('flutningakassi_thrown') >= 0;
+    }
+    return mine() && card.choice === 'throw';
+  };
+  function render(){ if (typeof window.renderCribV2 === 'function' && document.getElementById('gamingcribModal')?.classList.contains('active')) window.renderCribV2(); }
+  function updateDot(){ try { if (typeof dmUpdateDot === 'function') dmUpdateDot(); } catch (e) {} }
+
+  window.openFlutningakassiCard = function(){
+    if (!window.flutningakassiCardPending()) return;
+    shownFor = currentUser.id;
+    document.getElementById('flutningakassiChoices').hidden = false;
+    const result = document.getElementById('flutningakassiResult');
+    result.hidden = true; result.textContent = '';
+    document.getElementById('flutningakassiError').hidden = true;
+    modal().classList.add('active');
+  };
+  window.closeFlutningakassiCard = function(){
+    clearTimeout(timer);
+    const m = modal();
+    if (m) m.classList.remove('active');
+    render();
+    updateDot();
+  };
+  function maybeShow(){
+    if (!window.flutningakassiCardPending() || shownFor === currentUser.id) return;
+    const m = modal();
+    if (!m) return;
+    if ([...document.querySelectorAll('.modal-overlay.active')].some(x => x.id !== 'gamingcribModal')) return;
+    window.openFlutningakassiCard();
+  }
+  window.setFlutningakassiCard = function(uid, data){
+    const c = data && Array.isArray(data.cards) ? data.cards.find(x => x && x.card_key === 'flutningakassi') : null;
+    owner = uid;
+    card = c ? Object.assign({}, c) : null;
+    render();
+    updateDot();
+    if (window.flutningakassiCardPending() && typeof window.refreshHubNotifications === 'function') {
+      window.refreshHubNotifications().catch(() => {});
+    }
+    setTimeout(maybeShow, 0);
+  };
+  window.resetFlutningakassiCard = function(){
+    card = null; owner = null; shownFor = null;
+    window.closeFlutningakassiCard();
+  };
+  window.chooseFlutningakassi = async function(choice){
+    if (busy || !sb || !window.flutningakassiCardPending() || (choice !== 'throw' && choice !== 'keep')) return;
+    const uid = currentUser.id;
+    busy = true;
+    const buttons = [...document.querySelectorAll('#flutningakassiChoices button')];
+    buttons.forEach(b => { b.disabled = true; });
+    document.getElementById('flutningakassiError').hidden = true;
+    try {
+      const { data, error } = await sb.rpc('choose_flutningakassi', { p_choice: choice });
+      if (error) throw error;
+      if (!data || (data.choice !== 'throw' && data.choice !== 'keep')) throw new Error('missing choice');
+      if (!currentUser || currentUser.id !== uid || owner !== uid) return;
+      card = Object.assign({}, card, { claimed: true, choice: data.choice });
+      render();
+      updateDot();
+      document.getElementById('flutningakassiChoices').hidden = true;
+      const result = document.getElementById('flutningakassiResult');
+      result.textContent = data.choice === 'throw'
+        ? 'Bless, kassi! 👋 Gott hjá þér, engin þráhyggja fyrir að geyma allt hér.'
+        : 'Jæja… það er opinbert. Þú ert safnari 📦';
+      result.hidden = false;
+      clearTimeout(timer);
+      timer = setTimeout(window.closeFlutningakassiCard, 4500);
+    } catch (e) {
+      console.warn('moving box card', e && e.message ? e.message : e);
+      document.getElementById('flutningakassiError').hidden = false;
+    } finally {
+      busy = false;
+      buttons.forEach(b => { b.disabled = false; });
+    }
+  };
+  new MutationObserver(records => {
+    if (!window.flutningakassiCardPending() || !currentUser || shownFor === currentUser.id) return;
+    if (records.some(r => r.target.classList && r.target.classList.contains('modal-overlay'))) maybeShow();
+  }).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class'] });
+
+  const previousDot = dmUpdateDot;
+  dmUpdateDot = function(){
+    previousDot();
+    if (window.flutningakassiCardPending()) {
+      const btn = document.getElementById('dmOpenBtn'), dot = document.getElementById('dmDot');
+      if (btn) btn.hidden = false;
+      if (dot) dot.hidden = false;
+    }
+  };
+  const previousOpen = openDmCard;
+  openDmCard = async function(){
+    if (window.flutningakassiCardPending()) { window.openFlutningakassiCard(); return; }
+    return previousOpen.apply(this, arguments);
+  };
+})();
+</script>
 <style id="activity-unlocks-style">
 .tls-guide{position:fixed;z-index:460;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:2px;max-width:min(260px,calc(100vw - 16px));transition:opacity .2s}
 #cribBoxArrow:not(.tls-guide-up) .tls-guide-arrow{order:1}
@@ -18724,7 +18910,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
     let target = null;
     if (!(typeof window.hideUnlocksForMaster === 'function' && window.hideUnlocksForMaster()) && ownCrib() && currentUser && typeof window.getCribBoxStage === 'function' && window.getCribBoxStage() === 'sealed') {
       const picker = $('cribStarterPicker'), intro = $('cribIntroCard'), gate = $('cribLoadGate');
-      const blocked = [picker, intro, gate, $('laundryCardModal'), $('blissBoxModal'), $('nobleStoryModal')].some(x => x && (x.classList.contains('active') || (x.id !== 'laundryCardModal' && x.id !== 'blissBoxModal' && x.id !== 'nobleStoryModal' && !x.hidden)));
+      const blocked = [picker, intro, gate, $('laundryCardModal'), $('flutningakassiCardModal'), $('blissBoxModal'), $('nobleStoryModal')].some(x => x && (x.classList.contains('active') || (x.id !== 'laundryCardModal' && x.id !== 'flutningakassiCardModal' && x.id !== 'blissBoxModal' && x.id !== 'nobleStoryModal' && !x.hidden)));
       const box = document.querySelector('#cribStage [data-piece="movingBox"]');
       if (!blocked && box) target = box;
     }
