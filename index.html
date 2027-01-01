@@ -16092,6 +16092,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                     case 'secret_admirer': return [title.indexOf('🕵') === 0 ? '🕵️' : '💌', ''];
                     case 'spil_dagsins': return ['🎴', ''];
                     case 'theme_unlock': return ['🎉', ''];
+                    case 'statue_unlock': return ['🔔', ''];
                     case 'pako_message': return ['🐧', ''];
                     case 'pako_reply': return ['🐧', ' svaraði Pakó'];
                     default: return ['💬', ' sendi þér tilkynningu'];
@@ -16100,9 +16101,9 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
 
             function stripMasterUnlockNotices(){
                 if (!(typeof window.hideUnlocksForMaster === 'function' && window.hideUnlocksForMaster())) return;
-                const removed = items.filter(n => n.kind === 'spil_dagsins' || n.kind === 'theme_unlock');
+                const removed = items.filter(n => n.kind === 'spil_dagsins' || n.kind === 'theme_unlock' || n.kind === 'statue_unlock');
                 if (!removed.length) return;
-                items = items.filter(n => n.kind !== 'spil_dagsins' && n.kind !== 'theme_unlock');
+                items = items.filter(n => n.kind !== 'spil_dagsins' && n.kind !== 'theme_unlock' && n.kind !== 'statue_unlock');
                 unread = Math.max(0, unread - removed.filter(n => !n.read_at).length);
             }
             window.syncMasterNotifications = function(){
@@ -16314,10 +16315,10 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                     ico.textContent = icon;
                     const body = document.createElement('span');
                     body.className = 'nm-body';
-                    if (n.kind === 'spil_dagsins' || n.kind === 'theme_unlock') {
+                    if (n.kind === 'spil_dagsins' || n.kind === 'theme_unlock' || n.kind === 'statue_unlock') {
                         const msg = document.createElement('span');
                         msg.className = 'nm-admirer-text';
-                        msg.textContent = n.title || (n.kind === 'theme_unlock' ? '🎉 Til hamingju! Þú opnaðir þitt fyrsta þema' : '🎴 Þú fékkst Spil dagsins!');
+                        msg.textContent = n.title || (n.kind === 'statue_unlock' ? '🏛️ Þú opnaðir Álagsprófari-styttuna! Hún bíður þín í Hlutir → Styttur.' : n.kind === 'theme_unlock' ? '🎉 Til hamingju! Þú opnaðir þitt fyrsta þema' : '🎴 Þú fékkst Spil dagsins!');
                         body.append(msg);
                     } else if (n.kind === 'pako_message') {
                         const strong = document.createElement('strong');
@@ -16544,7 +16545,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
             }
 
             async function navigate(n){
-                if ((typeof window.hideUnlocksForMaster === 'function' && window.hideUnlocksForMaster()) && n && (n.kind === 'spil_dagsins' || n.kind === 'theme_unlock')) return;
+                if ((typeof window.hideUnlocksForMaster === 'function' && window.hideUnlocksForMaster()) && n && (n.kind === 'spil_dagsins' || n.kind === 'theme_unlock' || n.kind === 'statue_unlock')) return;
                 const gen = generation;
                 const seq = ++navSeq;
                 const valid = () => gen === generation && seq === navSeq && Boolean(uid);
@@ -16555,7 +16556,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                     if (crib && crib.classList.contains('active')) closeGamingcrib();
                 } catch (e) {}
                 if (n.kind === 'pako_message' || n.kind === 'pako_reply') return;
-                if (n.kind !== 'spil_dagsins' && n.kind !== 'theme_unlock' && window.showHubMode) window.showHubMode((n.kind === 'thread_reply' || n.kind === 'live_request_reply') ? 'forums' : (n.kind === 'secret_admirer' ? 'members' : 'holmar'));
+                if (n.kind !== 'spil_dagsins' && n.kind !== 'theme_unlock' && n.kind !== 'statue_unlock' && window.showHubMode) window.showHubMode((n.kind === 'thread_reply' || n.kind === 'live_request_reply') ? 'forums' : (n.kind === 'secret_admirer' ? 'members' : 'holmar'));
                 if (n.kind === 'spil_dagsins') {
                     if (n.target_id && n.target_id === 'f1a00000-0000-4000-8000-000000000001' && typeof window.openFlutningakassiCard === 'function') {
                         if (window.flutningakassiCardPending()) window.openFlutningakassiCard();
@@ -16566,6 +16567,10 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                     return;
                 }
                 if (n.kind === 'theme_unlock') return;
+                if (n.kind === 'statue_unlock') {
+                    if (typeof window.openAlagsprofariStatueCrib === 'function') window.openAlagsprofariStatueCrib();
+                    return;
+                }
                 if (n.kind === 'secret_admirer') {
                     if (!uid) return;
                     openProfileById(uid);
@@ -21022,6 +21027,386 @@ body.is-prufuheimur #cookieNotice{bottom:62px}
   if(window.cribTvZoom) hook();
   else if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', hook);
   else hook();
+})();
+</script>
+
+<style id="alagsprofari-statue-style">
+#gamingcribModal .alags-statue-sill{position:absolute;z-index:17;pointer-events:none;background:transparent}
+#gamingcribModal .alags-statue-sill svg{width:100%;height:100%;display:block;overflow:visible;filter:drop-shadow(0 1px 1.2px rgba(34,20,10,.36))}
+#gamingcribModal .crib-stage[data-light-mode="night-off"] .alags-statue-sill{filter:brightness(.76) saturate(.88)}
+#gamingcribModal .crib-stage[data-light-mode="day-off"] .alags-statue-sill{filter:brightness(.92)}
+#gamingcribModal .alags-statue-desk{pointer-events:none}
+#cribAlagsStatueSec[hidden],#cribAlagsStatueDivider[hidden]{display:none!important}
+#alagsStatueModal{z-index:440;padding:1rem;background:rgba(5,10,20,.78);backdrop-filter:blur(5px)}
+#alagsStatueModal .dm-card{cursor:pointer}
+#alagsStatueModal .dm-claim{display:block;margin:.6rem auto 0;padding:.55rem 1.3rem;border-radius:999px;border:1px solid rgba(251,191,36,.55);background:rgba(251,191,36,.18);color:#fcd34d;font:inherit;font-weight:800;cursor:pointer}
+#alagsStatueModal .alags-statue-pop-art{display:block;width:74px;height:92px;margin:.2rem auto .1rem}
+#alagsStatueModal .alags-statue-pop-art svg{width:100%;height:100%;display:block;overflow:visible}
+</style>
+<div class="modal-overlay" id="alagsStatueModal" role="dialog" aria-modal="true" aria-labelledby="alagsStatueTitle" hidden-close>
+  <div class="dm-card" id="alagsStatueBody" role="button" tabindex="0">
+    <button type="button" class="dm-close" aria-label="Loka" id="alagsStatueClose">×</button>
+    <div class="alags-statue-pop-art" aria-hidden="true"></div>
+    <h3 class="dm-title" id="alagsStatueTitle">🏛️ Þú opnaðir Álagsprófari-styttuna!</h3>
+    <p class="dm-prompt">Hún bíður þín í Hlutir → Styttur.</p>
+    <button type="button" class="dm-claim" id="alagsStatueGo">Skoða í My Crib</button>
+  </div>
+</div>
+<script id="alagsprofari-statue-script">
+(function(){
+  const KEY = 'alagsprofari_statue';
+  const SLOTS = ['windowsill-1', 'windowsill-2', 'desk-1', 'desk-2'];
+  const SLOT_LABELS = {
+    'windowsill-1': 'Gluggi 1',
+    'windowsill-2': 'Gluggi 2',
+    'desk-1': 'Borð 1',
+    'desk-2': 'Borð 2'
+  };
+  const LAYOUTS = {
+    layout1: { WALL_L: 166, WALL_R: 1170, WALL_T: 36, FLOOR_T: 487, BW_COLS: 20, BW_ROWS: 9, X_VP: 650, Y_VP: 260, D_CELLS: 13.6 },
+    layout2: { WALL_L: 110, WALL_R: 1114, WALL_T: 36, FLOOR_T: 487, BW_COLS: 20, BW_ROWS: 9, X_VP: 630, Y_VP: 260, D_CELLS: 13.6 }
+  };
+  const NS = 'http://www.w3.org/2000/svg';
+  const bag = { own: false, ownFor: null, visit: false, visitFor: null, popupFor: null };
+  let authHooked = false;
+  let built = false;
+
+  function masterHidden(){
+    return typeof window.hideUnlocksForMaster === 'function' && window.hideUnlocksForMaster();
+  }
+  function client(){
+    if (typeof sb !== 'undefined' && sb) return sb;
+    return window.__glhfSb || null;
+  }
+  function user(){
+    return (typeof currentUser !== 'undefined' && currentUser) ? currentUser : null;
+  }
+  function visiting(){
+    return typeof isVisitorMode !== 'undefined' && isVisitorMode;
+  }
+  function visitId(){
+    return typeof cribVisitId !== 'undefined' ? cribVisitId : null;
+  }
+  function placed(){
+    try { return (cribStateCache && cribStateCache.placed_items) || {}; } catch (e) { return {}; }
+  }
+  function statueState(){
+    const raw = placed()[KEY];
+    if (!raw || typeof raw !== 'object') return { slot: 'windowsill-1', on: false };
+    const slot = SLOTS.indexOf(raw.slot) >= 0 ? raw.slot : 'windowsill-1';
+    return { slot: slot, on: raw.on === true };
+  }
+  function ownsNow(){
+    if (visiting()) return bag.visitFor === visitId() && bag.visit === true;
+    const u = user();
+    return Boolean(u && bag.ownFor === u.id && bag.own);
+  }
+
+  function statueMarkup(){
+    return '<svg viewBox="0 0 80 100" aria-hidden="true">' +
+      '<ellipse cx="40" cy="95.5" rx="27" ry="3.6" fill="rgba(40,24,12,.30)"/>' +
+      '<polygon points="12,80 68,80 72,85 8,85" fill="#efe9df" stroke="#6d6256" stroke-width="1.1" stroke-linejoin="round"/>' +
+      '<polygon points="8,85 72,85 70,94 10,94" fill="#d9d0c2" stroke="#6d6256" stroke-width="1.1" stroke-linejoin="round"/>' +
+      '<rect x="17" y="86.2" width="46" height="6.6" rx="1" fill="#e7c98a" stroke="#8a6730" stroke-width=".8"/>' +
+      '<text x="40" y="91.2" text-anchor="middle" font-size="5.1" font-weight="700" font-family="Georgia, \'Times New Roman\', serif" fill="#5a3d16" letter-spacing=".1">Álagsprófari</text>' +
+      '<rect x="16" y="74.5" width="48" height="5.5" fill="#e6dfd3" stroke="#6d6256" stroke-width="1"/>' +
+      '<rect x="19" y="70.5" width="42" height="4" fill="#f6f2ea" stroke="#6d6256" stroke-width="1"/>' +
+      '<g fill="#f4f0e8" stroke="#6d6256" stroke-width=".9">' +
+        '<rect x="21.2" y="40" width="5.2" height="30.5"/>' +
+        '<rect x="31.4" y="40" width="5.2" height="30.5"/>' +
+        '<rect x="43.4" y="40" width="5.2" height="30.5"/>' +
+        '<rect x="53.6" y="40" width="5.2" height="30.5"/>' +
+      '</g>' +
+      '<g stroke="#c9bfb0" stroke-width=".7">' +
+        '<path d="M23 42.5V68M33.2 42.5V68M45.2 42.5V68M55.4 42.5V68"/>' +
+      '</g>' +
+      '<g fill="#e4dccf" stroke="#6d6256" stroke-width=".8">' +
+        '<rect x="19.6" y="37.6" width="8.4" height="2.8"/>' +
+        '<rect x="29.8" y="37.6" width="8.4" height="2.8"/>' +
+        '<rect x="41.8" y="37.6" width="8.4" height="2.8"/>' +
+        '<rect x="52" y="37.6" width="8.4" height="2.8"/>' +
+      '</g>' +
+      '<rect x="17" y="33.2" width="46" height="4.6" fill="#f7f3ec" stroke="#6d6256" stroke-width="1"/>' +
+      '<polygon points="14,33.4 40,16.5 66,33.4" fill="#fbf8f2" stroke="#6d6256" stroke-width="1.1" stroke-linejoin="round"/>' +
+      '<polygon points="20,31.6 40,19.4 60,31.6" fill="#e9e1d4" stroke="#8a7c6c" stroke-width=".7" stroke-linejoin="round"/>' +
+      '<circle cx="40" cy="27.2" r="2.3" fill="#d9c08a" stroke="#8a6730" stroke-width=".6"/>' +
+      '<path d="M40 12.2V16.6" stroke="#8a6730" stroke-width="1.1"/>' +
+      '<circle cx="40" cy="11.2" r="1.7" fill="#e7c98a" stroke="#8a6730" stroke-width=".6"/>' +
+    '</svg>';
+  }
+
+  function layoutName(){
+    const p = placed();
+    if (p.room_layout === 'layout2' || p.room_layout === 'layout1') return p.room_layout;
+    const stage = document.getElementById('cribStage');
+    const attr = stage && stage.getAttribute('data-room-layout');
+    return attr === 'layout2' ? 'layout2' : 'layout1';
+  }
+
+  function furnitureDesk(layout){
+    const defs = layout === 'layout2' ? { col: 9, row: 0 } : { col: 7, row: 0 };
+    const p = placed();
+    let saved = p.furniture_pos && typeof p.furniture_pos === 'object' ? p.furniture_pos : null;
+    const src = (saved && saved[layout] && typeof saved[layout] === 'object') ? saved[layout] : (saved && saved.bed ? saved : null);
+    if (src && src.desk) return { col: Number(src.desk.col) || 0, row: Number(src.desk.row) || 0 };
+    return defs;
+  }
+
+  function proj(layout, col, row, h){
+    const c = LAYOUTS[layout] || LAYOUTS.layout1;
+    const cw = (c.WALL_R - c.WALL_L) / c.BW_COLS;
+    const ch = (c.FLOOR_T - c.WALL_T) / c.BW_ROWS;
+    const xBack = c.WALL_L + col * cw;
+    const yBack = c.FLOOR_T - h * ch;
+    const s = c.D_CELLS / (c.D_CELLS - row);
+    return [c.X_VP + (xBack - c.X_VP) * s, c.Y_VP + (yBack - c.Y_VP) * s, s];
+  }
+
+  function clearStatue(){
+    document.querySelectorAll('#gamingcribModal .alags-statue-sill, #gamingcribModal .alags-statue-desk').forEach(n => n.remove());
+  }
+
+  function drawDeskStatue(slot){
+    const svg = document.getElementById('cribRoomSvg');
+    const layer = document.getElementById('cribFurnitureLayer');
+    if (!svg || !layer) return;
+    const layout = layoutName();
+    const desk = furnitureDesk(layout);
+    const c0 = desk.col, r0 = desk.row;
+    const left = slot === 'desk-1';
+    const col = left ? c0 + (0.18 + 1.90) / 2 : c0 + (2.10 + 4 - 0.18) / 2;
+    const row = r0 + 1.0;
+    const p = proj(layout, col, row, 2.265);
+    const scale = 0.62 * p[2];
+    const g = document.createElementNS(NS, 'g');
+    g.setAttribute('class', 'alags-statue-desk');
+    g.setAttribute('data-statue-slot', slot);
+    g.setAttribute('transform', 'translate(' + p[0].toFixed(2) + ' ' + p[1].toFixed(2) + ') scale(' + scale.toFixed(3) + ') translate(-40 -94)');
+    g.innerHTML = statueMarkup().replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '');
+    layer.appendChild(g);
+  }
+
+  function drawSillStatue(slot){
+    const stage = document.getElementById('cribStage');
+    if (!stage) return;
+    const layout = layoutName();
+    const shoe = document.getElementById('cribWindowsillShoe');
+    const shoeOn = Boolean(shoe && !shoe.hidden);
+    // Window frame: layout1 left 28.375%, layout2 left 53.51171875%, width 18.125%.
+    // Sill top surface is around y=326..335 in the 1280x720 room.
+    const frameLeft = layout === 'layout2' ? 53.51171875 : 28.375;
+    const frameWidth = 18.125;
+    const sillLeft = frameLeft + (350 - 356) / 232 * frameWidth;
+    const sillRight = frameLeft + (558 - 356) / 232 * frameWidth;
+    let cx;
+    if (slot === 'windowsill-1') cx = sillLeft + (sillRight - sillLeft) * (shoeOn ? 0.16 : 0.30);
+    else cx = sillRight - (sillRight - sillLeft) * (shoeOn ? 0.10 : 0.30);
+    const w = 4.55;
+    const h = 8.15;
+    const bottom = 46.55;
+    const node = document.createElement('div');
+    node.className = 'alags-statue-sill';
+    node.setAttribute('data-statue-slot', slot);
+    node.style.left = (cx - w / 2).toFixed(3) + '%';
+    node.style.top = (bottom - h).toFixed(3) + '%';
+    node.style.width = w.toFixed(3) + '%';
+    node.style.height = h.toFixed(3) + '%';
+    node.innerHTML = statueMarkup();
+    stage.appendChild(node);
+  }
+
+  function renderStatue(){
+    clearStatue();
+    syncMenu();
+    if (!ownsNow()) return;
+    const st = statueState();
+    if (!st.on) return;
+    if (st.slot === 'desk-1' || st.slot === 'desk-2') drawDeskStatue(st.slot);
+    else drawSillStatue(st.slot);
+  }
+
+  function ensureMenu(){
+    if (built) return;
+    const cats = document.querySelector('#cribEditBar .crib-edit-cats');
+    if (!cats) return;
+    const divider = document.createElement('div');
+    divider.className = 'crib-edit-divider';
+    divider.id = 'cribAlagsStatueDivider';
+    divider.setAttribute('aria-hidden', 'true');
+    divider.hidden = true;
+    const sec = document.createElement('div');
+    sec.className = 'crib-edit-sec';
+    sec.id = 'cribAlagsStatueSec';
+    sec.hidden = true;
+    sec.innerHTML = '<div class="crib-edit-sec-title">Styttur</div><div class="crib-edit-row" id="cribAlagsStatueRow"></div>';
+    cats.appendChild(divider);
+    cats.appendChild(sec);
+    built = true;
+  }
+
+  function syncMenu(){
+    ensureMenu();
+    const sec = document.getElementById('cribAlagsStatueSec');
+    const divider = document.getElementById('cribAlagsStatueDivider');
+    if (!sec) return;
+    const show = !visiting() && ownsNow() && Boolean(user());
+    sec.hidden = !show;
+    if (divider) divider.hidden = !show;
+    if (!show) return;
+    const row = document.getElementById('cribAlagsStatueRow');
+    if (!row) return;
+    const st = statueState();
+    const sig = st.slot + ':' + (st.on ? '1' : '0');
+    if (row.dataset.sig === sig && row.childElementCount) return;
+    row.dataset.sig = sig;
+    row.innerHTML = '';
+    const art = document.createElement('span');
+    art.className = 'crib-edit-pill';
+    art.style.pointerEvents = 'none';
+    art.innerHTML = '<span style="display:inline-block;width:16px;height:20px;vertical-align:middle">' + statueMarkup() + '</span><span>Álagsprófari</span>';
+    row.appendChild(art);
+    SLOTS.forEach(slot => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'crib-edit-pill' + (st.on && st.slot === slot ? ' active' : '');
+      b.textContent = SLOT_LABELS[slot];
+      b.setAttribute('aria-pressed', String(st.on && st.slot === slot));
+      b.addEventListener('click', () => setStatue(slot, true));
+      row.appendChild(b);
+    });
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'crib-edit-pill' + (st.on ? ' active' : '');
+    toggle.id = 'cribAlagsStatueToggle';
+    toggle.textContent = st.on ? 'Fela styttuna' : 'Sýna styttuna';
+    toggle.setAttribute('aria-pressed', String(st.on));
+    toggle.addEventListener('click', () => setStatue(st.slot, !st.on));
+    row.appendChild(toggle);
+  }
+
+  function setStatue(slot, on){
+    if (visiting() || !ownsNow() || !user()) return;
+    const nextSlot = SLOTS.indexOf(slot) >= 0 ? slot : 'windowsill-1';
+    const pi = Object.assign({}, placed());
+    pi[KEY] = { slot: nextSlot, on: Boolean(on) };
+    cribStateCache.placed_items = pi;
+    if (typeof saveCribState === 'function') saveCribState();
+    const row = document.getElementById('cribAlagsStatueRow');
+    if (row) row.dataset.sig = '';
+    renderStatue();
+  }
+
+  async function loadOwn(){
+    const db = client();
+    const u = user();
+    if (!db || !u) { bag.own = false; bag.ownFor = null; renderStatue(); return; }
+    const uid = u.id;
+    try {
+      const { data, error } = await db.rpc('get_alagsprofari_statue');
+      if (error || !user() || user().id !== uid) return;
+      bag.own = Boolean(data && data.owns);
+      bag.ownFor = uid;
+      renderStatue();
+      if (data && data.show_popup && !masterHidden() && bag.popupFor !== uid) {
+        bag.popupFor = uid;
+        showPopup();
+      }
+    } catch (e) {}
+  }
+
+  async function loadVisit(){
+    const db = client();
+    const id = visitId();
+    if (!db || !visiting() || !id) return;
+    try {
+      const { data, error } = await db.rpc('get_alagsprofari_statue', { p_user_id: id });
+      if (error || !visiting() || visitId() !== id) return;
+      bag.visit = Boolean(data && data.owns);
+      bag.visitFor = id;
+      renderStatue();
+    } catch (e) {}
+  }
+
+  function showPopup(){
+    if (masterHidden()) return;
+    const m = document.getElementById('alagsStatueModal');
+    if (!m) return;
+    const art = m.querySelector('.alags-statue-pop-art');
+    if (art && !art.dataset.built) { art.dataset.built = '1'; art.innerHTML = statueMarkup(); }
+    m.classList.add('active');
+  }
+
+  async function markSeen(){
+    const db = client();
+    if (!db || !user()) return;
+    try { await db.rpc('mark_alagsprofari_statue_seen'); } catch (e) {}
+  }
+
+  function closePopup(){
+    const m = document.getElementById('alagsStatueModal');
+    if (m) m.classList.remove('active');
+  }
+
+  function openOwnCrib(){
+    closePopup();
+    markSeen();
+    try {
+      if (typeof isVisitorMode !== 'undefined' && isVisitorMode && typeof closeGamingcrib === 'function') closeGamingcrib();
+    } catch (e) {}
+    if (typeof openGamingcrib === 'function') openGamingcrib();
+  }
+  window.openAlagsprofariStatueCrib = openOwnCrib;
+
+  function wirePopup(){
+    const m = document.getElementById('alagsStatueModal');
+    if (!m || m.dataset.wired) return;
+    m.dataset.wired = '1';
+    const go = () => openOwnCrib();
+    m.addEventListener('click', e => {
+      if (e.target === m) { closePopup(); markSeen(); return; }
+      if (e.target.closest && e.target.closest('#alagsStatueClose')) { closePopup(); markSeen(); return; }
+      go();
+    });
+    m.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); }
+    });
+  }
+
+  function hookRender(){
+    const orig = window.renderCribV2;
+    if (typeof orig !== 'function' || orig.__alagsStatue) return;
+    const wrapped = function(){
+      const r = orig.apply(this, arguments);
+      try { renderStatue(); } catch (e) {}
+      if (visiting()) loadVisit();
+      return r;
+    };
+    wrapped.__alagsStatue = true;
+    window.renderCribV2 = wrapped;
+  }
+
+  function hookAuth(){
+    const db = client();
+    if (!db || !db.auth || authHooked) return false;
+    authHooked = true;
+    db.auth.onAuthStateChange(() => { setTimeout(() => { loadOwn(); }, 0); });
+    db.auth.getSession().then(() => loadOwn()).catch(() => {});
+    return true;
+  }
+
+  function start(){
+    wirePopup();
+    hookRender();
+    ensureMenu();
+    if (!hookAuth()) {
+      let n = 0;
+      const t = setInterval(() => { n++; if (hookAuth() || n > 40) clearInterval(t); }, 250);
+    }
+    renderStatue();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
 })();
 </script>
 </body>
