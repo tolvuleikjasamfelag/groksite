@@ -3150,6 +3150,24 @@ body.is-member.hub-social.hub-unlocked #viewHub #hubMyCrib:hover{border-color:va
 #members .member-row{padding-top:.42rem;padding-bottom:.42rem}
 @media (min-width:961px){#viewHub #members{min-height:100%;box-sizing:border-box}}
 </style>
+<style id="comment-reply-styles">
+.forum-reply-foot{justify-content:space-between;align-items:center;gap:.45rem}
+.forum-reply-foot .forum-reply-vote{margin-left:auto}
+.forum-reply-btn{background:none;border:0;padding:.2rem .3rem;margin-right:auto;color:var(--text-muted);font:inherit;font-size:.76rem;font-weight:600;cursor:pointer;border-radius:var(--radius-sm)}
+.forum-reply-btn:hover,.forum-reply-btn:focus-visible{color:var(--text)}
+.forum-reply-btn:disabled{opacity:.5;cursor:not-allowed}
+.forum-reply-quote{display:block;width:100%;box-sizing:border-box;text-align:left;margin:0 0 .35rem;padding:.25rem .55rem;border:0;border-left:3px solid var(--accent);border-radius:var(--radius-sm);background:var(--bg-card);color:var(--text-muted);font:inherit;font-size:.78rem;line-height:1.35;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.forum-reply-quote .forum-reply-quote-name{color:var(--text);font-weight:600}
+.forum-reply-quote.is-gone{cursor:default;font-style:italic;border-left-color:var(--border)}
+.forum-reply{scroll-margin-top:90px;scroll-margin-bottom:40px}
+.forum-reply.is-flash{outline:2px solid var(--accent);outline-offset:1px;transition:outline-color .3s ease}
+.forum-reply-target{display:flex;align-items:flex-start;gap:.5rem;padding:.35rem .55rem;border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:var(--radius-sm);background:var(--bg-elevated);font-size:.8rem;color:var(--text)}
+.forum-reply-target-text{flex:1;min-width:0}
+.forum-reply-target-name{font-weight:600}
+.forum-reply-target-quote{display:block;color:var(--text-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.forum-reply-target-x{flex:none;background:none;border:0;color:var(--text-muted);font:inherit;font-size:1rem;line-height:1;padding:.15rem .3rem;cursor:pointer;border-radius:var(--radius-sm)}
+.forum-reply-target-x:hover,.forum-reply-target-x:focus-visible{color:var(--text)}
+</style>
 </head>
 <body>
     <header><div class="container" style="display:flex;align-items:center;justify-content:space-between;width:100%;">
@@ -10847,7 +10865,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
             const editRevAtLoad = forumEditRevision;
             const [tRes, rRes, vRes, rvRes] = await Promise.all([
                 sb.from('forum_threads').select('id,author_id,category,title,body,pinned,is_spoiler,image_url,thumb_url,image_path,created_at,updated_at,edited_at').order('pinned', { ascending: false }).order('created_at', { ascending: false }),
-                sb.from('forum_replies').select('id,thread_id,author_id,body,created_at').order('created_at', { ascending: true }),
+                sb.from('forum_replies').select('id,thread_id,author_id,body,created_at,reply_to_id,reply_to_gone').order('created_at', { ascending: true }),
                 sb.from('forum_votes').select('thread_id,user_id,value'),
                 sb.from('forum_reply_votes').select('reply_id,user_id')
             ]);
@@ -11033,6 +11051,53 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
             if (e.key === 'Escape' && e.target.closest('#forumEditForm')) { e.preventDefault(); e.stopPropagation(); cancelForumEdit(); }
         });
 
+        // Reply to a specific comment: which comment the composer of each thread is answering.
+        const forumReplyTargets = new Map();
+        function forumReplyShownName(t, r){
+            const liveStaff = Boolean(t && t.category === FORUM_LIVE_CAT && r && r.author_id && r.author_id !== t.author_id);
+            return liveStaff ? 'Admin' : forumAuthorName(r && r.author_id);
+        }
+        function forumReplyQuoteText(body){
+            const s = String(body || '').replace(/\s+/g, ' ').trim();
+            return s.length > 80 ? s.slice(0, 80).trimEnd() + '…' : s;
+        }
+        function forumReplyParentState(r){
+            if (!r) return null;
+            if (r.reply_to_gone) return { gone: true };
+            if (!r.reply_to_id) return null;
+            const parent = forumRepliesCache.find(x => x.id === r.reply_to_id);
+            if (!parent || parent.thread_id !== r.thread_id) return { gone: true };
+            return { gone: false, parent };
+        }
+        function forumReplyTargetHtml(t){
+            if (!currentUser) return '';
+            const targetId = forumReplyTargets.get(t.id);
+            if (!targetId) return '';
+            const target = forumRepliesCache.find(x => x.id === targetId && x.thread_id === t.id);
+            if (!target) { forumReplyTargets.delete(t.id); return ''; }
+            return '<div class="forum-reply-target" data-forum-reply-target="' + esc(target.id) + '">'
+                + '<div class="forum-reply-target-text"><span class="forum-reply-target-name">Svarar @' + esc(forumReplyShownName(t, target)) + '</span>'
+                + '<span class="forum-reply-target-quote">' + esc(forumReplyQuoteText(target.body)) + '</span></div>'
+                + '<button type="button" class="forum-reply-target-x" data-forum-cancel-reply="' + esc(t.id) + '" aria-label="Hætta við að svara þessari athugasemd" title="Hætta við">✕</button>'
+                + '</div>';
+        }
+        function forumReplyQuoteHtml(t, r){
+            const st = forumReplyParentState(r);
+            if (!st) return '';
+            if (st.gone) return '<div class="forum-reply-quote is-gone">Athugasemd var eytt</div>';
+            const name = forumReplyShownName(t, st.parent);
+            return '<button type="button" class="forum-reply-quote" data-forum-jump-reply="' + esc(st.parent.id) + '" title="Fara í athugasemdina sem svarað er">'
+                + '<span class="forum-reply-quote-name">' + esc(name) + '</span>: ' + esc(forumReplyQuoteText(st.parent.body)) + '</button>';
+        }
+        function jumpToForumReply(replyId){
+            const el = Array.from(document.querySelectorAll('#forumList .forum-reply[data-reply-id]')).find(x => x.getAttribute('data-reply-id') === String(replyId));
+            if (!el) return;
+            el.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'smooth' });
+            document.querySelectorAll('#forumList .forum-reply.is-flash').forEach(x => x.classList.remove('is-flash'));
+            el.classList.add('is-flash');
+            clearTimeout(el._flashTimer);
+            el._flashTimer = setTimeout(() => el.classList.remove('is-flash'), 1800);
+        }
         // Unsent "Skrifaðu svar" drafts, keyed by thread id. Kept in memory and in
         // sessionStorage so a re-render (auth refresh on tab focus, votes, timers, ...)
         // never wipes what the user typed. Cleared once the reply is posted.
@@ -11201,14 +11266,17 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                             const replyAuthorHtml = isLiveAdminReply
                                 ? '<span class="forum-author"><span class="forum-avatar-fb" aria-hidden="true">🛡️</span>Admin</span>'
                                 : (r.author_id ? '<button type="button" class="forum-author forum-author-btn" title="Skoða prófíl" onclick="event.stopPropagation();openProfileById(\'' + esc(r.author_id) + '\')">' + forumAuthorAvatarHtml(r.author_id) + esc(forumAuthorName(r.author_id)) + '</button>' : '<span class="forum-author">' + forumAuthorAvatarHtml(r.author_id) + esc(forumAuthorName(r.author_id)) + '</span>');
-                            return '<div class="forum-reply">'
+                            return '<div class="forum-reply" data-reply-id="' + esc(r.id) + '">'
+                                + forumReplyQuoteHtml(t, r)
                                 + '<div class="forum-reply-head">'
                                 + replyAuthorHtml
                                 + '<span style="display:inline-flex;align-items:center;gap:.45rem">' + esc(forumFmtTime(r.created_at))
                                 + (rCanDel ? ' <button type="button" class="forum-act-btn danger" data-forum-del-reply="' + esc(r.id) + '">Eyða</button>' : '')
                                 + '</span></div>'
                                 + '<p class="forum-reply-body">' + esc(r.body) + '</p>'
-                                + '<div class="forum-reply-foot"><button type="button" class="forum-reply-vote' + (rMine ? ' active' : '') + '" data-forum-reply-vote="' + esc(r.id) + '" aria-pressed="' + (rMine ? 'true' : 'false') + '" aria-label="' + (rMine ? 'Taka til baka atkvæði á svari' : 'Kjósa svar upp') + '" title="' + (rMine ? 'Taka til baka atkvæði' : 'Kjósa svar upp') + '"><span aria-hidden="true">▲</span> <span class="forum-reply-vote-n">' + esc(rVotes.length) + '</span></button></div>'
+                                + '<div class="forum-reply-foot">'
+                                + (currentUser ? '<button type="button" class="forum-reply-btn" data-forum-reply-to="' + esc(r.id) + '" aria-label="Svara þessari athugasemd"' + lockAttr + '>Svara</button>' : '')
+                                + '<button type="button" class="forum-reply-vote' + (rMine ? ' active' : '') + '" data-forum-reply-vote="' + esc(r.id) + '" aria-pressed="' + (rMine ? 'true' : 'false') + '" aria-label="' + (rMine ? 'Taka til baka atkvæði á svari' : 'Kjósa svar upp') + '" title="' + (rMine ? 'Taka til baka atkvæði' : 'Kjósa svar upp') + '"><span aria-hidden="true">▲</span> <span class="forum-reply-vote-n">' + esc(rVotes.length) + '</span></button></div>'
                                 + '</div>';
                         }).join('')
                         : '<p style="font-size:.84rem;color:var(--text-muted);margin:0 0 .5rem">Engin svör enn — vertu fyrst(ur) til að svara!</p>';
@@ -11217,6 +11285,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                         + (editing ? forumEditFormHtml(t) : t.is_spoiler ? forumSpoilerWrap(t.id, '<p class="forum-body-full">' + esc(t.body) + '</p>' + forumImageHtml(t, false)) : '<p class="forum-body-full">' + esc(t.body) + '</p>' + forumImageHtml(t, false))
                         + '<div class="forum-replies">' + repliesHtml + '</div>'
                         + '<div class="forum-reply-form">'
+                        + forumReplyTargetHtml(t)
                         + '<textarea class="hub-input" id="forumReplyInput-' + esc(t.id) + '" maxlength="2000" placeholder="Skrifaðu svar..."' + lockAttr + '></textarea>'
                         + '<div style="display:flex;align-items:center;gap:.5rem;flex-wrap:wrap">'
                         + '<button type="button" class="btn btn-primary" data-forum-send-reply="' + esc(t.id) + '"' + lockAttr + '>Senda svar</button>'
@@ -11671,14 +11740,18 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
             if (!body || body.length > 2000) { if (st) st.textContent = 'Skrifaðu svar (1–2000 stafir).'; return; }
             if (st) st.textContent = 'Sendir svar...';
             try {
+                const row = { thread_id: threadId, author_id: currentUser.id, body };
+                const targetId = forumReplyTargets.get(threadId);
+                if (targetId && forumRepliesCache.some(x => x.id === targetId && x.thread_id === threadId)) row.reply_to_id = targetId;
                 const { data, error } = await sb
                     .from('forum_replies')
-                    .insert({ thread_id: threadId, author_id: currentUser.id, body })
-                    .select('id,thread_id,author_id,body,created_at')
+                    .insert(row)
+                    .select('id,thread_id,author_id,body,created_at,reply_to_id,reply_to_gone')
                     .single();
                 if (error) throw error;
                 if (inp) inp.value = '';
                 clearForumReplyDraft(threadId);
+                forumReplyTargets.delete(threadId);
                 if (st) st.textContent = '';
                 if (data) {
                     forumRepliesCache.push(data);
@@ -11728,6 +11801,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                 const { error } = await sb.from('forum_replies').delete().eq('id', replyId);
                 if (error) throw error;
                 forumRepliesCache = forumRepliesCache.filter(x => x.id !== replyId);
+                forumRepliesCache.forEach(x => { if (x.reply_to_id === replyId) { x.reply_to_id = null; x.reply_to_gone = true; } });
                 renderForums();
             } catch (err) {
                 console.error('deleteForumReply error:', err);
@@ -11780,6 +11854,32 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
             if (replyVoteBtn) { voteForumReply(replyVoteBtn.getAttribute('data-forum-reply-vote')); return; }
             const delReplyBtn = e.target.closest('[data-forum-del-reply]');
             if (delReplyBtn) { deleteForumReply(delReplyBtn.getAttribute('data-forum-del-reply')); return; }
+            const replyToBtn = e.target.closest('[data-forum-reply-to]');
+            if (replyToBtn) {
+                const target = forumRepliesCache.find(x => x.id === replyToBtn.getAttribute('data-forum-reply-to'));
+                if (target && currentUser) {
+                    forumReplyTargets.set(target.thread_id, target.id);
+                    renderForums();
+                    const ta = document.getElementById('forumReplyInput-' + target.thread_id);
+                    if (ta && !ta.disabled) {
+                        ta.focus({ preventScroll: true });
+                        const form = ta.closest('.forum-reply-form') || ta;
+                        form.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' });
+                    }
+                }
+                return;
+            }
+            const cancelReplyBtn = e.target.closest('[data-forum-cancel-reply]');
+            if (cancelReplyBtn) {
+                const threadId = cancelReplyBtn.getAttribute('data-forum-cancel-reply');
+                forumReplyTargets.delete(threadId);
+                renderForums();
+                const ta = document.getElementById('forumReplyInput-' + threadId);
+                if (ta && !ta.disabled) ta.focus({ preventScroll: true });
+                return;
+            }
+            const jumpBtn = e.target.closest('[data-forum-jump-reply]');
+            if (jumpBtn) { jumpToForumReply(jumpBtn.getAttribute('data-forum-jump-reply')); return; }
         });
 
         let forumPointerStart = null;
