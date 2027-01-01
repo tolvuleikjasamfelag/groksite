@@ -9615,6 +9615,12 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
             }, true);
 
             window.addEventListener('click', e => {
+                if (typeof window.cribFirstAppearanceClick === 'function' && window.cribFirstAppearanceClick(e)) {
+                    cribTouchTap = null;
+                    e.preventDefault();
+                    e.stopImmediatePropagation();
+                    return;
+                }
                 let t = e.target;
                 if (!t || !t.closest) return;
                 const stage = document.getElementById('cribStage');
@@ -19367,6 +19373,7 @@ body:has(#flutningakassiCardModal.active) .tls-guide{visibility:hidden}
   function renderAll(){
     try { renderBlissBox(); } catch (e) {}
     try { renderBoxArrow(); } catch (e) {}
+    try { if (typeof window.syncCribFirstAppearanceArrows === 'function') window.syncCribFirstAppearanceArrows(); } catch (e) {}
     try { renderThemeTip(); } catch (e) {}
     try { maybeShowNoble(); } catch (e) {}
   }
@@ -21053,6 +21060,193 @@ body.is-prufuheimur #cookieNotice{bottom:62px}
     <button type="button" class="dm-claim" id="alagsStatueGo">Skoða í My Crib</button>
   </div>
 </div>
+<style id="crib-first-appearance-style">
+.tls-guide.crib-first-arrow:not(.tls-guide-up) .tls-guide-arrow{order:1}
+</style>
+<script id="crib-first-appearance-script">
+(function(){
+  // Add a first-appearance arrow with one call:
+  // window.cribFirstAppearanceArrow('item_id', '#cribStage .my-item', 'Nýr hlutur! Smelltu á hann.');
+  const items = new Map();
+  const dismissed = new Map();
+  let raf = 0, started = false;
+
+  function viewer(){ return typeof currentUser !== 'undefined' && currentUser ? currentUser : null; }
+  function visiting(){
+    const m = document.getElementById('gamingcribModal');
+    return Boolean((typeof isVisitorMode !== 'undefined' && isVisitorMode) || (m && m.classList.contains('crib-visitor')));
+  }
+  function cribItems(){
+    try { return (cribStateCache && cribStateCache.placed_items) || {}; } catch (e) { return {}; }
+  }
+  function seen(uid, id){
+    if (dismissed.has(uid) && dismissed.get(uid).has(id)) return true;
+    const map = cribItems().first_appearance_seen;
+    return Boolean(map && typeof map === 'object' && Object.prototype.hasOwnProperty.call(map, id) && map[id] === true);
+  }
+  function allowed(){
+    const u = viewer();
+    const m = document.getElementById('gamingcribModal');
+    if (!u || !m || !m.classList.contains('active') || visiting()) return false;
+    if (typeof window.hideUnlocksForMaster === 'function' && window.hideUnlocksForMaster()) return false;
+    if (!window.__PRUFUHEIMUR_ACTIVE) {
+      if (typeof currentProfile === 'undefined' || !currentProfile) return false;
+      if ((currentProfile.id && currentProfile.id !== u.id) || currentProfile.is_admin === true) return false;
+    }
+    if (typeof cribPrefsLoadedFor === 'undefined' || cribPrefsLoadedFor !== u.id) return false;
+    const blockers = ['cribStarterPicker','cribLoadGate','cribIntroCard','laundryCardModal','flutningakassiCardModal','blissBoxModal','nobleStoryModal','alagsStatueModal'];
+    for (const id of blockers) {
+      const n = document.getElementById(id);
+      if (!n) continue;
+      if (n.classList.contains('modal-overlay')) { if (n.classList.contains('active')) return false; }
+      else if (!n.hidden) return false;
+    }
+    return true;
+  }
+  function targetOf(entry){
+    try {
+      const t = typeof entry.target === 'function' ? entry.target() :
+        (typeof entry.target === 'string' ? document.querySelector(entry.target) : entry.target);
+      const stage = document.getElementById('cribStage');
+      if (!t || !t.isConnected || !stage || !stage.contains(t) || !t.getClientRects().length) return null;
+      const r = t.getBoundingClientRect();
+      return r.width > 0 && r.height > 0 ? t : null;
+    } catch (e) { return null; }
+  }
+  function render(){
+    const ok = allowed();
+    const u = viewer();
+    items.forEach((entry, id) => {
+      const target = ok && !seen(u.id, id) ? targetOf(entry) : null;
+      if (!target) {
+        if (entry.el) entry.el.hidden = true;
+        return;
+      }
+      if (!entry.el) {
+        const g = document.createElement('div');
+        g.className = 'tls-guide crib-first-arrow';
+        g.dataset.firstAppearance = id;
+        g.setAttribute('role', 'note');
+        const arrow = document.createElement('div');
+        arrow.className = 'tls-guide-arrow';
+        arrow.setAttribute('aria-hidden', 'true');
+        arrow.textContent = '▼';
+        const tip = document.createElement('div');
+        tip.className = 'tls-guide-tip';
+        g.append(arrow, tip);
+        document.body.appendChild(g);
+        entry.el = g;
+      }
+      const g = entry.el;
+      const tip = g.querySelector('.tls-guide-tip');
+      const text = entry.text || 'Nýr hlutur! Smelltu á hann.';
+      if (tip.textContent !== text) tip.textContent = text;
+      g.hidden = false;
+      const rect = target.getBoundingClientRect();
+      const gw = g.offsetWidth || 200, gh = g.offsetHeight || 90;
+      const cx = rect.left + rect.width / 2;
+      const left = Math.max(8, Math.min(window.innerWidth - gw - 8, cx - gw / 2));
+      let above = rect.top - gh - 6 >= 4;
+      if (!above && rect.bottom + gh + 6 > window.innerHeight - 4) above = true;
+      g.classList.toggle('tls-guide-up', !above);
+      const arrow = g.querySelector('.tls-guide-arrow');
+      const glyph = above ? '▼' : '▲';
+      if (arrow.textContent !== glyph) arrow.textContent = glyph;
+      arrow.style.translate = Math.round(Math.max(-gw / 2 + 20, Math.min(gw / 2 - 20, cx - (left + gw / 2)))) + 'px 0';
+      g.style.left = left.toFixed(0) + 'px';
+      g.style.top = (above ? rect.top - gh - 4 : rect.bottom + 4).toFixed(0) + 'px';
+    });
+  }
+  function schedule(){
+    if (raf) return;
+    raf = requestAnimationFrame(() => { raf = 0; render(); });
+  }
+  function dismiss(id){
+    const u = viewer();
+    if (!u || visiting() || seen(u.id, id) || !allowed()) return;
+    if (!dismissed.has(u.id)) dismissed.set(u.id, new Set());
+    dismissed.get(u.id).add(id);
+    const pi = Object.assign({}, cribItems());
+    const previous = pi.first_appearance_seen;
+    pi.first_appearance_seen = Object.assign({}, previous && typeof previous === 'object' && !Array.isArray(previous) ? previous : {}, {[id]: true});
+    cribStateCache.placed_items = pi;
+    if (typeof saveCribState === 'function') saveCribState();
+    render();
+  }
+  window.cribFirstAppearanceClick = function(e){
+    if (!e || !allowed()) return false;
+    const t = e.target;
+    const stage = document.getElementById('cribStage');
+    if (!(t instanceof Element) || !stage) return false;
+    if (t.closest('#cribEditBar,#cribDirectMoveBar,#cribStarterPicker,#cribLoadGate,#cribIntroCard,#cribShoePopover,#cribLightSwitch,.tls-guide')) return false;
+    let x = e.clientX, y = e.clientY;
+    if (typeof cribTouchTap !== 'undefined' && cribTouchTap && !cribReplayingTap) {
+      if (cribTouchTap.moved) return false;
+      x = cribTouchTap.x; y = cribTouchTap.y;
+    }
+    if (!stage.contains(t)) {
+      if (typeof cribTouchTap === 'undefined' || !cribTouchTap) return false;
+      const actual = document.elementFromPoint(x, y);
+      if (!actual || !stage.contains(actual) || actual.closest('#cribEditBar,#cribDirectMoveBar,#cribStarterPicker,#cribLoadGate,#cribIntroCard')) return false;
+    }
+    const u = viewer();
+    for (const [id, entry] of items) {
+      if (seen(u.id, id)) continue;
+      const target = targetOf(entry);
+      if (!target) continue;
+      const r = target.getBoundingClientRect();
+      const hit = target.contains(t) || (e.detail !== 0 && x >= r.left && x <= r.right && y >= r.top && y <= r.bottom);
+      if (!hit) continue;
+      dismiss(id);
+      // Decorative items such as the statue otherwise pass clicks through to the room.
+      return entry.consume;
+    }
+    return false;
+  };
+
+  function start(){
+    if (started) return;
+    started = true;
+    window.addEventListener('resize', schedule);
+    window.addEventListener('scroll', schedule, true);
+    document.addEventListener('click', () => setTimeout(schedule, 60), true);
+    const modal = document.getElementById('gamingcribModal');
+    if (modal) new MutationObserver(schedule).observe(modal, {attributes:true, attributeFilter:['class']});
+    const stage = document.getElementById('cribStage');
+    if (stage) new MutationObserver(schedule).observe(stage, {childList:true, attributes:true, attributeFilter:['class','style']});
+    for (const id of ['cribStarterPicker','cribLoadGate','cribIntroCard','laundryCardModal','flutningakassiCardModal','blissBoxModal','nobleStoryModal','alagsStatueModal','cribFurnitureLayer']) {
+      const n = document.getElementById(id);
+      if (n) new MutationObserver(schedule).observe(n, {attributes:true, childList:id === 'cribFurnitureLayer', attributeFilter:['class','hidden']});
+    }
+    if (stage && typeof ResizeObserver === 'function') new ResizeObserver(schedule).observe(stage);
+    const previous = window.syncActivityUnlockUi;
+    if (typeof previous === 'function') {
+      window.syncActivityUnlockUi = function(){
+        const result = previous.apply(this, arguments);
+        render();
+        return result;
+      };
+    }
+  }
+
+  window.syncCribFirstAppearanceArrows = render;
+
+  window.cribFirstAppearanceArrow = function(itemId, target, text, options){
+    if (!itemId || !target) return;
+    const id = String(itemId);
+    const prev = items.get(id);
+    if (prev) {
+      prev.target = target;
+      prev.text = text || '';
+      prev.consume = Boolean(options && options.consume);
+    } else {
+      items.set(id, {target:target, text:text || '', consume:Boolean(options && options.consume), el:null});
+    }
+    if (document.body) start();
+    schedule();
+  };
+})();
+</script>
 <script id="alagsprofari-statue-script">
 (function(){
   const KEY = 'alagsprofari_statue';
@@ -21093,7 +21287,12 @@ body.is-prufuheimur #cookieNotice{bottom:62px}
   }
   function statueState(){
     const raw = placed()[KEY];
-    if (!raw || typeof raw !== 'object') return { slot: 'windowsill-1', on: false };
+    if (raw == null) {
+    // A visitor starts with an empty crib until the owner's saved state arrives.
+    if (visiting() && cribStateCache && cribStateCache.first_visit_done === false) return { slot: 'desk-1', on: false };
+    return { slot: 'desk-1', on: true };
+  }
+  if (typeof raw !== 'object') return { slot: 'windowsill-1', on: false };
     const slot = SLOTS.indexOf(raw.slot) >= 0 ? raw.slot : 'windowsill-1';
     return { slot: slot, on: raw.on === true };
   }
@@ -21232,6 +21431,9 @@ body.is-prufuheimur #cookieNotice{bottom:62px}
     if (!st.on) return;
     if (st.slot === 'desk-1' || st.slot === 'desk-2') drawDeskStatue(st.slot);
     else drawSillStatue(st.slot);
+    if (!visiting() && typeof window.cribFirstAppearanceArrow === 'function') {
+      window.cribFirstAppearanceArrow(KEY, '#gamingcribModal #cribStage .alags-statue-desk, #gamingcribModal #cribStage .alags-statue-sill', 'Ný stytta! Smelltu á Álagsprófari.', { consume: true });
+    }
   }
 
   function ensureMenu(){
