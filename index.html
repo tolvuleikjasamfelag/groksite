@@ -21385,6 +21385,22 @@ body.is-prufuheimur #cookieNotice{bottom:62px}
     window.renderCribV2 = wrapped;
   }
 
+  function keepStatue(){
+    const layer = document.getElementById('cribFurnitureLayer');
+    if (!layer || layer.__alagsWatch) return;
+    layer.__alagsWatch = true;
+    new MutationObserver(() => {
+      if (!ownsNow()) return;
+      const st = statueState();
+      if (!st.on) return;
+      const wantDesk = st.slot === 'desk-1' || st.slot === 'desk-2';
+      const have = document.querySelector(wantDesk ? '#gamingcribModal .alags-statue-desk' : '#gamingcribModal .alags-statue-sill');
+      if (!have) {
+        try { renderStatue(); } catch (e) {}
+      }
+    }).observe(layer, { childList: true });
+  }
+
   function hookAuth(){
     const db = client();
     if (!db || !db.auth || authHooked) return false;
@@ -21397,6 +21413,7 @@ body.is-prufuheimur #cookieNotice{bottom:62px}
   function start(){
     wirePopup();
     hookRender();
+    keepStatue();
     ensureMenu();
     if (!hookAuth()) {
       let n = 0;
