@@ -21035,6 +21035,7 @@ body.is-prufuheimur #cookieNotice{bottom:62px}
 #gamingcribModal .alags-statue-sill svg{width:100%;height:100%;display:block;overflow:visible;filter:drop-shadow(0 1px 1.2px rgba(34,20,10,.36))}
 #gamingcribModal .crib-stage[data-light-mode="night-off"] .alags-statue-sill{filter:brightness(.76) saturate(.88)}
 #gamingcribModal .crib-stage[data-light-mode="day-off"] .alags-statue-sill{filter:brightness(.92)}
+#gamingcribModal .alags-statue-desk-layer{position:absolute;inset:0;width:100%;height:100%;z-index:14;pointer-events:none;display:block;overflow:visible}
 #gamingcribModal .alags-statue-desk{pointer-events:none}
 #cribAlagsStatueSec[hidden],#cribAlagsStatueDivider[hidden]{display:none!important}
 #alagsStatueModal{z-index:440;padding:1rem;background:rgba(5,10,20,.78);backdrop-filter:blur(5px)}
@@ -21163,13 +21164,14 @@ body.is-prufuheimur #cookieNotice{bottom:62px}
   }
 
   function clearStatue(){
-    document.querySelectorAll('#gamingcribModal .alags-statue-sill, #gamingcribModal .alags-statue-desk').forEach(n => n.remove());
+    document.querySelectorAll('#gamingcribModal .alags-statue-sill, #gamingcribModal .alags-statue-desk, #gamingcribModal .alags-statue-desk-layer').forEach(n => n.remove());
   }
 
   function drawDeskStatue(slot){
     const svg = document.getElementById('cribRoomSvg');
     const layer = document.getElementById('cribFurnitureLayer');
-    if (!svg || !layer) return;
+    const stage = document.getElementById('cribStage');
+    if (!svg || !layer || !stage) return;
     const layout = layoutName();
     const desk = furnitureDesk(layout);
     const c0 = desk.col, r0 = desk.row;
@@ -21183,7 +21185,14 @@ body.is-prufuheimur #cookieNotice{bottom:62px}
     g.setAttribute('data-statue-slot', slot);
     g.setAttribute('transform', 'translate(' + p[0].toFixed(2) + ' ' + p[1].toFixed(2) + ') scale(' + scale.toFixed(3) + ') translate(-40 -94)');
     g.innerHTML = statueMarkup().replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '');
-    layer.appendChild(g);
+    // A separate room-sized SVG puts only this statue above the windowsill.
+    const overlay = document.createElementNS(NS, 'svg');
+    overlay.setAttribute('class', 'alags-statue-desk-layer');
+    overlay.setAttribute('viewBox', svg.getAttribute('viewBox') || '0 0 1280 720');
+    if (svg.hasAttribute('preserveAspectRatio')) overlay.setAttribute('preserveAspectRatio', svg.getAttribute('preserveAspectRatio'));
+    overlay.setAttribute('aria-hidden', 'true');
+    overlay.appendChild(g);
+    stage.appendChild(overlay);
   }
 
   function drawSillStatue(slot){
@@ -21395,7 +21404,7 @@ body.is-prufuheimur #cookieNotice{bottom:62px}
       if (!st.on) return;
       const wantDesk = st.slot === 'desk-1' || st.slot === 'desk-2';
       const have = document.querySelector(wantDesk ? '#gamingcribModal .alags-statue-desk' : '#gamingcribModal .alags-statue-sill');
-      if (!have) {
+      if (!have || wantDesk) {
         try { renderStatue(); } catch (e) {}
       }
     }).observe(layer, { childList: true });
