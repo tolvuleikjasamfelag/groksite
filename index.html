@@ -8839,9 +8839,11 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
 
         async function signOutUser(){
             if (!sb) return;
+            if (typeof window.stopMemberPresenceForSignOut === 'function') window.stopMemberPresenceForSignOut();
             let flushed = true;
             try { flushed = await flushCribStateBeforeSignOut(); } catch (e) { flushed = false; }
-            await sb.auth.signOut();
+            try { await sb.auth.signOut(); }
+            finally { if (typeof window.resumeMemberPresenceAfterSignOut === 'function') window.resumeMemberPresenceAfterSignOut(); }
             /* Only drop the local cache once Supabase confirmed the save; otherwise keep it so it can re-merge on next login. */
             if (flushed) clearUserCacheOnSignOut();
             currentUser = null;
@@ -8865,6 +8867,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
 
         const DISCORD_ICON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="flex:none"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>';
         function updateAuthUI(){
+            if (typeof window.syncMemberPresence === 'function') window.syncMemberPresence();
             if (typeof window.syncHubNotifications === 'function') window.syncHubNotifications();
             if (typeof window.syncStreamerPromotes === 'function') window.syncStreamerPromotes();
             try { updateMemberPreviewUI(); } catch (e) {}
@@ -9870,6 +9873,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                     + '</div>';
             }).join('');
             renderMembersPager(pages);
+            if (typeof window.paintMemberPresence === 'function') window.paintMemberPresence();
         }
 
         const MEMBERS_PER_PAGE = (window.matchMedia && matchMedia('(max-width:640px)').matches) ? 10 : 14;
@@ -9954,8 +9958,11 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                     const names = (listed.data || []).map(f => uid + '/' + f.name);
                     if (names.length) await sb.storage.from('thread-images').remove(names);
                 } catch (e) {}
+                const presenceUid = currentUser.id;
                 const { error } = await sb.rpc('delete_my_account');
                 if (error) throw error;
+                if (typeof window.clearMemberPresencePreference === 'function') window.clearMemberPresencePreference(presenceUid);
+                if (typeof window.stopMemberPresenceForSignOut === 'function') window.stopMemberPresenceForSignOut();
                 try { await sb.auth.signOut(); } catch (e) {}
                 closeProfileModal();
                 alert('Aðganginum þínum og gögnum hefur verið eytt. Takk fyrir samveruna 💙');
@@ -10050,6 +10057,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
             modal.classList.add('active');
             if (isMe) {
                 try { saMountProfile(); } catch (e) { console.warn(e); }
+                if (typeof window.mountMemberPresenceSetting === 'function') window.mountMemberPresenceSetting(id);
                 renderDraftGames();
                 const ng = document.getElementById('newGameInput');
                 if (ng) ng.addEventListener('keydown', ev => { if (ev.key === 'Enter') { ev.preventDefault(); addDraftGame(); } });
@@ -17776,6 +17784,210 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
     if (!authHooked) authHooked = hookAuth();
   };
   if (sb) window.hookCribCollectiblesAuth();
+})();
+</script>
+<style id="member-presence-style">
+#members #membersList .member-row.member-online>.member-avatar,#members #membersList .member-row.member-online>.member-avatar-fallback{outline:2px solid #22c55e;outline-offset:1px}
+.member-online-label{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+#presenceSetting{margin-top:.85rem;padding:.7rem .8rem;border:1px solid var(--border);border-radius:10px}
+#presenceSetting label{display:flex;align-items:center;gap:.55rem;font-size:.9rem;font-weight:700;cursor:pointer}
+#presenceSetting input{width:18px;height:18px;margin:0;accent-color:#22c55e;flex-shrink:0}
+#presenceSetting p{margin:.3rem 0 0;font-size:.8rem;color:var(--text-muted)}
+</style>
+<script id="member-presence-script">
+(function(){
+  const TOPIC = 'glhf-online-members';
+  const HIDDEN_PAUSE_MS = 5 * 60 * 1000;
+  const fallback = new Map();
+  let state = null, online = new Set(), connecting = false;
+  let removal = Promise.resolve();
+  let paused = document.hidden, pauseTimer = null, unloaded = false, signingOut = false;
+  const storageKey = id => 'tls_hide_online:' + id;
+  const viewer = () => (typeof currentUser !== 'undefined' && currentUser && typeof sb !== 'undefined' && sb && !signingOut) ? currentUser.id : null;
+  const wanted = () => (!paused && !unloaded) ? viewer() : null;
+
+  function isHidden(id){
+    if (fallback.has(id)) return fallback.get(id);
+    try { return localStorage.getItem(storageKey(id)) === '1'; } catch (e) { return false; }
+  }
+  function paint(){
+    const id = viewer();
+    document.querySelectorAll('#membersList .member-row[data-profile-id]').forEach(row => {
+      const mid = row.getAttribute('data-profile-id');
+      const show = Boolean(id && online.has(mid) && !(mid === id && isHidden(id)));
+      row.classList.toggle('member-online', show);
+      let label = row.querySelector('.member-online-label');
+      if (show && !label) {
+        label = document.createElement('span');
+        label.className = 'member-online-label';
+        label.textContent = ' – á síðunni núna';
+        (row.querySelector('.member-name') || row).appendChild(label);
+      } else if (!show && label) label.remove();
+    });
+  }
+  function safe(fn){
+    try { return Promise.resolve(fn()).catch(() => 'error'); } catch (e) { return Promise.resolve('error'); }
+  }
+  function publish(s){
+    if (!s || !s.joined) return;
+    s.queue = s.queue.then(async () => {
+      if (state !== s || !s.joined) return;
+      const want = wanted() === s.id && !isHidden(s.id);
+      if (want === s.tracked) return;
+      if (want) {
+        s.tracked = true;
+        const result = await safe(() => s.ch.track({ user_id: s.id }));
+        if (result !== 'ok') s.tracked = false;
+      } else {
+        const result = await safe(() => s.ch.untrack());
+        if (result === 'ok') s.tracked = false;
+      }
+    });
+  }
+  function drop(){
+    const s = state;
+    state = null;
+    online.clear();
+    if (s) {
+      if (s.joined && s.tracked) safe(() => s.ch.untrack());
+      removal = Promise.all([removal, safe(() => s.client.removeChannel(s.ch))]).then(() => {});
+    }
+    paint();
+  }
+  async function connect(){
+    if (connecting) return;
+    connecting = true;
+    let attempted = null, retry = false;
+    try {
+      await removal;
+      const id = wanted();
+      if (!id || state) return;
+      attempted = id;
+      // realtime is authorized with the current login; call without a token to keep automatic refresh.
+      await sb.realtime.setAuth();
+      if (wanted() !== id || state) { retry = true; return; }
+      const client = sb;
+      // No custom presence key: hidden members never share their user id.
+      const ch = client.channel(TOPIC, { config: { private: true } });
+      const s = { ch, client, id, joined: false, tracked: false, queue: Promise.resolve() };
+      state = s;
+      ch.on('presence', { event: 'sync' }, () => {
+        if (state !== s) return;
+        const next = new Set();
+        Object.values(ch.presenceState() || {}).forEach(list => {
+          (Array.isArray(list) ? list : []).forEach(p => { if (p && typeof p.user_id === 'string') next.add(p.user_id); });
+        });
+        online = next;
+        paint();
+      });
+      ch.subscribe(status => {
+        if (state !== s) return;
+        if (status === 'SUBSCRIBED') {
+          s.joined = true;
+          s.tracked = false;
+          publish(s);
+        } else {
+          s.joined = false;
+          s.tracked = false;
+          online.clear();
+          paint();
+        }
+      });
+    } catch (e) {
+      drop();
+    } finally {
+      connecting = false;
+      const id = wanted();
+      if (!state && id && (retry || id !== attempted)) setTimeout(sync, 0);
+    }
+  }
+  function sync(){
+    try {
+      const id = wanted();
+      if (state && state.id !== id) drop();
+      if (id) {
+        if (state) publish(state);
+        else connect();
+      }
+      paint();
+    } catch (e) { /* Presence is optional; the rest of the site keeps working. */ }
+  }
+  function mountProfile(id){
+    const st = document.getElementById('profileSaveStatus');
+    if (!st || !viewer() || viewer() !== id || document.getElementById('presenceSetting')) return;
+    const box = document.createElement('div');
+    box.id = 'presenceSetting';
+    box.innerHTML = '<label for="hideOnlinePresence"><input type="checkbox" id="hideOnlinePresence" aria-describedby="presenceSettingHint"><span>Fela þegar ég er á síðunni</span></label>'
+      + '<p id="presenceSettingHint">Grænn hringur í Meðlimir &amp; ELO sýnir annars innskráðum meðlimum að þú ert með glhf.is opið. Merktu hér við til að hætta að sýna það. Breytingin tekur strax gildi og vistast aðeins í þessum vafra.</p>';
+    // Place immediately after the save status so existing streamer settings stay together.
+    st.insertAdjacentElement('afterend', box);
+    const input = box.querySelector('input');
+    input.checked = isHidden(id);
+    input.addEventListener('change', () => {
+      if (viewer() !== id) return;
+      const hide = input.checked;
+      try {
+        if (hide) localStorage.setItem(storageKey(id), '1');
+        else localStorage.removeItem(storageKey(id));
+        fallback.delete(id);
+      } catch (e) {
+        fallback.set(id, hide);
+        box.querySelector('p').textContent = 'Breytingin tekur strax gildi, en vafrinn gat ekki vistað hana til næsta skiptis.';
+      }
+      if (hide) online.delete(id);
+      paint();
+      sync();
+    });
+  }
+  window.syncMemberPresence = sync;
+  window.paintMemberPresence = paint;
+  window.mountMemberPresenceSetting = mountProfile;
+  window.stopMemberPresenceForSignOut = function(){
+    signingOut = true;
+    drop();
+  };
+  window.resumeMemberPresenceAfterSignOut = function(){
+    signingOut = false;
+    sync();
+  };
+  window.clearMemberPresencePreference = function(id){
+    fallback.delete(id);
+    try { localStorage.removeItem(storageKey(id)); } catch (e) {}
+  };
+
+  window.addEventListener('storage', e => {
+    const id = viewer();
+    if (!id || (e.key !== null && e.key !== storageKey(id))) return;
+    fallback.delete(id);
+    if (isHidden(id)) online.delete(id);
+    const input = document.getElementById('hideOnlinePresence');
+    if (input) input.checked = isHidden(id);
+    sync();
+  });
+  function schedulePause(){
+    clearTimeout(pauseTimer);
+    pauseTimer = setTimeout(() => { paused = true; sync(); }, HIDDEN_PAUSE_MS);
+  }
+  document.addEventListener('visibilitychange', () => {
+    clearTimeout(pauseTimer);
+    if (document.hidden) schedulePause();
+    else { paused = false; sync(); }
+  });
+  if (document.hidden) { paused = false; schedulePause(); }
+  window.addEventListener('pagehide', () => {
+    unloaded = true;
+    clearTimeout(pauseTimer);
+    drop();
+  });
+  window.addEventListener('pageshow', e => {
+    if (!unloaded && !e.persisted) return;
+    unloaded = false;
+    paused = false;
+    clearTimeout(pauseTimer);
+    if (document.hidden) schedulePause();
+    sync();
+  });
+  sync();
 })();
 </script>
 </body>
