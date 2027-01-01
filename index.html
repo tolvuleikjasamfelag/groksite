@@ -19299,11 +19299,11 @@ body:has(#flutningakassiCardModal.active) .tls-guide{visibility:hidden}
   const PAKO_TOPIC = 'glhf-online-pako';
   const sandbox = Boolean(window.__PRUFUHEIMUR_ACTIVE);
   const ONLINE_METER_BANDS = [
-    { min: 0, color: '#ef4444' },  // red: <5%
-    { min: 5, color: '#f97316' },  // orange: 5–10%
-    { min: 10, color: '#eab308' }, // yellow: 10–20%
-    { min: 20, color: '#22c55e' }, // green: 20–35%
-    { min: 35, color: '#3b82f6' }  // blue: ≥35%
+    { min: 0, color: '#ef4444', label: '🪫 Lítil orka' },  // red: <5%
+    { min: 5, color: '#f97316', label: '🔋 Hleðst upp' },  // orange: 5–10%
+    { min: 10, color: '#eab308', label: '⚡ Komin á skrið' }, // yellow: 10–20%
+    { min: 20, color: '#22c55e', label: '💨 Á fullum krafti' }, // green: 20–35%
+    { min: 35, color: '#3b82f6', label: '🚀 Ofurhraði!' }  // blue: ≥35%
   ];
   let pakoOnline = false;
   const PAKO_TIP = 'virtual-pako';
@@ -19374,9 +19374,9 @@ body:has(#flutningakassiCardModal.active) .tls-guide{visibility:hidden}
       fill.style.backgroundColor = band.color;
       fill.style.color = band.color;
       const description = onlineCount + ' af ' + total + ' á netinu';
-      meter.removeAttribute('title');
+      meter.title = band.label;
       meter.setAttribute('aria-valuenow', String(Math.round(share)));
-      meter.setAttribute('aria-valuetext', description);
+      meter.setAttribute('aria-valuetext', band.label);
     }
     const list = document.getElementById('membersList');
     let pakoRow = document.getElementById('pakoOnlineRow');
