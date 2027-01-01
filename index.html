@@ -11849,6 +11849,12 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
             if (av) return '<img class="forum-avatar" src="' + esc(av) + '" alt="' + esc(name) + '" loading="lazy" decoding="async" data-avatar-fb="' + esc(name.charAt(0).toUpperCase() || 'M') + '">';
             return '<span class="forum-avatar-fb">' + esc(name.charAt(0).toUpperCase() || 'M') + '</span>';
         }
+        function forumThreadAuthorName(t){
+            return t && t.as_pako === true ? '#0 Pakó' : forumAuthorName(t && t.author_id);
+        }
+        function forumPakoAuthorHtml(){
+            return '<span class="forum-author" title="Pakó" onclick="event.stopPropagation()"><img class="forum-avatar" src="pako.webp" alt="" loading="lazy" decoding="async" data-avatar-fb="P"><span>#0 Pakó <span title="Pakó" aria-label="Pakó" style="font-size:.72rem;line-height:1">🐧</span></span></span>';
+        }
         function forumFmtTime(iso){
             if (!iso) return '';
             const d = new Date(iso);
@@ -11934,7 +11940,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
             }
             const editRevAtLoad = forumEditRevision;
             const [tRes, rRes, vRes, rvRes] = await Promise.all([
-                sb.from('forum_threads').select('id,author_id,category,title,body,pinned,is_spoiler,image_url,thumb_url,image_path,created_at,updated_at,edited_at').order('pinned', { ascending: false }).order('created_at', { ascending: false }),
+                sb.from('forum_threads').select('id,author_id,category,title,body,pinned,is_spoiler,image_url,thumb_url,image_path,created_at,updated_at,edited_at,as_pako').order('pinned', { ascending: false }).order('created_at', { ascending: false }),
                 sb.from('forum_replies').select('id,thread_id,author_id,body,created_at,reply_to_id,reply_to_gone').order('created_at', { ascending: true }),
                 sb.from('forum_votes').select('thread_id,user_id,value'),
                 sb.from('forum_reply_votes').select('reply_id,user_id')
@@ -11959,7 +11965,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
         let forumEditPreserveReply = false;
         let forumEditRevision = 0;
         const forumRecentEdits = new Map();
-        const FORUM_EDIT_COLUMNS = 'id,author_id,category,title,body,pinned,is_spoiler,image_url,thumb_url,image_path,created_at,updated_at,edited_at';
+        const FORUM_EDIT_COLUMNS = 'id,author_id,category,title,body,pinned,is_spoiler,image_url,thumb_url,image_path,created_at,updated_at,edited_at,as_pako';
 
         function canEditForumThread(t){
             return Boolean(t && currentUser && currentUser.id === t.author_id
@@ -12039,7 +12045,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
         }
         function rememberForumEdit(data){
             const fields = {};
-            ['category','title','body','is_spoiler','updated_at','edited_at'].forEach(k => { if (k in data) fields[k] = data[k]; });
+            ['category','title','body','is_spoiler','updated_at','edited_at','as_pako'].forEach(k => { if (k in data) fields[k] = data[k]; });
             forumRecentEdits.set(data.id, { rev: ++forumEditRevision, data: fields });
             forumThreadsCache.forEach(t => { if (t.id === data.id) Object.assign(t, fields); });
         }
@@ -12085,7 +12091,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                     if (updated && forumExpandedId === e.id) {
                         if (forumActiveCategory !== 'Allt' && forumActiveCategory !== updated.category) forumActiveCategory = 'Allt';
                         const needle = forumSearch.trim().toLowerCase();
-                        if (needle && ![updated.title, updated.body, updated.category, forumAuthorName(updated.author_id)].some(v => String(v || '').toLowerCase().includes(needle))) {
+                        if (needle && ![updated.title, updated.body, updated.category, forumThreadAuthorName(updated)].some(v => String(v || '').toLowerCase().includes(needle))) {
                             forumSearch = '';
                             const search = document.getElementById('forumSearchInput');
                             if (search) search.value = '';
@@ -12292,7 +12298,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                 ? forumThreadsCache.filter(t => t.category !== FORUM_LIVE_CAT)
                 : forumThreadsCache.filter(t => t.category === forumActiveCategory))
                 .filter(t => t.category !== FORUM_LIVE_CAT || forumStaff || (currentUser && t.author_id === currentUser.id))
-                .filter(t => !needle || [t.title, t.body, t.category, forumAuthorName(t.author_id)].some(v => String(v || '').toLowerCase().includes(needle)));
+                .filter(t => !needle || [t.title, t.body, t.category, forumThreadAuthorName(t)].some(v => String(v || '').toLowerCase().includes(needle)));
             const byNewest = (a, b) => {
                 if (Boolean(b.pinned) !== Boolean(a.pinned)) return b.pinned ? 1 : -1;
                 return Date.parse(b.created_at || 0) - Date.parse(a.created_at || 0);
@@ -12323,7 +12329,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                 const canModerateThread = Boolean(currentUser && (currentUser.id === t.author_id || (isLive ? isAdminNow() : isAdmin)));
                 const canDel = Boolean(currentUser && (currentUser.id === t.author_id || (isLive ? isAdminNow() : isAdmin) || modCanDeletePublic));
                 const canDelImg = Boolean(t.image_path && currentUser && (currentUser.id === t.author_id || isAdmin || (typeof isModNow === 'function' && isModNow())));
-                const authorName = forumAuthorName(t.author_id);
+                const authorName = forumThreadAuthorName(t);
                 const snippet = t.body.length > 160 ? t.body.slice(0, 157) + '...' : t.body;
                 let drawerHtml = '';
                 if (isOpen) {
@@ -12373,7 +12379,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                     + (t.pinned ? '<span class="forum-pin-badge">📌 Fest</span>' : '')
                     + '<span class="forum-cat-badge" data-cat="' + esc(t.category) + '">' + esc(t.category) + '</span>'
                     + (t.is_spoiler ? '<span class="forum-spoiler-badge">⚠️ Spoiler</span>' : '')
-                    + (t.author_id ? '<button type="button" class="forum-author forum-author-btn" title="Skoða prófíl" onclick="event.stopPropagation();openProfileById(\'' + esc(t.author_id) + '\')">' + forumAuthorAvatarHtml(t.author_id) + esc(authorName) + '</button>' : '<span class="forum-author">' + forumAuthorAvatarHtml(t.author_id) + esc(authorName) + '</span>')
+                    + (t.as_pako === true ? forumPakoAuthorHtml() : t.author_id ? '<button type="button" class="forum-author forum-author-btn" title="Skoða prófíl" onclick="event.stopPropagation();openProfileById(\'' + esc(t.author_id) + '\')">' + forumAuthorAvatarHtml(t.author_id) + esc(authorName) + '</button>' : '<span class="forum-author">' + forumAuthorAvatarHtml(t.author_id) + esc(authorName) + '</span>')
                     + '<span title="' + esc(forumFmtTime(t.created_at)) + '">· ' + esc(forumRelTime(t.created_at)) + '</span>'
                     + (t.edited_at ? '<span class="forum-edited" title="' + esc(forumFmtTime(t.edited_at)) + '">· breytt</span>' : '')
                     + '<span>· 💬 ' + replies.length + (replies.length === 1 ? ' svar' : ' svör') + '</span>'
@@ -12659,7 +12665,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                 const { data, error } = await sb
                     .from('forum_threads')
                     .insert(row)
-                    .select('id,author_id,category,title,body,pinned,is_spoiler,image_url,thumb_url,image_path,created_at,updated_at,edited_at')
+                    .select('id,author_id,category,title,body,pinned,is_spoiler,image_url,thumb_url,image_path,created_at,updated_at,edited_at,as_pako')
                     .single();
                 if (error) throw error;
                 clearForumImagePick();
