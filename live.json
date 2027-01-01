@@ -1,6 +1,18 @@
 {
-  "updated_at": "2027-01-01T21:28:14Z",
+  "updated_at": "2027-01-01T22:06:37Z",
   "live": [
+    {
+      "name": "JOISPOI",
+      "platform": "twitch",
+      "handle": "joispoi24",
+      "url": "https://www.twitch.tv/joispoi24",
+      "title": "GIRL ON STREAM - OPENING CASES!!! - !upgrader",
+      "game": "Counter-Strike",
+      "viewers": 38,
+      "video_id": null,
+      "thumbnail": "https://static-cdn.jtvnw.net/previews-ttv/live_user_joispoi24-1280x720.jpg",
+      "confirmed_at": "2027-01-01T22:06:37Z"
+    },
     {
       "name": "GameTíví",
       "platform": "twitch",
@@ -8,10 +20,10 @@
       "url": "https://www.twitch.tv/gametiviis",
       "title": "PITTURINN - iRacing session",
       "game": "iRacing",
-      "viewers": 16,
+      "viewers": 24,
       "video_id": null,
       "thumbnail": "https://static-cdn.jtvnw.net/previews-ttv/live_user_gametiviis-1280x720.jpg",
-      "confirmed_at": "2027-01-01T21:28:14Z"
+      "confirmed_at": "2027-01-01T22:06:37Z"
     },
     {
       "name": "manello_",
@@ -19,11 +31,11 @@
       "handle": "manello_",
       "url": "https://www.twitch.tv/manello_",
       "title": "GTA 6! Code manello_ on gamersupps.gg for 10% | #ad #gamersupps #rockstargames #gtavi #gta6 #gta",
-      "game": "Grand Theft Auto VI",
-      "viewers": 2,
+      "game": "Rainbow Six Siege",
+      "viewers": 3,
       "video_id": null,
       "thumbnail": "https://static-cdn.jtvnw.net/previews-ttv/live_user_manello_-1280x720.jpg",
-      "confirmed_at": "2027-01-01T21:28:14Z"
+      "confirmed_at": "2027-01-01T22:06:37Z"
     },
     {
       "name": "DiddiDidrix",
@@ -35,7 +47,7 @@
       "viewers": 1,
       "video_id": null,
       "thumbnail": "https://static-cdn.jtvnw.net/previews-ttv/live_user_diddididrix-1280x720.jpg",
-      "confirmed_at": "2027-01-01T21:28:14Z"
+      "confirmed_at": "2027-01-01T22:06:37Z"
     }
   ]
 }
