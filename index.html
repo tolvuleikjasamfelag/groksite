@@ -19374,7 +19374,7 @@ body:has(#flutningakassiCardModal.active) .tls-guide{visibility:hidden}
       fill.style.backgroundColor = band.color;
       fill.style.color = band.color;
       const description = onlineCount + ' af ' + total + ' á netinu';
-      meter.title = description;
+      meter.removeAttribute('title');
       meter.setAttribute('aria-valuenow', String(Math.round(share)));
       meter.setAttribute('aria-valuetext', description);
     }
