@@ -109,6 +109,11 @@
         }
         /* 1994 Disc: cool grey-blue tiled BIOS backdrop, 3D raised slate-blue menu panels, teal/periwinkle/gold accents (IP-free) */
         [data-theme="retro-ps1"] {
+            /* Fastur bakgrunnur (background-attachment:fixed) er nú á html::before í stað body, svo vafrinn þarf ekki að mála hann aftur við skroll. --bg helst óbreytt. */
+            --bg1:repeating-linear-gradient(0deg,rgba(215,228,255,.055) 0 1px,rgba(8,12,26,.07) 1px 2px,transparent 2px 30px),repeating-linear-gradient(90deg,rgba(215,228,255,.05) 0 1px,rgba(8,12,26,.07) 1px 2px,transparent 2px 30px),repeating-conic-gradient(rgba(255,255,255,.022) 0% 25%,rgba(0,0,0,.025) 0% 50%),linear-gradient(150deg,#2d3c62 0%,#3d4f7a 45%,#232f4f 100%);
+            --bg1-size:auto,auto,6px 6px,auto;
+            --bg2:transparent;
+            --bg-base:#2a385b;
             --bg:#2a385b; --bg-card:#33436a; --bg-elevated:#3c4d73; --input-bg:#1e2946;
             --accent:#6ef2e6; --accent-soft:#ffd65a; --text:#f7faff; --text-muted:#d5e2ff;
             --border:#9eb2d9;
@@ -162,6 +167,10 @@
 
         /* ===== Pack 2: 8 more custom skins ===== */
         [data-theme="ps2-menu"] {
+            /* Fastur bakgrunnur (background-attachment:fixed) er nú á html::before í stað body, svo vafrinn þarf ekki að mála hann aftur við skroll. --bg helst óbreytt. */
+            --bg1:radial-gradient(ellipse 80% 50% at 50% 0%,rgba(43,127,255,.28) 0%,rgba(43,127,255,0) 70%),radial-gradient(ellipse 50% 40% at 100% 100%,rgba(56,189,248,.10) 0%,rgba(56,189,248,0) 70%);
+            --bg2:transparent;
+            --bg-base:#050811;
             --bg:#050811; --bg-card:#0d1629; --bg-elevated:#14213d; --input-bg:#070d1c;
             --accent:#2b7fff; --accent-soft:#38bdf8; --text:#eef4ff; --text-muted:#a9bcdf;
             --border:#233a66;
@@ -177,6 +186,11 @@
             --card-shadow:0 0 0 1px rgba(43,127,255,.12), 0 8px 26px rgba(0,0,0,.55); --scheme:dark;
         }
         [data-theme="xbox-og"] {
+            /* Fastur bakgrunnur (background-attachment:fixed) er nú á html::before í stað body, svo vafrinn þarf ekki að mála hann aftur við skroll. --bg helst óbreytt. */
+            --bg1:linear-gradient(rgba(110,230,30,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(110,230,30,.05) 1px,transparent 1px),radial-gradient(ellipse 70% 40% at 50% 0%,rgba(110,230,30,.12) 0%,rgba(110,230,30,0) 70%);
+            --bg1-size:28px 28px,28px 28px,auto;
+            --bg2:transparent;
+            --bg-base:#050a05;
             --bg:#050a05; --bg-card:#0d170d; --bg-elevated:#152615; --input-bg:#050a05;
             --accent:#6ee61e; --accent-soft:#8cff2e; --text:#e6ffe6; --text-muted:#a9d6a9;
             --border:#3f8f1c;
@@ -192,6 +206,10 @@
             --card-shadow:0 0 14px rgba(110,230,30,.10); --scheme:dark;
         }
         [data-theme="wow-forever"] {
+            /* Fastur bakgrunnur (background-attachment:fixed) er nú á html::before í stað body, svo vafrinn þarf ekki að mála hann aftur við skroll. --bg helst óbreytt. */
+            --bg1:radial-gradient(ellipse 70% 40% at 50% 0%,rgba(212,162,56,.14) 0%,rgba(212,162,56,0) 70%);
+            --bg2:transparent;
+            --bg-base:#14100b;
             --bg:#14100b; --bg-card:#211a12; --bg-elevated:#2d2318; --input-bg:#14100b;
             --accent:#d4a238; --accent-soft:#f0c75e; --text:#f4e8cd; --text-muted:#cbbd9c;
             --border:#8a6a28;
@@ -239,7 +257,11 @@
             --card-shadow:inset 0 1px 0 rgba(255,255,255,.05), 0 2px 6px rgba(0,0,0,.35); --scheme:dark;
         }
         [data-theme="holiday-1989"] {
-            --bg:radial-gradient(2.5px 2.5px at 8% 12%,rgba(255,255,255,0.9),transparent 70%),radial-gradient(1.5px 1.5px at 18% 40%,rgba(255,255,255,0.8),transparent 70%),radial-gradient(3px 3px at 27% 7%,rgba(255,255,255,0.85),transparent 70%),radial-gradient(2px 2px at 35% 70%,rgba(255,255,255,0.75),transparent 70%),radial-gradient(1.5px 1.5px at 44% 22%,rgba(255,255,255,0.8),transparent 70%),radial-gradient(2.5px 2.5px at 52% 88%,rgba(255,255,255,0.7),transparent 70%),radial-gradient(2px 2px at 61% 48%,rgba(255,255,255,0.8),transparent 70%),radial-gradient(3px 3px at 70% 15%,rgba(255,255,255,0.85),transparent 70%),radial-gradient(1.5px 1.5px at 78% 64%,rgba(255,255,255,0.75),transparent 70%),radial-gradient(2.5px 2.5px at 86% 33%,rgba(255,255,255,0.85),transparent 70%),radial-gradient(2px 2px at 93% 80%,rgba(255,255,255,0.75),transparent 70%),radial-gradient(1.5px 1.5px at 4% 58%,rgba(255,255,255,0.7),transparent 70%),radial-gradient(2px 2px at 15% 93%,rgba(255,255,255,0.7),transparent 70%),radial-gradient(2.5px 2.5px at 66% 96%,rgba(255,255,255,0.65),transparent 70%),radial-gradient(1.5px 1.5px at 97% 6%,rgba(255,255,255,0.8),transparent 70%),radial-gradient(ellipse at 50% 0%,#1a4a32 0%,transparent 60%),linear-gradient(180deg,#0b2318 0%,#123625 100%) fixed;
+            /* Bakgrunnur skipt í tvo: --bg1 (aftasti layerinn, kyrr á html::before) og --bg2 (hinir, skrolla með body). --bg er óbreytt samsetning fyrir allt annað sem notar var(--bg). */
+            --bg1:linear-gradient(180deg,#0b2318 0%,#123625 100%);
+            --bg2:radial-gradient(2.5px 2.5px at 8% 12%,rgba(255,255,255,0.9),transparent 70%),radial-gradient(1.5px 1.5px at 18% 40%,rgba(255,255,255,0.8),transparent 70%),radial-gradient(3px 3px at 27% 7%,rgba(255,255,255,0.85),transparent 70%),radial-gradient(2px 2px at 35% 70%,rgba(255,255,255,0.75),transparent 70%),radial-gradient(1.5px 1.5px at 44% 22%,rgba(255,255,255,0.8),transparent 70%),radial-gradient(2.5px 2.5px at 52% 88%,rgba(255,255,255,0.7),transparent 70%),radial-gradient(2px 2px at 61% 48%,rgba(255,255,255,0.8),transparent 70%),radial-gradient(3px 3px at 70% 15%,rgba(255,255,255,0.85),transparent 70%),radial-gradient(1.5px 1.5px at 78% 64%,rgba(255,255,255,0.75),transparent 70%),radial-gradient(2.5px 2.5px at 86% 33%,rgba(255,255,255,0.85),transparent 70%),radial-gradient(2px 2px at 93% 80%,rgba(255,255,255,0.75),transparent 70%),radial-gradient(1.5px 1.5px at 4% 58%,rgba(255,255,255,0.7),transparent 70%),radial-gradient(2px 2px at 15% 93%,rgba(255,255,255,0.7),transparent 70%),radial-gradient(2.5px 2.5px at 66% 96%,rgba(255,255,255,0.65),transparent 70%),radial-gradient(1.5px 1.5px at 97% 6%,rgba(255,255,255,0.8),transparent 70%),radial-gradient(ellipse at 50% 0%,#1a4a32 0%,transparent 60%);
+            --bg-base:#123625;
+            --bg:var(--bg2), var(--bg1) fixed;
             --bg-deep:#0b2318; --bg-card:#4b121b; --bg-elevated:#5a1620; --input-bg:#3b0d14;
             --accent:#ffd25a; --accent-soft:#ffe08f; --text:#ffffff; --text-muted:#f3dcd2;
             --border:rgba(255,210,90,.38);
@@ -255,7 +277,11 @@
         }
 
         [data-theme="augnhvild"] {
-            --bg:radial-gradient(ellipse at 50% 0%,#2b1f16 0%,transparent 62%),linear-gradient(180deg,#110c09 0%,#18120d 100%) fixed;
+            /* Bakgrunnur skipt í tvo: --bg1 (aftasti layerinn, kyrr á html::before) og --bg2 (fremri, skrollar með body). --bg er óbreytt samsetning fyrir allt annað sem notar var(--bg). */
+            --bg1:linear-gradient(180deg,#110c09 0%,#18120d 100%);
+            --bg2:radial-gradient(ellipse at 50% 0%,#2b1f16 0%,transparent 62%);
+            --bg-base:#18120d;
+            --bg:var(--bg2), var(--bg1) fixed;
             --bg-deep:#110c09; --bg-card:#211811; --bg-elevated:#2b1f16; --input-bg:#18120d;
             --accent:#d4833b; --accent-soft:#e8a85e; --text:#e6d4bc; --text-muted:#b59b7d;
             --border:rgba(212,131,59,.22);
@@ -278,6 +304,11 @@
 
         /* ===== Noble-3310 (2000): slate-blue/silver-grey 2000 plastic brick phone shell with recessed backlit olive-green LCD bubbles, original & logo-free ===== */
         [data-theme="noble-3310"] {
+            /* Fastur bakgrunnur (background-attachment:fixed) er nú á html::before í stað body, svo vafrinn þarf ekki að mála hann aftur við skroll. --bg helst óbreytt. */
+            --bg1:radial-gradient(rgba(255,255,255,.035) .7px,transparent 1px),radial-gradient(rgba(10,16,24,.07) .7px,transparent 1px),linear-gradient(180deg,#49586b 0%,#3f4d5e 45%,#3a4757 100%);
+            --bg1-size:3px 3px,5px 5px,100% 100%;
+            --bg2:transparent;
+            --bg-base:#435264;
             --bg:#435264; --bg-deep:#364354; --bg-card:#92a57d; --bg-elevated:#9eb388; --input-bg:#9eb388;
             --accent:#54b9da; --accent-soft:#7fcbe4; --text:#e9edf1; --text-muted:#c3ccd5;
             --border:#2e3a48;
@@ -294,7 +325,7 @@
             --gold:#c7ccd2;
         }
         /* Shell: matte slate-blue molded plastic */
-        [data-theme="noble-3310"] body{background-color:#435264;background-image:radial-gradient(rgba(255,255,255,.035) .7px,transparent 1px),radial-gradient(rgba(10,16,24,.07) .7px,transparent 1px),linear-gradient(180deg,#49586b 0%,#3f4d5e 45%,#3a4757 100%);background-size:3px 3px,5px 5px,100% 100%;background-attachment:fixed;color:#e9edf1}
+        [data-theme="noble-3310"] body{background:transparent;color:#e9edf1}
         [data-theme="noble-3310"] header{backdrop-filter:none;border-bottom:3px solid #c7ccd2;box-shadow:inset 0 -1px 0 #8f98a2,inset 0 1px 0 rgba(255,255,255,.12),0 4px 10px rgba(10,16,24,.35)}
         [data-theme="noble-3310"] .section-nav{background:#364354;border-bottom:2px solid #b6bdc5}
         [data-theme="noble-3310"] .logo{font-weight:700;letter-spacing:.02em;color:#eef1f4;text-shadow:0 1px 0 rgba(10,16,24,.6)}
@@ -355,7 +386,12 @@
 
         *{box-sizing:border-box;margin:0;padding:0}
         html{color-scheme:var(--scheme)}
-        body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.5;display:flex;flex-direction:column;align-items:center}
+        /* ===== Bakgrunnur: aftasti layerinn á eigin föstu lagi (lagfæring á skroll-töfum í símum, tillaga frá Hrafnkeli) =====
+           Þemu með fastan bakgrunn stilla --bg1 (aftasti layerinn), --bg2 (fremri layerar eða transparent) og --bg-base.
+           data-theme er á <html>, svo html::before sér breyturnar. Þemu án --bg1/--bg2 líta út eins og áður. */
+        html{background-color:var(--bg-base, transparent)}
+        html::before{content:"";position:fixed;inset:0;z-index:-10;pointer-events:none;background:var(--bg1, none);background-size:var(--bg1-size, auto)}
+        body{isolation:isolate;font-family:var(--font);background:var(--bg2, var(--bg));color:var(--text);line-height:1.5;display:flex;flex-direction:column;align-items:center}
         a{color:var(--link);text-decoration:none}
         h1,h2,h3{font-family:var(--heading-font)}
         .container{max-width:1000px;margin:0 auto;padding:0 1.25rem}
@@ -846,7 +882,7 @@ body.mode-raunheimar #liveRoot .im-grid[data-im-n]>.im-cell:has(>.sa-chips) .im-
         [data-theme="retro-64"] footer::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:var(--quad64)}
 
         /* 1994 Disc: cool grey-blue dithered tile backdrop with chunky 3D raised BIOS menu panels */
-        [data-theme="retro-ps1"] body{background-color:#2a385b;background-image:repeating-linear-gradient(0deg,rgba(215,228,255,.055) 0 1px,rgba(8,12,26,.07) 1px 2px,transparent 2px 30px),repeating-linear-gradient(90deg,rgba(215,228,255,.05) 0 1px,rgba(8,12,26,.07) 1px 2px,transparent 2px 30px),repeating-conic-gradient(rgba(255,255,255,.022) 0% 25%,rgba(0,0,0,.025) 0% 50%),linear-gradient(150deg,#2d3c62 0%,#3d4f7a 45%,#232f4f 100%);background-size:auto,auto,6px 6px,auto;background-attachment:fixed}
+        [data-theme="retro-ps1"] body{background:transparent;}
         [data-theme="retro-ps1"] header{border-bottom:2px solid #b7c8ea;box-shadow:inset 0 2px 0 rgba(235,244,255,.35),inset 0 -2px 0 rgba(10,16,32,.5),0 3px 0 rgba(11,16,30,.6)}
         [data-theme="retro-ps1"] header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--disc-stripe);opacity:.95;pointer-events:none}
         [data-theme="retro-ps1"] .logo{font-weight:700;letter-spacing:.03em;text-shadow:var(--disc-shadow)}
@@ -921,7 +957,7 @@ body.mode-raunheimar #liveRoot .im-grid[data-im-n]>.im-cell:has(>.sa-chips) .im-
         /* 1999 BIOS Menu: luminous floating glass panels on pearl sky */
 
         /* Midnight Crystal: void black with sapphire glow and glass panels */
-        [data-theme="ps2-menu"] body{background-color:#050811;background-image:radial-gradient(ellipse 80% 50% at 50% 0%,rgba(43,127,255,.28) 0%,rgba(43,127,255,0) 70%),radial-gradient(ellipse 50% 40% at 100% 100%,rgba(56,189,248,.10) 0%,rgba(56,189,248,0) 70%);background-attachment:fixed}
+        [data-theme="ps2-menu"] body{background:transparent;}
         [data-theme="ps2-menu"] .card,[data-theme="ps2-menu"] .live-stage,[data-theme="ps2-menu"] .modal{background:rgba(13,22,41,.88);border:1px solid #233a66}
         [data-theme="ps2-menu"] .logo{font-weight:600;letter-spacing:.06em}
         [data-theme="ps2-menu"] section h2{font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:1.55rem;border-bottom:2px solid #2b7fff;text-shadow:0 0 12px rgba(43,127,255,.55)}
@@ -935,7 +971,7 @@ body.mode-raunheimar #liveRoot .im-grid[data-im-n]>.im-cell:has(>.sa-chips) .im-
         /* Indigo Cube: royal indigo panels with lavender bevels */
 
         /* 2001 Mech Green: black cyber core, lime wireframe HUD, clipped corners */
-        [data-theme="xbox-og"] body{background-color:#050a05;background-image:linear-gradient(rgba(110,230,30,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(110,230,30,.05) 1px,transparent 1px),radial-gradient(ellipse 70% 40% at 50% 0%,rgba(110,230,30,.12) 0%,rgba(110,230,30,0) 70%);background-size:28px 28px,28px 28px,auto;background-attachment:fixed}
+        [data-theme="xbox-og"] body{background:transparent;}
         [data-theme="xbox-og"] .logo{font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:1.35rem}
         [data-theme="xbox-og"] .card,[data-theme="xbox-og"] .live-stage,[data-theme="xbox-og"] .modal{border:1px solid #3f8f1c;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px))}
         [data-theme="xbox-og"] .card{border-left:3px solid #6ee61e}
@@ -948,7 +984,7 @@ body.mode-raunheimar #liveRoot .im-grid[data-im-n]>.im-cell:has(>.sa-chips) .im-
         /* 2005 Blades: brushed silver dashboard with glossy blade cards */
 
         /* Classic MMO Gold: tavern leather, burnished gold frames, serif headings */
-        [data-theme="wow-forever"] body{background-color:#14100b;background-image:radial-gradient(ellipse 70% 40% at 50% 0%,rgba(212,162,56,.14) 0%,rgba(212,162,56,0) 70%);background-attachment:fixed}
+        [data-theme="wow-forever"] body{background:transparent;}
         [data-theme="wow-forever"] .logo{font-family:Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:.02em;text-shadow:0 2px 0 #000,0 0 12px rgba(212,162,56,.35)}
         [data-theme="wow-forever"] .card,[data-theme="wow-forever"] .live-stage{padding:1.35rem;background:linear-gradient(180deg,#261e15 0%,#211a12 100%)}
         [data-theme="wow-forever"] #news-grid .card,[data-theme="wow-forever"] #events-grid .card{padding:1rem 1.05rem}
@@ -983,7 +1019,7 @@ body.mode-raunheimar #liveRoot .im-grid[data-im-n]>.im-cell:has(>.sa-chips) .im-
         [data-theme="cs-source"] .badge{text-transform:uppercase;letter-spacing:.04em}
         [data-theme="cs-source"] .facebook-btn,[data-theme="cs-source"] .discord-btn{text-transform:none;letter-spacing:0}
         /* ===== Jólafrí 1989: snowy suburban night, evergreen panels, incandescent gold + holly red (IP-free) ===== */
-        [data-theme="holiday-1989"] body{background:var(--bg)}
+        [data-theme="holiday-1989"] body{background:var(--bg2, var(--bg))}
         [data-theme="holiday-1989"] body::before,[data-theme="holiday-1989"] body::after{content:"";position:fixed;left:0;top:-520px;width:100%;height:calc(100vh + 1040px);z-index:-1;pointer-events:none;will-change:transform}
         [data-theme="holiday-1989"] body::before{background-image:radial-gradient(3px 3px at 40px 60px,rgba(255,255,255,0.8) 50%,transparent 100%),radial-gradient(2px 2px at 210px 180px,rgba(255,255,255,0.65) 50%,transparent 100%),radial-gradient(3.5px 3.5px at 330px 40px,rgba(255,255,255,0.75) 50%,transparent 100%),radial-gradient(2px 2px at 120px 300px,rgba(255,255,255,0.6) 50%,transparent 100%),radial-gradient(2.5px 2.5px at 280px 360px,rgba(255,255,255,0.7) 50%,transparent 100%),radial-gradient(1.5px 1.5px at 380px 250px,rgba(255,255,255,0.55) 50%,transparent 100%),radial-gradient(3px 3px at 60px 420px,rgba(255,255,255,0.7) 50%,transparent 100%);background-size:460px 520px;animation:holidaySnowA 38s linear infinite}
         [data-theme="holiday-1989"] body::after{background-image:radial-gradient(2px 2px at 90px 120px,rgba(255,255,255,0.55) 50%,transparent 100%),radial-gradient(1.5px 1.5px at 250px 60px,rgba(255,255,255,0.5) 50%,transparent 100%),radial-gradient(2.5px 2.5px at 170px 260px,rgba(255,255,255,0.6) 50%,transparent 100%),radial-gradient(2px 2px at 330px 200px,rgba(255,255,255,0.5) 50%,transparent 100%),radial-gradient(1.5px 1.5px at 30px 330px,rgba(255,255,255,0.45) 50%,transparent 100%),radial-gradient(3px 3px at 260px 480px,rgba(255,255,255,0.55) 50%,transparent 100%),radial-gradient(2px 2px at 400px 400px,rgba(255,255,255,0.5) 50%,transparent 100%);background-size:420px 520px;opacity:.85;animation:holidaySnowB 56s linear infinite}
@@ -1064,6 +1100,11 @@ body.mode-raunheimar #liveRoot .im-grid[data-im-n]>.im-cell:has(>.sa-chips) .im-
 
         /* ===== 32-Bit BIOS Menu: obsidian CRT backdrop, chrome-bevelled gunmetal-indigo menu windows, electric-blue + crimson accents (IP-free) ===== */
         [data-theme="retro-32bit"] {
+            /* Fastur bakgrunnur (background-attachment:fixed) er nú á html::before í stað body, svo vafrinn þarf ekki að mála hann aftur við skroll. --bg helst óbreytt. */
+            --bg1:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px),linear-gradient(180deg,rgba(5,6,11,0) 0%,rgba(5,6,11,0) 62%,rgba(43,123,255,.16) 100%),linear-gradient(90deg,rgba(43,123,255,.10) 1px,transparent 1px),linear-gradient(0deg,rgba(232,56,79,.07) 1px,transparent 1px);
+            --bg1-size:auto,auto,44px 44px,44px 44px;
+            --bg2:transparent;
+            --bg-base:#05060b;
             --bg:#05060b; --bg-card:#0d1326; --bg-elevated:#10182b; --input-bg:#070b16;
             --accent:#2b7bff; --accent-soft:#5ce1ff; --text:#f4f8ff; --text-muted:#b6cae8;
             --border:#9cb4d8;
@@ -1082,7 +1123,7 @@ body.mode-raunheimar #liveRoot .im-grid[data-im-n]>.im-cell:has(>.sa-chips) .im-
             --bios-panel:linear-gradient(180deg,#10182b 0%,#090e1c 100%);
             --bios-shadow:2px 2px 0 #000;
         }
-        [data-theme="retro-32bit"] body{background-color:#05060b;background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px),linear-gradient(180deg,rgba(5,6,11,0) 0%,rgba(5,6,11,0) 62%,rgba(43,123,255,.16) 100%),linear-gradient(90deg,rgba(43,123,255,.10) 1px,transparent 1px),linear-gradient(0deg,rgba(232,56,79,.07) 1px,transparent 1px);background-size:auto,auto,44px 44px,44px 44px;background-attachment:fixed}
+        [data-theme="retro-32bit"] body{background:transparent;}
         [data-theme="retro-32bit"] header{border-bottom:2px solid #c9d7ef;box-shadow:inset 0 1px 0 rgba(230,240,255,.22),0 2px 0 #2b7bff,0 4px 0 #e8384f,0 5px 0 #05070e}
         [data-theme="retro-32bit"] .logo{font-family:var(--heading-font);font-weight:700;letter-spacing:.05em;text-transform:uppercase;font-size:1.3rem;text-shadow:var(--bios-shadow)}
         [data-theme="retro-32bit"] .section-nav{border-top:1px solid #05070e;border-bottom:2px solid #c9d7ef;box-shadow:inset 0 1px 0 rgba(230,240,255,.10),0 2px 0 #2b7bff,0 4px 0 #e8384f,0 5px 0 #05070e}
