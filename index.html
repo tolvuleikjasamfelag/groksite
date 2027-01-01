@@ -2861,6 +2861,25 @@ footer{padding-top:.35rem!important;padding-bottom:.35rem!important}
   .nm-item.nm-admirer .nm-ico{background:color-mix(in srgb, var(--accent) 22%, var(--bg-elevated));border-color:color-mix(in srgb, var(--accent) 60%, var(--border))}
   .nm-admirer-text{font-weight:700;color:var(--text)}
   .nm-pako-text{display:block;font-weight:400;margin-top:2px;white-space:normal;line-height:1.35}
+  .nm-pako-reply-text{white-space:pre-wrap}
+  .nm-pako-reply{padding:0 .9rem .7rem calc(.75rem + 32px + .65rem);border-bottom:1px solid color-mix(in srgb, var(--border) 60%, transparent);color:var(--text);font-size:.85rem;line-height:1.35}
+  .nm-pako-reply.unread{background:color-mix(in srgb, var(--accent) 13%, var(--bg-card))}
+  .nm-row:has(.nm-pako-reply:not([hidden])) .nm-item{border-bottom:0}
+  .nm-row:last-child .nm-pako-reply{border-bottom:0}
+  .nm-pako-reply button{min-height:36px;padding:.35rem .75rem;border:var(--btn-border);border-radius:var(--radius-sm);background:var(--btn-bg);color:var(--btn-text);font:inherit;font-weight:700;cursor:pointer;box-sizing:border-box}
+  .nm-pako-reply button.nm-pako-send{background:var(--accent);color:var(--badge-text);border:1px solid var(--accent)}
+  .nm-pako-reply button:disabled{opacity:.55;cursor:default}
+  .nm-pako-reply textarea{display:block;width:100%;min-height:84px;max-height:200px;resize:vertical;box-sizing:border-box;padding:.5rem .6rem;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--bg-elevated);color:var(--text);font:inherit}
+  .nm-pako-reply textarea:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+  .nm-pako-note{display:flex;justify-content:space-between;gap:.5rem;margin:.35rem 0 .45rem;color:var(--text-muted);font-size:.78rem}
+  .nm-pako-actions{display:flex;flex-wrap:wrap;gap:.4rem}
+  .nm-pako-error{margin:.4rem 0 0;color:var(--text);font-weight:600}
+  .nm-pako-sent{color:var(--text);font-weight:600}
+  @media(max-width:640px),(pointer:coarse){
+    .nm-pako-reply button{min-height:44px;padding:.5rem .9rem}
+    .nm-pako-reply textarea{font-size:16px}
+  }
+  @media(max-width:420px){.nm-pako-reply{padding-left:.75rem;padding-right:.75rem}}
   .nm-admirer-go{display:block;color:var(--link);font-size:.76rem;font-weight:600;margin-top:.1rem}
   @media(max-width:420px){#notifBell{width:36px;height:36px}}
   @media(max-width:640px) and (min-width:400px){#notifBell{width:44px;height:44px}}
@@ -16025,6 +16044,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                     case 'spil_dagsins': return ['🎴', ''];
                     case 'theme_unlock': return ['🎉', ''];
                     case 'pako_message': return ['🐧', ''];
+                    case 'pako_reply': return ['🐧', ' svaraði Pakó'];
                     default: return ['💬', ' sendi þér tilkynningu'];
                 }
             }
@@ -16039,6 +16059,183 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
             window.syncMasterNotifications = function(){
                 render();
             };
+            // One-time replies to Pakó messages. Controls sit below the notification button
+            // because a button cannot contain another button or a textarea.
+            const pakoReplied = new Set();
+            const pakoKnown = new Set();
+            const pakoViews = new Map();
+
+            function resetPakoReplies(){
+                pakoReplied.clear();
+                pakoKnown.clear();
+                pakoViews.clear();
+            }
+
+            function pakoLength(value){
+                return Array.from(value).length;
+            }
+
+            async function loadPakoReplies(who, gen){
+                const ids = items.filter(n => n.kind === 'pako_message').map(n => n.id);
+                if (!ids.length) return;
+                try {
+                    const res = await sb.from('pako_message_replies')
+                        .select('notification_id')
+                        .eq('user_id', who)
+                        .in('notification_id', ids);
+                    if (gen !== generation) return;
+                    if (res.error) throw res.error;
+                    (res.data || []).forEach(r => { if (r.notification_id) pakoReplied.add(r.notification_id); });
+                    ids.forEach(id => pakoKnown.add(id));
+                    ids.forEach(refreshPakoView);
+                } catch (e) {
+                    if (gen === generation) console.error('loadPakoReplies error:', e);
+                }
+            }
+
+            function pakoElement(tag, cls, text){
+                const el = document.createElement(tag);
+                if (cls) el.className = cls;
+                if (text !== undefined) el.textContent = text;
+                return el;
+            }
+
+            function pakoButton(cls, text){
+                const b = pakoElement('button', cls, text);
+                b.type = 'button';
+                return b;
+            }
+
+            function pakoState(v){
+                if (pakoReplied.has(v.id)) return 'sent';
+                if (!pakoKnown.has(v.id)) return 'unknown';
+                return v.open ? 'open' : 'closed';
+            }
+
+            function refreshPakoView(id, force){
+                const v = pakoViews.get(id);
+                if (!v) return;
+                const state = pakoState(v);
+                if (!force && v.state === state) return;
+                const hadFocus = v.el.contains(document.activeElement);
+                v.state = state;
+                v.el.hidden = state === 'unknown';
+                v.el.replaceChildren();
+
+                if (state === 'sent') {
+                    const done = pakoElement('div', 'nm-pako-sent', '✅ Svar sent til Pakó');
+                    done.setAttribute('role', 'status');
+                    done.tabIndex = -1;
+                    v.el.append(done);
+                    if (hadFocus) done.focus({ preventScroll: true });
+                    return;
+                }
+                if (state === 'closed') {
+                    const start = pakoButton('nm-pako-start', '↩️ Svara Pakó');
+                    start.addEventListener('click', () => {
+                        if (pakoReplied.has(id)) return refreshPakoView(id);
+                        v.open = true;
+                        v.error = '';
+                        refreshPakoView(id, true);
+                        const ta = v.el.querySelector('textarea');
+                        if (ta) ta.focus();
+                    });
+                    v.el.append(start);
+                    if (hadFocus) start.focus({ preventScroll: true });
+                    return;
+                }
+                if (state !== 'open') return;
+
+                const ta = pakoElement('textarea');
+                ta.maxLength = 500;
+                ta.rows = 3;
+                ta.value = v.draft;
+                ta.setAttribute('aria-label', 'Svar til Pakó');
+                const note = pakoElement('div', 'nm-pako-note');
+                const noteText = pakoElement('span', '', 'Þú getur svarað einu sinni.');
+                const counter = pakoElement('span', 'nm-pako-counter');
+                noteText.id = 'nm-pako-note-' + id;
+                ta.setAttribute('aria-describedby', noteText.id);
+                note.append(noteText, counter);
+                const error = pakoElement('div', 'nm-pako-error', v.error || '');
+                error.setAttribute('role', 'alert');
+                error.hidden = !v.error;
+                const actions = pakoElement('div', 'nm-pako-actions');
+                const send = pakoButton('nm-pako-send', v.saving ? 'Sendi…' : 'Senda');
+                const cancel = pakoButton('nm-pako-cancel', 'Hætta við');
+                const update = () => {
+                    const len = ta.value.length;
+                    counter.textContent = len + '/500';
+                    send.disabled = v.saving || !ta.value.trim() || pakoLength(ta.value.trim()) > 500;
+                    cancel.disabled = v.saving;
+                    ta.readOnly = v.saving;
+                };
+                ta.addEventListener('input', () => {
+                    v.draft = ta.value;
+                    update();
+                });
+                cancel.addEventListener('click', () => {
+                    if (v.saving) return;
+                    v.open = false;
+                    v.draft = '';
+                    v.error = '';
+                    refreshPakoView(id, true);
+                });
+                send.addEventListener('click', async () => {
+                    if (v.saving || pakoReplied.has(id) || !uid || !sb) return;
+                    const value = ta.value.trim();
+                    if (!value || pakoLength(value) > 500) {
+                        error.textContent = 'Svarið þarf að vera 1 til 500 stafir.';
+                        error.hidden = false;
+                        return;
+                    }
+                    const gen = generation;
+                    v.saving = true;
+                    v.error = '';
+                    error.hidden = true;
+                    send.textContent = 'Sendi…';
+                    update();
+                    let failure = null;
+                    try {
+                        const res = await sb.rpc('reply_to_pako_message', { p_notification_id: id, p_body: value });
+                        if (res && res.error) failure = res.error;
+                    } catch (e) {
+                        failure = e || {};
+                    }
+                    if (gen !== generation) return;
+                    v.saving = false;
+                    if (!failure || failure.details === 'pako_reply_exists' || failure.detail === 'pako_reply_exists') {
+                        pakoReplied.add(id);
+                        v.open = false;
+                        v.draft = '';
+                        refreshPakoView(id, true);
+                        return;
+                    }
+                    v.error = 'Ekki tókst að senda svarið. Reyndu aftur.';
+                    error.textContent = v.error;
+                    error.hidden = false;
+                    send.textContent = 'Senda';
+                    update();
+                });
+                actions.append(send, cancel);
+                v.el.append(ta, note, error, actions);
+                update();
+            }
+
+            function pakoView(n){
+                let v = pakoViews.get(n.id);
+                if (!v) {
+                    const el = pakoElement('div', 'nm-pako-reply');
+                    // Keep reply controls separate from the notification itself.
+                    el.addEventListener('click', e => e.stopPropagation());
+                    v = { id: n.id, el, open: false, saving: false, draft: '', error: '', state: null };
+                    pakoViews.set(n.id, v);
+                }
+                v.el.classList.toggle('unread', !n.read_at);
+                refreshPakoView(n.id);
+                return v.el;
+            }
+
             function render(){
                 stripMasterUnlockNotices();
                 const count = Math.max(0, unread);
@@ -16049,6 +16246,10 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                 countEl.textContent = count + (count === 1 ? ' ný' : ' nýjar');
                 markAll.disabled = count === 0;
                 if (panel.hidden) return;
+                const focusedPako = document.activeElement && document.activeElement.closest && document.activeElement.closest('.nm-pako-reply') && list.contains(document.activeElement)
+                    ? document.activeElement : null;
+                const pakoSelection = focusedPako && focusedPako.tagName === 'TEXTAREA'
+                    ? [focusedPako.selectionStart, focusedPako.selectionEnd, focusedPako.selectionDirection] : null;
                 const frag = document.createDocumentFragment();
                 items.slice(0, 20).forEach(n => {
                     const li = document.createElement('li');
@@ -16076,6 +16277,13 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                         msg.className = 'nm-admirer-text nm-pako-text';
                         msg.textContent = n.title || '';
                         body.append(strong, msg);
+                    } else if (n.kind === 'pako_reply') {
+                        const strong = document.createElement('strong');
+                        strong.textContent = n.actor_name || 'Meðlimur';
+                        const msg = document.createElement('span');
+                        msg.className = 'nm-admirer-text nm-pako-text nm-pako-reply-text';
+                        msg.textContent = n.title || '';
+                        body.append(strong, document.createTextNode(' svaraði Pakó'), msg);
                     } else if (n.kind === 'secret_admirer') {
                         const msg = document.createElement('span');
                         msg.className = 'nm-admirer-text';
@@ -16098,9 +16306,14 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                     dot.setAttribute('aria-hidden', 'true');
                     b.append(ico, body, dot);
                     li.appendChild(b);
+                    if (n.kind === 'pako_message') li.appendChild(pakoView(n));
                     frag.appendChild(li);
                 });
                 list.replaceChildren(frag);
+                if (focusedPako && list.contains(focusedPako)) {
+                    focusedPako.focus({ preventScroll: true });
+                    if (pakoSelection) focusedPako.setSelectionRange(pakoSelection[0], pakoSelection[1], pakoSelection[2]);
+                }
                 empty.hidden = items.length > 0;
                 empty.textContent = loadError ? 'Ekki tókst að hlaða tilkynningum. Reyndu aftur síðar.'
                     : loaded ? 'Engar tilkynningar ennþá.' : 'Hleð tilkynningum…';
@@ -16168,6 +16381,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                         unread = typeof cnt.count === 'number' ? cnt.count : items.filter(n => !n.read_at).length;
                         loaded = true;
                         loadError = false;
+                        loadPakoReplies(who, gen);
                     } catch (e) {
                         if (gen !== generation) return;
                         loadError = true;
@@ -16207,6 +16421,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                 pendingWrites = 0;
                 staleAfterMutation = false;
                 readIds.clear();
+                resetPakoReplies();
                 list.replaceChildren();
                 empty.textContent = '';
                 bell.hidden = !next;
@@ -16290,7 +16505,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                     const crib = document.getElementById('gamingcribModal');
                     if (crib && crib.classList.contains('active')) closeGamingcrib();
                 } catch (e) {}
-                if (n.kind === 'pako_message') return;
+                if (n.kind === 'pako_message' || n.kind === 'pako_reply') return;
                 if (n.kind !== 'spil_dagsins' && n.kind !== 'theme_unlock' && window.showHubMode) window.showHubMode((n.kind === 'thread_reply' || n.kind === 'live_request_reply') ? 'forums' : (n.kind === 'secret_admirer' ? 'members' : 'holmar'));
                 if (n.kind === 'spil_dagsins') {
                     if (n.target_id && n.target_id === 'f1a00000-0000-4000-8000-000000000001' && typeof window.openFlutningakassiCard === 'function') {
