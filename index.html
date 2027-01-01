@@ -4506,6 +4506,8 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                (touch_active_day, claim_member_card, get_crib_collectibles)
              - supabase/migrations/20261231022014_add_hub_unlocks.sql
                (forum_votes upvote on another member's thread -> hub_unlocks)
+             - supabase/migrations/20270101063704_pako_hint_bubble.sql
+               (Pakó hint bubble: unlock count / 2 > hints_seen; get_my_pako_hint, mark_pako_hint_seen)
            ===================================================================== */
         (function initPrufuheimurBootstrap(){
             const KEY_ACTIVE = 'tls_prufuheimur_active';
@@ -4589,7 +4591,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                     member_cards: [],
                     member_card_notices: [],
                     member_unlock_state: [
-                        { user_id: PAKO_ID, bliss_opened_at: null, noble_unlocked_at: null, first_theme_tip: 'none', updated_at: t5 }
+                        { user_id: PAKO_ID, bliss_opened_at: null, noble_unlocked_at: null, first_theme_tip: 'none', hints_seen: 0, updated_at: t5 }
                     ],
                     notifications: [],
                     streamer_promotes: [],
@@ -4723,10 +4725,28 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
             function ensureUnlockRow(uid){
                 let row = db.member_unlock_state.find(r => r.user_id === uid);
                 if (!row) {
-                    row = { user_id: uid, bliss_opened_at: null, noble_unlocked_at: null, first_theme_tip: 'none', updated_at: new Date().toISOString() };
+                    row = { user_id: uid, bliss_opened_at: null, noble_unlocked_at: null, first_theme_tip: 'none', hints_seen: 0, updated_at: new Date().toISOString() };
                     db.member_unlock_state.push(row);
                 }
                 return row;
+            }
+            // Pakó hint bubble state — KEEP IN SYNC with private.pako_hint_state in 20270101063704_pako_hint_bubble.sql
+            function pakoHintState(uid, s){
+                const c = db.crib_state.find(x => x.user_id === uid);
+                const prefs = (c && c.placed_items && c.placed_items.prefs && typeof c.placed_items.prefs === 'object') ? c.placed_items.prefs : {};
+                const u32 = has32BitInCrib(c);
+                const uhub = db.hub_unlocks.some(h => h.user_id === uid);
+                const ugeim = db.member_items.some(i => i.user_id === uid && i.item_key === 'tv_geimstjorinn')
+                    || db.member_cards.some(m => m.user_id === uid && m.card_key === 'thvottadagur')
+                    || db.member_card_notices.some(k => k.user_id === uid && k.card_key === 'thvottadagur');
+                const unoble = Boolean(s && s.noble_unlocked_at);
+                const bliss = Boolean(s && s.bliss_opened_at);
+                const ubday = (Array.isArray(prefs.unlocked_items) && prefs.unlocked_items.some(x => typeof x === 'string' && x.indexOf('poster_') === 0))
+                    || Boolean(prefs.uncle_bday_gift && prefs.uncle_bday_gift.delivered === true);
+                const n = [u32, uhub, ugeim, unoble, bliss, ubday].filter(Boolean).length;
+                const seen = Number(s && s.hints_seen) || 0;
+                const next = !u32 ? 'crib_box' : !uhub ? 'like_thread' : !ugeim ? 'another_day' : !unoble ? 'noble' : !bliss ? 'bliss' : 'all_done';
+                return { unlock_count: n, hints_seen: seen, ready: Math.floor(n / 2) > seen, next_step: next };
             }
             function has32BitInCrib(c){
                 if (!c) return false;
@@ -5062,6 +5082,17 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                         saveDb(db);
                     }
                     return { data: { noble_unlocked: true }, error: null };
+                }
+                // Pakó hint bubble — KEEP IN SYNC with supabase/migrations/20270101063704_pako_hint_bubble.sql
+                if (name === 'get_my_pako_hint' || name === 'mark_pako_hint_seen') {
+                    const s = ensureUnlockRow(uid);
+                    const st = pakoHintState(uid, s);
+                    if (name === 'mark_pako_hint_seen' && st.ready) {
+                        s.hints_seen = st.hints_seen + 1;
+                        s.updated_at = new Date().toISOString();
+                        saveDb(db);
+                    }
+                    return { data: Object.assign({ enabled: true }, pakoHintState(uid, s)), error: null };
                 }
                 if (name === 'dismiss_first_theme_tip') {
                     const s = ensureUnlockRow(uid);
@@ -19357,5 +19388,177 @@ body.is-prufuheimur #cookieNotice{bottom:62px}
   #prufuheimurBar .pf-btn{padding:.38rem .4rem;font-size:.73rem;text-align:center;overflow:hidden;text-overflow:ellipsis}
 }
 </style>
+<style id="pako-hint-style">
+#pakoHintTiny,#pakoHintBig{position:fixed;z-index:190;box-sizing:border-box;background:var(--bg-elevated,var(--bg-card));color:var(--text);border:1.5px solid var(--border);box-shadow:var(--card-shadow);font-family:var(--font,system-ui,sans-serif);pointer-events:none;opacity:0;visibility:hidden;transition:opacity .15s ease,visibility 0s linear .15s}
+#pakoHintTiny{min-width:30px;height:24px;padding:0 .45rem;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.82rem;line-height:1}
+#pakoHintTiny.show{opacity:1;visibility:visible;transition:opacity .15s ease}
+#pakoHintTiny.ready{border-color:var(--accent,var(--border));color:var(--accent,var(--text))}
+#pakoHintTiny::after,#pakoHintBig::after{content:"";position:absolute;right:-6px;top:50%;width:9px;height:9px;margin-top:-5px;background:inherit;border-right:1.5px solid var(--border);border-top:1.5px solid var(--border);transform:rotate(45deg)}
+#pakoHintBig{width:max-content;max-width:min(280px,calc(100vw - 16px));padding:.6rem 1.9rem .65rem .8rem;border-radius:14px;font-size:.86rem;line-height:1.4;font-weight:600}
+#pakoHintBig.open{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .18s ease}
+#pakoHintBig .ph-close{position:absolute;top:.25rem;right:.3rem;width:24px;height:24px;border:0;border-radius:50%;background:transparent;color:var(--text-muted,var(--text));font:700 .9rem/1 system-ui,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center}
+#pakoHintBig .ph-close:hover{color:var(--text)}
+#pakoHintBig .ph-from{display:block;font-size:.7rem;font-weight:800;letter-spacing:.02em;color:var(--accent,var(--text-muted));margin-bottom:.15rem}
+#pakoHintBig.below::after{right:auto;top:-6px;left:var(--ph-tail,24px);margin-top:0;margin-left:-5px;border-right:0;border-top:1.5px solid var(--border);border-left:1.5px solid var(--border);border-bottom:0}
+#pakoHintDot{position:absolute;top:-2px;left:-3px;width:11px;height:11px;border-radius:50%;background:var(--accent,#f59e0b);border:2px solid var(--header-bg,#0f172a);box-sizing:border-box;pointer-events:none;display:none;z-index:3}
+#pakoHintDot.on{display:block}
+@media (hover:hover) and (pointer:fine){#pakoHintDot.on{display:none}}
+@media (prefers-reduced-motion:reduce){#pakoHintTiny,#pakoHintBig{transition:none}}
+</style>
+<script id="pako-hint-script">
+(function(){
+  /* Pakó hint bubble in the header. Members only; Master on the real site is excluded
+     (hideUnlocksForMaster), Pakó in Prufuheimur is included. State comes from
+     get_my_pako_hint / mark_pako_hint_seen (mirrored in the Prufuheimur sandbox). */
+  var CLUES = {
+    crib_box: 'Eitthvað bíður þín í My Crib… kannski er kominn tími til að kíkja ofan í kassann sem stendur þar? 📦',
+    like_thread: 'Kíktu í Þræðina. Kannski á einhver þar skilið smá ▲ frá þér? 👍',
+    another_day: 'Sumt kemur ekki allt í einu. Kíktu aftur við annan dag, þá gæti eitthvað nýtt beðið þín. 🌙',
+    noble: 'Vertu dugleg(ur) í umræðunum: skrifaðu athugasemdir, gefðu þeim ▲ og sýndu streymurum stuðning með stjörnum. ⭐',
+    bliss: 'Skrifaðu þína eigin Þræði og taktu þátt í umræðunum. Þar gæti eitthvað skemmtilegt leynst. 💬',
+    all_done: 'Þú hefur fundið allt sem hægt er að finna í bili. Njóttu þess vel, og fylgstu með, meira gæti bæst við síðar! 💛'
+  };
+  var logo = document.querySelector('header a.logo');
+  var head = logo && logo.querySelector('.pako-hat-wrap');
+  if (!logo || !head) return;
+  var fine = window.matchMedia('(hover: hover) and (pointer: fine)');
+  var tiny = document.createElement('div');
+  tiny.id = 'pakoHintTiny'; tiny.setAttribute('aria-hidden', 'true');
+  var big = document.createElement('div');
+  big.id = 'pakoHintBig'; big.setAttribute('role', 'dialog'); big.setAttribute('aria-label', 'Ábending frá Pakó');
+  big.innerHTML = '<button type="button" class="ph-close" aria-label="Loka ábendingu">✕</button><span class="ph-from">Pakó hvíslar:</span><span class="ph-text"></span>';
+  var dot = document.createElement('span');
+  dot.id = 'pakoHintDot'; dot.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(tiny); document.body.appendChild(big); head.appendChild(dot);
+
+  var state = null, stateFor = null, loading = null, open = false, hover = false, tries = 0;
+
+  function masterHidden(){
+    if (window.__PRUFUHEIMUR_ACTIVE) return false;
+    return typeof window.hideUnlocksForMaster === 'function' && window.hideUnlocksForMaster();
+  }
+  function profileKnown(){
+    if (window.__PRUFUHEIMUR_ACTIVE) return true;
+    try { return Boolean(typeof currentProfile !== 'undefined' && currentProfile && currentUser && (!currentProfile.id || currentProfile.id === currentUser.id)); } catch (e) { return false; }
+  }
+  function eligible(){
+    try { return Boolean(typeof currentUser !== 'undefined' && currentUser && sb && profileKnown() && !masterHidden()); } catch (e) { return false; }
+  }
+  function ready(){ return Boolean(state && state.enabled !== false && state.ready); }
+
+  function paint(){
+    var ok = eligible() && state && stateFor === currentUser.id;
+    dot.classList.toggle('on', Boolean(ok && ready() && !open));
+    tiny.textContent = ready() ? '!' : '…';
+    tiny.classList.toggle('ready', ready());
+    if (ok && hover && fine.matches && !open) { place(tiny); tiny.classList.add('show'); }
+    else tiny.classList.remove('show');
+    if (!ok && open) closeBig(false);
+  }
+
+  function place(el){
+    var r = head.getBoundingClientRect();
+    var w = el.offsetWidth, h = el.offsetHeight;
+    var left = r.left - w - 8;
+    var top = r.top + r.height * 0.38 - h / 2;
+    el.classList.remove('below');
+    if (left < 4) {
+      if (el === big) {
+        // Not enough room to the left of Pakó: open the big bubble just under his head.
+        left = Math.max(4, Math.min(r.left - 12, window.innerWidth - w - 4));
+        top = r.bottom + 8;
+        el.classList.add('below');
+        el.style.setProperty('--ph-tail', Math.round(r.left + r.width / 2 - left) + 'px');
+      } else left = 4;
+    }
+    if (top < 4) top = 4;
+    el.style.left = Math.round(left) + 'px';
+    el.style.top = Math.round(top) + 'px';
+  }
+
+  function load(){
+    if (!eligible()) { state = null; stateFor = null; paint(); return Promise.resolve(); }
+    var uid = currentUser.id;
+    if (loading && stateFor === uid) return loading;
+    stateFor = uid;
+    loading = sb.rpc('get_my_pako_hint').then(function(res){
+      if (!currentUser || currentUser.id !== uid) return;
+      state = (res && !res.error && res.data) ? res.data : null;
+      paint();
+    }).catch(function(){ state = null; paint(); }).then(function(){ loading = null; });
+    return loading;
+  }
+
+  function openBig(){
+    if (!ready()) return;
+    big.querySelector('.ph-text').textContent = CLUES[state.next_step] || CLUES.all_done;
+    open = true;
+    big.classList.add('open');
+    place(big);
+    paint();
+  }
+  function closeBig(mark){
+    if (!open) return;
+    open = false;
+    big.classList.remove('open');
+    if (mark && state) {
+      state.ready = false;
+      state.hints_seen = (Number(state.hints_seen) || 0) + 1;
+      var uid = currentUser && currentUser.id;
+      try {
+        sb.rpc('mark_pako_hint_seen').then(function(res){
+          if (res && !res.error && res.data && currentUser && currentUser.id === uid) state = res.data;
+          paint();
+        }).catch(function(){});
+      } catch (e) {}
+    }
+    paint();
+  }
+
+  head.addEventListener('pointerenter', function(e){ if (e.pointerType && e.pointerType !== 'mouse') return; hover = true; if (eligible()) load(); paint(); });
+  head.addEventListener('pointerleave', function(){ hover = false; paint(); });
+  window.addEventListener('scroll', function(){ if (hover) paint(); if (open) place(big); }, { passive: true });
+  window.addEventListener('resize', function(){ if (open) place(big); paint(); });
+
+  var passNext = false;
+  window.addEventListener('click', function(e){
+    if (passNext) { passNext = false; return; }
+    var t = e.target;
+    if (!t || !t.closest || t.closest('header a.logo') !== logo) return;
+    if (!eligible()) return;
+    if (open) { e.preventDefault(); e.stopImmediatePropagation(); closeBig(true); return; }
+    if (stateFor === currentUser.id && state && !loading) {
+      if (ready()) { e.preventDefault(); e.stopImmediatePropagation(); openBig(); }
+      return;
+    }
+    // State not loaded yet: decide after it arrives.
+    e.preventDefault(); e.stopImmediatePropagation();
+    var uid = currentUser.id;
+    Promise.resolve(load()).then(function(){
+      if (!currentUser || currentUser.id !== uid) return;
+      if (eligible() && ready()) openBig();
+      else { passNext = true; logo.click(); }
+    });
+  }, true);
+
+  big.querySelector('.ph-close').addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); closeBig(true); });
+  document.addEventListener('pointerdown', function(e){
+    if (!open) return;
+    if (big.contains(e.target) || logo.contains(e.target)) return;
+    closeBig(true);
+  }, true);
+
+  function boot(){
+    try {
+      if (typeof currentUser !== 'undefined' && currentUser && !profileKnown() && tries < 40) { tries++; setTimeout(boot, 250); return; }
+    } catch (e) {}
+    load();
+  }
+  if (document.readyState === 'complete') setTimeout(boot, 0);
+  else window.addEventListener('load', function(){ setTimeout(boot, 0); });
+  try { sb.auth.onAuthStateChange(function(){ tries = 0; setTimeout(boot, 300); }); } catch (e) {}
+  window.__pakoHintRefresh = function(){ return load(); };
+})();
+</script>
 </body>
 </html>
