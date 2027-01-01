@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T22:45:49Z",
+  "updated_at": "2027-01-01T23:26:56Z",
   "live": [
     {
       "name": "JOISPOI",
@@ -8,10 +8,10 @@
       "url": "https://www.twitch.tv/joispoi24",
       "title": "GIRL ON STREAM - OPENING CASES!!! - !upgrader",
       "game": "Counter-Strike",
-      "viewers": 76,
+      "viewers": 114,
       "video_id": null,
       "thumbnail": "https://static-cdn.jtvnw.net/previews-ttv/live_user_joispoi24-1280x720.jpg",
-      "confirmed_at": "2027-01-01T22:45:49Z"
+      "confirmed_at": "2027-01-01T23:26:56Z"
     },
     {
       "name": "DiddiDidrix",
@@ -23,7 +23,7 @@
       "viewers": 2,
       "video_id": null,
       "thumbnail": "https://static-cdn.jtvnw.net/previews-ttv/live_user_diddididrix-1280x720.jpg",
-      "confirmed_at": "2027-01-01T22:45:49Z"
+      "confirmed_at": "2027-01-01T23:26:56Z"
     },
     {
       "name": "manello_",
@@ -32,10 +32,10 @@
       "url": "https://www.twitch.tv/manello_",
       "title": "GTA 6! Code manello_ on gamersupps.gg for 10% | #ad #gamersupps #rockstargames #gtavi #gta6 #gta",
       "game": "Grand Theft Auto VI",
-      "viewers": 1,
+      "viewers": 2,
       "video_id": null,
       "thumbnail": "https://static-cdn.jtvnw.net/previews-ttv/live_user_manello_-1280x720.jpg",
-      "confirmed_at": "2027-01-01T22:45:49Z"
+      "confirmed_at": "2027-01-01T23:26:56Z"
     }
   ]
 }
