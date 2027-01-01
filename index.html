@@ -18759,6 +18759,8 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 #presenceSetting label{display:flex;align-items:center;gap:.55rem;font-size:.9rem;font-weight:700;cursor:pointer}
 #presenceSetting input{width:18px;height:18px;margin:0;accent-color:#22c55e;flex-shrink:0}
 #presenceSetting p{margin:.3rem 0 0;font-size:.8rem;color:var(--text-muted)}
+#memberStatusTip{position:fixed;z-index:199;box-sizing:border-box;max-width:calc(100vw - 16px);padding:.32rem .6rem;border:1px solid var(--border);border-radius:8px;background:var(--bg-elevated);color:var(--text);box-shadow:var(--card-shadow);font:700 .78rem/1.3 var(--font,system-ui,sans-serif);white-space:nowrap;cursor:pointer;opacity:0;visibility:hidden;transition:opacity .15s ease,visibility 0s linear .15s;pointer-events:none}
+#memberStatusTip.is-visible{opacity:1;visibility:visible;transition:opacity .15s ease,visibility 0s;pointer-events:auto}
 </style>
 <script id="member-presence-script">
 (function(){
@@ -18790,6 +18792,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
         (row.querySelector('.member-name') || row).appendChild(label);
       } else if (!show && label) label.remove();
     });
+    if (typeof updateStatusTip === 'function') updateStatusTip();
   }
   function safe(fn){
     try { return Promise.resolve(fn()).catch(() => 'error'); } catch (e) { return Promise.resolve('error'); }
@@ -18905,6 +18908,133 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
       sync();
     });
   }
+  let tip = null, tipId = null, tipVisible = false, tipMode = '', tipTimer = null, leaveTimer = null;
+  let lastPointer = '';
+  const avatarSelector = '#members #membersList .member-row[data-profile-id]>.member-avatar,#members #membersList .member-row[data-profile-id]>.member-avatar-fallback';
+  function avatarFrom(target){
+    return target instanceof Element ? target.closest(avatarSelector) : null;
+  }
+  function tipRow(){
+    if (!tipId) return null;
+    return [...document.querySelectorAll('#members #membersList .member-row[data-profile-id]')].find(r => r.getAttribute('data-profile-id') === tipId) || null;
+  }
+  function updateStatusTip(){
+    if (!tip || !tipVisible) return;
+    const row = tipRow();
+    const av = row && row.querySelector(':scope>.member-avatar,:scope>.member-avatar-fallback');
+    if (!viewer()) { hideStatusTip(true); return; }
+    if (!av) { hideStatusTip(); return; }
+    const rect = av.getBoundingClientRect();
+    if (!rect.width || !rect.height) { hideStatusTip(); return; }
+    const text = row.classList.contains('member-online') ? '🟢 Á netinu' : 'Ekki á netinu';
+    if (tip.textContent !== text) tip.textContent = text;
+    const width = tip.offsetWidth, height = tip.offsetHeight;
+    const vw = document.documentElement.clientWidth;
+    const left = Math.max(8, Math.min(rect.left + rect.width / 2 - width / 2, vw - width - 8));
+    let minTop = 8;
+    document.querySelectorAll('body>header, .section-nav').forEach(el => {
+      const c = getComputedStyle(el);
+      if (c.position !== 'sticky' && c.position !== 'fixed') return;
+      const b = el.getBoundingClientRect();
+      const stickyTop = parseFloat(c.top);
+      if (b.height && Number.isFinite(stickyTop) && b.top <= stickyTop + 1 && b.bottom <= rect.top + 1) minTop = Math.max(minTop, b.bottom + 4);
+    });
+    const top = rect.top - height - 6 >= minTop ? rect.top - height - 6 : rect.bottom + 6;
+    tip.style.left = left + 'px';
+    tip.style.top = top + 'px';
+    if (row.getAttribute('aria-describedby') !== 'memberStatusTip') {
+      document.querySelectorAll('#membersList .member-row[aria-describedby="memberStatusTip"]').forEach(r => r.removeAttribute('aria-describedby'));
+      row.setAttribute('aria-describedby', 'memberStatusTip');
+    }
+  }
+  function hideStatusTip(immediate){
+    clearTimeout(tipTimer);
+    clearTimeout(leaveTimer);
+    tipVisible = false;
+    tipId = null;
+    document.querySelectorAll('#membersList .member-row[aria-describedby="memberStatusTip"]').forEach(r => r.removeAttribute('aria-describedby'));
+    if (!tip) return;
+    tip.classList.remove('is-visible');
+    tip.setAttribute('aria-hidden', 'true');
+    if (immediate) { tip.remove(); tip = null; }
+  }
+  function showStatusTip(av, mode){
+    if (!viewer() || !av) return;
+    clearTimeout(leaveTimer);
+    clearTimeout(tipTimer);
+    if (!tip) {
+      tip = document.createElement('div');
+      tip.id = 'memberStatusTip';
+      tip.setAttribute('role', 'tooltip');
+      document.body.appendChild(tip);
+    }
+    tipId = av.parentElement.getAttribute('data-profile-id');
+    tipMode = mode;
+    tipVisible = true;
+    tip.removeAttribute('aria-hidden');
+    updateStatusTip();
+    if (!tipVisible) return;
+    void tip.offsetWidth;
+    tip.classList.add('is-visible');
+    if (mode === 'touch') tipTimer = setTimeout(() => hideStatusTip(), 2000);
+  }
+  document.addEventListener('pointerover', e => {
+    if (e.pointerType === 'touch' || !viewer()) return;
+    if (tip && tip.contains(e.target)) { clearTimeout(leaveTimer); return; }
+    const av = avatarFrom(e.target);
+    if (av && !av.contains(e.relatedTarget)) {
+      if (e.pointerType === 'mouse' || matchMedia('(hover: hover)').matches) showStatusTip(av, 'hover');
+    }
+  });
+  document.addEventListener('pointerout', e => {
+    if (e.pointerType === 'touch' || !tipVisible || tipMode !== 'hover') return;
+    const fromAvatar = avatarFrom(e.target);
+    const fromTip = tip && tip.contains(e.target);
+    if (!fromAvatar && !fromTip) return;
+    const next = e.relatedTarget;
+    if (next && ((fromAvatar && fromAvatar.contains(next)) || (tip && tip.contains(next)))) return;
+    clearTimeout(leaveTimer);
+    leaveTimer = setTimeout(() => { if (tipMode === 'hover') hideStatusTip(); }, 120);
+  });
+  document.addEventListener('pointerdown', e => { lastPointer = e.pointerType || ''; }, true);
+  window.addEventListener('click', e => {
+    const pointer = lastPointer;
+    lastPointer = '';
+    const av = avatarFrom(e.target);
+    const clickedTip = Boolean(tip && tipVisible && tip.contains(e.target));
+    if (clickedTip) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      const id = tipId;
+      hideStatusTip();
+      if (viewer() && id) openProfileById(id);
+      return;
+    }
+    if (e.detail !== 0 && av && viewer() && (pointer === 'touch' || (pointer !== 'mouse' && pointer !== 'pen' && matchMedia('(hover: none)').matches))) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      showStatusTip(av, 'touch');
+      return;
+    }
+    if (tipVisible) hideStatusTip();
+  }, true);
+  document.addEventListener('focusin', e => {
+    const row = e.target instanceof Element ? e.target.closest('#members #membersList .member-row[data-profile-id]') : null;
+    if (row && row === e.target && viewer() && row.matches(':focus-visible')) {
+      const av = row.querySelector(':scope>.member-avatar,:scope>.member-avatar-fallback');
+      if (av) showStatusTip(av, 'focus');
+    } else if (tipVisible && tipMode === 'focus') hideStatusTip();
+  });
+  document.addEventListener('focusout', e => {
+    if (tipVisible && tipMode === 'focus' && e.target === tipRow()) hideStatusTip();
+  });
+  document.addEventListener('keydown', e => {
+    if (!tipVisible) return;
+    if (e.key === 'Escape' || ((e.key === 'Enter' || e.key === ' ') && e.target === tipRow())) hideStatusTip();
+  });
+  window.addEventListener('scroll', () => { if (tipVisible) updateStatusTip(); }, true);
+  window.addEventListener('resize', () => { if (tipVisible) updateStatusTip(); });
+
   window.syncMemberPresence = sync;
   window.paintMemberPresence = paint;
   window.mountMemberPresenceSetting = mountProfile;
