@@ -4457,7 +4457,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
               <h3 id="cribIntroTitle">📦 Velkomin(n) í nýja herbergið þitt!</h3>
               <p class="crib-intro-lore" id="cribIntroLore">Þú varst rétt að flytja inn með fjölskyldunni og fékkst næststærsta barnaherbergið — gerðu það að þínu eigin.</p>
               <ul class="crib-intro-list">
-                <li>📦 <strong>Flutningakassinn</strong> — smelltu á hann og veldu „Taka upp úr kassanum“.</li>
+                <li>📦 <strong>Flutningakassinn</strong> — smelltu á hann til að opna hann.</li>
                 <li>✋ <strong>Færa hluti</strong> — smelltu beint á húsgögn, prófílmynd eða veggspjöld og veldu nýjan reit. Breytingar vistast sjálfkrafa.</li>
                 <li>🧺 <strong>Hlutir</strong> — opnaðu Hlutir efst fyrir teppi, loftljós og fleiri hluti.</li>
                 <li>🪟 <strong>Ljós &amp; gluggi</strong> — notaðu ljósrofann og veldu landshluta fyrir lifandi veður og útsýni.</li>
@@ -9463,6 +9463,14 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
 
                 const piece = cribPieceFromElement(t);
                 if (!piece) return;
+
+                // A sealed moving box opens directly. Hlutir can still be used to move it.
+                if (!cribTrayOpen && piece === 'movingBox' && getCribBoxStage() === 'sealed') {
+                    consume();
+                    if (!cribDirectMoveAllowed()) return;
+                    onCribBoxOpen();
+                    return;
+                }
 
                 // Preserve the console's existing unpacking and theme interactions.
                 const action = t.closest('[data-action]');
