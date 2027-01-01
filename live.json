@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T20:52:39Z",
+  "updated_at": "2027-01-01T21:28:14Z",
   "live": [
     {
       "name": "GameTíví",
@@ -8,10 +8,34 @@
       "url": "https://www.twitch.tv/gametiviis",
       "title": "PITTURINN - iRacing session",
       "game": "iRacing",
-      "viewers": 10,
+      "viewers": 16,
       "video_id": null,
       "thumbnail": "https://static-cdn.jtvnw.net/previews-ttv/live_user_gametiviis-1280x720.jpg",
-      "confirmed_at": "2027-01-01T20:52:39Z"
+      "confirmed_at": "2027-01-01T21:28:14Z"
+    },
+    {
+      "name": "manello_",
+      "platform": "twitch",
+      "handle": "manello_",
+      "url": "https://www.twitch.tv/manello_",
+      "title": "GTA 6! Code manello_ on gamersupps.gg for 10% | #ad #gamersupps #rockstargames #gtavi #gta6 #gta",
+      "game": "Grand Theft Auto VI",
+      "viewers": 2,
+      "video_id": null,
+      "thumbnail": "https://static-cdn.jtvnw.net/previews-ttv/live_user_manello_-1280x720.jpg",
+      "confirmed_at": "2027-01-01T21:28:14Z"
+    },
+    {
+      "name": "DiddiDidrix",
+      "platform": "twitch",
+      "handle": "diddididrix",
+      "url": "https://www.twitch.tv/diddididrix",
+      "title": "🎮🔴new year new halli🔴!op.gg !trailer | !youtube",
+      "game": "League of Legends",
+      "viewers": 1,
+      "video_id": null,
+      "thumbnail": "https://static-cdn.jtvnw.net/previews-ttv/live_user_diddididrix-1280x720.jpg",
+      "confirmed_at": "2027-01-01T21:28:14Z"
     }
   ]
 }
