@@ -7207,6 +7207,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
         }
         let cribVisitId = null;
         function openGamingcrib(targetProfile){
+            if (window.cribTvZoom) window.cribTvZoom.close(true);
             const m = document.getElementById('gamingcribModal');
             if (!m) return;
             const visiting = !!(targetProfile && targetProfile.id && (!currentUser || targetProfile.id !== currentUser.id));
@@ -7253,6 +7254,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
             requestAnimationFrame(() => { if (typeof window.renderCribV2 === 'function') window.renderCribV2(); });
         }
         function closeGamingcrib(){
+            if (window.cribTvZoom) window.cribTvZoom.close(true);
             if (typeof window.toggleCribEditMode === 'function') window.toggleCribEditMode(false, true);
             if (typeof clearCribYuleLadTimers === 'function') { clearCribYuleLadTimers(); const ev = document.getElementById('cribWinEvent'); if (ev && ev.querySelector('.yl')) { ev.hidden = true; ev.innerHTML = ''; } }
             if (typeof closeCribShoeReveal === 'function') closeCribShoeReveal();
@@ -7974,7 +7976,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
   }
 
   function drawCribTv(parent, spec, baseH) {
-    const tv = el('g', { class: 'crib-tv', 'aria-hidden': 'true' }, parent);
+    const tv = el('g', { class: 'crib-tv', 'data-tv-type': 'tv_crt_90s', 'aria-hidden': 'true' }, parent);
     const W = 2.20, D = 1.66, H = 1.43;
     const span = spec.facing === 'front' ? spec.w : spec.d;
     const across = (span - W) / 2;
@@ -8114,7 +8116,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
   }
 
   function drawGeimstjorinn(parent, spec, baseH) {
-    const tv = el('g', { class: 'crib-tv crib-tv-geimstjorinn', 'aria-hidden': 'true' }, parent);
+    const tv = el('g', { class: 'crib-tv crib-tv-geimstjorinn', 'data-tv-type': 'tv_geimstjorinn', 'aria-hidden': 'true' }, parent);
     const W = 2.28, D = 1.58, H = 1.52;
     const span = spec.facing === 'front' ? spec.w : spec.d;
     const across = (span - W) / 2;
@@ -9458,6 +9460,28 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                 renderCribV2();
             }
 
+            // Outside Hlutir, clicking a TV must never select the TV table for moving.
+            function cribTvOnlyViaHlutir(x, y, t, hasPoint){
+                if (cribTrayOpen || isVisitorMode || !window.cribTvZoom) return false;
+                let node = t;
+                if (hasPoint) {
+                    const stage = document.getElementById('cribStage');
+                    const overlay = document.getElementById('cribEditOverlaySvg');
+                    const previous = overlay.style.visibility;
+                    const wasDetecting = stage.classList.contains('crib-detecting-piece');
+                    try {
+                        overlay.style.visibility = 'hidden';
+                        stage.classList.add('crib-detecting-piece');
+                        node = document.elementsFromPoint(x, y).find(n => stage.contains(n)) || null;
+                    } finally {
+                        overlay.style.visibility = previous;
+                        if (!wasDetecting) stage.classList.remove('crib-detecting-piece');
+                    }
+                }
+                const tv = node && node.closest && node.closest('#cribStage .furn-tvtable [data-tv-type]');
+                return Boolean(tv && window.cribTvZoom.has(tv.getAttribute('data-tv-type')));
+            }
+
             // Direct click-to-move: the owner can select any movable item without opening Hlutir.
             function cribPieceFromElement(t){
                 if (!t || !t.closest) return null;
@@ -9560,9 +9584,30 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                 }
                 if (!stage.contains(t)) return;
 
+                if (t.closest('#cribTvZoom') && window.cribTvZoom) {
+                    e.preventDefault();
+                    e.stopImmediatePropagation();
+                    window.cribTvZoom.click(e, t);
+                    return;
+                }
+
                 // The light switch always keeps its normal behavior.
                 if (t.closest('#cribLightSwitch')) return;
                 if (t.closest('#cribEditBar, #cribDirectMoveBar, #cribStarterPicker, #cribLoadGate, #cribIntroCard')) return;
+
+                // TVs open a close-up. With Hlutir open, the TV table is selected for moving instead.
+                const tv = t.closest('#cribStage .furn-tvtable [data-tv-type]');
+                if (tv && window.cribTvZoom && window.cribTvZoom.has(tv.getAttribute('data-tv-type')) &&
+                    (isVisitorMode || (!cribTrayOpen && !(editMode && selectedPiece)))) {
+                    e.preventDefault();
+                    e.stopImmediatePropagation();
+                    const blocked = ['cribStarterPicker', 'cribLoadGate', 'cribIntroCard'].some(id => {
+                        const node = document.getElementById(id);
+                        return node && !node.hidden;
+                    });
+                    if (!blocked) window.cribTvZoom.open(tv);
+                    return;
+                }
 
                 if (isVisitorMode) {
                     if (cribPieceFromElement(t) || t.closest('#cribEditOverlaySvg')) {
@@ -9596,7 +9641,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                         // A different item can be selected through an occupied/invalid cell.
                         if (under && under !== selectedPiece && cell.getAttribute('data-valid') === 'false') {
                             consume();
-                            selectCribEditPiece(under);
+                            if (!cribTvOnlyViaHlutir(tapX, tapY, t, hasPoint)) selectCribEditPiece(under);
                             return;
                         }
                         if (e.target !== cell && !cell.contains(e.target)) {
@@ -9610,7 +9655,9 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                         return; // Existing grid handlers validate, move and auto-save.
                     }
                     consume();
-                    if (under) selectCribEditPiece(under);
+                    if (under) {
+                        if (!cribTvOnlyViaHlutir(tapX, tapY, t, hasPoint)) selectCribEditPiece(under);
+                    }
                     else cancelCribHolding();
                     return;
                 }
@@ -19984,6 +20031,553 @@ body.is-prufuheimur #cookieNotice{bottom:62px}
   else window.addEventListener('load', function(){ setTimeout(boot, 0); });
   try { sb.auth.onAuthStateChange(function(){ tries = 0; setTimeout(boot, 300); }); } catch (e) {}
   window.__pakoHintRefresh = function(){ return load(); };
+})();
+</script>
+<style id="crib-tv-zoom-styles">
+/* My Crib TV close-up. All close-up styling lives in this block. */
+#gamingcribModal #cribStage:not(.is-holding-item) .furn-tvtable [data-tv-type],
+#gamingcribModal #cribStage:not(.is-holding-item) .furn-tvtable [data-tv-type] *{pointer-events:visiblePainted!important;cursor:zoom-in;touch-action:manipulation}
+#gamingcribModal #cribStage.is-items-open:not(.is-holding-item) .furn-tvtable [data-tv-type],
+#gamingcribModal #cribStage.is-items-open:not(.is-holding-item) .furn-tvtable [data-tv-type] *{cursor:pointer}
+
+#gamingcribModal #cribStage #cribTvZoom{
+ --crt-zoom-duration:320ms;
+ --crt-zoom-easing:cubic-bezier(.22,.8,.25,1);
+ --crt-glass-base:#171b1c;
+ --crt-glass-center:#343b3b;
+ --crt-glass-mid:#252b2c;
+ --crt-static-filter:saturate(0) contrast(.92) brightness(.88);
+ --crt-control-bg:var(--bg-card,#132234);
+ --crt-control-text:var(--text,#f1f6fb);
+ --crt-control-border:var(--border,#3a4f66);
+ --crt-control-active:var(--accent,#ff6b2b);
+ --crt-control-dim:var(--text-muted,#b9c7d6);
+ --crt-control-size:44px;
+ --crt-control-radius:12px;
+ --crt-power-hit:56px;
+ position:absolute;inset:0;z-index:34;overflow:hidden;pointer-events:auto;isolation:isolate;
+ background:var(--crt-cabinet);color:var(--crt-control-text);touch-action:manipulation;user-select:none;
+ font-family:system-ui,-apple-system,"Segoe UI",sans-serif;cursor:default;
+}
+#gamingcribModal #cribStage #cribTvZoom.crt-zoom--geimstjorinn{
+ --crt-cabinet:#744824;
+ --crt-left:3.5%;--crt-top:5.4%;--crt-right:13.4%;--crt-bottom:5.6%;
+ --crt-bezel:#2a211c;--crt-rim:#3a2414;
+ --crt-rim-outer:#8d5a30;
+ --crt-panel-left:88.3%;--crt-panel-top:3.4%;--crt-panel-right:1.7%;--crt-panel-bottom:3.4%;
+ --crt-panel-bg:linear-gradient(90deg,#c5c8cc,#e0e2e4 35%,#d5d8dc 65%,#b9bdc1);
+ --crt-panel-border:#6e7378;--crt-panel-radius:6px;
+ --crt-power-x:93.3%;--crt-power-y:79%;
+ --crt-power-w:46px;--crt-power-h:46px;--crt-power-radius:50%;
+ --crt-power-bg:radial-gradient(circle at 35% 28%,#bd6252,#8d3b32 60%,#692b25);
+ --crt-power-border:#3a2414;--crt-power-text:#f3e5d2;
+ --crt-led:#e8a080;
+ --crt-led-display:none;
+}
+#gamingcribModal #cribStage #cribTvZoom.crt-zoom--crt90s{
+ --crt-cabinet:#49463f;
+ --crt-left:2.8%;--crt-top:4.3%;--crt-right:2.8%;--crt-bottom:14.8%;
+ --crt-bezel:#242321;--crt-rim:#302e2b;--crt-rim-outer:#625c53;
+ --crt-panel-left:0%;--crt-panel-top:87.5%;--crt-panel-right:0%;--crt-panel-bottom:0%;
+ --crt-panel-bg:linear-gradient(180deg,#514d45,#49463f 55%,#3e3b35);
+ --crt-panel-border:#2b2926;--crt-panel-radius:0;
+ --crt-power-x:87%;--crt-power-y:93.7%;
+ --crt-power-w:58px;--crt-power-h:44px;--crt-power-radius:7px;
+ --crt-power-bg:linear-gradient(180deg,#494640,#302e2b);
+ --crt-power-border:#746c60;--crt-power-text:#e1d8c8;
+ --crt-led:#a64b3d;--crt-led-display:block;
+}
+#cribTvZoom .crt-zoom__cabinet,#cribTvZoom .crt-zoom__cabinet svg{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+#cribTvZoom .crt-zoom__panel{
+ position:absolute;left:var(--crt-panel-left);top:var(--crt-panel-top);right:var(--crt-panel-right);bottom:var(--crt-panel-bottom);
+ background:var(--crt-panel-bg);border:2px solid var(--crt-panel-border);border-radius:var(--crt-panel-radius);
+ box-sizing:border-box;overflow:hidden;pointer-events:none;box-shadow:0 -1px 0 var(--crt-rim-outer);
+}
+#cribTvZoom .crt-zoom__panel svg{display:block;width:100%;height:100%}
+#cribTvZoom .crt-zoom__rim,#cribTvZoom .crt-zoom__bezel-outer,#cribTvZoom .crt-zoom__bezel,#cribTvZoom .crt-zoom__glass-edge,#cribTvZoom .crt-zoom__glass-edge{--crt-expand-x:2px;--crt-expand-y:2px;background:var(--crt-glass-edge,#5c5348);pointer-events:none}
+#cribTvZoom .crt-zoom__screen{
+ position:absolute;clip-path:var(--crt-curve);
+ left:calc(var(--crt-left) - var(--crt-expand-x,0px));
+ top:calc(var(--crt-top) - var(--crt-expand-y,0px));
+ right:calc(var(--crt-right) - var(--crt-expand-x,0px));
+ bottom:calc(var(--crt-bottom) - var(--crt-expand-y,0px));
+}
+#cribTvZoom .crt-zoom__rim{--crt-expand-x:1.65%;--crt-expand-y:2.9%;background:var(--crt-rim-outer);pointer-events:none}
+#cribTvZoom .crt-zoom__bezel-outer{--crt-expand-x:1.35%;--crt-expand-y:2.35%;background:var(--crt-rim);pointer-events:none}
+#cribTvZoom .crt-zoom__bezel{--crt-expand-x:1.05%;--crt-expand-y:1.85%;background:var(--crt-bezel);pointer-events:none}
+/* Percentages in custom properties: the surrounding bezel is expressed in the overlay's own size. */
+#cribTvZoom .crt-zoom__glass-edge{--crt-expand-x:2px;--crt-expand-y:2px;background:var(--crt-glass-edge,#5c5348);pointer-events:none}
+#cribTvZoom .crt-zoom__screen{
+ overflow:hidden;background:radial-gradient(ellipse at 43% 38%,var(--crt-glass-center) 0%,var(--crt-glass-mid) 43%,var(--crt-glass-base) 100%);
+ box-shadow:inset 0 0 55px rgba(0,0,0,.8);border:0;box-sizing:border-box;cursor:default;
+}
+#gamingcribModal #cribStage #cribTvZoom.crt-zoom--crt90s{--crt-glass-edge:#6b655c}
+#cribTvZoom .crt-zoom__reflection,#cribTvZoom .crt-zoom__reflection svg{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+#cribTvZoom .crt-zoom__reflection{z-index:3;opacity:1;transition:opacity .2s ease}
+#cribTvZoom.is-on .crt-zoom__reflection{opacity:.4}
+#cribTvZoom .crt-zoom__picture{position:absolute;inset:0;z-index:2;visibility:hidden;transform-origin:center;overflow:hidden;pointer-events:none;background:var(--crt-glass-base)}
+#cribTvZoom .crt-zoom__picture.is-visible{visibility:visible}
+#cribTvZoom .crt-zoom__static{display:block;width:100%;height:100%;image-rendering:pixelated;filter:var(--crt-static-filter)}
+#cribTvZoom .crt-zoom__picture::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 48%,rgba(0,0,0,.38) 100%);pointer-events:none}
+
+#gamingcribModal #cribStage #cribTvZoom button{
+ box-sizing:border-box;margin:0;padding:0;font:inherit;cursor:pointer;touch-action:manipulation;
+ -webkit-tap-highlight-color:transparent;appearance:none;-webkit-appearance:none;
+}
+#gamingcribModal #cribStage #cribTvZoom button:focus-visible{outline:3px solid var(--crt-control-active);outline-offset:1px}
+#gamingcribModal #cribStage #cribTvZoom .crt-zoom__power{
+ position:absolute;z-index:5;left:var(--crt-power-x);top:var(--crt-power-y);transform:translate(-50%,-50%);
+ width:var(--crt-power-hit);height:var(--crt-power-hit);display:grid;place-items:center;
+ background:transparent;border:0;border-radius:var(--crt-power-radius);box-shadow:none;
+}
+#cribTvZoom .crt-zoom__power-face{
+ position:relative;display:grid;place-items:center;width:var(--crt-power-w);height:var(--crt-power-h);
+ border:2px solid var(--crt-power-border);border-radius:var(--crt-power-radius);box-sizing:border-box;
+ background:var(--crt-power-bg);color:var(--crt-power-text);box-shadow:0 2px 0 rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.22);
+}
+#cribTvZoom .crt-zoom__power svg{width:52%;height:68%;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;pointer-events:none}
+#cribTvZoom .crt-zoom__led{display:var(--crt-led-display);position:absolute;right:calc(100% + 12px);top:50%;width:8px;height:12px;margin-top:-6px;border-radius:50%;background:var(--crt-led)}
+#cribTvZoom.is-on .crt-zoom__led{background:#8fcf83}
+#cribTvZoom.is-on .crt-zoom__power-face{box-shadow:inset 0 2px 4px rgba(0,0,0,.6);transform:translateY(1px)}
+@media(hover:hover){#cribTvZoom .crt-zoom__power:hover .crt-zoom__power-face{filter:brightness(1.22)}}
+
+#gamingcribModal #cribStage #cribTvZoom .crt-zoom__close{
+ position:absolute;z-index:6;top:calc(var(--crt-top) + 18px);right:calc(var(--crt-right) + 5%);
+ width:var(--crt-control-size);height:var(--crt-control-size);border-radius:50%;
+ display:grid;place-items:center;border:1px solid var(--crt-control-border);
+ background:var(--crt-control-bg);color:var(--crt-control-text);font-size:20px;font-weight:700;line-height:1;
+ box-shadow:0 3px 12px rgba(0,0,0,.3);
+}
+#cribTvZoom .crt-zoom__audio{
+ position:absolute;z-index:6;left:calc(var(--crt-left) + 5%);top:calc(var(--crt-top) + 18px);
+ display:flex;align-items:center;gap:4px;padding:3px 5px 3px 3px;box-sizing:border-box;
+ background:var(--crt-control-bg);border:1px solid var(--crt-control-border);border-radius:var(--crt-control-radius);
+ box-shadow:0 3px 12px rgba(0,0,0,.3);
+}
+#gamingcribModal #cribStage #cribTvZoom .crt-zoom__mute,
+#gamingcribModal #cribStage #cribTvZoom .crt-zoom__level{
+ width:var(--crt-control-size);height:var(--crt-control-size);border:0;border-radius:8px;background:transparent;
+ color:var(--crt-control-text);display:flex;align-items:flex-end;justify-content:center;box-shadow:none;
+}
+#gamingcribModal #cribStage #cribTvZoom .crt-zoom__mute{align-items:center;font-size:21px;border-right:1px solid var(--crt-control-border);border-radius:8px 0 0 8px}
+#gamingcribModal #cribStage #cribTvZoom .crt-zoom__level{padding-bottom:8px;width:32px}
+#cribTvZoom .crt-zoom__bar{display:block;width:13px;height:var(--crt-bar-height);border-radius:2px;background:var(--crt-control-dim);opacity:.3}
+#cribTvZoom .crt-zoom__level.is-filled .crt-zoom__bar{background:var(--crt-control-active);opacity:1}
+#cribTvZoom .crt-zoom__level:nth-of-type(2){--crt-bar-height:8px}
+#cribTvZoom .crt-zoom__level:nth-of-type(3){--crt-bar-height:14px}
+#cribTvZoom .crt-zoom__level:nth-of-type(4){--crt-bar-height:20px}
+#cribTvZoom .crt-zoom__level:nth-of-type(5){--crt-bar-height:26px}
+
+@media(max-width:720px){
+ #gamingcribModal #cribStage #cribTvZoom{
+  --crt-control-size:40px;--crt-control-radius:9px;--crt-power-hit:44px;
+  font-size:12px;
+ }
+ #gamingcribModal #cribStage #cribTvZoom.crt-zoom--geimstjorinn{
+  --crt-left:2.5%;--crt-top:3.8%;--crt-right:12.6%;--crt-bottom:4%;
+  --crt-panel-left:89%;--crt-panel-right:1.2%;--crt-power-x:94.3%;
+  --crt-power-w:32px;--crt-power-h:32px;
+ }
+ #gamingcribModal #cribStage #cribTvZoom.crt-zoom--crt90s{
+  --crt-left:2%;--crt-top:3.5%;--crt-right:2%;--crt-bottom:17%;
+  --crt-panel-top:85.5%;--crt-power-y:92.7%;--crt-power-x:85%;
+  --crt-power-w:42px;--crt-power-h:29px;
+ }
+ #cribTvZoom .crt-zoom__panel{border-width:1px}
+ #gamingcribModal #cribStage #cribTvZoom .crt-zoom__close{top:calc(var(--crt-top) + 8px);right:calc(var(--crt-right) + 5%);font-size:16px}
+ #cribTvZoom .crt-zoom__audio{left:calc(var(--crt-left) + 5%);top:calc(var(--crt-top) + 8px);gap:1px;padding:1px 3px 1px 1px}
+ #gamingcribModal #cribStage #cribTvZoom .crt-zoom__mute{font-size:17px}
+ #gamingcribModal #cribStage #cribTvZoom .crt-zoom__level{width:36px;padding-bottom:5px}
+ #cribTvZoom .crt-zoom__bar{width:11px}
+ #cribTvZoom .crt-zoom__glass-edge{--crt-expand-x:2px;--crt-expand-y:2px;background:var(--crt-glass-edge,#5c5348);pointer-events:none}
+#cribTvZoom .crt-zoom__screen{box-shadow:inset 0 0 22px rgba(0,0,0,.8)}
+ #cribTvZoom .crt-zoom__led{width:5px;height:7px;margin-top:-3.5px;right:calc(100% + 4px)}
+}
+@media(prefers-reduced-motion:reduce){
+ #gamingcribModal #cribStage #cribTvZoom{--crt-zoom-duration:1ms}
+ #cribTvZoom .crt-zoom__reflection{transition:none}
+}
+</style>
+<script id="crib-tv-zoom-script">
+(function(){
+  const NS = 'http://www.w3.org/2000/svg';
+  const POWER_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8v8.7"/><path d="M6.7 5.8a8.2 8.2 0 1 0 10.6 0"/></svg>';
+  const svg = body => '<svg xmlns="' + NS + '" viewBox="0 0 1280 720" preserveAspectRatio="none" aria-hidden="true">' + body + '</svg>';
+  const repeat = (n, fn) => Array.from({length:n}, (_,i) => fn(i)).join('');
+
+  // Shared behaviour that each TV type can use or replace in its powerOn/powerOff hooks.
+  const CRT_CONFIG = {
+    volumes: [0.04, 0.10, 0.17, 0.25],
+    frameMs: 1000 / 25,
+    noiseWidth: 160,
+    noiseHeight: 96,
+    audioLoopSeconds: 2,
+    powerOn: [
+      { offset:0, transform:'scale(.012,.006)', opacity:0, filter:'brightness(4)' },
+      { offset:.16, transform:'scale(.025,.008)', opacity:1, filter:'brightness(4)' },
+      { offset:.43, transform:'scale(1,.012)', opacity:1, filter:'brightness(4)' },
+      { offset:.72, transform:'scale(1.015,.65)', opacity:1, filter:'brightness(1.8)' },
+      { offset:1, transform:'scale(1,1)', opacity:1, filter:'brightness(1)' }
+    ],
+    powerOnMs: 520,
+    powerOff: [
+      { offset:0, transform:'scale(1,1)', opacity:1, filter:'brightness(1)' },
+      { offset:.38, transform:'scale(1,.012)', opacity:1, filter:'brightness(4)' },
+      { offset:.72, transform:'scale(.012,.012)', opacity:1, filter:'brightness(4)' },
+      { offset:1, transform:'scale(.004,.004)', opacity:0, filter:'brightness(4)' }
+    ],
+    powerOffMs: 380,
+    zoomFrom: [
+      { transform:'scale(.14)', opacity:0 },
+      { transform:'scale(1)', opacity:1 }
+    ],
+    muteIcons: { on:'🔊', muted:'🔇' }
+  };
+
+  const REFLECTION = svg(
+    '<defs><linearGradient id="crtZoomReflection" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ece2ce" stop-opacity=".20"/><stop offset="1" stop-color="#ece2ce" stop-opacity="0"/></linearGradient>' +
+    '<filter id="crtZoomSoft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="7"/></filter></defs>' +
+    '<g filter="url(#crtZoomSoft)">' +
+      '<path d="M164 330 L324 62 Q405 42 470 48 L236 419 Q185 389 164 330Z" fill="url(#crtZoomReflection)"/>' +
+      '<path d="M283 432 L510 47 L566 48 L315 445Z" fill="url(#crtZoomReflection)" opacity=".65"/>' +
+    '</g>' +
+    '<path d="M112 378 Q105 570 310 657" fill="none" stroke="#dcd3c2" stroke-opacity=".12" stroke-width="4" stroke-linecap="round"/>' +
+    '<path d="M1040 65 Q1170 150 1164 337" fill="none" stroke="#dcd3c2" stroke-opacity=".10" stroke-width="4" stroke-linecap="round"/>' +
+    '<path d="M880 665 Q1060 640 1124 535" fill="none" stroke="#dcd3c2" stroke-opacity=".06" stroke-width="8" stroke-linecap="round"/>'
+  );
+
+  // TV type → close-up renderer. Add a new TV here and mark its room artwork with data-tv-type.
+  const RENDERERS = {
+    tv_geimstjorinn: {
+      label:'Geimstjórinn',
+      className:'crt-zoom--geimstjorinn',
+      curvature:6.2,
+      cabinet:() => svg(
+        '<rect width="1280" height="720" fill="#744824"/>' +
+        '<rect x="0" y="0" width="1280" height="720" fill="none" stroke="#5a351c" stroke-width="12"/>' +
+        repeat(30, i => {
+          const y = 8 + i * 25;
+          return '<path d="M0 ' + y + ' C310 ' + (y-13) + ' 650 ' + (y+17) + ' 980 ' + (y-5) + ' S1190 ' + (y+4) + ' 1280 ' + (y-2) + '" fill="none" stroke="' + (i%3===0?'#a36b3c':'#3e220e') + '" stroke-opacity=".38" stroke-width="' + (i%2?3:5) + '"/>';
+        }) +
+        '<path d="M0 5 H1280" stroke="#ffedbe" stroke-opacity=".25" stroke-width="3"/>'
+      ),
+      panel:() => '<svg xmlns="' + NS + '" viewBox="0 0 140 650" preserveAspectRatio="none" aria-hidden="true">' +
+        repeat(9, i => '<path d="M' + (12+i*14) + ' 0V650" stroke="#787e84" stroke-opacity=".28" stroke-width="2"/>') +
+        repeat(12, i => '<rect x="' + (17+(i%3)*38) + '" y="' + (24+Math.floor(i/3)*43) + '" width="30" height="27" rx="3" fill="#3a3d42" stroke="#2a2c30" stroke-width="3"/>') +
+        repeat(7, i => '<path d="M24 ' + (246+i*25) + 'H116" stroke="#4a4e54" stroke-width="7" stroke-linecap="round"/><path d="M24 ' + (251+i*25) + 'H116" stroke="#f1f1ed" stroke-opacity=".6" stroke-width="2" stroke-linecap="round"/>') +
+        '<path d="M22 574H118" stroke="#6e7378" stroke-width="3"/></svg>',
+      powerOn(ctx){ ctx.startCrt(); },
+      powerOff(ctx, immediate){ ctx.stopCrt(immediate); }
+    },
+    tv_crt_90s: {
+      label:'Sjónvarp',
+      className:'crt-zoom--crt90s',
+      curvature:5.6,
+      cabinet:() => svg(
+        '<defs><linearGradient id="crtZoom90Plastic" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#625b50"/><stop offset=".08" stop-color="#49463f"/><stop offset="1" stop-color="#3c3933"/></linearGradient></defs>' +
+        '<rect width="1280" height="720" fill="url(#crtZoom90Plastic)"/>' +
+        '<path d="M8 6H1272" stroke="#ffeccc" stroke-opacity=".35" stroke-width="4"/>' +
+        '<path d="M6 0V720M1274 0V720" stroke="#2d211b" stroke-width="12"/>'
+      ),
+      panel:() => '<svg xmlns="' + NS + '" viewBox="0 0 1280 100" preserveAspectRatio="none" aria-hidden="true">' +
+        '<path d="M0 5H1280" stroke="#625c53" stroke-width="4"/>' +
+        repeat(16, i => '<path d="M' + (78+i*27) + ' 27V77" stroke="#211f1d" stroke-width="8" stroke-linecap="round"/><path d="M' + (84+i*27) + ' 29V75" stroke="#625c53" stroke-width="2" stroke-linecap="round"/>') +
+        repeat(5, i => '<rect x="' + (555+i*83) + '" y="34" width="62" height="34" rx="8" fill="#625d55" stroke="#282623" stroke-width="4"/>') +
+        '</svg>',
+      powerOn(ctx){ ctx.startCrt(); },
+      powerOff(ctx, immediate){ ctx.stopCrt(immediate); }
+    }
+  };
+
+  let session = null;
+
+  function curve(n){
+    const points = [];
+    for(let i=0;i<96;i++){
+      const a=i/96*Math.PI*2, c=Math.cos(a), s=Math.sin(a);
+      const x=50+50*Math.sign(c)*Math.pow(Math.abs(c),2/n);
+      const y=50+50*Math.sign(s)*Math.pow(Math.abs(s),2/n);
+      points.push(x.toFixed(2)+'% '+y.toFixed(2)+'%');
+    }
+    return 'polygon('+points.join(',')+')';
+  }
+
+  function reducedMotion(){
+    return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }
+
+  function setOrigin(s){
+    const stage = document.getElementById('cribStage');
+    const source = s.source && s.source.isConnected ? s.source : stage.querySelector('.furn-tvtable [data-tv-type="'+s.type+'"]');
+    if(!source) return;
+    const a=stage.getBoundingClientRect(), b=source.getBoundingClientRect();
+    s.root.style.transformOrigin=(b.left+b.width/2-a.left)+'px '+(b.top+b.height/2-a.top)+'px';
+  }
+
+  function zoomAnimation(s, opening){
+    const css=getComputedStyle(s.root);
+    const frames=opening?CRT_CONFIG.zoomFrom:CRT_CONFIG.zoomFrom.slice().reverse();
+    setOrigin(s);
+    if(!s.root.animate) return null;
+    return s.root.animate(frames,{
+      duration:parseFloat(css.getPropertyValue('--crt-zoom-duration'))||1,
+      easing:css.getPropertyValue('--crt-zoom-easing').trim()||'ease',
+      fill:opening?'none':'forwards'
+    });
+  }
+
+  function applyVolume(s){
+    if(s.audio && s.audio.gain) s.audio.gain.gain.value=s.muted?0:CRT_CONFIG.volumes[s.level-1];
+    const mute=s.root.querySelector('.crt-zoom__mute');
+    mute.textContent=s.muted?CRT_CONFIG.muteIcons.muted:CRT_CONFIG.muteIcons.on;
+    mute.setAttribute('aria-pressed',String(s.muted));
+    mute.setAttribute('aria-label',s.muted?'Kveikja á hljóði':'Slökkva á hljóði');
+    mute.title=mute.getAttribute('aria-label');
+    s.root.querySelectorAll('.crt-zoom__level').forEach((button,i)=>{
+      button.classList.toggle('is-filled',!s.muted && i<s.level);
+      button.setAttribute('aria-pressed',String(!s.muted && i===s.level-1));
+    });
+  }
+
+  function resetVolume(s){
+    s.level=1;
+    s.muted=false;
+    applyVolume(s);
+  }
+
+  function startAudio(s){
+    stopAudio(s);
+    const AC=window.AudioContext||window.webkitAudioContext;
+    if(!AC||document.hidden)return;
+    try{
+      const context=new AC();
+      const buffer=context.createBuffer(1,Math.floor(context.sampleRate*CRT_CONFIG.audioLoopSeconds),context.sampleRate);
+      const data=buffer.getChannelData(0);
+      for(let i=0;i<data.length;i++)data[i]=Math.random()*2-1;
+      const source=context.createBufferSource();
+      source.buffer=buffer;source.loop=true;
+      const high=context.createBiquadFilter();high.type='highpass';high.frequency.value=550;
+      const low=context.createBiquadFilter();low.type='lowpass';low.frequency.value=6500;
+      const gain=context.createGain();
+      gain.gain.value=s.muted?0:CRT_CONFIG.volumes[s.level-1];
+      source.connect(high);high.connect(low);low.connect(gain);gain.connect(context.destination);
+      s.audio={context,source,gain};
+      source.start();
+      const resumed=context.resume();
+      if(resumed&&resumed.catch)resumed.catch(()=>{});
+    }catch(e){stopAudio(s);}
+  }
+
+  function stopAudio(s){
+    const a=s.audio;
+    if(!a)return;
+    s.audio=null;
+    try{a.gain.gain.value=0;}catch(e){}
+    try{a.source.stop();}catch(e){}
+    try{a.source.disconnect();a.gain.disconnect();}catch(e){}
+    try{const p=a.context.close();if(p&&p.catch)p.catch(()=>{});}catch(e){}
+  }
+
+  function pauseStatic(s){
+    if(s.raf){cancelAnimationFrame(s.raf);s.raf=0;}
+  }
+
+  function startStatic(s){
+    pauseStatic(s);
+    if(document.hidden||!s.on)return;
+    const ctx=s.canvas.getContext('2d');
+    if(!ctx)return;
+    if(!s.image)s.image=ctx.createImageData(s.canvas.width,s.canvas.height);
+    const pixels=new Uint32Array(s.image.data.buffer);
+    let last=-Infinity;
+    const draw=now=>{
+      s.raf=0;
+      if(session!==s||!s.on||document.hidden)return;
+      if(now-last>=CRT_CONFIG.frameMs-2){
+        last=now;
+        for(let i=0;i<pixels.length;i++){
+          const v=(Math.random()*220+18)|0;
+          pixels[i]=(255<<24)|(v<<16)|(v<<8)|v;
+        }
+        ctx.putImageData(s.image,0,0);
+      }
+      s.raf=requestAnimationFrame(draw);
+    };
+    s.raf=requestAnimationFrame(draw);
+  }
+
+  function syncPower(s){
+    s.root.classList.toggle('is-on',s.on);
+    const p=s.root.querySelector('.crt-zoom__power');
+    p.setAttribute('aria-pressed',String(s.on));
+    p.setAttribute('aria-label',s.on?'Slökkva á sjónvarpinu':'Kveikja á sjónvarpinu');
+    p.title=p.getAttribute('aria-label');
+  }
+
+  function contextFor(s){
+    return {
+      root:s.root,
+      screen:s.root.querySelector('.crt-zoom__screen'),
+      picture:s.picture,
+      canvas:s.canvas,
+      startCrt(){
+        if(s.powerAnimation){s.powerAnimation.cancel();s.powerAnimation=null;}
+        resetVolume(s);
+        s.on=true;syncPower(s);
+        s.picture.classList.add('is-visible');
+        startAudio(s);
+        startStatic(s);
+        if(!reducedMotion()&&s.picture.animate){
+          s.powerAnimation=s.picture.animate(CRT_CONFIG.powerOn,{duration:CRT_CONFIG.powerOnMs,easing:'ease-out'});
+        }
+      },
+      stopCrt(immediate){
+        if(s.powerAnimation){s.powerAnimation.cancel();s.powerAnimation=null;}
+        const wasOn=s.on;
+        s.on=false;syncPower(s);
+        stopAudio(s);pauseStatic(s);
+        const finish=()=>s.picture.classList.remove('is-visible');
+        if(!immediate&&wasOn&&!document.hidden&&!reducedMotion()&&s.picture.animate){
+          const animation=s.picture.animate(CRT_CONFIG.powerOff,{duration:CRT_CONFIG.powerOffMs,easing:'ease-in',fill:'forwards'});
+          s.powerAnimation=animation;
+          animation.onfinish=()=>{
+            if(s.powerAnimation!==animation)return;
+            finish();animation.cancel();s.powerAnimation=null;
+          };
+        }else finish();
+      }
+    };
+  }
+
+  function finishClose(s){
+    pauseStatic(s);stopAudio(s);
+    s.root.remove();
+    if(session===s)session=null;
+    if(s.previousFocus&&s.previousFocus.isConnected&&typeof s.previousFocus.focus==='function'){
+      try{s.previousFocus.focus({preventScroll:true});}catch(e){}
+    }
+  }
+
+  function close(immediate=false){
+    const s=session;
+    if(!s)return false;
+    if(s.closing){
+      if(immediate){if(s.zoom)s.zoom.cancel();finishClose(s);}
+      return true;
+    }
+    s.closing=true;
+    s.renderer.powerOff(s.ctx,true);
+    // Ensure resources are released even if a future renderer overrides the power hooks.
+    s.on=false;pauseStatic(s);stopAudio(s);
+    if(s.powerAnimation){s.powerAnimation.cancel();s.powerAnimation=null;}
+    if(s.zoom){s.zoom.cancel();s.zoom=null;}
+    if(immediate){finishClose(s);return true;}
+    s.zoom=zoomAnimation(s,false);
+    if(!s.zoom){finishClose(s);return true;}
+    s.zoom.onfinish=()=>finishClose(s);
+    return true;
+  }
+
+  function has(type){return Object.prototype.hasOwnProperty.call(RENDERERS,type);}
+
+  function open(source){
+    const type=source&&source.getAttribute('data-tv-type');
+    if(!type||!has(type))return false;
+    const stage=document.getElementById('cribStage');
+    if(!stage)return false;
+    if(session)close(true);
+    const renderer=RENDERERS[type];
+    const root=document.createElement('div');
+    root.id='cribTvZoom';
+    root.className='crt-zoom '+renderer.className;
+    root.setAttribute('data-tv-closeup',type);
+    root.setAttribute('role','dialog');
+    root.setAttribute('aria-modal','true');
+    root.setAttribute('aria-label',renderer.label);
+    root.tabIndex=-1;
+    root.style.setProperty('--crt-curve',curve(renderer.curvature));
+    root.innerHTML=
+      '<div class="crt-zoom__cabinet">'+renderer.cabinet()+'</div>'+
+      '<div class="crt-zoom__panel">'+renderer.panel()+'</div>'+
+      '<div class="crt-zoom__rim"></div><div class="crt-zoom__bezel-outer"></div><div class="crt-zoom__bezel"></div><div class="crt-zoom__glass-edge"></div>'+
+      '<div class="crt-zoom__screen">'+
+        '<div class="crt-zoom__picture"><canvas class="crt-zoom__static" width="'+CRT_CONFIG.noiseWidth+'" height="'+CRT_CONFIG.noiseHeight+'" aria-hidden="true"></canvas></div>'+
+        '<div class="crt-zoom__reflection">'+REFLECTION+'</div>'+
+      '</div>'+
+      '<button type="button" class="crt-zoom__power" aria-pressed="false"><span class="crt-zoom__power-face">'+POWER_ICON+'<span class="crt-zoom__led"></span></span></button>'+
+      '<button type="button" class="crt-zoom__close" aria-label="Loka nærmynd">✕</button>'+
+      '<div class="crt-zoom__audio" role="group" aria-label="Hljóðstyrkur sjónvarps">'+
+        '<button type="button" class="crt-zoom__mute" aria-pressed="false"></button>'+
+        CRT_CONFIG.volumes.map((_,i)=>'<button type="button" class="crt-zoom__level" data-level="'+(i+1)+'" aria-label="Hljóðstyrkur '+(i+1)+'" title="Hljóðstyrkur '+(i+1)+'"><span class="crt-zoom__bar"></span></button>').join('')+
+      '</div>';
+    const s={type,source,renderer,root,on:false,level:1,muted:false,closing:false,audio:null,raf:0,
+      previousFocus:document.activeElement,
+      picture:root.querySelector('.crt-zoom__picture'),
+      canvas:root.querySelector('.crt-zoom__static')};
+    s.ctx=contextFor(s);
+    session=s;
+    stage.appendChild(root);
+    resetVolume(s);syncPower(s);
+    s.zoom=zoomAnimation(s,true);
+    root.focus({preventScroll:true});
+    return true;
+  }
+
+  function click(e,t){
+    const s=session;
+    if(!s||s.closing)return;
+    if(t.closest('.crt-zoom__close')){close();return;}
+    if(t.closest('.crt-zoom__power')){
+      if(s.on)s.renderer.powerOff(s.ctx,false);
+      else s.renderer.powerOn(s.ctx);
+      return;
+    }
+    if(t.closest('.crt-zoom__mute')){
+      s.muted=!s.muted;applyVolume(s);return;
+    }
+    const level=t.closest('.crt-zoom__level');
+    if(level){
+      s.level=Number(level.getAttribute('data-level'));
+      s.muted=false;applyVolume(s);return;
+    }
+    if(t.closest('.crt-zoom__audio'))return;
+    if(t.closest('.crt-zoom__screen'))return;
+    close();
+  }
+
+  window.addEventListener('keydown',e=>{
+    if(!session)return;
+    if(e.key==='Escape'){
+      e.preventDefault();e.stopImmediatePropagation();
+      close();return;
+    }
+    if(e.key==='Tab'){
+      const buttons=Array.from(session.root.querySelectorAll('button'));
+      const first=buttons[0],last=buttons[buttons.length-1];
+      if(e.shiftKey&&(document.activeElement===first||document.activeElement===session.root)){
+        e.preventDefault();last.focus({preventScroll:true});
+      }else if(!e.shiftKey&&(document.activeElement===last||!session.root.contains(document.activeElement))){
+        e.preventDefault();first.focus({preventScroll:true});
+      }
+    }
+  },true);
+
+  document.addEventListener('visibilitychange',()=>{
+    const s=session;
+    if(!s||s.closing)return;
+    if(document.hidden){
+      pauseStatic(s);stopAudio(s);
+    }else if(s.on){
+      startStatic(s);startAudio(s);
+    }
+  });
+  window.addEventListener('pagehide',()=>close(true));
+
+  window.cribTvZoom={
+    open,close,has,click,
+    register(type,renderer){RENDERERS[type]=renderer;},
+    active(){return Boolean(session);}
+  };
 })();
 </script>
 </body>
