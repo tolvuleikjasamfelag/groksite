@@ -5587,6 +5587,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
         }
         function forumErrMsg(err){
             const msg = String(err && err.message || err);
+            if (msg.includes('rate_limited')) return 'Hægðu aðeins á þér 🐧 Þú ert að pósta mjög hratt. Bíddu í smá stund og reyndu aftur.';
             const m = msg.match(/FORUM_NAME_GRACE_LOCK:(\S+)/);
             if (m) return 'Þræðir eru læstir í 10 mín eftir breytingu á Birtinganafni — opnast aftur ' + bnFmt(new Date(m[1])) + '.';
             return 'Villa: ' + msg;
