@@ -7045,6 +7045,140 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
     return { facing: 'front', w: 3, d: 2, col: Math.max(0, Math.min(col, BW_COLS - 3)), row: Math.max(0, Math.min(row, FL_ROWS - 2)) };
   }
 
+  function drawCribTv(parent, spec, baseH) {
+    const tv = el('g', { class: 'crib-tv', 'aria-hidden': 'true' }, parent);
+    const W = 2.20, D = 1.66, H = 1.43;
+    const span = spec.facing === 'front' ? spec.w : spec.d;
+    const across = (span - W) / 2;
+    const back = 0.08;
+    const P = (x, z, y) => {
+      if (spec.facing === 'right') return proj(spec.col + back + z, spec.row + across + x, baseH + y);
+      if (spec.facing === 'left') return proj(spec.col + spec.w - back - z, spec.row + across + W - x, baseH + y);
+      return proj(spec.col + across + x, spec.row + back + z, baseH + y);
+    };
+    let cam;
+    if (spec.facing === 'right') cam = [D_CELLS - spec.row - across, COL_VP - spec.col - back, H_VP - baseH];
+    else if (spec.facing === 'left') cam = [spec.row + across + W - D_CELLS, spec.col + spec.w - back - COL_VP, H_VP - baseH];
+    else cam = [COL_VP - spec.col - across, D_CELLS - spec.row - back, H_VP - baseH];
+
+    const edge = { stroke: '#2d211b', 'stroke-width': '1.35', 'stroke-linejoin': 'round' };
+    const face = (points, fill, attrs = {}) => poly(tv, points.map(p => P(...p)), Object.assign({ fill }, edge, attrs));
+    const line = (a, b, attrs = {}) => {
+      const p = P(...a), q = P(...b);
+      el('line', Object.assign({
+        x1: p[0].toFixed(1), y1: p[1].toFixed(1), x2: q[0].toFixed(1), y2: q[1].toFixed(1),
+        'stroke-linecap': 'round'
+      }, attrs), tv);
+    };
+    face([[-0.02,-0.01,0.005],[W+0.03,-0.01,0.005],[W+0.08,D+0.07,0.005],[-0.04,D+0.07,0.005]],
+      'rgba(52,28,10,0.32)', { stroke: 'none' });
+
+    // Convex plastic sections, drawn from the narrow rear housing toward the front.
+    function section(z0, inset0, y00, y01, z1, inset1, y10, y11, colors, x0 = 0, x1 = W) {
+      const a = [[x0+inset0,z0,y00],[x1-inset0,z0,y00],[x1-inset0,z0,y01],[x0+inset0,z0,y01]];
+      const b = [[x0+inset1,z1,y10],[x1-inset1,z1,y10],[x1-inset1,z1,y11],[x0+inset1,z1,y11]];
+      const center = [(x0+x1)/2,(z0+z1)/2,(y00+y01+y10+y11)/4];
+      const sub = (p,q) => p.map((v,i)=>v-q[i]);
+      const dot = (p,q) => p.reduce((s,v,i)=>s+v*q[i],0);
+      const faces = [
+        [a, colors.back],
+        [[a[0],a[3],b[3],b[0]], colors.left],
+        [[a[1],b[1],b[2],a[2]], colors.right],
+        [[a[3],a[2],b[2],b[3]], colors.top],
+        [b, colors.front]
+      ];
+      const visible = [];
+      faces.forEach(([f,fill], idx) => {
+        const u=sub(f[1],f[0]), v=sub(f[2],f[0]);
+        const n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];
+        const dc=dot(n,sub(cam,f[0])), di=dot(n,sub(center,f[0]));
+        if (dc*di < 0) { face(f,fill); visible.push(idx); }
+      });
+      return visible;
+    }
+
+    // Small feet under the front and rear of the casing.
+    for (const z of [0.08, D-0.22]) {
+      for (const x of [z < 1 ? 0.34 : 0.15, z < 1 ? W-0.54 : W-0.35]) {
+        section(z, 0, 0, 0.12, z+0.15, 0, 0, 0.12,
+          {back:'#242220',left:'#242220',right:'#292725',top:'#242220',front:'#292725'},
+          x, x+0.20);
+      }
+    }
+
+    // Deep charcoal rear casing tapers toward a smaller back panel.
+    const rear = section(0, 0.32, 0.16, H-0.08, D-0.38, 0.03, 0.08, H,
+      {back:'#30302e',left:'#45433e',right:'#565149',top:'#786f62',front:'#45413b'});
+
+    const mix=(a,b,t)=>a+(b-a)*t;
+    const rearTop=(x,t)=>{
+      const inset=mix(0.32,0.03,t);
+      return [mix(inset,W-inset,x),mix(0,D-0.38,t),mix(H-0.08,H,t)+0.003];
+    };
+    if (rear.includes(3)) {
+      for(let i=0;i<7;i++){
+        const x=0.20+i*0.10;
+        line(rearTop(x,0.25),rearTop(x,0.72),{stroke:'#3c3934','stroke-width':'1.8'});
+      }
+    }
+    for (const idx of [1,2]) {
+      if (!rear.includes(idx)) continue;
+      const side=(t,v)=>{
+        const inset=mix(0.32,0.03,t);
+        return [idx===1?inset:W-inset,mix(0,D-0.38,t),mix(mix(0.16,H-0.08,v),mix(0.08,H,v),t)];
+      };
+      for(let i=0;i<5;i++) line(side(0.15,0.35+i*0.10),side(0.65,0.35+i*0.10),
+        {stroke:'#2f2d29','stroke-width':'1.5'});
+      line(side(0.10,0.20),side(0.97,0.20),{stroke:'#302e2a','stroke-width':'1'});
+    }
+    section(D-0.38, 0.01, 0.08, H-0.01, D, 0, 0.08, H,
+      {back:'#30302e',left:'#4b4842',right:'#5e5850',top:'#807668',front:'#49463f'});
+
+    const F=(u,v)=>[u*W,D+0.004,H*(1-v)+0.08*v];
+    const frontShape=(cx,cy,hw,hh,n=4)=>{
+      const out=[];
+      for(let i=0;i<64;i++){
+        const a=i/64*Math.PI*2, c=Math.cos(a), s=Math.sin(a);
+        out.push(F(cx+hw*Math.sign(c)*Math.pow(Math.abs(c),2/n),
+                    cy+hh*Math.sign(s)*Math.pow(Math.abs(s),2/n)));
+      }
+      return out;
+    };
+    // The front is the nearest face in every table orientation, including side walls.
+    face(frontShape(0.5,0.405,0.435,0.345,4.8),'#242321',{stroke:'#302e2b','stroke-width':'1'});
+    face(frontShape(0.5,0.405,0.395,0.305,3.5),'#1b1d1d',{stroke:'#6b655c','stroke-width':'1.1'});
+    face(frontShape(0.5,0.40,0.382,0.292,3.3),'#292f30',{stroke:'none'});
+    for (let i = 1; i <= 12; i++) {
+      const t = i / 12;
+      const color = 'rgb(' + (29 + Math.round(t*23)) + ',' + (35 + Math.round(t*23)) + ',' + (36 + Math.round(t*20)) + ')';
+      face(frontShape(0.5-0.025*t,0.40-0.035*t,0.382*(1-t*0.78),0.292*(1-t*0.78),3.2),color,{stroke:'none'});
+    }
+    // Faint curved glass reflections; the screen remains switched off.
+    const curve=(points,attrs)=>el('path',Object.assign({
+      d:'M '+pt(P(...F(...points[0])))+' Q '+pt(P(...F(...points[1])))+' '+pt(P(...F(...points[2]))),
+      fill:'none','stroke-linecap':'round'
+    },attrs),tv);
+    face([F(0.205,0.31),F(0.285,0.165),F(0.355,0.15),F(0.225,0.405)],'rgba(235,226,207,0.13)',{stroke:'none'});
+    face([F(0.265,0.40),F(0.395,0.15),F(0.425,0.15),F(0.285,0.42)],'rgba(235,226,207,0.08)',{stroke:'none'});
+    curve([[0.20,0.46],[0.19,0.62],[0.32,0.655]],{stroke:'rgba(220,211,194,0.15)','stroke-width':'1.1'});
+    curve([[0.76,0.22],[0.825,0.29],[0.815,0.46]],{stroke:'rgba(220,211,194,0.10)','stroke-width':'1'});
+
+    // Lower speaker grille, small rectangular buttons and standby light.
+    line(F(0.06,0.77),F(0.94,0.77),{stroke:'#2b2926','stroke-width':'1.1'});
+    line(F(0.06,0.785),F(0.94,0.785),{stroke:'#625c53','stroke-width':'0.7'});
+    for(let i=0;i<8;i++){
+      const u=0.10+i*0.035;
+      line(F(u,0.825),F(u,0.925),{stroke:'#211f1d','stroke-width':'1.6'});
+    }
+    for(let i=0;i<5;i++){
+      const u=0.43+i*0.073;
+      face(frontShape(u,0.875,0.027,0.035,4),'#625d55',{stroke:'#282623','stroke-width':'0.7'});
+    }
+    face(frontShape(0.875,0.875,0.035,0.055,4),'#302e2b',{stroke:'#746c60','stroke-width':'0.8'});
+    face(frontShape(0.805,0.875,0.012,0.019,2),'#a64b3d',{stroke:'none'});
+    line([0.06,D,H],[W-0.06,D,H],{stroke:'rgba(255,236,204,0.40)','stroke-width':'1.1'});
+  }
+
   function drawTvTable(parent, c0, r0) {
     const spec = getTvTableSpec(c0, r0);
     c0 = spec.col; r0 = spec.row;
@@ -7113,6 +7247,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
     drawSlot(g, midC + 0.07, c1 - 0.14, r0 + 0.14, midR - 0.07, topH1 + 0.01, "T2", "#29d3f2");
     drawSlot(g, c0 + 0.14, midC - 0.07, midR + 0.07, r1 - 0.14, topH1 + 0.01, "T3", "#29d3f2");
     drawSlot(g, midC + 0.07, c1 - 0.14, midR + 0.07, r1 - 0.14, topH1 + 0.01, "T4", "#29d3f2");
+    drawCribTv(g, spec, topH1);
   }
 
             // === 2.5D Moving Box (flutningabox) & Multi-Angle 32-Bit BIOS Console ===
