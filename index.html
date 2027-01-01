@@ -19283,10 +19283,30 @@ body:has(#flutningakassiCardModal.active) .tls-guide{visibility:hidden}
 #presenceSetting p{margin:.3rem 0 0;font-size:.8rem;color:var(--text-muted)}
 #memberStatusTip{position:fixed;z-index:199;box-sizing:border-box;max-width:calc(100vw - 16px);padding:.32rem .6rem;border:1px solid var(--border);border-radius:8px;background:var(--bg-elevated);color:var(--text);box-shadow:var(--card-shadow);font:700 .78rem/1.3 var(--font,system-ui,sans-serif);white-space:nowrap;cursor:pointer;opacity:0;visibility:hidden;transition:opacity .15s ease,visibility 0s linear .15s;pointer-events:none}
 #memberStatusTip.is-visible{opacity:1;visibility:visible;transition:opacity .15s ease,visibility 0s;pointer-events:auto}
+#hubOnlineCorner{display:flex;justify-content:flex-end;align-items:center;gap:.4rem;margin:.25rem auto 0}
+#hubOnlineMeter{position:relative;box-sizing:border-box;width:76px;height:10px;flex:0 0 auto;overflow:hidden;border:1px solid var(--border);border-radius:999px;background:var(--bg-card)}
+#hubOnlineMeter>span{display:block;width:0;height:100%;border-radius:inherit;box-shadow:0 0 6px currentColor;transition:width .6s ease,background-color .6s ease,color .6s ease}
+@media(max-width:640px){#hubOnlineMeter{width:52px;height:9px}}
+@media(prefers-reduced-motion:reduce){#hubOnlineMeter>span{transition:none}}
+#hubOnlineCorner[hidden],#hubOnlineCount[hidden]{display:none!important}
+#hubOnlineCount{display:inline-flex;align-items:center;gap:.3rem;padding:.12rem .5rem;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);font-size:.74rem;font-weight:700;line-height:1.3;white-space:nowrap}
+#members #membersList .pako-online-row{cursor:default}
+#members #membersList .pako-online-tag{flex:0 0 auto;font-size:.72rem;line-height:1}
 </style>
 <script id="member-presence-script">
 (function(){
   const TOPIC = 'glhf-online-members';
+  const PAKO_TOPIC = 'glhf-online-pako';
+  const sandbox = Boolean(window.__PRUFUHEIMUR_ACTIVE);
+  const ONLINE_METER_BANDS = [
+    { min: 0, color: '#ef4444' },  // red: <5%
+    { min: 5, color: '#f97316' },  // orange: 5–10%
+    { min: 10, color: '#eab308' }, // yellow: 10–20%
+    { min: 20, color: '#22c55e' }, // green: 20–35%
+    { min: 35, color: '#3b82f6' }  // blue: ≥35%
+  ];
+  let pakoOnline = false;
+  const PAKO_TIP = 'virtual-pako';
   const HIDDEN_PAUSE_MS = 5 * 60 * 1000;
   const fallback = new Map();
   let state = null, online = new Set(), connecting = false;
@@ -19295,6 +19315,7 @@ body:has(#flutningakassiCardModal.active) .tls-guide{visibility:hidden}
   const storageKey = id => 'tls_hide_online:' + id;
   const viewer = () => (typeof currentUser !== 'undefined' && currentUser && typeof sb !== 'undefined' && sb && !signingOut) ? currentUser.id : null;
   const wanted = () => (!paused && !unloaded) ? viewer() : null;
+  const canPublishPako = id => !sandbox && Boolean(id && viewer() === id && typeof currentProfile !== 'undefined' && currentProfile && currentProfile.id === id && currentProfile.is_admin === true);
 
   function isHidden(id){
     if (fallback.has(id)) return fallback.get(id);
@@ -19314,6 +19335,59 @@ body:has(#flutningakassiCardModal.active) .tls-guide{visibility:hidden}
         (row.querySelector('.member-name') || row).appendChild(label);
       } else if (!show && label) label.remove();
     });
+    let corner = document.getElementById('hubOnlineCorner');
+    if (!corner && id) {
+      const hub = document.getElementById('viewHub');
+      if (hub) {
+        corner = document.createElement('div');
+        corner.id = 'hubOnlineCorner'; corner.className = 'container';
+        const count = document.createElement('span');
+        count.id = 'hubOnlineCount';
+        count.setAttribute('role', 'status');
+        corner.appendChild(count);
+        const meter = document.createElement('span');
+        meter.id = 'hubOnlineMeter';
+        meter.setAttribute('role', 'meter');
+        meter.setAttribute('aria-label', 'Hlutfall meðlima á netinu');
+        meter.setAttribute('aria-valuemin', '0');
+        meter.setAttribute('aria-valuemax', '100');
+        meter.tabIndex = 0;
+        meter.appendChild(document.createElement('span'));
+        corner.appendChild(meter);
+        hub.insertBefore(corner, document.getElementById('hubTabs'));
+      }
+    }
+    if (corner) {
+      corner.hidden = !id;
+      const count = document.getElementById('hubOnlineCount');
+      const visible = [...online].filter(mid => !(mid === id && isHidden(id)));
+      const onlineCount = visible.length + (pakoOnline ? 1 : 0);
+      const text = '🟢 ' + onlineCount + ' á netinu';
+      if (count.textContent !== text) count.textContent = text;
+      const total = (typeof profilesCache !== 'undefined' && Array.isArray(profilesCache) ? profilesCache.length : 0) + (pakoOnline ? 1 : 0);
+      const share = total ? Math.min(100, onlineCount / total * 100) : 0;
+      let band = ONLINE_METER_BANDS[0];
+      ONLINE_METER_BANDS.forEach(b => { if (share >= b.min) band = b; });
+      const meter = document.getElementById('hubOnlineMeter');
+      const fill = meter.firstElementChild;
+      fill.style.width = share + '%';
+      fill.style.backgroundColor = band.color;
+      fill.style.color = band.color;
+      const description = onlineCount + ' af ' + total + ' á netinu';
+      meter.title = description;
+      meter.setAttribute('aria-valuenow', String(Math.round(share)));
+      meter.setAttribute('aria-valuetext', description);
+    }
+    const list = document.getElementById('membersList');
+    let pakoRow = document.getElementById('pakoOnlineRow');
+    const showPako = Boolean(!sandbox && id && pakoOnline && list && list.querySelector('.member-row[data-profile-id]'));
+    if (showPako && !pakoRow) {
+      pakoRow = document.createElement('div');
+      pakoRow.id = 'pakoOnlineRow';
+      pakoRow.className = 'card member-card member-row member-online pako-online-row';
+      pakoRow.innerHTML = '<img class="member-avatar" src="pako.webp" alt="" decoding="async"><span class="member-name">Pakó (nr. 0) <span class="pako-online-tag" title="Pakó" aria-label="Pakó">🐧</span></span>';
+      list.insertBefore(pakoRow, list.firstChild);
+    } else if (!showPako && pakoRow) pakoRow.remove();
     if (typeof updateStatusTip === 'function') updateStatusTip();
   }
   function safe(fn){
@@ -19335,13 +19409,65 @@ body:has(#flutningakassiCardModal.active) .tls-guide{visibility:hidden}
       }
     });
   }
+  function publishPako(s){
+    const pk = s && s.pako;
+    if (!pk || !pk.joined) return;
+    pk.queue = pk.queue.then(async () => {
+      if (state !== s || !pk.joined) return;
+      const want = wanted() === s.id && canPublishPako(s.id);
+      if (want === pk.tracked) return;
+      if (want) {
+        pk.tracked = true;
+        const result = await safe(() => pk.ch.track({ user_id: 'pako' }));
+        if (result !== 'ok') pk.tracked = false;
+      } else {
+        const result = await safe(() => pk.ch.untrack());
+        if (result === 'ok') pk.tracked = false;
+      }
+    });
+  }
+  // A channel connection tracks one presence. Pakó uses a separate private topic,
+  // on the same connection, where only admins are allowed to publish.
+  function connectPako(s){
+    if (sandbox || s.pako) return;
+    try {
+      const ch = s.client.channel(PAKO_TOPIC, { config: { private: true, presence: { key: 'pako' } } });
+      const pk = { ch, joined: false, tracked: false, queue: Promise.resolve() };
+      s.pako = pk;
+      ch.on('presence', { event: 'sync' }, () => {
+        if (state !== s) return;
+        const list = (ch.presenceState() || {}).pako;
+        pakoOnline = Array.isArray(list) && list.some(p => p && p.user_id === 'pako');
+        paint();
+      });
+      ch.subscribe(status => {
+        if (state !== s) return;
+        if (status === 'SUBSCRIBED') {
+          pk.joined = true;
+          pk.tracked = false;
+          publishPako(s);
+        } else {
+          pk.joined = false;
+          pk.tracked = false;
+          pakoOnline = false;
+          paint();
+        }
+      });
+    } catch (e) { /* Pakó presence is optional, like member presence. */ }
+  }
   function drop(){
     const s = state;
     state = null;
     online.clear();
+    pakoOnline = false;
     if (s) {
       if (s.joined && s.tracked) safe(() => s.ch.untrack());
-      removal = Promise.all([removal, safe(() => s.client.removeChannel(s.ch))]).then(() => {});
+      const removals = [removal, safe(() => s.client.removeChannel(s.ch))];
+      if (s.pako) {
+        if (s.pako.joined && s.pako.tracked) safe(() => s.pako.ch.untrack());
+        removals.push(safe(() => s.client.removeChannel(s.pako.ch)));
+      }
+      removal = Promise.all(removals).then(() => {});
     }
     paint();
   }
@@ -19365,8 +19491,11 @@ body:has(#flutningakassiCardModal.active) .tls-guide{visibility:hidden}
       ch.on('presence', { event: 'sync' }, () => {
         if (state !== s) return;
         const next = new Set();
-        Object.values(ch.presenceState() || {}).forEach(list => {
-          (Array.isArray(list) ? list : []).forEach(p => { if (p && typeof p.user_id === 'string') next.add(p.user_id); });
+        Object.entries(ch.presenceState() || {}).forEach(([key, list]) => {
+          if (!sandbox && key === 'pako') return;
+          (Array.isArray(list) ? list : []).forEach(p => {
+            if (p && typeof p.user_id === 'string' && (sandbox || p.user_id !== 'pako')) next.add(p.user_id);
+          });
         });
         online = next;
         paint();
@@ -19384,6 +19513,7 @@ body:has(#flutningakassiCardModal.active) .tls-guide{visibility:hidden}
           paint();
         }
       });
+      connectPako(s);
     } catch (e) {
       drop();
     } finally {
@@ -19397,7 +19527,7 @@ body:has(#flutningakassiCardModal.active) .tls-guide{visibility:hidden}
       const id = wanted();
       if (state && state.id !== id) drop();
       if (id) {
-        if (state) publish(state);
+        if (state) { publish(state); publishPako(state); }
         else connect();
       }
       paint();
@@ -19432,12 +19562,13 @@ body:has(#flutningakassiCardModal.active) .tls-guide{visibility:hidden}
   }
   let tip = null, tipId = null, tipVisible = false, tipMode = '', tipTimer = null, leaveTimer = null;
   let lastPointer = '';
-  const avatarSelector = '#members #membersList .member-row[data-profile-id]>.member-avatar,#members #membersList .member-row[data-profile-id]>.member-avatar-fallback';
+  const avatarSelector = '#members #membersList .member-row[data-profile-id]>.member-avatar,#members #membersList .member-row[data-profile-id]>.member-avatar-fallback,#members #membersList #pakoOnlineRow>.member-avatar';
   function avatarFrom(target){
     return target instanceof Element ? target.closest(avatarSelector) : null;
   }
   function tipRow(){
     if (!tipId) return null;
+    if (tipId === PAKO_TIP) return document.querySelector('#members #membersList #pakoOnlineRow');
     return [...document.querySelectorAll('#members #membersList .member-row[data-profile-id]')].find(r => r.getAttribute('data-profile-id') === tipId) || null;
   }
   function updateStatusTip(){
@@ -19490,7 +19621,7 @@ body:has(#flutningakassiCardModal.active) .tls-guide{visibility:hidden}
       tip.setAttribute('role', 'tooltip');
       document.body.appendChild(tip);
     }
-    tipId = av.parentElement.getAttribute('data-profile-id');
+    tipId = av.parentElement.id === 'pakoOnlineRow' ? PAKO_TIP : av.parentElement.getAttribute('data-profile-id');
     tipMode = mode;
     tipVisible = true;
     tip.removeAttribute('aria-hidden');
@@ -19529,7 +19660,7 @@ body:has(#flutningakassiCardModal.active) .tls-guide{visibility:hidden}
       e.stopImmediatePropagation();
       const id = tipId;
       hideStatusTip();
-      if (viewer() && id) openProfileById(id);
+      if (viewer() && id && id !== PAKO_TIP) openProfileById(id);
       return;
     }
     if (e.detail !== 0 && av && viewer() && (pointer === 'touch' || (pointer !== 'mouse' && pointer !== 'pen' && matchMedia('(hover: none)').matches))) {
