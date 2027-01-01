@@ -2860,6 +2860,7 @@ footer{padding-top:.35rem!important;padding-bottom:.35rem!important}
   .nm-item.nm-admirer:hover{background:color-mix(in srgb, var(--accent) 26%, var(--bg-card))}
   .nm-item.nm-admirer .nm-ico{background:color-mix(in srgb, var(--accent) 22%, var(--bg-elevated));border-color:color-mix(in srgb, var(--accent) 60%, var(--border))}
   .nm-admirer-text{font-weight:700;color:var(--text)}
+  .nm-pako-text{display:block;font-weight:400;margin-top:2px;white-space:normal;line-height:1.35}
   .nm-admirer-go{display:block;color:var(--link);font-size:.76rem;font-weight:600;margin-top:.1rem}
   @media(max-width:420px){#notifBell{width:36px;height:36px}}
   @media(max-width:640px) and (min-width:400px){#notifBell{width:44px;height:44px}}
@@ -16023,6 +16024,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                     case 'secret_admirer': return [title.indexOf('🕵') === 0 ? '🕵️' : '💌', ''];
                     case 'spil_dagsins': return ['🎴', ''];
                     case 'theme_unlock': return ['🎉', ''];
+                    case 'pako_message': return ['🐧', ''];
                     default: return ['💬', ' sendi þér tilkynningu'];
                 }
             }
@@ -16067,6 +16069,13 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                         msg.className = 'nm-admirer-text';
                         msg.textContent = n.title || (n.kind === 'theme_unlock' ? '🎉 Til hamingju! Þú opnaðir þitt fyrsta þema' : '🎴 Þú fékkst Spil dagsins!');
                         body.append(msg);
+                    } else if (n.kind === 'pako_message') {
+                        const strong = document.createElement('strong');
+                        strong.textContent = 'Pakó';
+                        const msg = document.createElement('span');
+                        msg.className = 'nm-admirer-text nm-pako-text';
+                        msg.textContent = n.title || '';
+                        body.append(strong, msg);
                     } else if (n.kind === 'secret_admirer') {
                         const msg = document.createElement('span');
                         msg.className = 'nm-admirer-text';
@@ -16281,6 +16290,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                     const crib = document.getElementById('gamingcribModal');
                     if (crib && crib.classList.contains('active')) closeGamingcrib();
                 } catch (e) {}
+                if (n.kind === 'pako_message') return;
                 if (n.kind !== 'spil_dagsins' && n.kind !== 'theme_unlock' && window.showHubMode) window.showHubMode((n.kind === 'thread_reply' || n.kind === 'live_request_reply') ? 'forums' : (n.kind === 'secret_admirer' ? 'members' : 'holmar'));
                 if (n.kind === 'spil_dagsins') {
                     if (n.target_id && n.target_id === 'f1a00000-0000-4000-8000-000000000001' && typeof window.openFlutningakassiCard === 'function') {
