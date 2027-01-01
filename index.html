@@ -4508,6 +4508,8 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                (forum_votes upvote on another member's thread -> hub_unlocks)
              - supabase/migrations/20270101063704_pako_hint_bubble.sql
                (Pakó hint bubble: unlock count / 2 > hints_seen; get_my_pako_hint, mark_pako_hint_seen)
+             - supabase/migrations/20270101070501_member_title_badges.sql
+               (member title badges: flutningakassi throw -> snyrtipinni, keep -> safnari; get_member_badges)
            ===================================================================== */
         (function initPrufuheimurBootstrap(){
             const KEY_ACTIVE = 'tls_prufuheimur_active';
@@ -5023,6 +5025,24 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                     db.member_cards.push({ user_id: uid, card_key: 'flutningakassi', claimed_at: new Date().toISOString(), choice });
                     saveDb(db);
                     return { data: { card_key: 'flutningakassi', choice }, error: null };
+                }
+                // Member title badges — KEEP IN SYNC with supabase/migrations/20270101070501_member_title_badges.sql
+                if (name === 'get_member_badges') {
+                    if (!uid || !db.profiles.some(p => p.id === uid)) return { data: null, error: { message: 'not allowed', code: '42501' } };
+                    const ids = a.p_user_ids;
+                    if (!ids) return { data: [], error: null };
+                    if (ids.length > 100) return { data: null, error: { message: 'too many members', code: '22023' } };
+                    const cardBadges = [
+                        { card_key: 'flutningakassi', choice: 'throw', badge_key: 'snyrtipinni' },
+                        { card_key: 'flutningakassi', choice: 'keep', badge_key: 'safnari' }
+                    ];
+                    const rows = [];
+                    cardBadges.forEach(d => {
+                        (db.member_cards || []).forEach(c => {
+                            if (ids.includes(c.user_id) && c.card_key === d.card_key && c.choice === d.choice) rows.push({ user_id: c.user_id, badge_key: d.badge_key });
+                        });
+                    });
+                    return { data: rows, error: null };
                 }
                 if (name === 'claim_member_card') {
                     const key = a.p_card_key;
@@ -19020,6 +19040,238 @@ body:has(#flutningakassiCardModal.active) .tls-guide{visibility:hidden}
     if (!authHooked) authHooked = hookAuth();
   };
   if (sb) window.hookCribCollectiblesAuth();
+})();
+</script>
+<style id="member-title-badges-style">
+#members #membersList .member-title-badges{display:inline-flex;align-items:center;gap:2px;flex:0 0 auto;min-width:0}
+#members #membersList .member-title-badge{display:inline-flex;align-items:center;gap:2px;box-sizing:border-box;padding:0 4px;border:1px solid var(--border);border-radius:999px;background:var(--badge-bg);color:var(--badge-text);font:700 .62rem/15px var(--font,system-ui,sans-serif);white-space:nowrap}
+#members #membersList .member-title-badge>span:first-child{font-size:.75rem;line-height:1}
+#members #membersList .member-row.member-title-touch,#members #membersList .member-row.member-title-touch *{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+@media (hover:none),(pointer:coarse){
+ #members #membersList .member-row[data-profile-id],#members #membersList .member-row[data-profile-id] *{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+}
+</style>
+<script id="member-title-badges-script">
+(function(){
+  const MEMBER_TITLE_BADGES = {
+    snyrtipinni: { key: 'snyrtipinni', emoji: '🧹', name: 'Snyrtipinni', description: 'Henti flutningakassanum eftir að hafa pakkað upp.' },
+    safnari: { key: 'safnari', emoji: '📦', name: 'Safnari', description: 'Valdi að geyma tóma flutningakassann í herberginu.' }
+  };
+  const DELAY = 1500;
+  const ROW = '#members #membersList .member-row[data-profile-id]';
+  let active = null, hold = null, suppressClick = false;
+  const viewer = () => (typeof currentUser !== 'undefined' && currentUser && typeof sb !== 'undefined' && sb) ? currentUser.id : null;
+  const rowFrom = t => t instanceof Element ? t.closest(ROW) : null;
+  const list = document.getElementById('membersList');
+  const findRow = id => list ? [...list.querySelectorAll('.member-row[data-profile-id]')].find(r => r.getAttribute('data-profile-id') === id) || null : null;
+
+  function paint(s){
+    if (!active || active !== s || !s.visible || !s.keys) return;
+    if (viewer() !== s.viewer) { hide(); return; }
+    const row = findRow(s.id);
+    if (!row || row.querySelector(':scope>.member-title-badges')) return;
+    const defs = s.keys.filter(k => Object.prototype.hasOwnProperty.call(MEMBER_TITLE_BADGES, k)).map(k => MEMBER_TITLE_BADGES[k]);
+    if (!defs.length) return;
+    const box = document.createElement('span');
+    box.className = 'member-title-badges';
+    defs.forEach(d => {
+      const b = document.createElement('span');
+      b.className = 'member-title-badge';
+      b.setAttribute('data-member-badge', d.key);
+      b.title = d.name + ' – ' + d.description;
+      b.setAttribute('aria-label', d.name + ' – ' + d.description);
+      b.setAttribute('role', 'img');
+      const icon = document.createElement('span');
+      icon.setAttribute('aria-hidden', 'true');
+      icon.textContent = d.emoji;
+      const name = document.createElement('span');
+      name.textContent = d.name;
+      b.append(icon, name);
+      box.appendChild(b);
+    });
+    row.insertBefore(box, row.querySelector(':scope>.elo-pill'));
+  }
+
+  function hide(){
+    if (active) {
+      clearTimeout(active.timer);
+      clearTimeout(active.loadTimer);
+      clearTimeout(active.hideTimer);
+    }
+    active = null;
+    if (list) list.querySelectorAll('.member-title-badges').forEach(el => el.remove());
+  }
+
+  function load(s){
+    if (s.loading) return;
+    s.loading = true;
+    const ids = list ? [...new Set([...list.querySelectorAll('.member-row[data-profile-id]')].map(r => r.getAttribute('data-profile-id')))] : [];
+    if (!ids.includes(s.id)) ids.unshift(s.id);
+    (async () => {
+      try {
+        const { data, error } = await sb.rpc('get_member_badges', { p_user_ids: ids.slice(0, 100) });
+        if (error || active !== s || viewer() !== s.viewer) return;
+        s.keys = Array.isArray(data) ? data.filter(x => x && x.user_id === s.id).map(x => x.badge_key) : [];
+        paint(s);
+      } catch (e) {}
+    })();
+  }
+
+  function begin(row, mode, h){
+    hide();
+    const v = viewer();
+    if (!v || !row) return null;
+    const s = { id: row.getAttribute('data-profile-id'), mode, viewer: v, visible: false, keys: null, loading: false, timer: null, loadTimer: null, hideTimer: null };
+    active = s;
+    s.loadTimer = setTimeout(() => { if (active === s) load(s); }, 300);
+    s.timer = setTimeout(() => {
+      if (active !== s) return;
+      if (viewer() !== s.viewer) { hide(); return; }
+      s.visible = true;
+      if (h) { h.triggered = true; suppressClick = true; }
+      load(s);
+      paint(s);
+    }, DELAY);
+    return s;
+  }
+
+  document.addEventListener('pointerover', e => {
+    if (e.pointerType !== 'mouse') return;
+    const row = rowFrom(e.target);
+    if (!row || (e.relatedTarget instanceof Node && row.contains(e.relatedTarget))) return;
+    // The browser may synthesize pointerover when the member list is rerendered.
+    if (active && active.mode === 'mouse' && active.id === row.getAttribute('data-profile-id') && active.viewer === viewer()) {
+      paint(active);
+      return;
+    }
+    begin(row, 'mouse');
+  });
+  document.addEventListener('pointerout', e => {
+    if (e.pointerType !== 'mouse' || !active || active.mode !== 'mouse') return;
+    const row = rowFrom(e.target);
+    if (!row) return;
+    if (e.relatedTarget instanceof Node && row.contains(e.relatedTarget)) return;
+    hide();
+  });
+  document.documentElement.addEventListener('mouseleave', () => {
+    if (active && active.mode === 'mouse') hide();
+  });
+
+  function cancelHold(){
+    if (!hold) return;
+    const h = hold;
+    hold = null;
+    if (active === h.state && !h.triggered) hide();
+  }
+
+  // Touch events remain active on mobile even if the browser cancels pointer events.
+  document.addEventListener('touchstart', e => {
+    suppressClick = false;
+    const row = rowFrom(e.target);
+    if (e.touches.length !== 1) {
+      cancelHold();
+      hide();
+      return;
+    }
+    if (hold) cancelHold();
+    if (active && active.mode === 'touch') hide();
+    if (!row || !viewer()) return;
+    row.classList.add('member-title-touch');
+    const t = e.touches[0];
+    const h = { id: t.identifier, x: t.clientX, y: t.clientY, triggered: false, state: null };
+    hold = h;
+    h.state = begin(row, 'touch', h);
+  }, { capture: true, passive: true });
+
+  document.addEventListener('touchmove', e => {
+    if (!hold) return;
+    const h = hold;
+    const t = [...e.changedTouches].find(x => x.identifier === h.id);
+    if (!t) return;
+    if (Math.hypot(t.clientX - h.x, t.clientY - h.y) > 10) {
+      const wasActive = active === h.state;
+      hold = null;
+      if (wasActive) hide();
+    }
+  }, { capture: true, passive: true });
+
+  document.addEventListener('touchend', e => {
+    if (!hold) return;
+    const h = hold;
+    if (![...e.changedTouches].some(x => x.identifier === h.id)) return;
+    hold = null;
+    if (h.triggered) {
+      suppressClick = true;
+      if (e.cancelable) e.preventDefault();
+      if (active === h.state) {
+        h.state.hideTimer = setTimeout(() => { if (active === h.state) hide(); }, 3000);
+      }
+    } else if (active === h.state) {
+      hide();
+    }
+  }, { capture: true, passive: false });
+
+  document.addEventListener('touchcancel', () => {
+    if (!hold) return;
+    const h = hold;
+    hold = null;
+    if (active === h.state) {
+      if (h.triggered) {
+        suppressClick = true;
+        h.state.hideTimer = setTimeout(() => { if (active === h.state) hide(); }, 3000);
+      } else {
+        hide();
+      }
+    }
+  }, { capture: true, passive: true });
+
+  window.addEventListener('contextmenu', e => {
+    const row = rowFrom(e.target);
+    if (e.pointerType === 'mouse' && !hold) return;
+    if (hold || (row && viewer() && (suppressClick || e.pointerType === 'touch' || row.classList.contains('member-title-touch')))) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+    }
+  }, true);
+  document.addEventListener('selectstart', e => {
+    if (hold && rowFrom(e.target)) e.preventDefault();
+  }, true);
+  document.addEventListener('dragstart', e => {
+    if (hold && rowFrom(e.target)) e.preventDefault();
+  }, true);
+
+  window.addEventListener('pointerdown', e => {
+    if (e.pointerType === 'mouse') {
+      suppressClick = false;
+      if (list) list.querySelectorAll('.member-title-touch').forEach(r => r.classList.remove('member-title-touch'));
+    }
+  }, true);
+  window.addEventListener('click', e => {
+    if (suppressClick && e.detail !== 0) {
+      suppressClick = false;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      return;
+    }
+    if (active && active.mode === 'touch') hide();
+  }, true);
+
+  if (list) new MutationObserver(() => {
+    if (!active) return;
+    if (viewer() !== active.viewer) { hide(); return; }
+    if (!findRow(active.id)) {
+      // Paging or replacing the list removes the member.
+      hide();
+      return;
+    }
+    paint(active);
+  }).observe(list, { childList: true });
+
+  window.addEventListener('blur', () => {
+    if (hold) cancelHold();
+    hide();
+  });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { hold = null; hide(); } });
 })();
 </script>
 <style id="member-presence-style">
