@@ -2610,6 +2610,13 @@ footer{padding-top:.35rem!important;padding-bottom:.35rem!important}
 #gamingcribModal #cribStage.is-moving-bed .crib-edit-svg .grid-hit-bed[data-valid="false"]{cursor:not-allowed}
 #gamingcribModal #cribStage.is-moving-bed .crib-direct-move{top:2%;bottom:auto}
 </style>
+<style id="crib-placement-styles">
+/* While placing an item, room artwork lets clicks and taps through to the grid. */
+#gamingcribModal #cribStage.is-edit-mode.is-holding-item:not(.crib-detecting-piece) > :not(#cribEditOverlaySvg, #cribEditBar, #cribDirectMoveBar, #cribStarterPicker, #cribLoadGate, #cribIntroCard, #cribLightSwitch, #cribShoePopover),
+#gamingcribModal #cribStage.is-edit-mode.is-holding-item:not(.crib-detecting-piece) > :not(#cribEditOverlaySvg, #cribEditBar, #cribDirectMoveBar, #cribStarterPicker, #cribLoadGate, #cribIntroCard, #cribLightSwitch, #cribShoePopover) *{pointer-events:none!important}
+#gamingcribModal #cribStage.is-edit-mode.is-holding-item.is-items-open #cribChandelier{pointer-events:auto!important}
+#gamingcribModal #cribStage.is-edit-mode.is-holding-item .crib-edit-svg .grid-hit{pointer-events:all!important;touch-action:manipulation;cursor:pointer}
+</style>
 <style id="skjoldurinn-styles">
 #apPaneShield{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
 #apPaneShield .skj-intro{grid-column:1/-1;margin:0;color:#94a3b8;font-size:.78rem}
@@ -9468,15 +9475,39 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                 if (!stage || !overlay) return null;
                 const previous = overlay.style.visibility;
                 let stack = [];
+                const wasDetecting = stage.classList.contains('crib-detecting-piece');
                 try {
                     overlay.style.visibility = 'hidden';
+                    stage.classList.add('crib-detecting-piece');
                     stack = document.elementsFromPoint(x, y);
                 } finally {
                     overlay.style.visibility = previous;
+                    if (!wasDetecting) stage.classList.remove('crib-detecting-piece');
                 }
                 for (const node of stack) {
                     if (!stage.contains(node)) continue;
                     return cribPieceFromElement(node);
+                }
+                return null;
+            }
+
+            // Find the placement cell by coordinates, independent of artwork drawn above it.
+            function cribGridCellAt(x, y){
+                const overlay = document.getElementById('cribEditOverlaySvg');
+                if (!overlay || typeof overlay.getScreenCTM !== 'function') return null;
+                const matrix = overlay.getScreenCTM();
+                if (!matrix) return null;
+                const stageRect = document.getElementById('cribStage').getBoundingClientRect();
+                if (x < stageRect.left || x > stageRect.right || y < stageRect.top || y > stageRect.bottom) return null;
+                const pt = new DOMPoint(x, y).matrixTransform(matrix.inverse());
+                const cells = Array.from(overlay.querySelectorAll('.grid-hit'));
+                for (let i = cells.length - 1; i >= 0; i--) {
+                    const cell = cells[i];
+                    if (typeof cell.isPointInFill === 'function' && cell.isPointInFill(pt)) return cell;
+                }
+                for (let i = cells.length - 1; i >= 0; i--) {
+                    const cell = cells[i];
+                    if (typeof cell.isPointInStroke === 'function' && cell.isPointInStroke(pt)) return cell;
                 }
                 return null;
             }
@@ -9543,16 +9574,19 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                 const consume = () => { e.preventDefault(); e.stopImmediatePropagation(); };
 
                 if (editMode && selectedPiece) {
-                    if (t.closest('#cribChandelier') && cribTrayOpen) return;
-                    const cell = t.closest('#cribEditOverlaySvg .grid-hit');
-                    const under = (e.detail !== 0 || tapX !== 0 || tapY !== 0)
-                        ? cribUnderlyingPiece(tapX, tapY)
-                        : cribPieceFromElement(t);
+                    const hasPoint = e.detail !== 0 || tapX !== 0 || tapY !== 0;
+                    const coordinateCell = hasPoint ? cribGridCellAt(tapX, tapY) : null;
+                    const cell = hasPoint ? coordinateCell : t.closest('#cribEditOverlaySvg .grid-hit');
+                    if (t.closest('#cribChandelier') && cribTrayOpen) {
+                        if (!cell || cell.getAttribute('data-valid') !== 'true') return;
+                    }
+                    const under = hasPoint ? cribUnderlyingPiece(tapX, tapY) : cribPieceFromElement(t);
+                    const valid = Boolean(cell && cell.getAttribute('data-valid') === 'true');
 
                     if (under && under === selectedPiece) {
-                        // While moving the bed, a floor cell remains selectable even when the bed is drawn over it.
+                        // Every valid cell can receive the item, even where its own sprite is drawn over it.
                         const bedFloorCell = selectedPiece === 'bed' && cell && cell.getAttribute('data-grid') === 'FL';
-                        if (!bedFloorCell) {
+                        if (!valid && !bedFloorCell) {
                             consume();
                             cancelCribHolding();
                             return;
@@ -9563,6 +9597,15 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                         if (under && under !== selectedPiece && cell.getAttribute('data-valid') === 'false') {
                             consume();
                             selectCribEditPiece(under);
+                            return;
+                        }
+                        if (e.target !== cell && !cell.contains(e.target)) {
+                            // Deliver clicks that landed on artwork or were snapped to another target to the actual cell.
+                            consume();
+                            cribReplayingTap = true;
+                            try {
+                                cell.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window, clientX: tapX, clientY: tapY, detail: 1 }));
+                            } finally { cribReplayingTap = false; }
                         }
                         return; // Existing grid handlers validate, move and auto-save.
                     }
