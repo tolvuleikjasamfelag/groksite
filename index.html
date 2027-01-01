@@ -7736,7 +7736,9 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                 cribStateCache.shelf_tier = nextUnlocked.length >= 2 ? 2 : 1;
                 setCribBoxStage('unpacked', false);
                 if (typeof set32BitUnlocked === 'function') set32BitUnlocked(true);
-                if (typeof saveCribState === 'function') saveCribState();
+                if (typeof saveCribState === 'function') {
+                    Promise.resolve(saveCribState()).then(() => { if (typeof window.refreshActivityUnlocks === 'function') window.refreshActivityUnlocks(); }, () => {});
+                }
                 renderCribV2();
                 if (typeof renderCribBoxAndConsole === 'function') renderCribBoxAndConsole();
                 if (typeof renderAdminThemeMenu === 'function') renderAdminThemeMenu();
@@ -8720,6 +8722,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
             window.cancelCribHolding = cancelCribHolding;
             window.resetCribFurniture = resetCribFurniture;
             window.getCribBoxStage = getCribBoxStage;
+            window.__cribGridApi = { computeMovingBoxPos, boxOverlapsOther, getPieceRect, proj };
             window.onCribBoxOpen = onCribBoxOpen;
             window.onCribConsolePoof = onCribConsolePoof;
         })();
@@ -11607,6 +11610,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                 toggleForumComposer(false);
                 }
                 if (!liveReq) onPublicThreadPosted();
+                if (typeof window.refreshActivityUnlocks === 'function') window.refreshActivityUnlocks();
                 if (liveReq) {} else if (data) {
                     forumThreadsCache.unshift(data);
                     forumExpandedId = data.id;
@@ -11642,6 +11646,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                     const { error } = await sb.from('forum_reply_votes').upsert({ reply_id: replyId, user_id: uid }, { onConflict: 'reply_id,user_id', ignoreDuplicates: true });
                     if (error && String(error.code) !== '23505') throw error;
                 }
+                if (!removing && typeof window.refreshActivityUnlocks === 'function') window.refreshActivityUnlocks();
             } catch (err) {
                 console.error('voteForumReply error:', err);
                 await loadForums();
@@ -11753,6 +11758,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                 clearForumReplyDraft(threadId);
                 forumReplyTargets.delete(threadId);
                 if (st) st.textContent = '';
+                if (typeof window.refreshActivityUnlocks === 'function') window.refreshActivityUnlocks();
                 if (data) {
                     forumRepliesCache.push(data);
                     renderForums();
@@ -12075,7 +12081,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
         try {
             const bsLs = localStorage.getItem('tls_crib_v2_box_stage');
             member32BitUnlocked = (bsLs === 'unpacked' || bsLs === 'plugged') || (localStorage.getItem('tls_32bit_unlocked') === '1' && bsLs !== 'sealed');
-            memberBlissUnlocked = localStorage.getItem('tls_bliss_site_unlocked') === '1';
+            memberBlissUnlocked = false; // 2 · Bliss 2001 kemur nú frá þjóninum (get_my_unlocks)
         } catch (e) {}
         function isCrib32BitUnlocked(st){
             if (!st || typeof st !== 'object') return false;
@@ -12088,10 +12094,19 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
         function memberUnlockedThemes(){
             const set = ['puffin-viking', getSiteDefaultTheme()].concat(MEMBER_BASE_THEMES);
             if (member32BitUnlocked) set.push(MEMBER_32BIT);
-            if (memberBlissUnlocked && blissUnlockedNow()) set.push(MEMBER_BLISS);
+            if (memberBlissUnlocked || isRealAdminNow()) set.push(MEMBER_BLISS);
+            if (memberNobleUnlocked || isRealAdminNow()) set.push('noble-3310');
             return set.filter((k, i) => set.indexOf(k) === i);
         }
         function set32BitUnlocked(v){ member32BitUnlocked = !!v; try { localStorage.setItem('tls_32bit_unlocked', v ? '1' : '0'); } catch (e) {} }
+        let memberNobleUnlocked = false;
+        window.setServerThemeUnlocks = function(bliss, noble){
+            memberBlissUnlocked = !!bliss;
+            memberNobleUnlocked = !!noble;
+            const menu = document.getElementById('adminThemeMenu'); if (menu && !menu.hidden) renderAdminThemeMenu();
+            if (typeof renderCribBoxAndConsole === 'function') renderCribBoxAndConsole();
+            applyDefaultThemeForViewer();
+        };
         function setBlissUnlocked(v){ memberBlissUnlocked = !!v; try { localStorage.setItem('tls_bliss_unlocked', v ? '1' : '0'); localStorage.setItem('tls_bliss_site_unlocked', v ? '1' : '0'); } catch (e) {} }
         /* 2 · Bliss 2001 er læst í byrjun. Það opnast fyrir alla þegar stjórnandi virkjar Spil dagsins (birtir spil),
            og helst opið eftir að spilið er tekið úr loftinu (þá er það komið í sögu fyrri spila). */
@@ -12106,15 +12121,15 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
         }
         function syncBlissFromSiteSettings(){
             const v = computeBlissSiteUnlocked();
-            const changed = v !== blissSiteUnlocked || memberBlissUnlocked !== v;
+            const changed = v !== blissSiteUnlocked;
             blissSiteUnlocked = v; blissSiteKnown = true;
-            setBlissUnlocked(v);
             if (changed) {
                 try { renderCribBoxAndConsole(); } catch (e) {}
                 const menu = document.getElementById('adminThemeMenu'); if (menu && !menu.hidden) renderAdminThemeMenu();
             }
         }
-        function blissUnlockedNow(){ return Boolean(blissSiteUnlocked); }
+        /* 2 · Bliss 2001 er ekki lengur læst af stjórnanda / Spil dagsins; meðlimir opna það með því að opna PC-kassa gamla mannsins. */
+        function blissUnlockedNow(){ return true; }
         async function refreshMemberUnlocks(){
             if (!sb || !currentUser) return;
             try {
@@ -12122,7 +12137,6 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                     sb.from('forum_threads').select('id', { count: 'exact', head: true }).eq('author_id', currentUser.id).neq('category', 'Í Beinni'),
                     sb.from('crib_state').select('unlocked_themes,active_console,shelf_tier,placed_items,first_visit_done').eq('user_id', currentUser.id).maybeSingle()
                 ]);
-                if (blissSiteKnown) setBlissUnlocked(blissSiteUnlocked);
                 if (!cRes.error) {
                     if (cRes.data) {
                         const ut = Array.isArray(cRes.data.unlocked_themes) ? cRes.data.unlocked_themes : [];
@@ -14729,6 +14743,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                 else spShowPop('Ekki tókst að vista meðmælin. Reyndu aftur.', false, 5000);
                 return;
             }
+            if (!on && typeof window.refreshActivityUnlocks === 'function') window.refreshActivityUnlocks();
             spPaint();
             if (removeOnly) spShowPop('Meðmæli með ' + name + ' fjarlægð.', true, 0);
             else spShowPop(on ? 'Þú tókst meðmælin með ' + name + ' aftur.' : '⭐ Þú mælir nú með ' + name + '.', false, 4500);
@@ -14823,6 +14838,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                     case 'duel_cancel_requested': return ['🤝', ' vill hætta við hólm' + game];
                     case 'secret_admirer': return [title.indexOf('🕵') === 0 ? '🕵️' : '💌', ''];
                     case 'spil_dagsins': return ['🎴', ''];
+                    case 'theme_unlock': return ['🎉', ''];
                     default: return ['💬', ' sendi þér tilkynningu'];
                 }
             }
@@ -14851,10 +14867,10 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                     ico.textContent = icon;
                     const body = document.createElement('span');
                     body.className = 'nm-body';
-                    if (n.kind === 'spil_dagsins') {
+                    if (n.kind === 'spil_dagsins' || n.kind === 'theme_unlock') {
                         const msg = document.createElement('span');
                         msg.className = 'nm-admirer-text';
-                        msg.textContent = n.title || '🎴 Þú fékkst Spil dagsins!';
+                        msg.textContent = n.title || (n.kind === 'theme_unlock' ? '🎉 Til hamingju! Þú opnaðir þitt fyrsta þema' : '🎴 Þú fékkst Spil dagsins!');
                         body.append(msg);
                     } else if (n.kind === 'secret_admirer') {
                         const msg = document.createElement('span');
@@ -15069,11 +15085,12 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                     const crib = document.getElementById('gamingcribModal');
                     if (crib && crib.classList.contains('active')) closeGamingcrib();
                 } catch (e) {}
-                if (n.kind !== 'spil_dagsins' && window.showHubMode) window.showHubMode((n.kind === 'thread_reply' || n.kind === 'live_request_reply') ? 'forums' : (n.kind === 'secret_admirer' ? 'members' : 'holmar'));
+                if (n.kind !== 'spil_dagsins' && n.kind !== 'theme_unlock' && window.showHubMode) window.showHubMode((n.kind === 'thread_reply' || n.kind === 'live_request_reply') ? 'forums' : (n.kind === 'secret_admirer' ? 'members' : 'holmar'));
                 if (n.kind === 'spil_dagsins') {
                     if (typeof window.openLaundryCardFromNotice === 'function') window.openLaundryCardFromNotice();
                     return;
                 }
+                if (n.kind === 'theme_unlock') return;
                 if (n.kind === 'secret_admirer') {
                     if (!uid) return;
                     openProfileById(uid);
@@ -17429,6 +17446,334 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
   window.hookCribCollectiblesAuth = function(){
     if (authHooked) return;
     authHooked = hookAuth();
+  };
+  if (sb) window.hookCribCollectiblesAuth();
+})();
+</script>
+
+<style id="activity-unlocks-style">
+.tls-guide{position:fixed;z-index:460;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:2px;max-width:min(260px,calc(100vw - 16px));transition:opacity .2s}
+#cribBoxArrow:not(.tls-guide-up) .tls-guide-arrow{order:1}
+.tls-guide[hidden]{display:none!important}
+.tls-guide .tls-guide-arrow{font-size:2.2rem;line-height:1;color:#ffe14d;filter:drop-shadow(0 0 6px #ffd23a) drop-shadow(0 0 14px rgba(255,210,58,.8));animation:tlsGuideBob 1.1s ease-in-out infinite}
+.tls-guide.tls-guide-up .tls-guide-arrow{order:-1}
+.tls-guide .tls-guide-tip{pointer-events:auto;background:rgba(12,18,32,.94);color:#fff7d6;border:2px solid #ffd23a;border-radius:12px;padding:.5rem .75rem;font-size:.9rem;font-weight:700;line-height:1.35;text-align:center;box-shadow:0 0 14px rgba(255,210,58,.55),0 6px 18px rgba(0,0,0,.45)}
+.tls-guide .tls-guide-close{pointer-events:auto;margin-top:.4rem;display:inline-block;padding:.25rem .8rem;border-radius:999px;border:1px solid rgba(255,225,77,.7);background:rgba(255,210,58,.18);color:#ffe9a3;font:inherit;font-weight:800;cursor:pointer}
+@keyframes tlsGuideBob{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+@media (prefers-reduced-motion:reduce){.tls-guide .tls-guide-arrow{animation:none}}
+#blissBoxModal,#nobleStoryModal{z-index:430;padding:1rem;background:rgba(5,10,20,.78);backdrop-filter:blur(5px)}
+#blissBoxModal .dm-claim,#nobleStoryModal .dm-claim{display:block;margin:.6rem auto 0;padding:.55rem 1.3rem;border-radius:999px;border:1px solid rgba(251,191,36,.55);background:rgba(251,191,36,.18);color:#fcd34d;font:inherit;font-weight:800;cursor:pointer}
+#blissBoxModal .dm-claim:disabled,#nobleStoryModal .dm-claim:disabled{opacity:.6;cursor:default}
+#gamingcribModal:not(.crib-visitor) .crib-stage.is-owner .crib-bliss-pcbox{pointer-events:auto;cursor:pointer}
+.crib-bliss-pcbox:hover{filter:drop-shadow(0 0 6px rgba(251,191,36,.75))}
+.crib-bliss-pcbox:focus{outline:none}
+.crib-bliss-pcbox:focus-visible .bliss-pcbox-outline{stroke:#ffe14d;stroke-width:3}
+</style>
+<div class="modal-overlay" id="blissBoxModal" role="dialog" aria-modal="true" aria-labelledby="blissBoxTitle" onclick="if(event.target===this)closeBlissBox()">
+  <div class="dm-card" id="blissBoxBody">
+    <button type="button" class="dm-close" aria-label="Loka" onclick="closeBlissBox()">×</button>
+    <div class="dm-emblem" aria-hidden="true">📦</div>
+    <h3 class="dm-title" id="blissBoxTitle">PC-kassinn frá gamla manninum</h3>
+    <p class="dm-prompt" id="blissBoxText"></p>
+    <button type="button" class="dm-claim" id="blissBoxOpen" onclick="openBlissBoxNow()">Opna kassann</button>
+  </div>
+</div>
+<div class="modal-overlay" id="nobleStoryModal" role="dialog" aria-modal="true" aria-labelledby="nobleStoryTitle">
+  <div class="dm-card" id="nobleStoryBody">
+    <div class="dm-emblem" aria-hidden="true">📱</div>
+    <h3 class="dm-title" id="nobleStoryTitle">Síminn hans eldri bróður</h3>
+    <p class="dm-prompt">Eldri bróðir þinn kemur inn til þín með gamla símann sinn í hendinni. „Nú ertu loksins orðinn nógu gamall til að fá hann,“ segir hann og réttir þér hann með brosi. Þú heldur á Noble-3310 og finnst þú loksins vera orðinn stór.</p>
+    <button type="button" class="dm-claim" id="nobleStoryOk" onclick="finishNobleStory()">Takk, bróðir!</button>
+  </div>
+</div>
+<script id="activity-unlocks-script">
+(function(){
+  const BLISS_LORE = 'Uppi í geymslu finnurðu rykugan PC-kassa sem gamli maðurinn, sem bjó hér á undan, skildi eftir. Hann hafði tekið við húsinu af syni sínum heitnum og vissi ekki hvað hann átti að gera við tölvuna, svo hún gleymdist þarna uppi.';
+  const BLISS_OPENED = 'Þú opnar kassann og sérð gömlu PC-tölvuna hans, með kúptu skjá og öllu saman. 🎉 2 · Bliss 2001 er opið! Þú getur valið það í þemavalinu.';
+  let state = null;
+  let stateFor = null;
+  let loading = null;
+  let blissOpenedNow = false;
+  let nobleShowing = false;
+  let tipDismissedLocal = false;
+  let authHooked = false;
+
+  const $ = id => document.getElementById(id);
+  function cribOpen(){ const m = $('gamingcribModal'); return Boolean(m && m.classList.contains('active')); }
+  function ownCrib(){ return cribOpen() && !(typeof isVisitorMode !== 'undefined' && isVisitorMode); }
+
+  function applyThemes(){
+    if (typeof window.setServerThemeUnlocks !== 'function') return;
+    const bliss = Boolean(state && state.bliss_unlocked);
+    const noble = Boolean(state && state.noble_unlocked);
+    window.setServerThemeUnlocks(bliss, noble);
+  }
+
+  async function loadState(){
+    if (!sb || !currentUser) { state = null; stateFor = null; applyThemes(); renderAll(); return; }
+    const uid = currentUser.id;
+    if (loading && stateFor === uid) return loading;
+    stateFor = uid;
+    loading = (async () => {
+      try {
+        const { data, error } = await sb.rpc('get_my_unlocks');
+        if (error || !currentUser || currentUser.id !== uid) return;
+        state = data || null;
+        applyThemes();
+        renderAll();
+        if (state && state.first_theme_tip && typeof window.refreshHubNotifications === 'function') window.refreshHubNotifications().catch(() => {});
+      } catch (e) {}
+      finally { loading = null; }
+    })();
+    return loading;
+  }
+  window.refreshActivityUnlocks = loadState;
+
+  /* ---------- Bliss PC box in the crib ---------- */
+  function rectsOverlap(a, b){ return a.col < b.col + b.w && b.col < a.col + a.w && a.row < b.row + b.d && b.row < a.row + a.d; }
+  /* Places the old man's PC box on the real crib floor grid (20 x 7 cells).
+     It uses the crib's own overlap check (boxOverlapsOther: bed, desk, TV table, room bounds)
+     plus the moving box position from computeMovingBoxPos. Candidates are tried from the back
+     wall forward, alternating the left and right back corners, so the box sits tucked away
+     like something found in the geymsla. Returns null if nothing fits. */
+  function blissBoxSpot(){
+    const api = window.__cribWallApi, grid = window.__cribGridApi;
+    if (!api || !grid) return null;
+    const layout = api.getRoomLayout();
+    api.setGeometry(layout);
+    const pos = api.getFurniturePositions(layout) || {};
+    const W = 2, D = 2, COLS = 20, ROWS = 7;
+    const moving = grid.computeMovingBoxPos(layout, pos);
+    const movingRect = moving ? { col: moving.col, row: moving.row, w: 2, d: 2 } : null;
+    const fits = (c, r) => {
+      if (grid.boxOverlapsOther(c, r, pos)) return false;
+      if (movingRect && rectsOverlap({ col: c, row: r, w: W, d: D }, movingRect)) return false;
+      return true;
+    };
+    for (let r = 0; r <= ROWS - D; r++) {
+      for (let i = 0; i <= COLS - W; i++) {
+        const c = (i % 2 === 0) ? (i / 2) : (COLS - W - (i - 1) / 2);
+        if (fits(c, r)) return { layout, col: c, row: r };
+      }
+    }
+    return null;
+  }
+  function pieceRectOf(piece){
+    const api = window.__cribWallApi, grid = window.__cribGridApi;
+    const name = piece.getAttribute('data-piece');
+    const layout = api.getRoomLayout();
+    const pos = api.getFurniturePositions(layout) || {};
+    if (name === 'movingBox') { const m = grid.computeMovingBoxPos(layout, pos); return m ? { row: m.row, d: 2 } : null; }
+    const r = pos[name] ? grid.getPieceRect(name, pos[name].col, pos[name].row) : null;
+    return r ? { row: r.row, d: r.d } : null;
+  }
+  function renderBlissBox(){
+    const layer = $('cribFurnitureLayer');
+    if (!layer) return;
+    const old = layer.querySelector('.crib-bliss-pcbox');
+    const show = Boolean(state && state.bliss_box && !state.bliss_unlocked && ownCrib());
+    if (!show) { if (old) old.remove(); return; }
+    const spot = blissBoxSpot();
+    if (!spot) { if (old) old.remove(); return; }
+    const P = (c, r, h) => window.__cribGridApi.proj(c, r, h).map(v => v.toFixed(1)).join(',');
+    const c0 = spot.col, c1 = spot.col + 1.7, r0 = spot.row, r1 = spot.row + 1.4, h = 1.05;
+    const NS = 'http://www.w3.org/2000/svg';
+    const g = old || document.createElementNS(NS, 'g');
+    g.setAttribute('class', 'crib-bliss-pcbox');
+    g.setAttribute('role', 'button');
+    g.setAttribute('tabindex', '0');
+    g.setAttribute('aria-label', 'Rykugur PC-kassi');
+    g.innerHTML =
+      '<polygon points="' + [P(c0 - .1, r1, 0), P(c1 + .15, r1, 0), P(c1 + .2, r1 + .18, 0), P(c0 - .15, r1 + .18, 0)].join(' ') + '" fill="rgba(30,20,10,.28)"/>' +
+      '<polygon class="bliss-pcbox-outline" points="' + [P(c0, r1, h), P(c1, r1, h), P(c1, r1, 0), P(c0, r1, 0)].join(' ') + '" fill="#b58a55" stroke="#5e3d1c" stroke-width="1.5" stroke-linejoin="round"/>' +
+      '<polygon points="' + [P(c1, r0, h), P(c1, r1, h), P(c1, r1, 0), P(c1, r0, 0)].join(' ') + '" fill="#9a7142" stroke="#5e3d1c" stroke-width="1.5" stroke-linejoin="round"/>' +
+      '<polygon points="' + [P(c0, r0, h), P(c1, r0, h), P(c1, r1, h), P(c0, r1, h)].join(' ') + '" fill="#cda36a" stroke="#5e3d1c" stroke-width="1.5" stroke-linejoin="round"/>' +
+      '<polygon points="' + [P(c0 + .72, r0, h + .01), P(c0 + .98, r0, h + .01), P(c0 + .98, r1, h + .01), P(c0 + .72, r1, h + .01)].join(' ') + '" fill="#e6d3a8" opacity=".9"/>' +
+      '<polygon points="' + [P(c0 + .72, r1, h + .01), P(c0 + .98, r1, h + .01), P(c0 + .98, r1, h - .35), P(c0 + .72, r1, h - .35)].join(' ') + '" fill="#e6d3a8" opacity=".9"/>' +
+      '<text x="' + window.__cribGridApi.proj((c0 + c1) / 2, r1, h * .42)[0].toFixed(1) + '" y="' + window.__cribGridApi.proj((c0 + c1) / 2, r1, h * .42)[1].toFixed(1) + '" text-anchor="middle" font-size="11" font-weight="800" fill="#4a2f14" font-family="system-ui, sans-serif" opacity=".85">PC</text>';
+    // Depth order: pieces further back (smaller row + depth) are drawn first.
+    const depth = spot.row + 1.4;
+    let before = null;
+    for (const piece of layer.querySelectorAll(':scope > [data-piece]')) {
+      if (piece === g) continue;
+      const r = pieceRectOf(piece);
+      if (r && r.row + r.d > depth) { before = piece; break; }
+    }
+    if (before) layer.insertBefore(g, before); else if (g.parentNode !== layer || g.nextSibling) layer.appendChild(g);
+    if (!g.dataset.bound) {
+      g.dataset.bound = '1';
+      g.addEventListener('click', ev => { ev.stopPropagation(); showBlissBox(); });
+      g.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); showBlissBox(); } });
+    }
+  }
+  function showBlissBox(){
+    if (!state || !state.bliss_box) return;
+    blissOpenedNow = false;
+    $('blissBoxTitle').textContent = 'PC-kassinn frá gamla manninum';
+    $('blissBoxText').textContent = BLISS_LORE;
+    const b = $('blissBoxOpen'); b.hidden = false; b.disabled = false;
+    $('blissBoxModal').classList.add('active');
+  }
+  window.closeBlissBox = function(){ const m = $('blissBoxModal'); if (m) m.classList.remove('active'); };
+  window.openBlissBoxNow = async function(){
+    if (!sb || !currentUser) return;
+    const b = $('blissBoxOpen');
+    if (!blissOpenedNow) {
+      b.disabled = true;
+      try {
+        const { error } = await sb.rpc('open_bliss_box');
+        if (error) throw error;
+        blissOpenedNow = true;
+        if (state) { state.bliss_unlocked = true; state.bliss_box = false; }
+        applyThemes();
+        renderBlissBox();
+        $('blissBoxTitle').textContent = '2 · Bliss 2001';
+        $('blissBoxText').textContent = BLISS_OPENED;
+        b.hidden = true;
+        await loadState();
+      } catch (e) {
+        console.warn('bliss box', e && e.message ? e.message : e);
+      } finally { b.disabled = false; }
+      return;
+    }
+    window.closeBlissBox();
+  };
+
+  /* ---------- Noble-3310 story ---------- */
+  function maybeShowNoble(){
+    if (!state || !state.noble_story || state.noble_unlocked || nobleShowing) return;
+    if (typeof isRealAdminNow === 'function' && isRealAdminNow()) return;
+    nobleShowing = true;
+    $('nobleStoryModal').classList.add('active');
+  }
+  window.finishNobleStory = async function(){
+    const b = $('nobleStoryOk');
+    if (!sb || !currentUser) return;
+    b.disabled = true;
+    try {
+      const { error } = await sb.rpc('claim_noble_unlock');
+      if (error) throw error;
+      if (state) { state.noble_unlocked = true; state.noble_story = false; }
+      applyThemes();
+      $('nobleStoryModal').classList.remove('active');
+      nobleShowing = false;
+      if (typeof showThemeUnlockToast === 'function') showThemeUnlockToast('🎉 Nýtt þema opnað: Noble-3310!');
+      await loadState();
+    } catch (e) {
+      console.warn('noble', e && e.message ? e.message : e);
+    } finally { b.disabled = false; }
+  };
+
+  /* ---------- arrows ---------- */
+  function guide(id){
+    let gEl = $(id);
+    if (gEl) return gEl;
+    gEl = document.createElement('div');
+    gEl.id = id;
+    gEl.className = 'tls-guide';
+    gEl.hidden = true;
+    document.body.appendChild(gEl);
+    return gEl;
+  }
+  function placeGuide(gEl, rect, preferAbove){
+    const gw = gEl.offsetWidth || 200, gh = gEl.offsetHeight || 90;
+    const cx = rect.left + rect.width / 2;
+    let left = Math.max(8, Math.min(window.innerWidth - gw - 8, cx - gw / 2));
+    let above = preferAbove;
+    if (above && rect.top - gh - 6 < 4) above = false;
+    if (!above && rect.bottom + gh + 6 > window.innerHeight - 4) above = true;
+    gEl.classList.toggle('tls-guide-up', !above);
+    gEl.style.left = left.toFixed(0) + 'px';
+    const arrow = gEl.querySelector('.tls-guide-arrow');
+    if (arrow) {
+        const offset = Math.max(-gw / 2 + 20, Math.min(gw / 2 - 20, cx - (left + gw / 2)));
+        arrow.style.translate = Math.round(offset) + 'px 0';
+    }
+    gEl.style.top = (above ? rect.top - gh - 4 : rect.bottom + 4).toFixed(0) + 'px';
+  }
+  function visible(elm){ return elm && !elm.hidden && elm.getClientRects().length > 0; }
+  function renderBoxArrow(){
+    const gEl = guide('cribBoxArrow');
+    let target = null;
+    if (ownCrib() && currentUser && typeof window.getCribBoxStage === 'function' && window.getCribBoxStage() === 'sealed') {
+      const picker = $('cribStarterPicker'), intro = $('cribIntroCard'), gate = $('cribLoadGate');
+      const blocked = [picker, intro, gate, $('laundryCardModal'), $('blissBoxModal'), $('nobleStoryModal')].some(x => x && (x.classList.contains('active') || (x.id !== 'laundryCardModal' && x.id !== 'blissBoxModal' && x.id !== 'nobleStoryModal' && !x.hidden)));
+      const box = document.querySelector('#cribStage [data-piece="movingBox"]');
+      if (!blocked && box) target = box;
+    }
+    if (!target) { gEl.hidden = true; return; }
+    if (!gEl.dataset.built) {
+      gEl.dataset.built = '1';
+      gEl.innerHTML = '<div class="tls-guide-arrow" aria-hidden="true">▼</div><div class="tls-guide-tip">📦 Opnaðu kassann til að finna fyrstu leikjatölvuna þína!</div>';
+      gEl.setAttribute('role', 'note');
+    }
+    gEl.hidden = false;
+    placeGuide(gEl, target.getBoundingClientRect(), true);
+  }
+  function renderThemeTip(){
+    const gEl = guide('firstThemeTip');
+    const btn = $('adminThemeBtn'), wrap = $('adminThemeWrap');
+    const show = Boolean(state && state.first_theme_tip && !tipDismissedLocal && currentUser && btn && wrap && !wrap.hidden && visible(btn) && !cribOpen());
+    if (!show) { gEl.hidden = true; return; }
+    if (!gEl.dataset.built) {
+      gEl.dataset.built = '1';
+      gEl.classList.add('tls-guide-up');
+      gEl.innerHTML = '<div class="tls-guide-arrow" aria-hidden="true">▲</div><div class="tls-guide-tip">Til hamingju! Þú opnaðir þitt fyrsta þema 🎉 — hér skiptir þú um útlit<br><button type="button" class="tls-guide-close" id="firstThemeTipClose">Skil það</button></div>';
+      gEl.setAttribute('role', 'status');
+      gEl.querySelector('#firstThemeTipClose').addEventListener('click', async () => {
+        tipDismissedLocal = true;
+        gEl.hidden = true;
+        try { if (sb && currentUser) await sb.rpc('dismiss_first_theme_tip'); } catch (e) {}
+        if (state) state.first_theme_tip = false;
+      });
+    }
+    gEl.hidden = false;
+    placeGuide(gEl, btn.getBoundingClientRect(), false);
+  }
+
+  function renderAll(){
+    try { renderBlissBox(); } catch (e) {}
+    try { renderBoxArrow(); } catch (e) {}
+    try { renderThemeTip(); } catch (e) {}
+    try { maybeShowNoble(); } catch (e) {}
+  }
+  window.syncActivityUnlockUi = renderAll;
+
+  // Re-render overlays whenever the crib redraws or the window changes.
+  const origRender = window.renderCribV2;
+  if (typeof origRender === 'function' && !origRender.__unlockWrapped) {
+    const wrapped = function(){ const r = origRender.apply(this, arguments); setTimeout(renderAll, 0); return r; };
+    wrapped.__unlockWrapped = true;
+    window.renderCribV2 = wrapped;
+  }
+  let raf = 0;
+  const schedule = () => { if (raf) return; raf = requestAnimationFrame(() => { raf = 0; renderAll(); }); };
+  window.addEventListener('resize', schedule);
+  window.addEventListener('scroll', schedule, true);
+  document.addEventListener('click', () => setTimeout(renderAll, 60), true);
+  const cribModal = $('gamingcribModal');
+  if (cribModal) new MutationObserver(schedule).observe(cribModal, { attributes: true, attributeFilter: ['class'] });
+  const themeWrap = $('adminThemeWrap');
+  if (themeWrap) new MutationObserver(schedule).observe(themeWrap, { attributes: true, attributeFilter: ['hidden'] });
+
+  function hookAuth(){
+    if (!sb || !sb.auth) return false;
+    sb.auth.onAuthStateChange((_e, session) => {
+      if (session && session.user) setTimeout(loadState, 0);
+      else {
+        state = null; stateFor = null; nobleShowing = false; tipDismissedLocal = false;
+        window.closeBlissBox();
+        const n = $('nobleStoryModal'); if (n) n.classList.remove('active');
+        renderAll();
+      }
+    });
+    sb.auth.getSession().then(({ data }) => { if (data && data.session && data.session.user) loadState(); }).catch(() => {});
+    return true;
+  }
+  const prevHook = window.hookCribCollectiblesAuth;
+  window.hookCribCollectiblesAuth = function(){
+    if (typeof prevHook === 'function') prevHook();
+    if (!authHooked) authHooked = hookAuth();
   };
   if (sb) window.hookCribCollectiblesAuth();
 })();
