@@ -13318,6 +13318,7 @@ a.duel-stream-badge:hover{background:#5b21b6;color:#fff;text-decoration:underlin
                     auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
                 });
             }
+            window.__glhfSb = sb; /* shared client: never create a second auth client */
             if (typeof window.hookCribCollectiblesAuth === 'function') window.hookCribCollectiblesAuth();
         setTimeout(() => { if (duelBroadcastRaunheimarVisible()) loadPublicDuelBroadcasts(); }, 0);
 
@@ -20890,10 +20891,11 @@ body.is-prufuheimur #cookieNotice{bottom:62px}
     if(masterPromise) return masterPromise;
     masterPromise=(async function(){
       try{
-        if(!window.supabase || !window.supabase.createClient) return false;
-        client=window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
-          auth:{ persistSession:true, autoRefreshToken:true, detectSessionInUrl:false }
-        });
+        /* Reuse the site's own client. A second auth client fights over the
+           refresh token and logs the user out. */
+        for(var i=0;i<50 && !window.__glhfSb;i++) await new Promise(function(r){ setTimeout(r,100); });
+        client=window.__glhfSb;
+        if(!client || !client.auth) return false;
         var s=await client.auth.getSession();
         var user=s && s.data && s.data.session && s.data.session.user;
         if(!user) return false;
