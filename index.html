@@ -20709,6 +20709,7 @@ body.is-prufuheimur #cookieNotice{bottom:62px}
       canvas:s.canvas,
       startCrt(){
         if(s.powerAnimation){s.powerAnimation.cancel();s.powerAnimation=null;}
+        s.staticChannelOff=false;
         resetVolume(s);
         s.on=true;syncPower(s);
         s.picture.classList.add('is-visible');
@@ -20753,6 +20754,7 @@ body.is-prufuheimur #cookieNotice{bottom:62px}
       return true;
     }
     s.closing=true;
+    s.root.dispatchEvent(new Event('crib-tv-closing',{bubbles:true}));
     s.renderer.powerOff(s.ctx,true);
     // Ensure resources are released even if a future renderer overrides the power hooks.
     s.on=false;pauseStatic(s);stopAudio(s);
@@ -20854,7 +20856,7 @@ body.is-prufuheimur #cookieNotice{bottom:62px}
     if(!s||s.closing)return;
     if(document.hidden){
       pauseStatic(s);stopAudio(s);
-    }else if(s.on){
+    }else if(s.on&&!s.staticChannelOff){
       startStatic(s);startAudio(s);
     }
   });
@@ -20862,6 +20864,14 @@ body.is-prufuheimur #cookieNotice{bottom:62px}
 
   window.cribTvZoom={
     open,close,has,click,
+    setStaticChannel(enabled){
+      const s=session;
+      if(!s||s.closing)return;
+      s.staticChannelOff=!enabled;
+      if(!s.on)return;
+      if(enabled){startStatic(s);startAudio(s);}
+      else{stopAudio(s);pauseStatic(s);}
+    },
     register(type,renderer){RENDERERS[type]=renderer;},
     active(){return Boolean(session);}
   };
@@ -20887,7 +20897,30 @@ body.is-prufuheimur #cookieNotice{bottom:62px}
 #cribTvZoom .streymi-tv__hint a{color:#ff9f43;text-decoration:underline;pointer-events:auto;cursor:pointer}
 #cribTvZoom .streymi-tv__frame{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#0b1623}
 #cribTvZoom.streymi-tv-on .crt-zoom__reflection{opacity:0}
+#cribTvZoom .streymi-tv__channels{
+ position:absolute;z-index:6;top:calc(var(--crt-top) + 18px);
+ right:calc(var(--crt-right) + 5% + var(--crt-control-size) + 8px);
+ display:flex;align-items:center;gap:2px;padding:3px 4px;box-sizing:border-box;
+ background:#132234;border:1px solid #d4a24c;border-radius:var(--crt-control-radius);
+ box-shadow:0 3px 12px rgba(0,0,0,.3);color:#f1f6fb;
+}
+#gamingcribModal #cribStage #cribTvZoom .streymi-tv__step{
+ min-width:var(--crt-control-size);height:calc(var(--crt-control-size) - 4px);padding:0 6px;
+ display:inline-flex;align-items:center;justify-content:center;gap:4px;
+ border:0;border-radius:8px;background:#1b2f47;color:#ff9f43;font-size:13px;font-weight:700;
+}
+#gamingcribModal #cribStage #cribTvZoom .streymi-tv__step:disabled{opacity:.45;cursor:default}
+#gamingcribModal #cribStage #cribTvZoom .streymi-tv__step:not(:disabled):hover{background:#0b1623;color:#ff6b2b}
+#cribTvZoom .streymi-tv__channel{min-width:43px;text-align:center;color:#ff9f43;font:700 14px/1 ui-monospace,SFMono-Regular,Consolas,monospace}
+#cribTvZoom .streymi-tv__flash{
+ position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-events:none;display:block;
+ filter:var(--crt-static-filter);
+}
 @media(max-width:720px){
+ #cribTvZoom .streymi-tv__channels{right:calc(var(--crt-right) + 5%);top:calc(var(--crt-top) + 8px + var(--crt-control-size) + 4px);padding:1px 2px;gap:1px}
+ #gamingcribModal #cribStage #cribTvZoom .streymi-tv__step{min-width:28px;height:28px;padding:0 4px;font-size:12px}
+ #gamingcribModal #cribStage #cribTvZoom .streymi-tv__step-word{display:none}
+ #cribTvZoom .streymi-tv__channel{min-width:34px;font-size:12px}
  #cribTvZoom .streymi-tv__hint{left:50%;transform:translateX(-50%);bottom:3%;max-width:80%;padding:2px 6px;border-radius:7px;font-size:9px;line-height:1.2;text-align:center}
 }
 </style>
@@ -20982,22 +21015,95 @@ body.is-prufuheimur #cookieNotice{bottom:62px}
     if(mode) mode.playing=true;
   }
 
+  function endFlash(m){
+    if(!m) return;
+    clearTimeout(m.flashTimer);
+    m.flashTimer=null;
+    if(m.flash){m.flash.remove();m.flash=null;}
+  }
+
+  function flash(m){
+    endFlash(m);
+    if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var screen=m.root.querySelector('.crt-zoom__screen');
+    var source=m.root.querySelector('.crt-zoom__static');
+    if(!screen || !source) return;
+    var c=document.createElement('canvas');
+    c.className='streymi-tv__flash';
+    c.width=source.width;c.height=source.height;
+    c.setAttribute('aria-hidden','true');
+    var ctx=c.getContext('2d');
+    if(!ctx) return;
+    var image=ctx.createImageData(c.width,c.height);
+    for(var i=0;i<image.data.length;i+=4){
+      var v=Math.random()*220+18;
+      image.data[i]=image.data[i+1]=image.data[i+2]=v;
+      image.data[i+3]=255;
+    }
+    ctx.putImageData(image,0,0);
+    screen.appendChild(c);
+    m.flash=c;
+    m.flashTimer=setTimeout(function(){endFlash(m);},180);
+  }
+
+  function syncChannels(m){
+    var on=m.root.classList.contains('is-on');
+    m.display.textContent='CH '+m.channel;
+    m.controls.querySelectorAll('button').forEach(function(b){b.disabled=!on;});
+  }
+
   function attach(root){
     if(!ownCrib()) return;
     checkMaster().then(function(ok){
-      if(!ok || !root.isConnected || document.getElementById('cribTvZoom')!==root) return;
-      if(!ownCrib() || root.classList.contains('streymi-tv-on')) return;
-      mode={ root:root, playing:false, off:false };
-      showBanner(root);
+      if(!ok || !root.isConnected || root.dataset.streymiClosed || document.getElementById('cribTvZoom')!==root) return;
+      if(!ownCrib() || (mode && mode.root===root)) return;
+      var controls=document.createElement('div');
+      controls.className='streymi-tv__channels';
+      controls.setAttribute('role','group');
+      controls.setAttribute('aria-label','Skipta um sjónvarpsrás');
+      var down=document.createElement('button');
+      down.type='button';
+      down.className='streymi-tv__step';
+      down.setAttribute('data-streymi-step','down');
+      down.setAttribute('aria-label','Fyrri rás');
+      down.title='Fyrri rás';
+      down.innerHTML='<span class="streymi-tv__step-word">CH</span><span aria-hidden="true">▼</span>';
+      var display=document.createElement('span');
+      display.className='streymi-tv__channel';
+      display.setAttribute('aria-live','polite');
+      var up=document.createElement('button');
+      up.type='button';
+      up.className='streymi-tv__step';
+      up.setAttribute('data-streymi-step','up');
+      up.setAttribute('aria-label','Næsta rás');
+      up.title='Næsta rás';
+      up.innerHTML='<span class="streymi-tv__step-word">CH</span><span aria-hidden="true">▲</span>';
+      controls.appendChild(down);controls.appendChild(display);controls.appendChild(up);
+      root.appendChild(controls);
+      mode={root:root,playing:false,channel:1,controls:controls,display:display,flash:null,flashTimer:null};
+      syncChannels(mode);
     });
+  }
+
+  function cleanup(root){
+    if(mode && (!root || mode.root===root)){
+      endFlash(mode);
+      mode=null;
+    }
+    if(root){
+      root.dataset.streymiClosed='1';
+      clearLayer(root);
+    }
   }
 
   function hook(){
     var api=window.cribTvZoom;
     if(!api || api.__streymiHooked) return;
     api.__streymiHooked=true;
+    document.addEventListener('crib-tv-closing',function(e){cleanup(e.target);});
     var origOpen=api.open, origClose=api.close, origClick=api.click;
     api.open=function(){
+      endFlash(mode);
       mode=null;
       var ok=origOpen.apply(this, arguments);
       var root=ok && document.getElementById('cribTvZoom');
@@ -21005,7 +21111,7 @@ body.is-prufuheimur #cookieNotice{bottom:62px}
       return ok;
     };
     api.close=function(){
-      clearLayer(document.getElementById('cribTvZoom'));
+      cleanup(document.getElementById('cribTvZoom'));
       mode=null;
       return origClose.apply(this, arguments);
     };
@@ -21017,12 +21123,38 @@ body.is-prufuheimur #cookieNotice{bottom:62px}
           return;
         }
         if(t.closest('.crt-zoom__power')){
-          // In channel mode the power button switches between the Streymi channel and the dark, switched-off glass.
-          if(mode.off){ mode.off=false; mode.playing=false; showBanner(root); }
-          else { mode.off=true; mode.playing=false; clearLayer(root); }
+          // Normal power on/off. Every power-on starts on channel 1 (static).
+          endFlash(mode);
+          clearLayer(root);
+          mode.playing=false;
+          mode.channel=1;
+          var result=origClick.apply(this,arguments);
+          if(root.classList.contains('is-on')) api.setStaticChannel(true);
+          syncChannels(mode);
+          return result;
+        }
+        if(t.closest('.streymi-tv__channels')){
+          var step=t.closest('.streymi-tv__step');
+          if(step && !step.disabled && root.classList.contains('is-on')){
+            clearLayer(root);
+            mode.playing=false;
+            mode.channel=mode.channel===1?2:1;
+            if(mode.channel===2){
+              api.setStaticChannel(false);
+              showBanner(root);
+            }else{
+              api.setStaticChannel(true);
+            }
+            syncChannels(mode);
+            flash(mode);
+          }
           return;
         }
-        if(!mode.off && !mode.playing && t.closest('.streymi-tv')){
+        if(mode.channel===2 && root.classList.contains('is-on') && !mode.playing && t.closest('.streymi-tv__flash')){
+          playStream(root);
+          return;
+        }
+        if(mode.channel===2 && root.classList.contains('is-on') && !mode.playing && t.closest('.streymi-tv')){
           playStream(root);
           return;
         }
