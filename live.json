@@ -1,17 +1,17 @@
 {
-  "updated_at": "2027-01-02T01:09:32Z",
+  "updated_at": "2027-01-02T02:01:52Z",
   "live": [
     {
       "name": "JOISPOI",
       "platform": "twitch",
       "handle": "joispoi24",
       "url": "https://www.twitch.tv/joispoi24",
-      "title": "ZOMBIES WITH THE BOYS!!!!! (and GIRL)",
-      "game": "Call of Duty: Black Ops",
-      "viewers": 85,
+      "title": "LATE NIGHT FACEIT TROLLING - !upgrader",
+      "game": "Counter-Strike",
+      "viewers": 73,
       "video_id": null,
       "thumbnail": "https://static-cdn.jtvnw.net/previews-ttv/live_user_joispoi24-1280x720.jpg",
-      "confirmed_at": "2027-01-02T01:09:32Z"
+      "confirmed_at": "2027-01-02T02:01:52Z"
     },
     {
       "name": "DiddiDidrix",
@@ -20,10 +20,10 @@
       "url": "https://www.twitch.tv/diddididrix",
       "title": "🎮🔴new year new halli🔴!op.gg !trailer | !youtube",
       "game": "League of Legends",
-      "viewers": 5,
+      "viewers": 3,
       "video_id": null,
       "thumbnail": "https://static-cdn.jtvnw.net/previews-ttv/live_user_diddididrix-1280x720.jpg",
-      "confirmed_at": "2027-01-02T01:09:32Z"
+      "confirmed_at": "2027-01-02T02:01:52Z"
     }
   ]
 }
