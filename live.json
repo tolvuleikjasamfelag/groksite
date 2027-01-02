@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-02T02:55:59Z",
+  "updated_at": "2027-01-02T03:39:56Z",
   "live": [
     {
       "name": "JOISPOI",
@@ -8,10 +8,10 @@
       "url": "https://www.twitch.tv/joispoi24",
       "title": "LATE NIGHT FACEIT LEVEL.10 TROLLING - !upgrader",
       "game": "Counter-Strike",
-      "viewers": 154,
+      "viewers": 175,
       "video_id": null,
       "thumbnail": "https://static-cdn.jtvnw.net/previews-ttv/live_user_joispoi24-1280x720.jpg",
-      "confirmed_at": "2027-01-02T02:55:59Z"
+      "confirmed_at": "2027-01-02T03:39:56Z"
     },
     {
       "name": "DiddiDidrix",
@@ -20,10 +20,10 @@
       "url": "https://www.twitch.tv/diddididrix",
       "title": "🎮🔴new year new halli🔴!op.gg !trailer | !youtube",
       "game": "League of Legends",
-      "viewers": 1,
+      "viewers": 3,
       "video_id": null,
       "thumbnail": "https://static-cdn.jtvnw.net/previews-ttv/live_user_diddididrix-1280x720.jpg",
-      "confirmed_at": "2027-01-02T02:55:59Z"
+      "confirmed_at": "2027-01-02T03:39:56Z"
     }
   ]
 }
