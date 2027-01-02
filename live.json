@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-02T04:28:58Z",
+  "updated_at": "2027-01-02T05:16:46Z",
   "live": [
     {
       "name": "JOISPOI",
@@ -11,19 +11,7 @@
       "viewers": 153,
       "video_id": null,
       "thumbnail": "https://static-cdn.jtvnw.net/previews-ttv/live_user_joispoi24-1280x720.jpg",
-      "confirmed_at": "2027-01-02T04:28:58Z"
-    },
-    {
-      "name": "DiddiDidrix",
-      "platform": "twitch",
-      "handle": "diddididrix",
-      "url": "https://www.twitch.tv/diddididrix",
-      "title": "🎮🔴new year new halli🔴!op.gg !trailer | !youtube",
-      "game": "League of Legends",
-      "viewers": 1,
-      "video_id": null,
-      "thumbnail": "https://static-cdn.jtvnw.net/previews-ttv/live_user_diddididrix-1280x720.jpg",
-      "confirmed_at": "2027-01-02T04:28:58Z"
+      "confirmed_at": "2027-01-02T05:16:46Z"
     }
   ]
 }
