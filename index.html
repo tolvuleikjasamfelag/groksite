@@ -20435,25 +20435,98 @@ body.is-prufuheimur #cookieNotice{bottom:62px}
  background:var(--crt-control-bg);color:var(--crt-control-text);font-size:20px;font-weight:700;line-height:1;
  box-shadow:0 3px 12px rgba(0,0,0,.3);
 }
-#cribTvZoom .crt-zoom__audio{
- position:absolute;z-index:6;left:calc(var(--crt-left) + 5%);top:calc(var(--crt-top) + 18px);
- display:flex;align-items:center;gap:4px;padding:3px 5px 3px 3px;box-sizing:border-box;
- background:var(--crt-control-bg);border:1px solid var(--crt-control-border);border-radius:var(--crt-control-radius);
- box-shadow:0 3px 12px rgba(0,0,0,.3);
+/* Physical controls on the TV panel, shared by all viewers. */
+#cribTvZoom .crt-zoom__keys{
+ position:absolute;z-index:5;left:var(--crt-panel-left);top:var(--crt-panel-top);right:var(--crt-panel-right);bottom:var(--crt-panel-bottom);
+ border:2px solid transparent;box-sizing:border-box;pointer-events:none;
 }
-#gamingcribModal #cribStage #cribTvZoom .crt-zoom__mute,
-#gamingcribModal #cribStage #cribTvZoom .crt-zoom__level{
- width:var(--crt-control-size);height:var(--crt-control-size);border:0;border-radius:8px;background:transparent;
- color:var(--crt-control-text);display:flex;align-items:flex-end;justify-content:center;box-shadow:none;
+#gamingcribModal #cribStage #cribTvZoom .crt-zoom__key{
+ position:absolute;left:var(--kx);top:var(--ky);width:var(--kw);height:var(--kh);
+ display:flex;align-items:center;justify-content:center;gap:4px;box-sizing:border-box;
+ border:1px solid #25272a;border-bottom:2px solid #1d1e20;border-radius:3px;
+ background:linear-gradient(180deg,#4b4e53 0%,#3a3d42 45%,#303337 100%);
+ color:#e3dfd5;font-size:clamp(10px,.82vw,13px);font-weight:700;line-height:1;letter-spacing:.02em;white-space:nowrap;
+ text-shadow:0 -1px 0 rgba(0,0,0,.9),0 1px 0 rgba(255,255,255,.22);
+ box-shadow:0 2px 0 #77797c,0 3px 4px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.2);
+ pointer-events:auto;transition:transform .06s ease,background .06s ease,box-shadow .06s ease;
 }
-#gamingcribModal #cribStage #cribTvZoom .crt-zoom__mute{align-items:center;font-size:21px;border-right:1px solid var(--crt-control-border);border-radius:8px 0 0 8px}
-#gamingcribModal #cribStage #cribTvZoom .crt-zoom__level{padding-bottom:8px;width:32px}
-#cribTvZoom .crt-zoom__bar{display:block;width:13px;height:var(--crt-bar-height);border-radius:2px;background:var(--crt-control-dim);opacity:.3}
-#cribTvZoom .crt-zoom__level.is-filled .crt-zoom__bar{background:var(--crt-control-active);opacity:1}
-#cribTvZoom .crt-zoom__level:nth-of-type(2){--crt-bar-height:8px}
-#cribTvZoom .crt-zoom__level:nth-of-type(3){--crt-bar-height:14px}
-#cribTvZoom .crt-zoom__level:nth-of-type(4){--crt-bar-height:20px}
-#cribTvZoom .crt-zoom__level:nth-of-type(5){--crt-bar-height:26px}
+#gamingcribModal #cribStage #cribTvZoom.crt-zoom--crt90s .crt-zoom__key{
+ border-color:#282623;border-radius:8px;background:linear-gradient(180deg,#706a60,#625d55 50%,#514d46);
+ box-shadow:0 2px 0 #393631,0 3px 4px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.16);
+}
+#gamingcribModal #cribStage #cribTvZoom span.crt-zoom__key{cursor:default;pointer-events:auto}
+#gamingcribModal #cribStage #cribTvZoom .crt-zoom__key:active,
+#gamingcribModal #cribStage #cribTvZoom .crt-zoom__key.is-pressed{
+ transform:translateY(2px);background:linear-gradient(180deg,#292b2e,#35383c);
+ box-shadow:0 0 0 #555,inset 0 2px 4px rgba(0,0,0,.65);
+}
+@media(hover:hover){#gamingcribModal #cribStage #cribTvZoom button.crt-zoom__key:hover{filter:brightness(1.15)}}
+#cribTvZoom .crt-zoom__panel-led{
+ position:absolute;left:50%;top:68%;width:9px;height:9px;transform:translateX(-50%);border-radius:50%;
+ background:#b83d35;border:1px solid #4b302d;box-sizing:border-box;box-shadow:0 0 4px rgba(220,70,55,.65);
+}
+#cribTvZoom.is-on .crt-zoom__panel-led{background:#8fcf83;box-shadow:0 0 5px rgba(143,207,131,.9)}
+
+#cribTvZoom .crt-zoom__osd{
+ position:absolute;z-index:6;left:7%;top:7%;display:flex;flex-direction:column;gap:5px;
+ padding:6px 10px;border-radius:4px;background:rgba(11,22,35,.62);color:#f1f6fb;
+ font:700 clamp(12px,1.3vw,18px)/1.1 ui-monospace,SFMono-Regular,Consolas,monospace;
+ text-shadow:1px 1px 0 #0b1623;pointer-events:none;opacity:0;visibility:hidden;
+}
+#cribTvZoom .crt-zoom__osd.is-visible{animation:crtOsd 1.8s ease-out forwards;visibility:visible}
+#cribTvZoom .crt-zoom__osd-bars{display:flex;gap:3px}
+#cribTvZoom .crt-zoom__osd-bars i{display:block;width:clamp(12px,1.8vw,26px);height:clamp(6px,.8vw,11px);background:rgba(241,246,251,.25);border:1px solid rgba(11,22,35,.5)}
+#cribTvZoom .crt-zoom__osd-bars i.is-filled{background:#ff9f43}
+@keyframes crtOsd{0%{opacity:0;visibility:visible}8%,75%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
+
+/* Screen light and subtle CRT texture. Opacity-only animations keep this lightweight. */
+#cribTvZoom .crt-zoom__glow{
+ position:absolute;z-index:0; left:calc(var(--crt-left) + .5%);top:calc(var(--crt-top) + .5%);
+ right:calc(var(--crt-right) + .5%);bottom:calc(var(--crt-bottom) + .5%);
+ border-radius:8%;pointer-events:none;opacity:0;transition:opacity .35s ease;
+ box-shadow:0 0 28px 14px var(--crt-glow,rgba(145,174,211,.55)),0 0 90px 40px var(--crt-glow,rgba(145,174,211,.55));
+}
+#cribTvZoom.is-on .crt-zoom__glow{opacity:1;animation:crtGlowStatic 2.7s steps(1,end) infinite}
+#cribTvZoom.is-on[data-crt-light="card"] .crt-zoom__glow{animation:none}
+#cribTvZoom.is-on[data-crt-light="stream"] .crt-zoom__glow{animation:crtGlowStream 4.5s ease-in-out infinite}
+#cribTvZoom .crt-zoom__crt{
+ position:absolute;inset:0;z-index:5;pointer-events:none;opacity:0;transition:opacity .2s ease;
+ background:repeating-linear-gradient(0deg,rgba(0,0,0,.07) 0,rgba(0,0,0,.07) 1px,transparent 1px,transparent 3px);
+}
+#cribTvZoom.is-on .crt-zoom__crt{opacity:1;animation:crtFlicker 3.7s steps(1,end) infinite}
+#cribTvZoom .crt-zoom__crt::after{content:"";position:absolute;inset:0;background:rgba(220,230,240,.025)}
+#cribTvZoom.is-suspended .crt-zoom__glow,#cribTvZoom.is-suspended .crt-zoom__crt{animation-play-state:paused}
+@keyframes crtGlowStatic{0%{opacity:.65}12%{opacity:.9}24%{opacity:.55}39%{opacity:.82}53%{opacity:.68}68%{opacity:.95}81%{opacity:.6}92%{opacity:.78}100%{opacity:.65}}
+@keyframes crtGlowStream{0%,100%{opacity:.58}50%{opacity:.86}}
+@keyframes crtFlicker{0%,100%{opacity:.85}31%{opacity:1}33%{opacity:.7}67%{opacity:.92}}
+
+/* Follow the crib room's existing light state. */
+#cribTvZoom .crt-zoom__light{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.38;transition:opacity .4s ease}
+#cribStage[data-light-mode="day-off"] #cribTvZoom .crt-zoom__light,
+#cribStage[data-light-mode="night-off"] #cribTvZoom .crt-zoom__light{opacity:1}
+#cribStage[data-light-mode="day-off"] #cribTvZoom .crt-zoom__cabinet,
+#cribStage[data-light-mode="night-off"] #cribTvZoom .crt-zoom__cabinet,
+#cribStage[data-light-mode="day-off"] #cribTvZoom .crt-zoom__panel,
+#cribStage[data-light-mode="night-off"] #cribTvZoom .crt-zoom__panel,
+#cribStage[data-light-mode="day-off"] #cribTvZoom .crt-zoom__rim,
+#cribStage[data-light-mode="night-off"] #cribTvZoom .crt-zoom__rim,
+#cribStage[data-light-mode="day-off"] #cribTvZoom .crt-zoom__bezel-outer,
+#cribStage[data-light-mode="night-off"] #cribTvZoom .crt-zoom__bezel-outer{filter:brightness(.38) saturate(.7)}
+#cribStage[data-light-mode="day-off"] #cribTvZoom .crt-zoom__cabinet,
+#cribStage[data-light-mode="night-off"] #cribTvZoom .crt-zoom__cabinet{box-shadow:none}
+#cribStage[data-light-mode="day-off"] #cribTvZoom .crt-zoom__keys::before,
+#cribStage[data-light-mode="night-off"] #cribTvZoom .crt-zoom__keys::before{
+ content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+ background:linear-gradient(90deg,var(--crt-glow,rgba(145,174,211,.55)),transparent 85%);opacity:0;
+}
+#cribStage[data-light-mode="day-off"] #cribTvZoom.is-on .crt-zoom__keys::before,
+#cribStage[data-light-mode="night-off"] #cribTvZoom.is-on .crt-zoom__keys::before{opacity:.35}
+#cribStage[data-light-mode="day-off"] #cribTvZoom .crt-zoom__crt::after,
+#cribStage[data-light-mode="night-off"] #cribTvZoom .crt-zoom__crt::after{background:rgba(220,230,240,.09)}
+#cribStage[data-light-mode="day-off"] #cribTvZoom,#cribStage[data-light-mode="night-off"] #cribTvZoom{background:#302c29}
+#gamingcribModal #cribStage:is([data-light-mode="day-off"],[data-light-mode="night-off"]) #cribTvZoom .crt-zoom__key{filter:brightness(.72)}
+#gamingcribModal #cribStage:is([data-light-mode="day-off"],[data-light-mode="night-off"]) #cribTvZoom .crt-zoom__power-face{filter:brightness(.72)}
+
 
 @media(max-width:720px){
  #gamingcribModal #cribStage #cribTvZoom{
@@ -20461,8 +20534,8 @@ body.is-prufuheimur #cookieNotice{bottom:62px}
   font-size:12px;
  }
  #gamingcribModal #cribStage #cribTvZoom.crt-zoom--geimstjorinn{
-  --crt-left:2.5%;--crt-top:3.8%;--crt-right:12.6%;--crt-bottom:4%;
-  --crt-panel-left:89%;--crt-panel-right:1.2%;--crt-power-x:94.3%;
+  --crt-left:2.5%;--crt-top:3.8%;--crt-right:21.5%;--crt-bottom:4%;
+  --crt-panel-left:80%;--crt-panel-right:1.2%;--crt-power-x:89.4%;
   --crt-power-w:32px;--crt-power-h:32px;
  }
  #gamingcribModal #cribStage #cribTvZoom.crt-zoom--crt90s{
@@ -20472,18 +20545,30 @@ body.is-prufuheimur #cookieNotice{bottom:62px}
  }
  #cribTvZoom .crt-zoom__panel{border-width:1px}
  #gamingcribModal #cribStage #cribTvZoom .crt-zoom__close{top:calc(var(--crt-top) + 8px);right:calc(var(--crt-right) + 5%);font-size:16px}
- #cribTvZoom .crt-zoom__audio{left:calc(var(--crt-left) + 5%);top:calc(var(--crt-top) + 8px);gap:1px;padding:1px 3px 1px 1px}
- #gamingcribModal #cribStage #cribTvZoom .crt-zoom__mute{font-size:17px}
- #gamingcribModal #cribStage #cribTvZoom .crt-zoom__level{width:36px;padding-bottom:5px}
- #cribTvZoom .crt-zoom__bar{width:11px}
+ #gamingcribModal #cribStage #cribTvZoom .crt-zoom__key{
+  left:var(--mkx);top:var(--mky);width:var(--mkw);height:var(--mkh);
+  gap:3px;font-size:11px;
+ }
+ #cribTvZoom .crt-zoom__keys{border-width:1px}
+ #cribTvZoom .crt-zoom__decorative-mobile{display:none}
+ #cribTvZoom.crt-zoom--crt90s .crt-zoom__key{border-radius:4px}
+ #cribTvZoom .crt-zoom__osd{left:5%;top:6%;padding:3px 7px;gap:3px;font-size:12px}
+ #cribTvZoom .crt-zoom__panel-led{left:12%;top:80%;width:6px;height:6px}
+ #cribTvZoom .crt-zoom__glow{box-shadow:0 0 12px 6px var(--crt-glow,rgba(145,174,211,.55)),0 0 36px 14px var(--crt-glow,rgba(145,174,211,.55))}
  #cribTvZoom .crt-zoom__glass-edge{--crt-expand-x:2px;--crt-expand-y:2px;background:var(--crt-glass-edge,#5c5348);pointer-events:none}
 #cribTvZoom .crt-zoom__screen{box-shadow:inset 0 0 22px rgba(0,0,0,.8)}
  #cribTvZoom .crt-zoom__led{width:5px;height:7px;margin-top:-3.5px;right:calc(100% + 4px)}
 }
 @media(prefers-reduced-motion:reduce){
+ #cribTvZoom .crt-zoom__light{transition:none}
  #gamingcribModal #cribStage #cribTvZoom{--crt-zoom-duration:1ms}
  #cribTvZoom .crt-zoom__reflection{transition:none}
+ #cribTvZoom.is-on .crt-zoom__glow{animation:none;opacity:.72;transition:none}
+ #cribTvZoom.is-on .crt-zoom__crt{animation:none;transition:none}
+ #gamingcribModal #cribStage #cribTvZoom .crt-zoom__key{transition:none}
+ #cribTvZoom .crt-zoom__osd.is-visible{animation-name:crtOsdStatic}
 }
+@keyframes crtOsdStatic{0%,99%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
 </style>
 <script id="crib-tv-zoom-script">
 (function(){
@@ -20518,7 +20603,6 @@ body.is-prufuheimur #cookieNotice{bottom:62px}
       { transform:'scale(.14)', opacity:0 },
       { transform:'scale(1)', opacity:1 }
     ],
-    muteIcons: { on:'🔊', muted:'🔇' }
   };
 
   const REFLECTION = svg(
@@ -20550,9 +20634,14 @@ body.is-prufuheimur #cookieNotice{bottom:62px}
       ),
       panel:() => '<svg xmlns="' + NS + '" viewBox="0 0 140 650" preserveAspectRatio="none" aria-hidden="true">' +
         repeat(9, i => '<path d="M' + (12+i*14) + ' 0V650" stroke="#787e84" stroke-opacity=".28" stroke-width="2"/>') +
-        repeat(12, i => '<rect x="' + (17+(i%3)*38) + '" y="' + (24+Math.floor(i/3)*43) + '" width="30" height="27" rx="3" fill="#3a3d42" stroke="#2a2c30" stroke-width="3"/>') +
+        repeat(12, i => i<6?'':'<rect class="' + (i>=6?'crt-zoom__decorative-mobile':'') + '" x="' + (17+(i%3)*38) + '" y="' + (24+Math.floor(i/3)*43) + '" width="30" height="27" rx="3" fill="#3a3d42" stroke="#2a2c30" stroke-width="3"/>') +
         repeat(7, i => '<path d="M24 ' + (246+i*25) + 'H116" stroke="#4a4e54" stroke-width="7" stroke-linecap="round"/><path d="M24 ' + (251+i*25) + 'H116" stroke="#f1f1ed" stroke-opacity=".6" stroke-width="2" stroke-linecap="round"/>') +
         '<path d="M22 574H118" stroke="#6e7378" stroke-width="3"/></svg>',
+      controls:['ch-up','ch-down','vol-up','vol-down'].map((action,i)=>{
+        const x=13+(i%2)*60, y=16+Math.floor(i/2)*47;
+        return {action,box:[x/140,y/650,53/140,42/650],mobile:[5/100,(1.5+i*17)/100,90/100,15.8/100]};
+      }),
+      led:true,
       powerOn(ctx){ ctx.startCrt(); },
       powerOff(ctx, immediate){ ctx.stopCrt(immediate); }
     },
@@ -20569,12 +20658,35 @@ body.is-prufuheimur #cookieNotice{bottom:62px}
       panel:() => '<svg xmlns="' + NS + '" viewBox="0 0 1280 100" preserveAspectRatio="none" aria-hidden="true">' +
         '<path d="M0 5H1280" stroke="#625c53" stroke-width="4"/>' +
         repeat(16, i => '<path d="M' + (78+i*27) + ' 27V77" stroke="#211f1d" stroke-width="8" stroke-linecap="round"/><path d="M' + (84+i*27) + ' 29V75" stroke="#625c53" stroke-width="2" stroke-linecap="round"/>') +
-        repeat(5, i => '<rect x="' + (555+i*83) + '" y="34" width="62" height="34" rx="8" fill="#625d55" stroke="#282623" stroke-width="4"/>') +
+        repeat(5, i => i<4?'':'<rect class="crt-zoom__decorative-mobile" x="' + (555+i*83) + '" y="34" width="62" height="34" rx="8" fill="#625d55" stroke="#282623" stroke-width="4"/>') +
         '</svg>',
+      controls:['ch-up','ch-down','vol-up','vol-down'].map((action,i)=>({
+        action,box:[(555+i*83)/1280,28/100,62/1280,46/100],mobile:[(3+i*17)/100,.08,.15,.84]
+      })),
       powerOn(ctx){ ctx.startCrt(); },
       powerOff(ctx, immediate){ ctx.stopCrt(immediate); }
     }
   };
+
+  const KEY_INFO = {
+    'ch-up':{label:'CH <span aria-hidden="true">▲</span>',aria:'Næsta rás'},
+    'ch-down':{label:'CH <span aria-hidden="true">▼</span>',aria:'Fyrri rás'},
+    'vol-up':{label:'VOL <span aria-hidden="true">+</span>',aria:'Hækka í sjónvarpi'},
+    'vol-down':{label:'VOL <span aria-hidden="true">−</span>',aria:'Lækka í sjónvarpi'}
+  };
+
+  function panelControls(renderer){
+    const pct=n=>(n*100).toFixed(3)+'%';
+    const keys=(renderer.controls||[]).map(c=>{
+      const info=KEY_INFO[c.action];
+      const style=['--kx','--ky','--kw','--kh'].map((k,i)=>k+':'+pct(c.box[i]))
+        .concat(['--mkx','--mky','--mkw','--mkh'].map((k,i)=>k+':'+pct(c.mobile[i]))).join(';');
+      if(c.action.startsWith('ch-'))return '<span class="crt-zoom__key" data-crt-key="'+c.action+'" style="'+style+'" aria-hidden="true"></span>';
+      return '<button type="button" class="crt-zoom__key" data-crt-key="'+c.action+'" style="'+style+'" aria-label="'+info.aria+'" title="'+info.aria+'">'+info.label+'</button>';
+    }).join('');
+    return '<div class="crt-zoom__keys" role="group" aria-label="Hnappar sjónvarps">'+keys+
+      (renderer.led?'<span class="crt-zoom__panel-led" aria-hidden="true"></span>':'')+'</div>';
+  }
 
   let session = null;
 
@@ -20615,15 +20727,41 @@ body.is-prufuheimur #cookieNotice{bottom:62px}
 
   function applyVolume(s){
     if(s.audio && s.audio.gain) s.audio.gain.gain.value=s.muted?0:CRT_CONFIG.volumes[s.level-1];
-    const mute=s.root.querySelector('.crt-zoom__mute');
-    mute.textContent=s.muted?CRT_CONFIG.muteIcons.muted:CRT_CONFIG.muteIcons.on;
-    mute.setAttribute('aria-pressed',String(s.muted));
-    mute.setAttribute('aria-label',s.muted?'Kveikja á hljóði':'Slökkva á hljóði');
-    mute.title=mute.getAttribute('aria-label');
-    s.root.querySelectorAll('.crt-zoom__level').forEach((button,i)=>{
-      button.classList.toggle('is-filled',!s.muted && i<s.level);
-      button.setAttribute('aria-pressed',String(!s.muted && i===s.level-1));
-    });
+  }
+
+  function showOsd(s,kind){
+    const osd=s.root.querySelector('.crt-zoom__osd');
+    if(!osd||s.closing)return;
+    clearTimeout(s.osdTimer);
+    osd.replaceChildren();
+    const title=document.createElement('span');
+    if(kind==='volume'){
+      const level=s.muted?0:s.level;
+      title.textContent=level?'🔊 VOL '+level:'🔇 VOL 0';
+      osd.appendChild(title);
+      const bars=document.createElement('span');
+      bars.className='crt-zoom__osd-bars';
+      CRT_CONFIG.volumes.forEach((_,i)=>{
+        const bar=document.createElement('i');
+        if(i<level)bar.className='is-filled';
+        bars.appendChild(bar);
+      });
+      osd.appendChild(bars);
+    }else{
+      title.textContent=kind;
+      osd.appendChild(title);
+    }
+    osd.classList.remove('is-visible');
+    void osd.offsetWidth;
+    osd.classList.add('is-visible');
+    s.osdTimer=setTimeout(()=>osd.classList.remove('is-visible'),1850);
+  }
+
+  function setLight(s,type,color){
+    if(type)s.root.setAttribute('data-crt-light',type);
+    else s.root.removeAttribute('data-crt-light');
+    if(color)s.root.style.setProperty('--crt-glow',color);
+    else s.root.style.removeProperty('--crt-glow');
   }
 
   function resetVolume(s){
@@ -20710,6 +20848,7 @@ body.is-prufuheimur #cookieNotice{bottom:62px}
       startCrt(){
         if(s.powerAnimation){s.powerAnimation.cancel();s.powerAnimation=null;}
         s.staticChannelOff=false;
+        setLight(s,null,null);
         resetVolume(s);
         s.on=true;syncPower(s);
         s.picture.classList.add('is-visible');
@@ -20723,6 +20862,11 @@ body.is-prufuheimur #cookieNotice{bottom:62px}
         if(s.powerAnimation){s.powerAnimation.cancel();s.powerAnimation=null;}
         const wasOn=s.on;
         s.on=false;syncPower(s);
+        if(wasOn){
+          clearTimeout(s.osdTimer);
+          const osd=s.root.querySelector('.crt-zoom__osd');
+          if(osd)osd.classList.remove('is-visible');
+        }
         stopAudio(s);pauseStatic(s);
         const finish=()=>s.picture.classList.remove('is-visible');
         if(!immediate&&wasOn&&!document.hidden&&!reducedMotion()&&s.picture.animate){
@@ -20754,6 +20898,7 @@ body.is-prufuheimur #cookieNotice{bottom:62px}
       return true;
     }
     s.closing=true;
+    clearTimeout(s.osdTimer);
     s.root.dispatchEvent(new Event('crib-tv-closing',{bubbles:true}));
     s.renderer.powerOff(s.ctx,true);
     // Ensure resources are released even if a future renderer overrides the power hooks.
@@ -20789,16 +20934,16 @@ body.is-prufuheimur #cookieNotice{bottom:62px}
       '<div class="crt-zoom__cabinet">'+renderer.cabinet()+'</div>'+
       '<div class="crt-zoom__panel">'+renderer.panel()+'</div>'+
       '<div class="crt-zoom__rim"></div><div class="crt-zoom__bezel-outer"></div><div class="crt-zoom__bezel"></div><div class="crt-zoom__glass-edge"></div>'+
+      '<div class="crt-zoom__light" aria-hidden="true"><div class="crt-zoom__glow"></div></div>'+
       '<div class="crt-zoom__screen">'+
         '<div class="crt-zoom__picture"><canvas class="crt-zoom__static" width="'+CRT_CONFIG.noiseWidth+'" height="'+CRT_CONFIG.noiseHeight+'" aria-hidden="true"></canvas></div>'+
         '<div class="crt-zoom__reflection">'+REFLECTION+'</div>'+
+        '<div class="crt-zoom__crt" aria-hidden="true"></div>'+
+        '<div class="crt-zoom__osd" role="status" aria-live="polite"></div>'+
       '</div>'+
+      panelControls(renderer)+
       '<button type="button" class="crt-zoom__power" aria-pressed="false"><span class="crt-zoom__power-face">'+POWER_ICON+'<span class="crt-zoom__led"></span></span></button>'+
-      '<button type="button" class="crt-zoom__close" aria-label="Loka nærmynd">✕</button>'+
-      '<div class="crt-zoom__audio" role="group" aria-label="Hljóðstyrkur sjónvarps">'+
-        '<button type="button" class="crt-zoom__mute" aria-pressed="false"></button>'+
-        CRT_CONFIG.volumes.map((_,i)=>'<button type="button" class="crt-zoom__level" data-level="'+(i+1)+'" aria-label="Hljóðstyrkur '+(i+1)+'" title="Hljóðstyrkur '+(i+1)+'"><span class="crt-zoom__bar"></span></button>').join('')+
-      '</div>';
+      '<button type="button" class="crt-zoom__close" aria-label="Loka nærmynd">✕</button>';
     const s={type,source,renderer,root,on:false,level:1,muted:false,closing:false,audio:null,raf:0,
       previousFocus:document.activeElement,
       picture:root.querySelector('.crt-zoom__picture'),
@@ -20806,6 +20951,13 @@ body.is-prufuheimur #cookieNotice{bottom:62px}
     s.ctx=contextFor(s);
     session=s;
     stage.appendChild(root);
+    root.querySelector('.crt-zoom__keys').addEventListener('click',e=>{
+      const key=e.target.closest('.crt-zoom__key');
+      if(!key)return;
+      clearTimeout(key._crtPress);
+      key.classList.add('is-pressed');
+      key._crtPress=setTimeout(()=>key.classList.remove('is-pressed'),150);
+    },true);
     resetVolume(s);syncPower(s);
     s.zoom=zoomAnimation(s,true);
     root.focus({preventScroll:true});
@@ -20821,15 +20973,21 @@ body.is-prufuheimur #cookieNotice{bottom:62px}
       else s.renderer.powerOn(s.ctx);
       return;
     }
-    if(t.closest('.crt-zoom__mute')){
-      s.muted=!s.muted;applyVolume(s);return;
+    const key=t.closest('.crt-zoom__key');
+    if(key){
+      const action=key.getAttribute('data-crt-key');
+      if(action==='vol-up'||action==='vol-down'){
+        if(!s.on)return;
+        const current=s.muted?0:s.level;
+        const next=Math.max(0,Math.min(CRT_CONFIG.volumes.length,current+(action==='vol-up'?1:-1)));
+        s.muted=next===0;
+        if(next>0)s.level=next;
+        applyVolume(s);
+        showOsd(s,'volume');
+        s.root.dispatchEvent(new CustomEvent('crib-tv-volume',{bubbles:true,detail:{level:next,max:CRT_CONFIG.volumes.length}}));
+      }
+      return;
     }
-    const level=t.closest('.crt-zoom__level');
-    if(level){
-      s.level=Number(level.getAttribute('data-level'));
-      s.muted=false;applyVolume(s);return;
-    }
-    if(t.closest('.crt-zoom__audio'))return;
     if(t.closest('.crt-zoom__screen'))return;
     close();
   }
@@ -20854,6 +21012,7 @@ body.is-prufuheimur #cookieNotice{bottom:62px}
   document.addEventListener('visibilitychange',()=>{
     const s=session;
     if(!s||s.closing)return;
+    s.root.classList.toggle('is-suspended',document.hidden);
     if(document.hidden){
       pauseStatic(s);stopAudio(s);
     }else if(s.on&&!s.staticChannelOff){
@@ -20871,6 +21030,26 @@ body.is-prufuheimur #cookieNotice{bottom:62px}
       if(!s.on)return;
       if(enabled){startStatic(s);startAudio(s);}
       else{stopAudio(s);pauseStatic(s);}
+    },
+    enableChannels(){
+      const s=session;
+      if(!s||s.closing)return;
+      s.root.querySelectorAll('span.crt-zoom__key').forEach(old=>{
+        const action=old.getAttribute('data-crt-key'),info=KEY_INFO[action];
+        const b=document.createElement('button');
+        b.type='button';b.className=old.className;
+        b.setAttribute('data-crt-key',action);
+        b.setAttribute('style',old.getAttribute('style'));
+        b.setAttribute('aria-label',info.aria);b.title=info.aria;
+        b.innerHTML=info.label;
+        old.replaceWith(b);
+      });
+    },
+    showChannel(channel){
+      if(session&&!session.closing)showOsd(session,'CH '+channel);
+    },
+    setLight(type,color){
+      if(session&&!session.closing)setLight(session,type,color);
     },
     register(type,renderer){RENDERERS[type]=renderer;},
     active(){return Boolean(session);}
@@ -20897,31 +21076,12 @@ body.is-prufuheimur #cookieNotice{bottom:62px}
 #cribTvZoom .streymi-tv__hint a{color:#ff9f43;text-decoration:underline;pointer-events:auto;cursor:pointer}
 #cribTvZoom .streymi-tv__frame{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#0b1623}
 #cribTvZoom.streymi-tv-on .crt-zoom__reflection{opacity:0}
-#cribTvZoom .streymi-tv__channels{
- position:absolute;z-index:6;top:calc(var(--crt-top) + 18px);
- right:calc(var(--crt-right) + 5% + var(--crt-control-size) + 8px);
- display:flex;align-items:center;gap:2px;padding:3px 4px;box-sizing:border-box;
- background:#132234;border:1px solid #d4a24c;border-radius:var(--crt-control-radius);
- box-shadow:0 3px 12px rgba(0,0,0,.3);color:#f1f6fb;
-}
-#gamingcribModal #cribStage #cribTvZoom .streymi-tv__step{
- min-width:var(--crt-control-size);height:calc(var(--crt-control-size) - 4px);padding:0 6px;
- display:inline-flex;align-items:center;justify-content:center;gap:4px;
- border:0;border-radius:8px;background:#1b2f47;color:#ff9f43;font-size:13px;font-weight:700;
-}
-#gamingcribModal #cribStage #cribTvZoom .streymi-tv__step:disabled{opacity:.45;cursor:default}
-#gamingcribModal #cribStage #cribTvZoom .streymi-tv__step:not(:disabled):hover{background:#0b1623;color:#ff6b2b}
-#cribTvZoom .streymi-tv__channel{min-width:43px;text-align:center;color:#ff9f43;font:700 14px/1 ui-monospace,SFMono-Regular,Consolas,monospace}
 #cribTvZoom .streymi-tv__flash{
  position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-events:none;display:block;
  filter:var(--crt-static-filter);
 }
 @media(max-width:720px){
- #cribTvZoom .streymi-tv__channels{right:calc(var(--crt-right) + 5%);top:calc(var(--crt-top) + 8px + var(--crt-control-size) + 4px);padding:1px 2px;gap:1px}
- #gamingcribModal #cribStage #cribTvZoom .streymi-tv__step{min-width:28px;height:28px;padding:0 4px;font-size:12px}
- #gamingcribModal #cribStage #cribTvZoom .streymi-tv__step-word{display:none}
- #cribTvZoom .streymi-tv__channel{min-width:34px;font-size:12px}
- #cribTvZoom .streymi-tv__hint{left:50%;transform:translateX(-50%);bottom:3%;max-width:80%;padding:2px 6px;border-radius:7px;font-size:9px;line-height:1.2;text-align:center}
+ #cribTvZoom .streymi-tv__hint{left:50%;transform:translateX(-50%);bottom:5%;max-width:94%;padding:2px 5px;border-radius:7px;font-size:9px;line-height:1.2;text-align:center}
 }
 </style>
 <script id="streymi-crib-tv-script">
@@ -20933,7 +21093,7 @@ body.is-prufuheimur #cookieNotice{bottom:62px}
   var BANNER='streymi-tv-offline.webp';
   var SUPABASE_URL='https://komltxfbsthnumxknkbe.supabase.co';
   var SUPABASE_KEY='sb_publishable_qfxcxJT3nzZcxWveIxucDw_eJddVDAL';
-  var masterPromise=null, client=null, mode=null;
+  var masterPromise=null, client=null, mode=null, cardColor;
 
   function ownCrib(){
     var m=document.getElementById('gamingcribModal');
@@ -20963,6 +21123,7 @@ body.is-prufuheimur #cookieNotice{bottom:62px}
 
   function clearLayer(root){
     if(!root) return;
+    if(root.getAttribute('data-crt-light')&&window.cribTvZoom&&document.getElementById('cribTvZoom')===root)window.cribTvZoom.setLight(null,null);
     root.querySelectorAll('.streymi-tv').forEach(function(n){
       n.querySelectorAll('iframe').forEach(function(f){ f.remove(); });
       n.remove();
@@ -20999,6 +21160,23 @@ body.is-prufuheimur #cookieNotice{bottom:62px}
     layer.appendChild(hint);
     screen.appendChild(layer);
     root.classList.add('streymi-tv-on');
+    function lightCard(){
+      if(!img.isConnected || !layer.isConnected)return;
+      if(cardColor===undefined){
+        cardColor='rgba(190,190,195,.5)';
+        try{
+          var c=document.createElement('canvas');c.width=24;c.height=14;
+          var ctx=c.getContext('2d',{willReadFrequently:true});
+          ctx.drawImage(img,0,0,c.width,c.height);
+          var d=ctx.getImageData(0,0,c.width,c.height).data,r=0,g=0,b=0,n=d.length/4;
+          for(var i=0;i<d.length;i+=4){r+=d[i];g+=d[i+1];b+=d[i+2];}
+          cardColor='rgba('+Math.round(r/n)+','+Math.round(g/n)+','+Math.round(b/n)+',.5)';
+        }catch(e){ /* use fallback colour */ }
+      }
+      if(layer.querySelector('img')===img)window.cribTvZoom.setLight('card',cardColor);
+    }
+    if(img.complete&&img.naturalWidth)lightCard();
+    else img.addEventListener('load',lightCard,{once:true});
   }
 
   function playStream(root){
@@ -21012,6 +21190,7 @@ body.is-prufuheimur #cookieNotice{bottom:62px}
     f.allowFullscreen=true;
     f.title='Twitch-streymi: Streymi';
     layer.appendChild(f);
+    window.cribTvZoom.setLight('stream',cardColor||'rgba(145,174,211,.5)');
     if(mode) mode.playing=true;
   }
 
@@ -21046,42 +21225,13 @@ body.is-prufuheimur #cookieNotice{bottom:62px}
     m.flashTimer=setTimeout(function(){endFlash(m);},180);
   }
 
-  function syncChannels(m){
-    var on=m.root.classList.contains('is-on');
-    m.display.textContent='CH '+m.channel;
-    m.controls.querySelectorAll('button').forEach(function(b){b.disabled=!on;});
-  }
-
   function attach(root){
     if(!ownCrib()) return;
     checkMaster().then(function(ok){
       if(!ok || !root.isConnected || root.dataset.streymiClosed || document.getElementById('cribTvZoom')!==root) return;
       if(!ownCrib() || (mode && mode.root===root)) return;
-      var controls=document.createElement('div');
-      controls.className='streymi-tv__channels';
-      controls.setAttribute('role','group');
-      controls.setAttribute('aria-label','Skipta um sjónvarpsrás');
-      var down=document.createElement('button');
-      down.type='button';
-      down.className='streymi-tv__step';
-      down.setAttribute('data-streymi-step','down');
-      down.setAttribute('aria-label','Fyrri rás');
-      down.title='Fyrri rás';
-      down.innerHTML='<span class="streymi-tv__step-word">CH</span><span aria-hidden="true">▼</span>';
-      var display=document.createElement('span');
-      display.className='streymi-tv__channel';
-      display.setAttribute('aria-live','polite');
-      var up=document.createElement('button');
-      up.type='button';
-      up.className='streymi-tv__step';
-      up.setAttribute('data-streymi-step','up');
-      up.setAttribute('aria-label','Næsta rás');
-      up.title='Næsta rás';
-      up.innerHTML='<span class="streymi-tv__step-word">CH</span><span aria-hidden="true">▲</span>';
-      controls.appendChild(down);controls.appendChild(display);controls.appendChild(up);
-      root.appendChild(controls);
-      mode={root:root,playing:false,channel:1,controls:controls,display:display,flash:null,flashTimer:null};
-      syncChannels(mode);
+      window.cribTvZoom.enableChannels();
+      mode={root:root,playing:false,channel:1,flash:null,flashTimer:null};
     });
   }
 
@@ -21101,6 +21251,16 @@ body.is-prufuheimur #cookieNotice{bottom:62px}
     if(!api || api.__streymiHooked) return;
     api.__streymiHooked=true;
     document.addEventListener('crib-tv-closing',function(e){cleanup(e.target);});
+    document.addEventListener('crib-tv-volume',function(e){
+      var root=e.target;
+      var f=root.querySelector('.streymi-tv__frame');
+      if(!f||!f.contentWindow||!e.detail)return;
+      try{
+        // Same messages as Twitch's embedded player; only sent to an already playing player.
+        f.contentWindow.postMessage({eventName:11,params:e.detail.level/e.detail.max,namespace:'twitch-embed-player-proxy'},'https://player.twitch.tv');
+        f.contentWindow.postMessage({eventName:10,params:e.detail.level===0,namespace:'twitch-embed-player-proxy'},'https://player.twitch.tv');
+      }catch(err){ /* Twitch retains its own volume controls. */ }
+    });
     var origOpen=api.open, origClose=api.close, origClick=api.click;
     api.open=function(){
       endFlash(mode);
@@ -21130,12 +21290,11 @@ body.is-prufuheimur #cookieNotice{bottom:62px}
           mode.channel=1;
           var result=origClick.apply(this,arguments);
           if(root.classList.contains('is-on')) api.setStaticChannel(true);
-          syncChannels(mode);
           return result;
         }
-        if(t.closest('.streymi-tv__channels')){
-          var step=t.closest('.streymi-tv__step');
-          if(step && !step.disabled && root.classList.contains('is-on')){
+        var channelKey=t.closest('[data-crt-key="ch-up"],[data-crt-key="ch-down"]');
+        if(channelKey){
+          if(channelKey.tagName==='BUTTON' && root.classList.contains('is-on')){
             clearLayer(root);
             mode.playing=false;
             mode.channel=mode.channel===1?2:1;
@@ -21145,7 +21304,7 @@ body.is-prufuheimur #cookieNotice{bottom:62px}
             }else{
               api.setStaticChannel(true);
             }
-            syncChannels(mode);
+            api.showChannel(mode.channel);
             flash(mode);
           }
           return;
